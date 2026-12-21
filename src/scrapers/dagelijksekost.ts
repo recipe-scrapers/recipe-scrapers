@@ -1,11 +1,4 @@
-import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
-import { ExtractionFailedException } from '@/exceptions'
-import type { InstructionGroup, RecipeFields } from '@/types/recipe.interface'
-import { createInstructionGroup, createInstructionItem } from '@/utils/instructions'
-import { normalizeString } from '@/utils/parsing'
-
-/** A step's text inside a numbered instruction. */
-const STEP = '[data-testid="recipe-instruction"] .MuiTypography-bodyLarge'
+import { AbstractScraper } from '@/abstract-scraper'
 
 /**
  * Dagelijkse kost's Recipe JSON-LD holds only part of the method. The page
@@ -17,33 +10,9 @@ export class DagelijkseKost extends AbstractScraper {
     return 'dagelijksekost.vrt.be'
   }
 
-  protected override readonly extractors = {
-    instructions: this.instructions.bind(this),
-  } satisfies ScraperExtractors
-
-  protected instructions(
-    prevValue: RecipeFields['instructions'] | undefined,
-  ): RecipeFields['instructions'] {
-    const $method = this.$('[data-testid="instructions-web"]').first()
-    const groups: InstructionGroup[] = []
-    let current = createInstructionGroup(null)
-
-    for (const element of $method.find(`h3, ${STEP}`).toArray()) {
-      const $element = this.$(element)
-      const text = normalizeString($element.text())
-
-      if ($element.is('h3')) {
-        if (current.items.length > 0) groups.push(current)
-        current = createInstructionGroup(text || null)
-      } else if (text) {
-        current.items.push(createInstructionItem(text))
-      }
-    }
-
-    if (current.items.length > 0) groups.push(current)
-    if (groups.length > 0) return groups
-    if (prevValue) return prevValue
-
-    throw new ExtractionFailedException('instructions')
+  protected override readonly instructionStructure = {
+    scope: '[data-testid="instructions-web"]',
+    heading: 'h3',
+    item: '[data-testid="recipe-instruction"] .MuiTypography-bodyLarge',
   }
 }

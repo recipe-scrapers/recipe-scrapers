@@ -9,6 +9,12 @@ import { normalizeString } from './parsing'
  * as steps under method headings.
  */
 export interface TextGroupStructure {
+  /**
+   * Selector for the container to read inside. Only its first match is read,
+   * for pages that render the same list twice (such as one copy per layout).
+   * Without it the whole page is read.
+   */
+  scope?: string
   /** Selector matching group headings, read in document order with the items. */
   heading?: string
   /** Selector matching each item. */
@@ -55,21 +61,25 @@ export function texts(
 /**
  * Reads items grouped under the heading before them, in document order. A
  * heading's trailing colon is dropped, items before the first heading form an
- * unnamed group, and groups without items are left out.
+ * unnamed group, and groups without items are left out. With a `scope`, only
+ * the first container it matches is read.
  */
 export function textGroups(
   $: CheerioAPI,
-  { heading, item, exclude }: TextGroupStructure,
+  { scope, heading, item, exclude }: TextGroupStructure,
 ): TextGroup[] {
+  const $scope = scope ? $(scope).first() : null
+  const select = (selector: string) => ($scope ? $scope.find(selector) : $(selector))
+
   if (!heading) {
-    const items = texts($, item, exclude)
+    const items = texts($, select(item), exclude)
     return items.length > 0 ? [{ name: null, items }] : []
   }
 
   const groups: TextGroup[] = []
   let current: TextGroup = { name: null, items: [] }
 
-  for (const element of $(`${heading}, ${item}`).toArray()) {
+  for (const element of select(`${heading}, ${item}`).toArray()) {
     const $element = $(element)
 
     if ($element.is(heading)) {

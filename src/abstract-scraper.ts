@@ -17,6 +17,7 @@ import { HtmlStripperPlugin } from './plugins/html-stripper.processor'
 import { IngredientParserPlugin } from './plugins/ingredient-parser.processor'
 import { OpenGraphPlugin } from './plugins/opengraph.extractor'
 import { SchemaOrgJsonLdParseException, SchemaOrgPlugin } from './plugins/schema-org.extractor'
+import { StepLabelPlugin } from './plugins/step-label.processor'
 import { RecipeExtractor } from './recipe-extractor'
 import { createSafeParseFailure } from './safe-parse-result'
 import {
@@ -74,7 +75,10 @@ export abstract class AbstractScraper {
 
     const baseExtractors: ExtractorPlugin[] = [new OpenGraphPlugin(this.$), this.#schemaOrgPlugin]
 
-    const basePostProcessors: PostProcessorPlugin[] = [new HtmlStripperPlugin()]
+    const basePostProcessors: PostProcessorPlugin[] = [
+      new HtmlStripperPlugin(),
+      new StepLabelPlugin(),
+    ]
 
     // Add ingredient parser if enabled
     if (parseIngredients) {
