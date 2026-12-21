@@ -54,4 +54,32 @@ describe('textGroups', () => {
   it('returns no groups when nothing matches', () => {
     expect(textGroups($, { heading: 'h3', item: '.missing' })).toEqual([])
   })
+
+  describe('with a scope', () => {
+    // A method rendered twice, once per layout.
+    const $twice = cheerio.load(`
+      <div class="method"><h3>Sauce</h3><p class="step">Whisk.</p></div>
+      <div class="method"><h3>Sauce</h3><p class="step">Whisk.</p></div>
+    `)
+
+    it('reads only inside the first match of the scope', () => {
+      expect(textGroups($twice, { scope: '.method', heading: 'h3', item: '.step' })).toEqual([
+        { name: 'Sauce', items: ['Whisk.'] },
+      ])
+      expect(textGroups($twice, { scope: '.method', item: '.step' })).toEqual([
+        { name: null, items: ['Whisk.'] },
+      ])
+    })
+
+    it('reads the whole page without a scope', () => {
+      expect(textGroups($twice, { heading: 'h3', item: '.step' })).toEqual([
+        { name: 'Sauce', items: ['Whisk.'] },
+        { name: 'Sauce', items: ['Whisk.'] },
+      ])
+    })
+
+    it('returns no groups when the scope matches nothing', () => {
+      expect(textGroups($twice, { scope: '.missing', item: '.step' })).toEqual([])
+    })
+  })
 })
