@@ -1,0 +1,248 @@
+{
+  "siteName": "hassanchef restaurant style recipes",
+  "category": ["appetizer"],
+  "cookTime": 15,
+  "prepTime": 15,
+  "totalTime": 30,
+  "cuisine": ["Indo Chinese"],
+  "cookingMethod": null,
+  "ratings": 4,
+  "ratingsCount": 5,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "calories": "322 cal",
+    "fatContent": "22 g"
+  },
+  "dietaryRestrictions": [],
+  "keywords": ["Chicken lollipop recipe", "chicken lollipop gravy", "Chicken lollipop masala"],
+  "author": "Mobasir hassan",
+  "canonicalUrl": "https://www.hassanchef.com/2019/06/chicken-lollipop-recipe-lollipop-chicken.html",
+  "host": "hassanchef.com",
+  "language": "en",
+  "title": "Chicken lollipop recipe",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "For chicken lollipop dry"
+        },
+        {
+          "value": "6-8 pieces of chicken wings."
+        },
+        {
+          "value": "1/2 teaspoon red chilly sauce."
+        },
+        {
+          "value": "1/2 teaspoon schezwan sauce."
+        },
+        {
+          "value": "1/2 teaspoon red chilly paste"
+        },
+        {
+          "value": "1/2 teaspoon chopped garlic"
+        },
+        {
+          "value": "1/2 teaspoon chopped ginger"
+        },
+        {
+          "value": "1 teaspoon chopped celery"
+        },
+        {
+          "value": "1/2 teaspoon green chilly paste"
+        },
+        {
+          "value": "1/2 cup corn flour"
+        },
+        {
+          "value": "1/4 cup Maida"
+        },
+        {
+          "value": "1 egg beaten"
+        },
+        {
+          "value": "1/2 teaspoon salt"
+        },
+        {
+          "value": "1/2 teaspoon white pepper powder"
+        },
+        {
+          "value": "1/2 teaspoon lemon juice"
+        },
+        {
+          "value": "For masala chicken lollipop"
+        },
+        {
+          "value": "1/2 teaspoon red chilly paste"
+        },
+        {
+          "value": "1/3 teaspoon schezwan sauce"
+        },
+        {
+          "value": "1/2 teaspoon chopped garlic"
+        },
+        {
+          "value": "1/2 teaspoon ginger chopped"
+        },
+        {
+          "value": "1/3 cup chopped onions."
+        },
+        {
+          "value": "Small handful chopped spring onions."
+        },
+        {
+          "value": "1 teaspoon cooking oil"
+        },
+        {
+          "value": "Salt as per taste"
+        },
+        {
+          "value": "2 teaspoon corn flour slurry"
+        },
+        {
+          "value": "For chicken lollipop gravy"
+        },
+        {
+          "value": "1 cup water"
+        },
+        {
+          "value": "1/3 teaspoon dark soya sauce"
+        },
+        {
+          "value": "1/4 teaspoon red chilly sauce"
+        },
+        {
+          "value": "1/3 teaspoon red chilly paste"
+        },
+        {
+          "value": "1/4 teaspoon tomato soup"
+        },
+        {
+          "value": "1/4 teaspoon schezwan sauce"
+        },
+        {
+          "value": "1/3 teaspoon green chilli paste"
+        },
+        {
+          "value": "1/3 teaspoon white pepper powder"
+        },
+        {
+          "value": "small pinch of sugar"
+        },
+        {
+          "value": "3 teaspoon corn flour slurry"
+        },
+        {
+          "value": "salt as per taste"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "How to make the recipe"
+        },
+        {
+          "value": "Make lollipop batter"
+        },
+        {
+          "value": "Take corn flour and all purpose flour in a mixing bowl and mix the chopped ginger, chopped garlic, red chilly paste, red chilly sauce, schezwan sauce, green chilli paste and chopped celery."
+        },
+        {
+          "value": "Then add salt, white pepper powder, lemon juice and beaten egg."
+        },
+        {
+          "value": "Give everything a fine mix to make a smooth batter. If required add little amount of water."
+        },
+        {
+          "value": "Make chicken lollipop dry"
+        },
+        {
+          "value": "Wash and clean the lollipop pieces and pat them dry completely."
+        },
+        {
+          "value": "Mix these lollipops with the batter evenly so that all parts are covered with the batter"
+        },
+        {
+          "value": "Let them marinate for 2 to 4 hours or overnight."
+        },
+        {
+          "value": "Heat oil in a deep vessel pan or kadai in medium flame."
+        },
+        {
+          "value": "Bring the marinated lollipops and remove excess marinate from them"
+        },
+        {
+          "value": "Pour then into the oil one by one carefully. Keep the heat flame to low"
+        },
+        {
+          "value": "Fry the lollipops for 7 to 8 minutes in slow flame till crisp golden."
+        },
+        {
+          "value": "Remove them in an absorbent paper to absorb any excess oil from them."
+        },
+        {
+          "value": "Remove them in an absorbent paper to absorb any excess oil from them."
+        },
+        {
+          "value": "Garnish a plate and serve the chicken lollipop dry with schezwan sauce."
+        },
+        {
+          "value": "Make masala chicken lollipop"
+        },
+        {
+          "value": "Heat half teaspoon oil in a wok or deep vessel pan in high flame."
+        },
+        {
+          "value": "Add half teaspoon of ginger and garlic and saute. Then add half of the chopped onions and fry them in high flame"
+        },
+        {
+          "value": "When onions become translucent lower the heat and add red chilly paste and schezwan sauce. Mix and pour little water. Stir everything well."
+        },
+        {
+          "value": "Now add the fried chicken lollipops and mix well. Add 1/3 teaspoon white pepper powder and salt as per taste"
+        },
+        {
+          "value": "Then pour corn flour slurry into the above mixture and continue to stir."
+        },
+        {
+          "value": "When the mixture become little dry and the masala coated the lollipops evenly switch off the flame and remove them in a serving plate. Garnish with chopped spring onions and serve"
+        },
+        {
+          "value": "Make chicken lollipop gravy"
+        },
+        {
+          "value": "Heat 1/2 teaspoon oil in a wok in high flame and add the chopped ginger, garlic and onion. Fry them till onions become translucent in high flame."
+        },
+        {
+          "value": "Lower the flame and add 1/3 teaspoon red chilly paste, 1/4 teaspoon red chilly sauce, 1/4 teaspoon tomato ketchup and schezwan sauce. Mix everything"
+        },
+        {
+          "value": "Add 1 cup water into the above mixture and simmer for a while."
+        },
+        {
+          "value": "Then add salt as per taste, 1/4 teaspoon white pepper powder, 1/3 teaspoon green chili paste and a small pinch of sugar."
+        },
+        {
+          "value": "Further add 1/3 teaspoon dark soya sauce into the mixture."
+        },
+        {
+          "value": "Now pour the corn flour slurry, mix and summer for one minute. The gravy will start to become thick and glossy."
+        },
+        {
+          "value": "Add the fried chicken lollipops and further simmer for a minute. Sprinkle chipped spring onions into the gravy"
+        },
+        {
+          "value": "Check the seasoning and thickness of the gravy and remove to serve with fried rice and noodles."
+        }
+      ]
+    }
+  ],
+  "yields": "2 servings",
+  "description": "Chicken lollipop are made from chicken wings. Cut them into lollipop shape and coated with a spicy batter and deep fried till crisp golden. It can be served as masala chicken lollipop, chicken lollipop gravy or dry chicken lollipop.",
+  "image": "https://1.bp.blogspot.com/-ElM9ids_pYE/XRlZpVs6wLI/AAAAAAAAJPA/a-F5lPPdGisPjHphAL0gxXXbuy-UFsBugCLcBGAs/s1600/IMG_20190629_212341.jpg"
+}

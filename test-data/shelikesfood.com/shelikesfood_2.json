@@ -1,0 +1,142 @@
+{
+  "siteName": "She Likes Food",
+  "category": ["Dinner"],
+  "cookTime": 35,
+  "prepTime": 20,
+  "totalTime": 55,
+  "cuisine": ["American"],
+  "cookingMethod": "Oven",
+  "ratings": 0,
+  "ratingsCount": 0,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "servingSize": "1/4",
+    "calories": "564 calories",
+    "fatContent": "30.7 g",
+    "saturatedFatContent": "4.2 g",
+    "transFatContent": "0 g",
+    "carbohydrateContent": "62.4 g",
+    "sugarContent": "9.7 g",
+    "proteinContent": "17.9 g",
+    "sodiumContent": "1255.4 mg",
+    "fiberContent": "14.1 g",
+    "cholesterolContent": "0 mg"
+  },
+  "dietaryRestrictions": ["VeganDiet"],
+  "keywords": ["Rainbow Veggie Bowls"],
+  "author": "She Likes Food",
+  "canonicalUrl": "https://www.shelikesfood.com/roasted-rainbow-veggie-bowls-with-citrus-tahini-sauce/",
+  "host": "shelikesfood.com",
+  "language": "en-US",
+  "title": "Roasted Rainbow Veggie Bowls",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "7-8 cups diced rainbow colored vegetables of choice OR"
+        },
+        {
+          "value": "1 large red bell pepper, diced"
+        },
+        {
+          "value": "1 1/2 cups diced butternut squash, I like to use frozen"
+        },
+        {
+          "value": "1/2 cup diced carrot"
+        },
+        {
+          "value": "1 large yellow bell pepper, diced"
+        },
+        {
+          "value": "1 cup small broccoli florets"
+        },
+        {
+          "value": "1 cup quartered brussels sprouts"
+        },
+        {
+          "value": "1 cup diced rutabaga"
+        },
+        {
+          "value": "1/2 small red onion, diced"
+        },
+        {
+          "value": "3 tablespoons olive oil, or oil of choice"
+        },
+        {
+          "value": "1 1/2 teaspoons salt"
+        },
+        {
+          "value": "1 teaspoon garlic powder"
+        },
+        {
+          "value": "1/2 teaspoon black pepper"
+        },
+        {
+          "value": "2 cups chickpeas"
+        },
+        {
+          "value": "Quinoa for serving, or other grain of choice"
+        },
+        {
+          "value": "Fresh herbs for garnish"
+        }
+      ]
+    },
+    {
+      "name": "Citrus Tahini Sauce",
+      "items": [
+        {
+          "value": "1/2 cup tahini"
+        },
+        {
+          "value": "3 tablespoons fresh lemon juice"
+        },
+        {
+          "value": "4 tablespoons fresh orange juice"
+        },
+        {
+          "value": "1/2 teaspoon lemon zest"
+        },
+        {
+          "value": "1/2 teaspoon orange zest"
+        },
+        {
+          "value": "1-2 clove garlic, minced"
+        },
+        {
+          "value": "1 teaspoon pure maple syrup"
+        },
+        {
+          "value": "3–6 tablespoons water, depending on how thick you would like the dressing"
+        },
+        {
+          "value": "1/2 teaspoon salt, or more if needed"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Pre-heat oven to 425 degrees F. Add all of your diced vegetables to an extra large sheet pan and drizzle them with olive oil. Add garlic powder, salt and pepper (and any other seasonings you may want) and use your hands to toss everything together until vegetables are fully coated and arrange them in a single layer on the baking sheet."
+        },
+        {
+          "value": "Place veggies in the oven and roast until fork tender and beginning to caramelize, about 30-35 minutes, flipping once. Remove from the oven and let cool for a couple of minutes."
+        },
+        {
+          "value": "Make the tahini sauce while the vegetables are roasting. Add all sauce ingredients, except for the water, to a medium sized bowl, or jar, and mix until combined. Once the sauce gets thick, add a couple tablespoons of water at a time and mix until desired thickness is reached. You could also add in extra citrus juice instead of water, if you like."
+        },
+        {
+          "value": "Assemble you’re bowls. To each one, add about 3/4 cup quinoa, 1/2 cup chickpeas and 1/4 of the roasted veggies. Drizzle with desired amount of dressing and add extra salt or fresh herbs, if desired."
+        }
+      ]
+    }
+  ],
+  "yields": "4 servings",
+  "description": "If you're looking to add more vegetables into your diet this year, these easy Roasted Rainbow Veggie Bowls with Citrus Tahini Sauce are the perfect way! These healthy, plant based bowls are customizable to your taste and great served with, protein packed, quinoa and chickpeas. The citrus tahini dressing brightens everything up adds creaminess.",
+  "image": "https://www.shelikesfood.com/wp-content/uploads/2024/01/Roasted-Rainbow-Veggie-Bowls-1764-225x225.jpg"
+}

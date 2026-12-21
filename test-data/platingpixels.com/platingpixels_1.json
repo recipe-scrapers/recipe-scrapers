@@ -1,0 +1,97 @@
+{
+  "siteName": "Plating Pixels",
+  "category": ["Entree"],
+  "cookTime": 30,
+  "prepTime": 5,
+  "totalTime": 45,
+  "cuisine": ["Asian"],
+  "cookingMethod": null,
+  "ratings": 5,
+  "ratingsCount": 6,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "servingSize": "3 ribs",
+    "calories": "247 kcal",
+    "fatContent": "14 g",
+    "saturatedFatContent": "5 g",
+    "carbohydrateContent": "7 g",
+    "sugarContent": "6 g",
+    "proteinContent": "23 g",
+    "sodiumContent": "1152 mg",
+    "fiberContent": "1 g",
+    "cholesterolContent": "65 mg"
+  },
+  "dietaryRestrictions": [],
+  "keywords": ["beef short ribs", "Instant pot ribs", "kalbi recipe", "Korean short ribs"],
+  "author": "Matt Ivan",
+  "canonicalUrl": "https://www.platingpixels.com/korean-short-ribs-kalbi/",
+  "host": "platingpixels.com",
+  "language": "en-US",
+  "title": "Instant Pot Korean Short Ribs (Kalbi)",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "4 pounds flanken beef short ribs"
+        },
+        {
+          "value": "1 cup soy sauce"
+        },
+        {
+          "value": "¼ cup honey"
+        },
+        {
+          "value": "2 tablespoons sesame oil"
+        },
+        {
+          "value": "2 tablespoons garlic chili paste"
+        },
+        {
+          "value": "1 tablespoon rice vinegar"
+        },
+        {
+          "value": "½ teaspoon black pepper"
+        },
+        {
+          "value": "½ teaspoon crushed red chili flakes"
+        },
+        {
+          "value": "3 cloves garlic (minced)"
+        },
+        {
+          "value": "1 tablespoon fresh grated ginger"
+        },
+        {
+          "value": "Sesame seeds and sliced green onions (as garnishes)"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "In a large bowl, whisk together all ingredients except ribs and sesame seeds. Add beef short ribs and toss to coat. Let rest for 15 minutes for flavors to soak in."
+        },
+        {
+          "value": "Place the prepared ribs on a wire rack in the Instant Pot. Pour remaining liquid over the ribs. Close the lid and cook on manual HIGH pressure for 30 minutes."
+        },
+        {
+          "value": "Once cooked, allow steam to release manually. Or open the release valve after 5 minutes with tongs. Remove the ribs carefully, set aside, and cover with foil to keep warm."
+        },
+        {
+          "value": "Set the Instant Pot to high saute and simmer sauce with the lid open until thickened, about 5-10 minutes."
+        },
+        {
+          "value": "Coat both sides of the ribs with the sauce, sprinkle with sesame seeds and green onions before serving."
+        }
+      ]
+    }
+  ],
+  "yields": "12 servings",
+  "description": "Instant Pot Korean Short Ribs (Kalbi) coated in a thick homemade glaze that's bursting with umami, sweet and spicy flavors.",
+  "image": "https://www.platingpixels.com/wp-content/uploads/2021/01/Instant-Pot-Beef-Short-Ribs-recipe-1.jpg"
+}

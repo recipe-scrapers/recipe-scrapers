@@ -1,0 +1,128 @@
+{
+  "siteName": "All the Healthy Things",
+  "category": ["Sides"],
+  "cookTime": 25,
+  "prepTime": 20,
+  "totalTime": 45,
+  "cuisine": ["American"],
+  "cookingMethod": "Baking",
+  "ratings": 5,
+  "ratingsCount": 1,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "calories": "412 calories",
+    "fatContent": "25.2 g",
+    "saturatedFatContent": "14.8 g",
+    "transFatContent": "0.1 g",
+    "carbohydrateContent": "37.9 g",
+    "sugarContent": "11.6 g",
+    "proteinContent": "9.7 g",
+    "sodiumContent": "1172.4 mg",
+    "fiberContent": "2 g",
+    "cholesterolContent": "111.3 mg"
+  },
+  "dietaryRestrictions": ["GlutenFreeDiet"],
+  "keywords": [
+    "jalapeno cheddar cornbread",
+    "cheddar jalapeno cornbread",
+    "jalapeno cornbread",
+    "skillet cornbread",
+    "cast iron skillet cornbread",
+    "skillet cornbread recipe",
+    "cornbread in cast iron skillet"
+  ],
+  "author": "Ashlea Carver",
+  "canonicalUrl": "https://allthehealthythings.com/cheddar-jalapeno-cornbread/",
+  "host": "allthehealthythings.com",
+  "language": "en-US",
+  "title": "Cheddar Jalapeño Cornbread with Whipped Hot Honey Butter",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1 cup all purpose flour"
+        },
+        {
+          "value": "1 cup yellow cornmeal"
+        },
+        {
+          "value": "1 tablespoon baking powder"
+        },
+        {
+          "value": "1 teaspoon salt"
+        },
+        {
+          "value": "4 oz sharp yellow cheddar, shredded"
+        },
+        {
+          "value": "1 jalapeño pepper, seeds removed and finely diced"
+        },
+        {
+          "value": "1 1/2 cups buttermilk"
+        },
+        {
+          "value": "2 eggs"
+        },
+        {
+          "value": "1/4 cup unsalted butter, melted + 2 tablespoons unsalted butter"
+        },
+        {
+          "value": "flakey sea salt, for garnish"
+        }
+      ]
+    },
+    {
+      "name": "Whipped Hot Honey Butter",
+      "items": [
+        {
+          "value": "1/2 cup (1 stick) unsalted butter, softened"
+        },
+        {
+          "value": "1/4 cup hot honey, plus more for serving"
+        },
+        {
+          "value": "pinch of salt"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Place a 8 or 9 inch skillet in the oven and then set to preheat at 400 degrees."
+        },
+        {
+          "value": "To a large mixing bowl add the corn meal, flour, baking powder, and salt. Then, add the shredded cheese and jalapeño and stir until well combined."
+        },
+        {
+          "value": "In another bowl, whisk together the eggs, buttermilk, and 1/4 cup melted butter."
+        },
+        {
+          "value": "Pour the wet ingredients into the dry and gently fold until everything is well combined."
+        },
+        {
+          "value": "Remove the hot skillet from the oven and add 2 tablespoons of butter. Add the skillet back to the oven and let melt completely. Once the butter has melted, remove the skillet from the oven and swirl the butter around until the skillet is fully coated. Pour the batter into the hot skillet."
+        },
+        {
+          "value": "Bake the cornbread for around 25-30 minutes at 400 degrees or until a toothpick comes out clean. The center of the cornbread should be puffed and the edges golden brown."
+        },
+        {
+          "value": "Make the Whipped Hot Honey Butter"
+        },
+        {
+          "value": "While the cornbread is baking make the whipped honey butter. Add the softened butter and honey to a mixing bowl. Use a hand mixer to beat at high speed for 1 minute until fluffy."
+        },
+        {
+          "value": "While the cornbread is still hot, brush some of the honey butter overtop of the cornbread. Let cool for a few minutes and then slice the cornbread into 8 slices and serve warm with an extra dollop of honey butter, a drizzle of hot honey, and flaky sea salt."
+        }
+      ]
+    }
+  ],
+  "yields": "8 servings",
+  "description": "This Cheddar Jalapeño Cornbread with Whipped Hot Honey Butter is absolutely delicious! The classic cheddar jalapeño skillet cornbread is taken to the next level with the perfect whipped hot honey butter to spread on top. Everyone will love it!",
+  "image": "https://allthehealthythings.com/wp-content/uploads/2023/08/Jalapeno-Cheddar-Skillet-Cornbread-with-Whipped-Hot-Honey-Butter-6-scaled-225x225.jpg"
+}

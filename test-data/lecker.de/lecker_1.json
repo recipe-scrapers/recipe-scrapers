@@ -1,0 +1,98 @@
+{
+  "siteName": "LECKER",
+  "category": ["Hauptgericht"],
+  "cookTime": 25,
+  "prepTime": null,
+  "totalTime": 25,
+  "cuisine": [],
+  "cookingMethod": null,
+  "ratings": 3.94,
+  "ratingsCount": 99,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "servingSize": "1 Portion",
+    "calories": "260 kcal",
+    "fatContent": "7 g",
+    "carbohydrateContent": "7 g",
+    "proteinContent": "38 g"
+  },
+  "dietaryRestrictions": [],
+  "keywords": [
+    "Zutaten",
+    "Fleisch",
+    "Geflügel",
+    "Hähnchen",
+    "Brokkoli",
+    "Hauptgerichte",
+    "Low Carb",
+    "Zuckerschoten",
+    "Gemüsepfanne",
+    "Mittagessen",
+    "Abendbrot"
+  ],
+  "author": "Lecker",
+  "canonicalUrl": "https://www.lecker.de/gemuesepfanne-mit-haehnchen-zuckerschoten-und-brokkoli-79685.html",
+  "host": "lecker.de",
+  "language": "de",
+  "title": "Gemüsepfanne mit Hähnchen, Zuckerschoten und Brokkoli",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1 Brokkoli"
+        },
+        {
+          "value": "150 g Zuckerschoten"
+        },
+        {
+          "value": "2 Lauchzwiebeln"
+        },
+        {
+          "value": "Salz"
+        },
+        {
+          "value": "4 kleine Hähnchenbrustfilets (à ca. 140 g)"
+        },
+        {
+          "value": "2 EL Sonnenblumenöl"
+        },
+        {
+          "value": "4 EL Sojasoße"
+        },
+        {
+          "value": "50 ml Gemüsebrühe"
+        },
+        {
+          "value": "6 Stiele Koriander"
+        },
+        {
+          "value": "1 EL Sesamsaat"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Brokkoli putzen und in kleinen Röschen vom Strunk schneiden. Zuckerschoten putzen. Lauchzwiebeln putzen und in ca. 10 cm lange Stücke schneiden."
+        },
+        {
+          "value": "Brokkoli, Zuckerschoten und Lauchzwiebeln in reichlich kochendem Salzwasser 2–3 Minuten garen. Herausnehmen und mit kaltem Wasser abspülen. Auf ein Sieb gießen und gut abtropfen lassen."
+        },
+        {
+          "value": "Fleisch trocken tupfen und in Würfel (ca. 1,5 x 1,5 cm) schneiden. Öl in einer weiten Pfanne oder einem Wok erhitzen. Fleisch darin, unter Wenden, ca. 3 Minuten kräftig anbraten. Hitze reduzieren und weitere ca. 2 Minuten braten. Gemüse, Sojasoße und Brühe zufügen und 3–4 Minuten dünsten. Dabei gelegentlich wenden."
+        },
+        {
+          "value": "Koriander waschen und trocken schütteln und, bis auf einige Blätter zum Garnieren, samt Stiel grob hacken. Sesam und Koriander zur Gemüsepfanne geben und untermischen. Mit Salz und Pfeffer abschmecken und mit Koriander garnieren."
+        }
+      ]
+    }
+  ],
+  "yields": "4 servings",
+  "description": "Unser beliebtes Rezept für Gemüsepfanne mit Hähnchen, Zuckerschoten und Brokkoli und mehr als 45.000 weitere kostenlose Rezepte auf LECKER.de.",
+  "image": "https://images.lecker.de/gemusepfanne-mit-hahnchen-zuckerschoten-und-brokkoli/1x1,id=7e976162,b=lecker,w=1600,h=,ca=12.42,0,87.58,100,rm=sk.jpeg"
+}

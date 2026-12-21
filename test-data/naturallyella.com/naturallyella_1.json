@@ -1,0 +1,59 @@
+{
+  "siteName": "Naturally Ella",
+  "category": [],
+  "cookTime": null,
+  "prepTime": 5,
+  "totalTime": 5,
+  "cuisine": [],
+  "cookingMethod": null,
+  "ratings": 0,
+  "ratingsCount": 0,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "servingSize": "1 serving",
+    "calories": "125 kcal"
+  },
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "author": "Erin Alderson",
+  "canonicalUrl": "https://naturallyella.com/lemon-vinaigrette/",
+  "host": "naturallyella.com",
+  "language": "en-US",
+  "title": "Lemon Vinaigrette",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1/4 cup olive oil"
+        },
+        {
+          "value": "2 tablespoons fresh lemon juice"
+        },
+        {
+          "value": "2 tablespoons minced shallot"
+        },
+        {
+          "value": "1/4 teaspoon salt"
+        },
+        {
+          "value": "1/4 teaspoon black pepper"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Combine all ingredients in a jar with a tight-fitting lid. Shake until well combined and emulsified. Store in an airtight container in the refrigerator for up to a week, bringing to room temperature before using."
+        }
+      ]
+    }
+  ],
+  "yields": "4 servings",
+  "description": "This easy homemade dressing is the perfect base for many different flavors and use in many different",
+  "image": "https://naturallyella.com/wp-content/uploads/2017/04/lemon-vinaigrette.jpg"
+}

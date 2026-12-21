@@ -1,0 +1,69 @@
+{
+  "siteName": "Lifestyle of a Foodie",
+  "category": ["Side Dish"],
+  "cookTime": 12,
+  "prepTime": 1,
+  "totalTime": 13,
+  "cuisine": ["American"],
+  "cookingMethod": null,
+  "ratings": 5,
+  "ratingsCount": 10,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [
+    "air fryer",
+    "air fryer frozen french fries",
+    "air fryer recipe",
+    "crinkle fries",
+    "french fries"
+  ],
+  "author": "Chahinez",
+  "canonicalUrl": "https://lifestyleofafoodie.com/air-fryer-frozen-french-fries/",
+  "host": "lifestyleofafoodie.com",
+  "language": "en-US",
+  "title": "Crispy air fryer frozen french fries",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "2 lbs Bag of frozen French fries"
+        }
+      ]
+    },
+    {
+      "name": "Spicy ketchup",
+      "items": [
+        {
+          "value": "6 tbsp ketchup"
+        },
+        {
+          "value": "2 tsp horse radish"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Place your french fries of crinkle fries in the air fryer and air fry at 400F for 12 minutes. Make sure to shake the basket halfway through to bake everything more evenly."
+        }
+      ]
+    },
+    {
+      "name": "Make the spicy ketchup",
+      "items": [
+        {
+          "value": "in a small bowl mix the ketchup and horse radish together until well incorporated. Dip your french fries in it and enjoy!"
+        }
+      ]
+    }
+  ],
+  "yields": "4 servings",
+  "description": "This is the best air fryer frozen french fries recipe ever. Make it as a snack or as a side dish for your burger days.",
+  "image": "https://lifestyleofafoodie.com/wp-content/uploads/2021/01/Air-fryer-frozen-French-fries-18-of-18-scaled.jpg"
+}

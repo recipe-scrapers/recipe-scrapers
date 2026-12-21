@@ -1,0 +1,102 @@
+{
+  "siteName": "TidyMom®",
+  "category": ["Main Dish"],
+  "cookTime": 15,
+  "prepTime": 10,
+  "totalTime": 25,
+  "cuisine": ["American"],
+  "cookingMethod": null,
+  "ratings": 0,
+  "ratingsCount": 0,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "servingSize": "1",
+    "calories": "485 calories",
+    "fatContent": "29 grams fat",
+    "saturatedFatContent": "10 grams saturated fat",
+    "unsaturatedFatContent": "17 grams unsaturated fat",
+    "transFatContent": "0 grams trans fat",
+    "carbohydrateContent": "36 grams carbohydrates",
+    "sugarContent": "3 grams sugar",
+    "proteinContent": "20 grams protein",
+    "sodiumContent": "893 milligrams sodium",
+    "fiberContent": "2 grams fiber",
+    "cholesterolContent": "61 milligrams cholesterol"
+  },
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "author": "TidyMom",
+  "canonicalUrl": "https://tidymom.net/chicken-bacon-ranch-pizza/",
+  "host": "tidymom.net",
+  "language": "en-US",
+  "title": "Chicken Bacon Ranch Pizza",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1 pizza crust"
+        },
+        {
+          "value": "1 teaspoon olive oil"
+        },
+        {
+          "value": "1-2 teaspoons Italian seasoning"
+        },
+        {
+          "value": "1 teaspoon garlic powder"
+        },
+        {
+          "value": "2/3 cup ranch dressing"
+        },
+        {
+          "value": "1 tomato, sliced and diced"
+        },
+        {
+          "value": "1/4 cups green onion, chopped"
+        },
+        {
+          "value": "1½ cup shredded mozzarella cheese *(see notes)"
+        },
+        {
+          "value": "1½ cups shredded cheddar cheese *(see notes)"
+        },
+        {
+          "value": "1/4 cup Parmesan cheese"
+        },
+        {
+          "value": "1½ cup chopped or shredded cooked chicken *(see notes)"
+        },
+        {
+          "value": "4 slices of bacon, cooked and crumbled *(see notes)"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Preheat oven to 425° F"
+        },
+        {
+          "value": "Put the pizza crust on a pizza pan or pizza peel. Using a pastry brush, lightly brush the entire crust with olive oil and season with Italian seasoning and garlic powder."
+        },
+        {
+          "value": "Evenly spread ranch dressing over the crust."
+        },
+        {
+          "value": "Sprinkle with cheese then top with chicken, tomatoes, green onions, and bacon crumbs."
+        },
+        {
+          "value": "Place the pizza* in the oven for 15-20 minutes or until cheese is melted and crust is golden. Let rest for several minutes, then cut and serve."
+        }
+      ]
+    }
+  ],
+  "yields": "8 servings",
+  "description": "Chicken, smokey bacon, creamy ranch, and lots of gooey melted cheese are the perfect combo to pile on a pizza crust!",
+  "image": "https://tidymom.net/blog/wp-content/uploads/2021/04/chicken-bacon-ranch-pizza-pic-480x480.jpg"
+}

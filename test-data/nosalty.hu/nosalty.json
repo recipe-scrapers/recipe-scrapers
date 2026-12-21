@@ -1,0 +1,144 @@
+{
+  "siteName": "NoSalty",
+  "category": ["aranygaluska"],
+  "cookTime": 50,
+  "prepTime": 40,
+  "totalTime": 90,
+  "cuisine": ["magyar"],
+  "cookingMethod": null,
+  "ratings": 0,
+  "ratingsCount": 0,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "servingSize": "2374 g",
+    "calories": "7031.58 g",
+    "fatContent": "402.1964 g",
+    "carbohydrateContent": "715.9344 g",
+    "sugarContent": "279.5564 g",
+    "proteinContent": "151.682 g",
+    "sodiumContent": "602.54 g",
+    "fiberContent": "35.76 g",
+    "cholesterolContent": "1697.6 mg"
+  },
+  "dietaryRestrictions": [],
+  "keywords": [
+    "vasárnapi ebéd",
+    "szüret",
+    "ebéd",
+    "uzsonna",
+    "vacsora",
+    "ovo-lakto vegetáriánus",
+    "vegetáriánus",
+    "Finomliszt",
+    "Friss élesztő",
+    "Vaj",
+    "Tej",
+    "Cukor",
+    "Tojássárgája",
+    "Dió",
+    "Vanília",
+    "közepes",
+    "ráérős"
+  ],
+  "author": "Dacota",
+  "canonicalUrl": "https://www.nosalty.hu/recept/aranygaluska-ahogy-nagymamam-kesziti",
+  "host": "nosalty.hu",
+  "language": "hu",
+  "title": "Aranygaluska ahogy a nagymamám készíti",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "50 dkg Finomliszt"
+        },
+        {
+          "value": "2 dkg Friss élesztő"
+        },
+        {
+          "value": "7 dkg Vaj"
+        },
+        {
+          "value": "3 dl Tej"
+        },
+        {
+          "value": "1 púpozott ek Cukor"
+        },
+        {
+          "value": "2 db Tojássárgája"
+        },
+        {
+          "value": "1 ek Vaj a forma kikenéséhez"
+        },
+        {
+          "value": "30 dkg Dió darált"
+        },
+        {
+          "value": "15 dkg Cukor ízlés szerint"
+        },
+        {
+          "value": "10 dkg Vaj"
+        },
+        {
+          "value": "7 dl Tej"
+        },
+        {
+          "value": "4 db Tojássárgája"
+        },
+        {
+          "value": "1 db Vanília kikapart magja"
+        },
+        {
+          "value": "6 dkg Cukor"
+        },
+        {
+          "value": "1 púpozott ek Finomliszt"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "A szobahőmérsékletű lisztet tálba szitáljuk."
+        },
+        {
+          "value": "A tejet meglangyosítjuk, elmorzsoljuk benne az élesztőt, hozzáadjuk a cukrot, és felfuttatjuk."
+        },
+        {
+          "value": "A vajat megolvasztjuk, a tojássárgákkal és a felfuttatott élesztővel együtt a liszthez adjuk, és kemény munkával hólyagosra gyúrjuk. Tetejét meglisztezzük, letakarjuk, és duplájára kelesztjük."
+        },
+        {
+          "value": "Ha kész, ujjnyi vastagra nyújtjuk, és picipogácsaszaggatóval kiszaggatjuk."
+        },
+        {
+          "value": "Egy kapcsos tortaformát vastagon kivajazunk, a vajat megolvasztjuk, a diót és a cukrot kikeverjük."
+        },
+        {
+          "value": "Fogjuk a pogácsákat, beleforgatjuk az olvasztott vajba, meghempergetjük a cukros dióban, és a formába sorakoztatjuk őket."
+        },
+        {
+          "value": "Ha az egész kész, előmelegített sütőbe toljuk letakarva (a dió könnyen odakap)."
+        },
+        {
+          "value": "Amíg sül, elkészítjük a sodót: A tejet a vaníliarúd kikapart magjával felforraljuk, majd levesszük a tűzről."
+        },
+        {
+          "value": "Egy másik lábosban kikeverjük a tojássárgákat a cukorral és a liszttel."
+        },
+        {
+          "value": "Apránként hozzáadva a vaníliás tejet, kis lángon sűrűre főzzük (nem nagyon sűrűre, nem puding!)."
+        },
+        {
+          "value": "Megvárjuk, míg a kész aranygaluska is hűl egy kicsit, majd széttépjük (nem vágjuk), és nyakon öntjük a sodóval."
+        }
+      ]
+    }
+  ],
+  "yields": "6 servings",
+  "description": "Jó, hát tudom, hogy van már pár aranygaluska receptünk, de ilyen még nincs! :) Nem a tésztában van a pláne, gyanítom, a nagymamámat is Horváth Ilona tanította aranygaluskát készíteni, hanem kis apróságokban. Például, hogy a tésztában az élesztő futtatásához használt cukron kívül nincs más cukor. Nem fitnesszből, a cukor lehúzza a kelt tésztát, cukor nélkül sokkal-sokkal szebben feljön! Persze cukor nélkül nem édes, akkor meg minek, de higgyétek el, mivel minden szem egyesével meg van hengergetve a cukros dióban, pont tökéletes lesz. Egyébként az az a mozzanat, ami miatt megosztottam veletek a Nagyi jófajta aranygaluskáját. Zseniális, ahogy a kis gombócok között vastagon megbújik a cukros-diós kéreg, mint ahogy az is, ahogy a vajfürdőtől atompuhává válik. Elég egy kis villával megpiszkálni, minden golyó külön mozgatható, belül puha, kívül cukros-diós-kérges...mennyei! És akkor még nem is beszéltem arról, milyen, ha a sodóval találkozik!",
+  "image": "https://image-api.nosalty.hu/nosalty/images/recipes/Am/SZ/aranygaluska-ahogy-nagymamam-kesziti.jpeg?w=1200&h=1200&s=78e81357b434b48faaac2ca43c8321f5"
+}

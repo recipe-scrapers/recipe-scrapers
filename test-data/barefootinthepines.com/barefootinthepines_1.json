@@ -1,0 +1,94 @@
+{
+  "siteName": "Barefoot In The Pines",
+  "category": ["Thanksgiving Recipes"],
+  "cookTime": 20,
+  "prepTime": 10,
+  "totalTime": 30,
+  "cuisine": ["Side Dishes"],
+  "cookingMethod": null,
+  "ratings": 0,
+  "ratingsCount": 0,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "calories": "139 calories",
+    "carbohydrateContent": "15 grams carbohydrates",
+    "cholesterolContent": "9 milligrams cholesterol",
+    "fatContent": "7 grams fat",
+    "fiberContent": "3 grams fiber",
+    "proteinContent": "6 grams protein",
+    "saturatedFatContent": "2 grams saturated fat",
+    "servingSize": "1",
+    "sodiumContent": "334 milligrams sodium",
+    "sugarContent": "8 grams sugar",
+    "transFatContent": "0 grams trans fat",
+    "unsaturatedFatContent": "5 grams unsaturated fat"
+  },
+  "dietaryRestrictions": [],
+  "keywords": [
+    "Brussel Sprouts With Bacon",
+    "Maple Brussels Sprouts With Bacon",
+    "Brussels Sprouts With Bacon and Maple Syrup"
+  ],
+  "author": "Barefoot In The Pines",
+  "canonicalUrl": "https://barefootinthepines.com/brussel-sprouts-with-bacon/",
+  "host": "barefootinthepines.com",
+  "language": "en-US",
+  "title": "Maple Brussels Sprouts With Bacon",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "3 slices thick-cut bacon, diced"
+        },
+        {
+          "value": "1 tablespoons olive oil"
+        },
+        {
+          "value": "1 lb fresh Brussels sprouts, trimmed, outer leaves removed, and halved"
+        },
+        {
+          "value": "1/2 teaspoon coarse Kosher Salt"
+        },
+        {
+          "value": "1/4 teaspoon pepper"
+        },
+        {
+          "value": "2 tablespoons pure maple syrup (not pancake syrup)"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "In a large skillet, cook the diced bacon over medium heat until crispy, about 5-7 minutes. Remove the bacon with a slotted spoon and drain on a plate lined with paper towels. Leave the bacon grease in the pan."
+        },
+        {
+          "value": "Add 1 tablespoon of olive oil to the skillet with the bacon grease and heat over medium heat. Place the the halved Brussels sprouts cut-side down in the pan. Do your best to make a single layer. Push overlapping sprouts out to the side of the pan."
+        },
+        {
+          "value": "Cook for 5 -7 minutes until the sprouts start to develop a golden-brown sear."
+        },
+        {
+          "value": "Season with salt and pepper. Move the golden brown sprouts to the outer edges of the pan and flip to brown on the other side. Shift the paler sprouts (cut side down) to the center of the pan to brown. Continue cooking for another 5 minutes. Hint: Add 1 tablespoon of oil if the pan looks dry."
+        },
+        {
+          "value": "Continue flipping and cooking the remaining Brussels sprouts for another 2-5 minutes until all the sprouts are tender, but still green and covered in crispy brown spots."
+        },
+        {
+          "value": "Once the sprouts are tender, remove the pan from the heat. Drizzle the maple syrup over the Brussels sprouts and toss to coat in the maple glaze."
+        },
+        {
+          "value": "Transfer the maple-glazed Brussel sprouts to a serving dish and top with crispy bacon. Serve warm."
+        }
+      ]
+    }
+  ],
+  "yields": "4 servings",
+  "description": "A delicious recipe for pan fried brussels sprouts with bacon. Fresh brussels sprouts are seared until golden brown and tender and topped with maple syrup and crispy bacon.",
+  "image": "https://barefootinthepines.com/wp-content/uploads/2024/09/Maple-Bacon-Brussels-Sprouts-4-720x720.jpg"
+}

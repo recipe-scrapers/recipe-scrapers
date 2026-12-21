@@ -1,0 +1,95 @@
+{
+  "siteName": "The Kitchen Magpie",
+  "category": ["Main Course"],
+  "cookTime": 60,
+  "prepTime": 10,
+  "totalTime": 70,
+  "cuisine": ["American"],
+  "cookingMethod": null,
+  "ratings": 4.98,
+  "ratingsCount": 95,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "servingSize": "1 serving",
+    "calories": "158 kcal",
+    "fatContent": "5 g",
+    "saturatedFatContent": "1 g",
+    "transFatContent": "1 g",
+    "carbohydrateContent": "11 g",
+    "sugarContent": "1 g",
+    "proteinContent": "17 g",
+    "sodiumContent": "580 mg",
+    "fiberContent": "1 g",
+    "cholesterolContent": "94 mg"
+  },
+  "dietaryRestrictions": [],
+  "keywords": ["salmon loaf"],
+  "author": "Karlynn Johnston",
+  "canonicalUrl": "https://www.thekitchenmagpie.com/salmon-loaf/",
+  "host": "thekitchenmagpie.com",
+  "language": "en-US",
+  "title": "Salmon Loaf",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "16 ounces of canned salmon (drained)"
+        },
+        {
+          "value": "1 cup seasoned fine breadcrumbs"
+        },
+        {
+          "value": "½ cup onion (finely chopped)"
+        },
+        {
+          "value": "1 tsp dill weed"
+        },
+        {
+          "value": "1/2 cup milk"
+        },
+        {
+          "value": "2 large eggs (beaten)"
+        },
+        {
+          "value": "1 tablespoon lemon juice"
+        },
+        {
+          "value": "½ tsp salt"
+        },
+        {
+          "value": "¼ tsp black pepper"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Preheat your oven to 375 °F. Grease a baking sheet and set aside."
+        },
+        {
+          "value": "Drain the salmon well and if desired, remove any skin and bones from the salmon. You can leave them in, some people love those the best! They will bake right in, don't worry."
+        },
+        {
+          "value": "Flake the salmon with a fork and then mix with the breadcrumbs, onion, milk, dill, eggs, lemon juice, salt and pepper."
+        },
+        {
+          "value": "With clean hands, shape into a loaf on the greased baking sheet."
+        },
+        {
+          "value": "Bake for 40-50 minutes OR until nicely browned AND reaches an internal temperature of at least 165 °F."
+        },
+        {
+          "value": "Let cool for 5 minutes, then slice and serve. Garnish with fresh parsley and lemon wedges. This is excellent with lemon juice squeezed on top!"
+        }
+      ]
+    }
+  ],
+  "yields": "8 servings",
+  "description": "Skip the salmon cakes and make this great salmon loaf for dinner instead!",
+  "image": "https://www.thekitchenmagpie.com/wp-content/uploads/images/2021/02/salmonloafonplate.jpg"
+}

@@ -1,0 +1,87 @@
+{
+  "siteName": "Primal Edge Health",
+  "category": ["Desserts"],
+  "cookTime": null,
+  "prepTime": 10,
+  "totalTime": 70,
+  "cuisine": ["American"],
+  "cookingMethod": null,
+  "ratings": 5,
+  "ratingsCount": 4,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "servingSize": "1 serving",
+    "calories": "212 kcal",
+    "fatContent": "18 g",
+    "saturatedFatContent": "11 g",
+    "carbohydrateContent": "5 g",
+    "sugarContent": "1 g",
+    "proteinContent": "8 g",
+    "sodiumContent": "69 mg",
+    "cholesterolContent": "67 mg"
+  },
+  "dietaryRestrictions": [],
+  "keywords": [
+    "10 minutes",
+    "5 ingredients",
+    "carnivore dessert",
+    "carnivore diet dessert",
+    "carnivore-friendly dessert",
+    "keto carnivore",
+    "keto custard",
+    "no bake custard"
+  ],
+  "author": "Jessica Haggard",
+  "canonicalUrl": "https://www.primaledgehealth.com/no-bake-custard/",
+  "host": "primaledgehealth.com",
+  "language": "en-US",
+  "title": "No Bake Custard (Keto & Carnivore-Friendly)",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1 tbsp grass-fed beef gelatin"
+        },
+        {
+          "value": "1¼ cups half and half"
+        },
+        {
+          "value": "1 tbsp sweetener (optional, see note)"
+        },
+        {
+          "value": "½ teaspoon vanilla extract"
+        },
+        {
+          "value": "2 raw egg yolks"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Sprinkle the gelatin over 2 tablespoons of water in a wide, shallow dish. The more surface area to cover, the better. Set aside to thicken."
+        },
+        {
+          "value": "If sweetening: Warm the cream over low heat in a small saucepan on the stovetop. Add the sweetener and stir until it dissolves. Then stir in vanilla.If not sweetening: Add vanilla to half and half in a bowl without heating."
+        },
+        {
+          "value": "Whisk egg yolks into the half and half."
+        },
+        {
+          "value": "Mix in the gelatin. Gently warm liquid over low heat until gelatin dissolves if needed."
+        },
+        {
+          "value": "Divide into individual ramekins or use one single serving dish. Chill in the refrigerator for at least 1 hour until set. Serve cold."
+        }
+      ]
+    }
+  ],
+  "yields": "2 servings",
+  "description": "This no bake keto carnivore custard has the same great flavor and silky smooth texture as traditional custard but is less work to make! Make it yourself with just 5 ingredients and 10 minutes of prep time.",
+  "image": "https://www.primaledgehealth.com/wp-content/uploads/2021/02/no-bake-custard-1.jpg"
+}

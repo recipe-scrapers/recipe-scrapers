@@ -1,0 +1,90 @@
+{
+  "siteName": "Corrie Cooks",
+  "category": ["dinner", "Vegetarian"],
+  "cookTime": 25,
+  "prepTime": 10,
+  "totalTime": 35,
+  "cuisine": ["American", "Mexican"],
+  "cookingMethod": null,
+  "ratings": 5,
+  "ratingsCount": 1,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "servingSize": "1 serving",
+    "calories": "248 kcal",
+    "fatContent": "28 g",
+    "saturatedFatContent": "4 g",
+    "unsaturatedFatContent": "23 g",
+    "sodiumContent": "3680 mg"
+  },
+  "dietaryRestrictions": [],
+  "keywords": ["Buffalo Cauliflower Tacos Vegan"],
+  "author": "Olivia",
+  "canonicalUrl": "https://www.corriecooks.com/buffalo-cauliflower-tacos/",
+  "host": "corriecooks.com",
+  "language": "en-US",
+  "title": "Buffalo Cauliflower Tacos",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1 medium head cauliflower (cut into florets)"
+        },
+        {
+          "value": "2 tablespoons olive oil"
+        },
+        {
+          "value": "Salt and pepper to taste"
+        },
+        {
+          "value": "½ cup buffalo sauce"
+        },
+        {
+          "value": "8 small tortillas (flour or corn)"
+        },
+        {
+          "value": "1 cup shredded lettuce or cabbage"
+        },
+        {
+          "value": "¼ cup ranch or blue cheese dressing"
+        },
+        {
+          "value": "Optional toppings: avocado (chopped cilantro, red onion, lime wedges)"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Preheat oven to 425°F (220°C)."
+        },
+        {
+          "value": "Toss cauliflower florets with olive oil, salt, and pepper. Spread on a baking sheet."
+        },
+        {
+          "value": "Roast for 20–25 minutes, until golden and tender."
+        },
+        {
+          "value": "Remove from oven and toss with buffalo sauce."
+        },
+        {
+          "value": "Warm tortillas in a skillet or microwave."
+        },
+        {
+          "value": "Fill each tortilla with lettuce, buffalo cauliflower, and your favorite toppings."
+        },
+        {
+          "value": "Drizzle with ranch or blue cheese dressing. Serve warm."
+        }
+      ]
+    }
+  ],
+  "yields": "4 servings",
+  "description": "Spicy buffalo cauliflower tacos with crunchy lettuce and creamy ranch. A tasty, meat-free recipe ready in 35 minutes—perfect for taco night or a light dinner!",
+  "image": "https://www.corriecooks.com/wp-content/uploads/2025/05/Buffalo-Cauliflower-Tacos.jpg"
+}

@@ -1,0 +1,146 @@
+{
+  "siteName": "Barefoot In The Pines",
+  "category": ["Sweets"],
+  "cookTime": 12,
+  "prepTime": 25,
+  "totalTime": 37,
+  "cuisine": ["Thanksgiving Desserts"],
+  "cookingMethod": null,
+  "ratings": 0,
+  "ratingsCount": 0,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "calories": "434 calories",
+    "carbohydrateContent": "41 grams carbohydrates",
+    "cholesterolContent": "129 milligrams cholesterol",
+    "fatContent": "30 grams fat",
+    "fiberContent": "2 grams fiber",
+    "proteinContent": "6 grams protein",
+    "saturatedFatContent": "17 grams saturated fat",
+    "servingSize": "1 Slice",
+    "sodiumContent": "131 milligrams sodium",
+    "sugarContent": "30 grams sugar",
+    "transFatContent": "0 grams trans fat",
+    "unsaturatedFatContent": "11 grams unsaturated fat"
+  },
+  "dietaryRestrictions": [],
+  "keywords": [
+    "Chocolate Pie With Graham Cracker Crust",
+    "Chocolate Cream Pie With Graham Cracker Crust",
+    "Chocolate Pudding Pie With Graham Cracker Crust"
+  ],
+  "author": "Michelle",
+  "canonicalUrl": "https://barefootinthepines.com/chocolate-pie-with-graham-cracker-crust/",
+  "host": "barefootinthepines.com",
+  "language": "en-US",
+  "title": "Chocolate Pie With A Graham Cracker Crust",
+  "ingredients": [
+    {
+      "name": "Homemade Graham Cracker Crust",
+      "items": [
+        {
+          "value": "12 whole honey graham cracker sheets (1 1/2 cups, packed )"
+        },
+        {
+          "value": "6 tablespoons of unsalted butter, melted"
+        },
+        {
+          "value": "3 tablespoons granulated sugar"
+        },
+        {
+          "value": "⅛ teaspoon coarse kosher salt"
+        }
+      ]
+    },
+    {
+      "name": "Chocolate Pudding Filling",
+      "items": [
+        {
+          "value": "12 ounces of semisweet chocolate, broken into pieces"
+        },
+        {
+          "value": "2 tablespoons granulated sugar"
+        },
+        {
+          "value": "1 1/2 cups whole milk"
+        },
+        {
+          "value": "1/2 cup heavy cream"
+        },
+        {
+          "value": "4 large egg yolks"
+        },
+        {
+          "value": "1 teaspoon vanilla"
+        }
+      ]
+    },
+    {
+      "name": "Whipped Cream",
+      "items": [
+        {
+          "value": "1 cup heavy cream"
+        },
+        {
+          "value": "3 tablespoons sugar"
+        },
+        {
+          "value": "1/2 teaspoon of vanilla extract"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Preheat the oven to 350º and lightly spray a 9\" or 10\" pie plate with cooking spray."
+        },
+        {
+          "value": "Crush the graham cracker sheets into fine crumbs and place in a medium sized bowl with the sugar and salt."
+        },
+        {
+          "value": "Add the melted butter and stir until the cracker crumbs are evenly moistened and clumping."
+        },
+        {
+          "value": "Pour the crumbs into the pie plate and press into a compact and even layer. Use a flat bottomed glass to help tamp down the crust. Press the graham crackers up the side of the pie plate as well, packing the crumbs together as tightly and evenly as possible."
+        },
+        {
+          "value": "Bake your graham cracker crust in a 350º oven for 10-15 minutes until golden brown and smells toasty."
+        },
+        {
+          "value": "Place the chocolate pieces in a large bowl and set aside."
+        },
+        {
+          "value": "In a small saucepan, heat the milk and cream over medium heat until steaming and just starts to simmer, do not boil. Take the pan off the heat."
+        },
+        {
+          "value": "In a small dish, whisk together the egg yolks and sugar."
+        },
+        {
+          "value": "SLOWLY drizzle ½ a cup of the hot cream into the egg yolks. Whisk until smooth and the yolks are warmed. This is called tempering."
+        },
+        {
+          "value": "Add the yolks back to the pot with the cream and turn the heat back up to medium heat. Stir until the custard has thickened and starts to bubble. Remove from the heat and stir in the vanilla extract."
+        },
+        {
+          "value": "Set a fine mesh strainer over the bowl with the chocolate pieces. Pour the pudding base through the strainer (this will catch any scrambled egg bits) and let the hot liquid sit on the chocolate for 3-5 minutes."
+        },
+        {
+          "value": "Whisk the pudding until the chocolate is completely melted and smooth. Pour the chocolate pudding into the prepared graham cracker crust. Chill in the fridge until set, about 5 hours or overnight is best."
+        },
+        {
+          "value": "Before serving, make the whipped cream by beating the heavy cream on medium speed (with a hand mixer or stand mixer) until frothy. Add in the vanilla and sugar and beat on high speed until thick, doubled in volume, and the whipped cream stands on the end of the beater without falling over."
+        },
+        {
+          "value": "Decorate the pie with the whipped cream, or serve on the side!"
+        }
+      ]
+    }
+  ],
+  "yields": "12 servings",
+  "description": "This creamy chocolate pie with a buttery graham cracker crust is the ultimate no-fuss, show-stopping dessert. Skip the rolled dough and impress guests with this easy, and decadent treat!",
+  "image": "https://barefootinthepines.com/wp-content/uploads/2024/09/Chocolate-Pie-With-Graham-Cracker-Crust-7-720x720.jpg"
+}
