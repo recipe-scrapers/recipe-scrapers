@@ -19,8 +19,8 @@ const MAKES_PATTERN = /\bMakes\s+(\d[^.]*)/i
  * Scraper for Costco Connection recipe pages on costco.com. The pages carry
  * no Structured Data, so every field is read from the recipe column. There is
  * no recipe description either: the meta description is a store template
- * ("Find a great collection of Recipe - …"), so it is deliberately not used
- * and callers can supply `fallbackDescription`.
+ * ("Find a great collection of Recipe - …"), so it is deliberately not used,
+ * and the description is `null`.
  */
 export class Costco extends AbstractScraper {
   static host() {
@@ -28,7 +28,6 @@ export class Costco extends AbstractScraper {
   }
 
   protected override readonly extractors = {
-    author: this.author.bind(this),
     image: this.image.bind(this),
     ingredients: this.ingredients.bind(this),
     instructions: this.instructions.bind(this),
@@ -36,11 +35,6 @@ export class Costco extends AbstractScraper {
     title: this.title.bind(this),
     yields: this.yields.bind(this),
   } satisfies ScraperExtractors
-
-  /** Recipes come from the Costco Connection magazine and name no author. */
-  protected author(prevValue: RecipeFields['author'] | undefined): RecipeFields['author'] {
-    return prevValue || 'Costco Connection'
-  }
 
   protected siteName(prevValue: RecipeFields['siteName'] | undefined): RecipeFields['siteName'] {
     return prevValue || 'Costco'

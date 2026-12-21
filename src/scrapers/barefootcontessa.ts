@@ -6,6 +6,9 @@ import { groupIngredients } from '@/utils/ingredients'
 const INGREDIENT_HEADING = 'div.mb-10 > p.h29'
 const INGREDIENT_ITEM = 'div.mb-10 > ul.h29 > li'
 
+/** The cookbook credit under a recipe; the author follows "by". */
+const COOKBOOK_CREDIT = /^Copyright \d{4}, .+? by ([^,]+),/
+
 export class BarefootContessa extends AbstractScraper {
   static host() {
     return 'barefootcontessa.com'
@@ -24,9 +27,17 @@ export class BarefootContessa extends AbstractScraper {
     item: 'div.EntryPost__text p',
   }
 
-  /** Every recipe on the site is Ina Garten's; the Structured Data names no author. */
+  /**
+   * The Structured Data names no author, but each recipe credits its
+   * cookbook: "Copyright 2014, Make It Ahead by Ina Garten, Clarkson
+   * Potter/Publishers".
+   */
   protected author(prevValue: RecipeFields['author'] | undefined): RecipeFields['author'] {
-    return prevValue || 'Ina Garten'
+    const credit = texts(this.$, 'p')
+      .map((text) => COOKBOOK_CREDIT.exec(text)?.[1]?.trim())
+      .find(Boolean)
+
+    return credit || prevValue || null
   }
 
   /**

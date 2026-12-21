@@ -6,8 +6,8 @@
   "totalTime": 40,
   "cuisine": [],
   "cookingMethod": null,
-  "ratings": 0,
-  "ratingsCount": 0,
+  "ratings": null,
+  "ratingsCount": null,
   "equipment": [],
   "reviews": {},
   "nutrients": {
@@ -24,7 +24,7 @@
     "Aus einem Topf",
     "Eintöpfe & Suppen"
   ],
-  "author": "WeightWatchers",
+  "author": null,
   "canonicalUrl": "https://www.weightwatchers.com/de/rezept/kartoffelgulasch/562a9b02873e1afb2a3c4c13",
   "host": "weightwatchers.com",
   "language": "de",

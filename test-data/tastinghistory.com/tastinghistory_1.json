@@ -6,8 +6,8 @@
   "totalTime": null,
   "cuisine": [],
   "cookingMethod": null,
-  "ratings": 0,
-  "ratingsCount": 0,
+  "ratings": null,
+  "ratingsCount": null,
   "equipment": [],
   "reviews": {},
   "nutrients": {},
@@ -143,7 +143,7 @@
       ]
     }
   ],
-  "yields": "Yield not specified",
+  "yields": null,
   "description": "Festive glacé cherries coated in several layers of hardened sugar that are not really worth the effort",
   "image": "https://images.squarespace-cdn.com/content/v1/63cdc8f90de33a009e0349bf/1733464762803-1D26VULZKNVRB7FAA97A/Sugar+Plums.JPG"
 }

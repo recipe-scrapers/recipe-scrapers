@@ -4,6 +4,7 @@
   "packages": {
     ".": {
       "package-name": "recipe-scrapers",
+      "prerelease": true,
       "include-component-in-tag": false,
       "changelog-path": "CHANGELOG.md",
       "include-v-in-tag": false,

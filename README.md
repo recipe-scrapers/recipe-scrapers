@@ -83,14 +83,17 @@ const safeResult = await scrapeRecipe(html, url, { safeParse: true })
 // Opt in to recipe notes when supported by the source HTML
 const recipeWithNotes = await scrapeRecipe(html, url, { parseNotes: true })
 
+// Fields the Recipe Page doesn't publish (author, description, yields,
+// ratings, ratingsCount) are null. Fallbacks opt into a value instead.
+
 // Supply a fallback when the source does not specify a yield
 const recipeWithFallbackYield = await scrapeRecipe(html, url, {
   fallbackYield: 'Yield not specified',
 })
 
-// Supply an author fallback based on the extracted website name
+// Credit the site when the page credits no author
 const recipeWithFallbackAuthor = await scrapeRecipe(html, url, {
-  fallbackAuthor: (siteName) => siteName ?? 'Unknown publisher',
+  fallbackAuthor: (siteName) => siteName,
 })
 
 // Supply description and image fallbacks, e.g. for recipe-app exports
@@ -247,19 +250,20 @@ interface ScraperOptions {
    */
   extraPostProcessors?: PostProcessorPlugin[]
   /**
-   * Non-empty value to use when no extractor finds a non-empty author.
-   * A function receives the extracted website name, or `null` when unavailable.
-   * Extracted author values always take precedence.
-   * When omitted, a missing author remains an extraction failure.
+   * Value to use when the Recipe Page credits no author. A function receives
+   * the extracted website name, or `null` when unavailable; pass
+   * `(siteName) => siteName` to credit the site. Extracted author values always
+   * take precedence.
+   * When omitted, or when it gives no text, `author` is `null`.
    */
-  fallbackAuthor?: string | ((siteName: string | null) => string)
+  fallbackAuthor?: string | ((siteName: string | null) => string | null)
   /**
-   * Non-empty value to use when no extractor finds a non-empty description.
+   * Value to use when the Recipe Page publishes no description.
    * A function receives the extracted recipe title.
    * Extracted description values always take precedence.
-   * When omitted, a missing description remains an extraction failure.
+   * When omitted, or when it gives no text, `description` is `null`.
    */
-  fallbackDescription?: string | ((title: string) => string)
+  fallbackDescription?: string | ((title: string) => string | null)
   /**
    * Image URL to use when no extractor finds a non-empty image, such as an
    * app placeholder. Extracted image values always take precedence, and the
@@ -268,9 +272,9 @@ interface ScraperOptions {
    */
   fallbackImage?: string
   /**
-   * Non-empty value to use when no extractor can find a recipe yield.
+   * Value to use when the Recipe Page publishes no yield.
    * Extracted yield values always take precedence.
-   * When omitted, a missing yield remains an extraction failure.
+   * When omitted, or when it is blank, `yields` is `null`.
    */
   fallbackYield?: string
   /**

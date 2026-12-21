@@ -6,8 +6,8 @@
   "totalTime": 45,
   "cuisine": [],
   "cookingMethod": null,
-  "ratings": 0,
-  "ratingsCount": 0,
+  "ratings": null,
+  "ratingsCount": null,
   "equipment": [
     "Round Baking Pans",
     "Measuring Cups and Spoons",
@@ -40,7 +40,7 @@
     "HERSHEY'S Cocoa",
     "Cake"
   ],
-  "author": "Hersheyland",
+  "author": null,
   "canonicalUrl": "https://hersheyland.com/",
   "host": "hersheyland.com",
   "language": "en-US",

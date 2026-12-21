@@ -26,19 +26,20 @@ export interface ScraperOptions {
    */
   extraPostProcessors?: PostProcessorPlugin[]
   /**
-   * Non-empty value to use when no extractor finds a non-empty author.
-   * A function receives the extracted website name, or `null` when unavailable.
-   * Extracted author values always take precedence.
+   * Value to use when the Recipe Page credits no author. A function receives
+   * the extracted website name, or `null` when unavailable; pass
+   * `(siteName) => siteName` to credit the site. Extracted author values always
+   * take precedence.
    *
-   * When omitted, a missing author remains an extraction failure.
+   * When omitted, or when it gives no text, `author` is `null`.
    */
   fallbackAuthor?: string | ((siteName: RecipeFields['siteName']) => RecipeFields['author'])
   /**
-   * Non-empty value to use when no extractor finds a non-empty description.
+   * Value to use when the Recipe Page publishes no description.
    * A function receives the extracted recipe title.
    * Extracted description values always take precedence.
    *
-   * When omitted, a missing description remains an extraction failure.
+   * When omitted, or when it gives no text, `description` is `null`.
    */
   fallbackDescription?: string | ((title: RecipeFields['title']) => RecipeFields['description'])
   /**
@@ -50,10 +51,10 @@ export interface ScraperOptions {
    */
   fallbackImage?: string
   /**
-   * Non-empty value to use when no extractor can find a recipe yield.
+   * Value to use when the Recipe Page publishes no yield.
    * Extracted yield values always take precedence.
    *
-   * When omitted, a missing yield remains an extraction failure.
+   * When omitted, or when it is blank, `yields` is `null`.
    */
   fallbackYield?: string
   /**
