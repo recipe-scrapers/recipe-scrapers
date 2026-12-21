@@ -1,0 +1,110 @@
+{
+  "siteName": "The Kitchen Magpie",
+  "category": ["Dessert"],
+  "cookTime": 55,
+  "prepTime": 20,
+  "totalTime": 75,
+  "cuisine": ["American"],
+  "cookingMethod": null,
+  "ratings": 0,
+  "ratingsCount": 0,
+  "equipment": ["9-inch springform pan", "heavy-duty aluminum foil", "mixer"],
+  "reviews": {},
+  "nutrients": {
+    "servingSize": "1 serving",
+    "calories": "210 kcal",
+    "fatContent": "9 g",
+    "saturatedFatContent": "5 g",
+    "unsaturatedFatContent": "4 g",
+    "transFatContent": "0.3 g",
+    "carbohydrateContent": "30 g",
+    "sugarContent": "27 g",
+    "proteinContent": "3 g",
+    "sodiumContent": "113 mg",
+    "fiberContent": "0.2 g",
+    "cholesterolContent": "91 mg"
+  },
+  "dietaryRestrictions": [],
+  "keywords": ["Philadelphia cheesecake recipe"],
+  "author": "Karlynn Johnston",
+  "canonicalUrl": "https://www.thekitchenmagpie.com/philadelphia-cheesecake-recipe/",
+  "host": "thekitchenmagpie.com",
+  "language": "en-US",
+  "title": "Philadelphia Cheesecake Recipe",
+  "ingredients": [
+    {
+      "name": "Graham Cracker Crust",
+      "items": [
+        {
+          "value": "1-½ cups graham cracker crumbs"
+        },
+        {
+          "value": "3 tbsp granulated sugar"
+        },
+        {
+          "value": "⅓ cup salted butter melted"
+        }
+      ]
+    },
+    {
+      "name": "Cheesecake",
+      "items": [
+        {
+          "value": "four 8-ounce packages Philadelphia cream cheese (softened)"
+        },
+        {
+          "value": "1 cup granulated sugar"
+        },
+        {
+          "value": "1 tsp vanilla (see notes)"
+        },
+        {
+          "value": "4 large eggs"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Preheat your oven to 325°F. Get out a roasting pan that is large enough to hold a 9-inch cheesecake pan."
+        },
+        {
+          "value": "Wrap the springform pan in heavy duty aluminum foil tightly, to prevent water from getting into the pan while it bakes."
+        },
+        {
+          "value": "Combine the crust ingredients until completely mixed together, then press onto bottom and slightly up the sides of 9-inch springform pan."
+        },
+        {
+          "value": "Beat the cream cheese until smooth. Slowly add in the cup of granulated sugar, beating on low until all of the sugar is combined. Mix in the vanilla."
+        },
+        {
+          "value": "Add in the eggs, one at a time, mixing on low speed after each egg mixing just until blended."
+        },
+        {
+          "value": "Carefully pour/spoon the filling over the curst in the bottom of the pan, being careful not to disturb the crust. Place the pan into the middle of the roasting pan."
+        },
+        {
+          "value": "Boil enough water in a kettle so that the cheesecake pan sits in one inch of water. Pour the water around the cheesecake pan, being careful not to splash into the cheesecake."
+        },
+        {
+          "value": "Bake for 55 minutes or until the center of the cheesecake is almost set. It should be slightly jiggly. Remove from the oven and cool for 20 minutes. Then remove the pan from the water and continue to cool."
+        },
+        {
+          "value": "Run a knife around the inside rim of the pan to loosen the cheesecake."
+        },
+        {
+          "value": "Let the cheesecake cool completely then remove the rim. Refrigerate the cheesecake for at least 4 hours then slice and serve."
+        },
+        {
+          "value": "Store in the refrigerator covered for up to 4-5 days."
+        }
+      ]
+    }
+  ],
+  "yields": "12 servings",
+  "description": "The original Philadelphia cheesecake recipe. This creamy, decadent cheesecake recipe is foolproof and bakes up perfectly every time with a few new tips and tricks.",
+  "image": "https://www.thekitchenmagpie.com/wp-content/uploads/images/2024/05/Philadelphiacheesecakeonjadeitestand.jpg"
+}

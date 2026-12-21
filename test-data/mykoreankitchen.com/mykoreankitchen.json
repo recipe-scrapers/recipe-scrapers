@@ -1,0 +1,131 @@
+{
+  "siteName": "My Korean Kitchen",
+  "category": ["Dessert"],
+  "cookTime": 60,
+  "prepTime": 10,
+  "totalTime": 70,
+  "cuisine": ["Korean"],
+  "cookingMethod": null,
+  "ratings": 4.88,
+  "ratingsCount": 8,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "servingSize": "1 serving",
+    "calories": "439 kcal",
+    "fatContent": "7 g",
+    "saturatedFatContent": "1 g",
+    "unsaturatedFatContent": "5 g",
+    "carbohydrateContent": "89 g",
+    "sugarContent": "14 g",
+    "proteinContent": "6 g",
+    "sodiumContent": "151 mg",
+    "fiberContent": "3 g"
+  },
+  "dietaryRestrictions": [],
+  "keywords": ["yakbap", "yaksik"],
+  "author": "Sue | My Korean Kitchen",
+  "canonicalUrl": "https://mykoreankitchen.com/korean-sweet-rice-with-dried-fruit-and-nuts/",
+  "host": "mykoreankitchen.com",
+  "language": "en-US",
+  "title": "Yaksik (Korean Sweet Rice with Dried Fruit and Nuts)",
+  "ingredients": [
+    {
+      "name": "Main",
+      "items": [
+        {
+          "value": "3 cups* sweet rice (short grain glutinous rice)"
+        },
+        {
+          "value": "2 cups* water"
+        },
+        {
+          "value": "2 Tbsp pine nuts"
+        },
+        {
+          "value": "15 chestnuts"
+        },
+        {
+          "value": "1/4 cup raisins"
+        },
+        {
+          "value": "1/4 cup dried cranberries"
+        },
+        {
+          "value": "10 pitted dried jujube (red dates – rinsed and halved)"
+        }
+      ]
+    },
+    {
+      "name": "Seasoning sauce (mix these in a bowl)",
+      "items": [
+        {
+          "value": "1/3 cup dark brown sugar"
+        },
+        {
+          "value": "1 Tbsp soy sauce"
+        },
+        {
+          "value": "2 Tbsp honey"
+        },
+        {
+          "value": "2 Tbsp sesame oil"
+        },
+        {
+          "value": "1/2 tsp cinnamon powder"
+        },
+        {
+          "value": "1/8 tsp fine sea salt"
+        }
+      ]
+    },
+    {
+      "name": "Decoration (number of required ingredients will vary depending on the size of each bar piece.)",
+      "items": [
+        {
+          "value": "1 Tbsp pine nuts"
+        },
+        {
+          "value": "2 to 3 pitted dried jujube"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Combine the seasoning sauce ingredients in a bowl and mix them well."
+        },
+        {
+          "value": "Rinse the sweet rice under cold running water a couple of times until the water runs clear. Drain the water and allow the rice to sit in the sieve for 10 to 20 minutes to ensure it's fully drained."
+        },
+        {
+          "value": "Add the sweet rice, the water and the seasoning sauce into the rice cooker or multi cooker pot and mix them well."
+        },
+        {
+          "value": "Add the nuts and dried fruit on top. Mix them well to make sure these are evenly spread in the pot."
+        },
+        {
+          "value": "(For Rice Cooker) Set the “multi steam” function for 35 mins and cook. - This is based on my cuckoo rice cooker setting. (For Instant Pot) Select the ‘rice’ setting and set it to ‘high pressure’. Make sure the steam release handle is in the ‘sealing’ position. The Instant Pot will automatically adjust the cooking duration. Upon completion of the cooking cycle (approximately 20 minutes), cautiously shift the steam release handle from 'sealing' to 'venting'."
+        },
+        {
+          "value": "Prepare a medium-sized square or rectangular container for molding. I used a Pyrex container, but a baking tray works well too. Optionally, you can cover the mold with cling wrap to make it easier to remove the rice later. Once everything is cooked, gently stir and mix the rice, dried fruit, and nuts using a rice scoop. Then, transfer the rice mixture into your prepared mold. Press this mixture down firmly to make sure it's packed tightly. Finally, allow the rice to cool in the mold for 20 to 30 minutes."
+        },
+        {
+          "value": "Tip the mold over the cutting board or gently lift the cling wrap to release the yaksik. If you wish, you can garnish the yaksik with pine nuts and sliced jujube, spacing them out generously. (Decoration is optional. Before you start decorating, envision the size of each cut portion to ensure there is enough room for both decoration and slicing. If you plan to make smaller food portions, you'll need to spend more time on decoration.)"
+        },
+        {
+          "value": "Slice the yaksik into your preferred size. (If you decorated, that will influence the size.)"
+        },
+        {
+          "value": "Serve the yaksik. If not consuming immediately, wrap each piece individually in food wrap, store them in a container, and refrigerate it for a few days or freeze it for up to a few months."
+        }
+      ]
+    }
+  ],
+  "yields": "9 servings",
+  "description": "Korean sweet rice dessert (Yaksik) recipe",
+  "image": "https://mykoreankitchen.com/wp-content/uploads/2016/01/1.-Korean-Sweet-Rice-with-Dried-Fruit-and-Nuts.jpg"
+}

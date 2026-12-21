@@ -1,0 +1,123 @@
+{
+  "siteName": "Kroll's Korner",
+  "category": ["Main Course"],
+  "cookTime": 5,
+  "prepTime": 15,
+  "totalTime": 20,
+  "cuisine": ["Chinese"],
+  "cookingMethod": null,
+  "ratings": 4.81,
+  "ratingsCount": 47,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "servingSize": "1 serving",
+    "calories": "544 kcal",
+    "fatContent": "35 g",
+    "saturatedFatContent": "5 g",
+    "carbohydrateContent": "20 g",
+    "sugarContent": "10 g",
+    "proteinContent": "41 g",
+    "sodiumContent": "757 mg",
+    "fiberContent": "6 g",
+    "cholesterolContent": "114 mg"
+  },
+  "dietaryRestrictions": [],
+  "keywords": ["chicken salad"],
+  "author": "Tawnie Graham of Kroll’s Korner",
+  "canonicalUrl": "https://krollskorner.com/recipes/dinner/chopped-chicken-salad/",
+  "host": "krollskorner.com",
+  "language": "en-US",
+  "title": "Chopped Chicken Salad with Sesame Dressing",
+  "ingredients": [
+    {
+      "name": "For the salad",
+      "items": [
+        {
+          "value": "2 cups shredded romaine lettuce"
+        },
+        {
+          "value": "2 cups shredded Napa cabbage"
+        },
+        {
+          "value": "2 cups shredded red cabbage"
+        },
+        {
+          "value": "2 large carrots, julienned (about 1 cup) or you can use the pre shredded carrots"
+        },
+        {
+          "value": "1 cup shelled edamame"
+        },
+        {
+          "value": "3 cups shredded chicken (~1 1/2 lbs. chicken)"
+        },
+        {
+          "value": "3.5 oz. bag crunchy wonton strips or crunchy chow mein noodles"
+        },
+        {
+          "value": "1 cup mandarin orange slices, drained"
+        },
+        {
+          "value": "1 bunch scallions, chopped (~1/2 cup)"
+        },
+        {
+          "value": "1/2 cup sliced almonds"
+        }
+      ]
+    },
+    {
+      "name": "For the dressing",
+      "items": [
+        {
+          "value": "1/4 cup grapeseed oil (or canola oil or any other neutral flavored oil)"
+        },
+        {
+          "value": "2 Tbsp. sesame oil"
+        },
+        {
+          "value": "2 Tbsp. rice wine vinegar"
+        },
+        {
+          "value": "2 Tbsp. soy sauce"
+        },
+        {
+          "value": "1 Tbsp. brown sugar"
+        },
+        {
+          "value": "1 tsp. ginger, minced"
+        },
+        {
+          "value": "1 tsp. garlic, minced or pressed thru a garlic press"
+        },
+        {
+          "value": "1 tsp. chili garlic sauce"
+        },
+        {
+          "value": "1/4 tsp. salt & pepper, or to taste"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "In a large salad bowl, combine the romaine, Napa cabbage, red cabbage, carrots, edamame, shredded chicken and wonton noodles."
+        },
+        {
+          "value": "Gently toss in or garnish the salad with mandarin oranges, scallions and slivered almonds."
+        },
+        {
+          "value": "Whisk together the dressing ingredients in a bowl or mason jar and toss the salad with the dressing. Serve. (That's it!?)"
+        },
+        {
+          "value": "Serve. (That's it!?) ENJOY!"
+        }
+      ]
+    }
+  ],
+  "yields": "6 servings",
+  "description": "This Chopped Chicken Salad is incredibly delicious and equally simple to make!",
+  "image": "https://krollskorner.com/wp-content/uploads/2020/05/Choppedchickensalad-9-scaled.jpg"
+}

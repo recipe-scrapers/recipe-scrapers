@@ -1,0 +1,107 @@
+{
+  "siteName": "Lively Table",
+  "category": ["Main meals"],
+  "cookTime": 30,
+  "prepTime": 15,
+  "totalTime": 45,
+  "cuisine": ["International"],
+  "cookingMethod": null,
+  "ratings": 0,
+  "ratingsCount": 0,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "author": "LINDSAY DELK",
+  "canonicalUrl": "https://livelytable.com/parmesan-zucchini-casserole/",
+  "host": "livelytable.com",
+  "language": "en-US",
+  "title": "Parmesan Zucchini Casserole",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "2 small zucchini"
+        },
+        {
+          "value": "2 eggs"
+        },
+        {
+          "value": "1 cup grated parmesan cheese + ½ cup parmesan cut in thin strips"
+        },
+        {
+          "value": "½ cup grated breadcrumbs with garlic powder and dried parsley"
+        },
+        {
+          "value": "1 white onion"
+        },
+        {
+          "value": "1 garlic clove"
+        },
+        {
+          "value": "2 tablespoons olive oil"
+        },
+        {
+          "value": "1 ½ teaspoons salt"
+        },
+        {
+          "value": "1 teaspoon dried rosemary"
+        },
+        {
+          "value": "½ teaspoon black pepper"
+        },
+        {
+          "value": "1 bunch of fresh thyme"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Preheat the oven to 395F."
+        },
+        {
+          "value": "Wash the zucchinis (alternatively you can also peel them) and chop the ends."
+        },
+        {
+          "value": "In a big bowl place the box grater and grate the zucchini in the biggest hole setting."
+        },
+        {
+          "value": "Dice thinly the onion and mince the garlic clove."
+        },
+        {
+          "value": "Add a bit of salt to the bowl with the grated zucchini, this will help them to lose their water. Let rest while you cook the rest of the ingredients."
+        },
+        {
+          "value": "In a pan add the olive oil and minced garlic and chopped onion. Season with a bit of salt, pepper, rosemary, and thyme. Cook until soft and fragrant."
+        },
+        {
+          "value": "Drain the zucchinis squeezing them with your hands."
+        },
+        {
+          "value": "Transfer the cooked onion and garlic into the bowl with the drained zucchini."
+        },
+        {
+          "value": "Add the eggs and beat them, once beaten ad the grated parmesan cheese to the mixture, rest of the seasonings, and mix well."
+        },
+        {
+          "value": "Transfer the mixture to a baking dish and spread evenly."
+        },
+        {
+          "value": "Cover with the breadcrumbs and add a final layer of parmesan strips. Add a bit more thyme on top."
+        },
+        {
+          "value": "Cook in the oven for 20 minutes."
+        }
+      ]
+    }
+  ],
+  "yields": "4 servings",
+  "description": "Easy and healthy casserole made with zucchini and lots of parmesan. A super quick dinner or lunch idea that everyone will love.",
+  "image": "https://livelytable.com/wp-content/uploads/2023/01/Parmesan-zucchini-casserole-1-225x225.jpg"
+}

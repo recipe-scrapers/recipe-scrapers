@@ -1,0 +1,80 @@
+{
+  "siteName": "rachLmansfield",
+  "category": [],
+  "cookTime": 22,
+  "prepTime": 5,
+  "totalTime": 27,
+  "cuisine": [],
+  "cookingMethod": null,
+  "ratings": 5,
+  "ratingsCount": 78,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "author": "Rachel",
+  "canonicalUrl": "https://rachlmansfield.com/healthy-flourless-brownies/",
+  "host": "rachlmansfield.com",
+  "language": "en-US",
+  "title": "Healthy Flourless Brownies (nut-free + gluten-free)",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1 cup tahini*"
+        },
+        {
+          "value": "1/4 cup maple syrup"
+        },
+        {
+          "value": "1/2 cup coconut sugar"
+        },
+        {
+          "value": "2 pasture-raised eggs*"
+        },
+        {
+          "value": "1 teaspoon vanilla extract"
+        },
+        {
+          "value": "1/3 cup + 2 tablespoons cacao powder"
+        },
+        {
+          "value": "1 teaspoon baking powder"
+        },
+        {
+          "value": "1/2 cup Hu Kitchen Dark Chocolate Gems (code RACHL for free shipping)"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Preheat oven to 350 degrees and line an 8×8 baking dish with parchment paper and grease well"
+        },
+        {
+          "value": "Cream together the tahini, maple syrup, coconut sugar, eggs and vanilla"
+        },
+        {
+          "value": "Mix in the cacao powder and baking powder until well combined (it will be thick!)"
+        },
+        {
+          "value": "Fold in dark chocolate gems then add batter to baking dish"
+        },
+        {
+          "value": "Bake in oven for 22-25 minutes (or until toothpick comes out clean when you poke the brownies)"
+        },
+        {
+          "value": "Allow the brownies to cool for a few minutes (this is key so they set!) then slice and enjoy!"
+        }
+      ]
+    }
+  ],
+  "yields": "9 servings",
+  "description": "Healthy Flourless Brownies made with all gluten-free, paleo, nut-free and dairy-free ingredients. No flour needed! These are the best FUDGEY brownies ever!",
+  "image": "https://rachlmansfield.com/wp-content/uploads/2019/12/B6984237-A840-46A7-93FD-417FAA609A78-scaled-225x225.jpg"
+}

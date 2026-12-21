@@ -1,0 +1,97 @@
+{
+  "siteName": "Cookies and Cups",
+  "category": ["Pancakes"],
+  "cookTime": 8,
+  "prepTime": 5,
+  "totalTime": 13,
+  "cuisine": ["Breakfast"],
+  "cookingMethod": "Skillet",
+  "ratings": 4.4,
+  "ratingsCount": 28,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "servingSize": "2 pancakes",
+    "calories": "377 calories",
+    "fatContent": "14 g",
+    "saturatedFatContent": "7.9 g",
+    "transFatContent": "0 g",
+    "carbohydrateContent": "55.2 g",
+    "sugarContent": "9.3 g",
+    "proteinContent": "10.3 g",
+    "sodiumContent": "543.6 mg",
+    "fiberContent": "1.7 g",
+    "cholesterolContent": "106.4 mg"
+  },
+  "dietaryRestrictions": [],
+  "keywords": [
+    "best pancakes",
+    "brown sugar pancakes",
+    "fluffy pancake recipe",
+    "homemade pancakes"
+  ],
+  "author": "Shelly",
+  "canonicalUrl": "https://cookiesandcups.com/brown-sugar-pancakes/",
+  "host": "cookiesandcups.com",
+  "language": "en-US",
+  "title": "Brown Sugar Pancakes",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "2 cups all purpose flour"
+        },
+        {
+          "value": "2 tablespoons baking powder"
+        },
+        {
+          "value": "1 teaspoon kosher salt"
+        },
+        {
+          "value": "3 tablespoons dark brown sugar"
+        },
+        {
+          "value": "2 eggs"
+        },
+        {
+          "value": "1 teaspoon vanilla"
+        },
+        {
+          "value": "1 1/2 cups milk"
+        },
+        {
+          "value": "5 tablespoons butter, melted"
+        },
+        {
+          "value": "butter for frying"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "In a large bowl whisk the flour, baking powder, salt and brown sugar together."
+        },
+        {
+          "value": "In separate bowl whisk the eggs, vanilla and milk together."
+        },
+        {
+          "value": "Add the wet ingredients into the dry and mix until just combined. Lastly mix in the melted butter and stir until combined, the batter will be slightly lumpy. Set the batter aside while you heat your griddle to medium-low heat. Melt a small pat of butter on the griddle and then scoop out 1/2 cup of pancake batter onto the hot griddle."
+        },
+        {
+          "value": "Cook until the edges are set and bubbles form on top of the pancake. Flip and cook until browned."
+        },
+        {
+          "value": "Serve warm."
+        }
+      ]
+    }
+  ],
+  "yields": "10 servings",
+  "description": "These Brown Sugar Pancakes are easy, fluffy, and thick! They're the BEST!",
+  "image": "https://cookiesandcups.com/wp-content/uploads/2017/10/brownsugarpancakessyrup-266x266-225x225.jpg"
+}

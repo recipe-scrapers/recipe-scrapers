@@ -1,0 +1,118 @@
+{
+  "siteName": "Blue Jean Chef - Meredith Laurence",
+  "category": ["Entrées", "Soups"],
+  "cookTime": 12,
+  "prepTime": 10,
+  "totalTime": 22,
+  "cuisine": ["Tex-Mex"],
+  "cookingMethod": null,
+  "ratings": 4.34,
+  "ratingsCount": 3,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "servingSize": "1 serving",
+    "calories": "692 kcal",
+    "fatContent": "32 g",
+    "saturatedFatContent": "8 g",
+    "carbohydrateContent": "76 g",
+    "sugarContent": "8 g",
+    "proteinContent": "30 g",
+    "sodiumContent": "1535 mg",
+    "fiberContent": "17 g",
+    "cholesterolContent": "44 mg"
+  },
+  "dietaryRestrictions": [],
+  "keywords": ["Chicken", "Pasta", "One Pot Meal", "Quick and Easy"],
+  "author": "theyadmin",
+  "canonicalUrl": "https://bluejeanchef.com/recipes/chicken-tortilla-soup/",
+  "host": "bluejeanchef.com",
+  "language": "en",
+  "title": "Chicken Tortilla Soup",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "2 tablespoons olive oil"
+        },
+        {
+          "value": "1 onion (finely diced (about 1 cup))"
+        },
+        {
+          "value": "2 cloves garlic (minced)"
+        },
+        {
+          "value": "1 Jalapeño pepper (minced or sliced into rings)"
+        },
+        {
+          "value": "1 red bell pepper (chopped)"
+        },
+        {
+          "value": "1 tablespoon chili powder"
+        },
+        {
+          "value": "1 teaspoon ground cumin"
+        },
+        {
+          "value": "28 ounces fire-roasted tomatoes (diced)"
+        },
+        {
+          "value": "3 cups good-quality or homemade unsalted chicken stock"
+        },
+        {
+          "value": "15 ounces canned black beans (drained and rinsed)"
+        },
+        {
+          "value": "15 ounces canned red kidney beans (drained and rinsed)"
+        },
+        {
+          "value": "1 teaspoons salt"
+        },
+        {
+          "value": "2 boneless skinless chicken breasts"
+        },
+        {
+          "value": "3 cups corn tortilla chips (broken into pieces)"
+        },
+        {
+          "value": "1 avocado (peeled and sliced)"
+        },
+        {
+          "value": "½ cup fresh cilantro leaves"
+        },
+        {
+          "value": "1 cup Cheddar cheese (grated)"
+        },
+        {
+          "value": "1 lime (cut into wedges)"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Pre-heat the pressure cooker using the BROWN or SAUTE setting."
+        },
+        {
+          "value": "Add the olive oil. Sauté the onion for 3 to 4 minutes, stirring occasionally. Add the garlic, Jalapeño pepper, red pepper and spices, and cook for another minute or two. Add the tomatoes, chicken stock, beans and salt, give it a good stir and push the chicken breasts under the liquid. Lock the lid in place."
+        },
+        {
+          "value": "Pressure cook on HIGH for 8 minutes."
+        },
+        {
+          "value": "Reduce the pressure with QUICK-RELEASE method and carefully remove the lid. Remove the chicken to a side plate and when cool enough to touch, shred the chicken with two forks into small pieces."
+        },
+        {
+          "value": "Return the chicken to the soup and season to taste with salt and freshly ground black pepper. Place some tortilla chips into each bowl and ladle the soup on top. Garnish with avocado, cilantro, Cheddar cheese and a lime wedge to squeeze."
+        }
+      ]
+    }
+  ],
+  "yields": "6 servings",
+  "description": "It doesn’t happen very often in my house that I have any leftover or stale tortilla chips, but if you do…chicken tortilla soup is a great way to use them up. If you don't have leftover tortilla chips, this is still a great soup to make. In fact, it's even better to serve with some chips, salsa, guacamole and other toppings along side.",
+  "image": "https://bluejeanchef.com/uploads/2019/05/Chicken-Tortilla-Soup-1280-1205.jpg"
+}

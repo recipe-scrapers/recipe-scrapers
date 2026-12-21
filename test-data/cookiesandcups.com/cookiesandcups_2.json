@@ -1,0 +1,112 @@
+{
+  "siteName": "Cookies and Cups",
+  "category": ["Dessert"],
+  "cookTime": 50,
+  "prepTime": 15,
+  "totalTime": 65,
+  "cuisine": ["American"],
+  "cookingMethod": "Oven",
+  "ratings": 0,
+  "ratingsCount": 0,
+  "equipment": ["cast iron skillet", "Springform pan", "stand mixer", "paddle attachment"],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["strawberry buckle"],
+  "author": "Shelly",
+  "canonicalUrl": "https://cookiesandcups.com/strawberry-buckle/",
+  "host": "cookiesandcups.com",
+  "language": "en-US",
+  "title": "Strawberry Buckle",
+  "ingredients": [
+    {
+      "name": "Cake",
+      "items": [
+        {
+          "value": "1/2 cup butter, room temperature"
+        },
+        {
+          "value": "3/4 cup granulated sugar"
+        },
+        {
+          "value": "1 teaspoon vanilla extract"
+        },
+        {
+          "value": "2 large eggs"
+        },
+        {
+          "value": "1/2 teaspoon kosher salt"
+        },
+        {
+          "value": "1/2 teaspoon baking powder"
+        },
+        {
+          "value": "Zest of one lemon (about 1 tablespoon)"
+        },
+        {
+          "value": "2 cups all-purpose flour"
+        },
+        {
+          "value": "1/2 cup milk"
+        },
+        {
+          "value": "1 pound strawberries, coarsely chopped"
+        }
+      ]
+    },
+    {
+      "name": "Topping",
+      "items": [
+        {
+          "value": "6 tablespoons butter, room temperature, cubed"
+        },
+        {
+          "value": "1 cup all-purpose flour"
+        },
+        {
+          "value": "1/4 cup light brown sugar"
+        },
+        {
+          "value": "1/4 teaspoon kosher salt"
+        },
+        {
+          "value": "Optional: powdered sugar to dust on top"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Preheat the oven to 350°F."
+        },
+        {
+          "value": "Grease a 10-inch cast iron skillet (or 10-inch Springform pan) with butter and set aside."
+        },
+        {
+          "value": "In the bowl of your stand mixer fitted with paddle attachment, mix butter and sugar for 2 minutes on medium speed. Add in the eggs, vanilla, salt, baking powder, and lemon zest. Mix for 1 minute until combined, scraping the sides of the bowl as necessary."
+        },
+        {
+          "value": "Turn the mixer to low and add in the flour and milk in alternating increments, beginning and ending with flour, mixing until just combined."
+        },
+        {
+          "value": "Stir in the strawberries and spread into the prepared pan."
+        },
+        {
+          "value": "Place all the topping ingredients into a medium bowl. Using a pastry cutter or fork mix ingredients together until they resemble coarse sand. Use your hands to squeeze the mixture into large crumbs. Sprinkle on top of the batter."
+        },
+        {
+          "value": "Bake for 45-50 minutes until a toothpick inserted in the center comes out clean."
+        },
+        {
+          "value": "Dust with powdered sugar, if desired."
+        }
+      ]
+    }
+  ],
+  "yields": "10 servings",
+  "description": "This easy strawberry buckle is an old-fashioned dessert made with fresh strawberries and a sweet crumble topping. Baked in a skillet so it's crisp outside and soft and buttery inside!",
+  "image": "https://cookiesandcups.com/wp-content/uploads/2016/01/strawberry-buckle-14-225x225.jpg"
+}

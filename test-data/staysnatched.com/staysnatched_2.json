@@ -1,0 +1,127 @@
+{
+  "siteName": "Stay Snatched",
+  "category": ["dinner", "lunch"],
+  "cookTime": 180,
+  "prepTime": 30,
+  "totalTime": 210,
+  "cuisine": ["American"],
+  "cookingMethod": null,
+  "ratings": 4.89,
+  "ratingsCount": 60,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "servingSize": "1 serving",
+    "calories": "346 kcal",
+    "fatContent": "8 g",
+    "carbohydrateContent": "34 g",
+    "proteinContent": "23 g"
+  },
+  "dietaryRestrictions": [],
+  "keywords": ["chili mac and cheese", "Crockpot Chili Mac", "slow cooker chili mac"],
+  "author": "Brandi Crawford",
+  "canonicalUrl": "https://www.staysnatched.com/slow-cooker-chili-mac/",
+  "host": "staysnatched.com",
+  "language": "en-US",
+  "title": "Slow Cooker Chili Mac and Cheese",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1 cup chopped onions"
+        },
+        {
+          "value": "1/2 cup chopped red peppers"
+        },
+        {
+          "value": "1/2 cup chopped green peppers"
+        },
+        {
+          "value": "3 garlic cloves (Minced)"
+        },
+        {
+          "value": "1 pound ground beef or ground turkey"
+        },
+        {
+          "value": "2 cups elbow macaroni"
+        },
+        {
+          "value": "15 oz fire roasted tomatoes"
+        },
+        {
+          "value": "15 oz canned black beans (Drained. You can use any canned beans you like.)"
+        },
+        {
+          "value": "15 oz canned chili beans (Drained.)"
+        },
+        {
+          "value": "1 cup beef broth"
+        },
+        {
+          "value": "1 cup shredded cheddar cheese ( I use sharp.)"
+        },
+        {
+          "value": "1 cup shredded Monterey jack cheese"
+        }
+      ]
+    },
+    {
+      "name": "Homemade Chili Seasoning",
+      "items": [
+        {
+          "value": "1 tablespoon chili powder"
+        },
+        {
+          "value": "1 teaspoon cumin"
+        },
+        {
+          "value": "1 teaspoon oregano (Dried or ground.)"
+        },
+        {
+          "value": "1 teaspoon cayenne pepper (Optional for spicy. Adjust to taste.)"
+        },
+        {
+          "value": "salt and pepper to taste"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Heat a skillet on medium-high heat."
+        },
+        {
+          "value": "Add the ground beef and the chili seasoning. Break down the ground beef with a meat chopper."
+        },
+        {
+          "value": "Stir and cook until the beef is no longer pink. Drain any excess fat from the beef if necessary."
+        },
+        {
+          "value": "Add in the red peppers, green peppers, onions, and garlic. Cook until the vegetables are soft."
+        },
+        {
+          "value": "Add the cooked beef and vegetables to the slow cooker along with the remaining ingredients (with the exception of the cheese). I use a 7 quart."
+        },
+        {
+          "value": "Cook on Low for 3 to 3 1/2 hours or on High for 1 1/2 to 2 hours. Check in periodically. It has finished cooking when the pasta is soft. I do not recommend preparing this as a \"Keep Warm\" recipe. Most slow cookers are still pretty hot when on the \"Keep Warm\" setting. You risk the pasta turning mushy. If you plan to let the dish sit, add your pasta at the end when the dish is done."
+        },
+        {
+          "value": "About 10-15 minutes prior to serving, add the cheese to the cooker. Sprinkle it throughout the top."
+        },
+        {
+          "value": "Allow 10-15 minutes for the cheese to melt."
+        },
+        {
+          "value": "Cool before serving."
+        }
+      ]
+    }
+  ],
+  "yields": "7 servings",
+  "description": "This Slow Cooker Chili Mac and Cheese is hearty, delicious, and loaded with veggies. Load up your Crockpot for this easy weeknight dinner.",
+  "image": "https://www.staysnatched.com/wp-content/uploads/2016/12/crock-pot-chili-mac-6.jpg"
+}

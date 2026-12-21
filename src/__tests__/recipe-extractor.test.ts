@@ -128,7 +128,7 @@ describe('RecipeExtractor', () => {
     expect(result).toBe('Recovered title')
   })
 
-  it('throws ExtractionRuntimeException for unexpected plugin errors', () => {
+  it('throws ExtractionRuntimeException for unexpected plugin errors', async () => {
     const plugin = {
       name: 'SchemaOrgPlugin',
       priority: 100,
@@ -141,22 +141,22 @@ describe('RecipeExtractor', () => {
 
     const extractor = new RecipeExtractor([plugin], scraperName)
 
-    expect(extractor.extract('totalTime')).rejects.toThrow(ExtractionRuntimeException)
-    expect(extractor.extract('totalTime')).rejects.toThrow(
+    await expect(extractor.extract('totalTime')).rejects.toThrow(ExtractionRuntimeException)
+    await expect(extractor.extract('totalTime')).rejects.toThrow(
       'Unexpected extraction error for field "totalTime" from plugin "SchemaOrgPlugin": invalid duration: 35 minutes',
     )
   })
 
-  it('throws ExtractionRuntimeException for unexpected site-specific errors', () => {
+  it('throws ExtractionRuntimeException for unexpected site-specific errors', async () => {
     const extractor = new RecipeExtractor([], scraperName)
 
-    expect(
+    await expect(
       extractor.extract('title', () => {
         throw new TypeError('bad selector')
       }),
     ).rejects.toThrow(ExtractionRuntimeException)
 
-    expect(
+    await expect(
       extractor.extract('title', () => {
         throw new TypeError('bad selector')
       }),

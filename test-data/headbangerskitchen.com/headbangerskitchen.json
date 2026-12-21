@@ -1,0 +1,74 @@
+{
+  "siteName": "Headbanger's Kitchen",
+  "category": ["Breakfast"],
+  "cookTime": 5,
+  "prepTime": 5,
+  "totalTime": 10,
+  "cuisine": ["Indian"],
+  "cookingMethod": null,
+  "ratings": 4.41,
+  "ratingsCount": 10,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "author": "Sahil Makhija",
+  "canonicalUrl": "https://headbangerskitchen.com/keto-omelet-indian-style/",
+  "host": "headbangerskitchen.com",
+  "language": "en-US",
+  "title": "Keto Omelet (Indian Style)",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "3 Eggs"
+        },
+        {
+          "value": "20 grams Cheese"
+        },
+        {
+          "value": "20 grams Red onion"
+        },
+        {
+          "value": "1 Tbsp Heavy Whipping Cream ( Order online )"
+        },
+        {
+          "value": "1/2 Tsp Tumeric ( Order online )"
+        },
+        {
+          "value": "1/2 Tsp Kashmiri Red Chilli Powder ( Order online )"
+        },
+        {
+          "value": "1 Tbsp Ghee"
+        },
+        {
+          "value": "salt and pepper to taste"
+        },
+        {
+          "value": "1 Tsp Coriander"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Crack the 3 eggs into a bowl and add in the chopped onion, coriander, salt, pepper, tumeric, chilli powder and heavy cream and beat well."
+        },
+        {
+          "value": "Heat the ghee in a frying pan and once melted add in the beaten eggs. Grate in the cheese and cover and cook for about 4 minutes. Fold the egg and finish cooking."
+        },
+        {
+          "value": "Serve with a side of salad."
+        }
+      ]
+    }
+  ],
+  "yields": "1 serving",
+  "description": "The best Indian egg dish",
+  "image": "https://headbangerskitchen.com/wp-content/uploads/2020/11/KETOMASALAOMELET-Vertical.jpg"
+}
