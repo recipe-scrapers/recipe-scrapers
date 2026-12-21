@@ -294,6 +294,43 @@ function findSelectors(
 }
 
 /**
+ * Pairs each Recipe Page ingredient text with a Structured Data value. Pairs
+ * are taken best score first, so when two page items resemble the same value
+ * the closer one keeps it and the other takes its best unclaimed value; a
+ * page item with a long note would otherwise claim another item's value and
+ * leave its own unplaced. Items left over once every value is claimed, as in
+ * a list rendered twice, take their best match.
+ */
+function matchIngredientValues(texts: string[], values: string[]): string[] {
+  const pairs = texts.flatMap((text, textIndex) =>
+    values.map((value, valueIndex) => ({
+      textIndex,
+      valueIndex,
+      score: scoreSentenceSimilarity(text, value),
+    })),
+  )
+
+  // Stable sort: equal scores keep document order, so a list's first
+  // rendering claims the values before its copy.
+  pairs.sort((a, b) => b.score - a.score)
+
+  const valueForText = new Map<number, number>()
+  const claimed = new Set<number>()
+
+  for (const { textIndex, valueIndex } of pairs) {
+    if (valueForText.has(textIndex) || claimed.has(valueIndex)) continue
+
+    valueForText.set(textIndex, valueIndex)
+    claimed.add(valueIndex)
+  }
+
+  return texts.map((text, textIndex) => {
+    const valueIndex = valueForText.get(textIndex)
+    return valueIndex === undefined ? bestMatch(text, values) : values[valueIndex]
+  })
+}
+
+/**
  * Groups ingredients based on the provided selectors.
  * If no selectors are provided, it will try to find the best matching
  * selectors from the default grouping selectors.
@@ -337,32 +374,33 @@ export function groupIngredients(
     return stringsToIngredients(ingredientValues)
   }
 
+  // Headings and items in document order; an item is its non-empty text.
+  const entries = $(`${groupNameSelector}, ${ingredientSelector}`)
+    .toArray()
+    .flatMap((el): Array<{ heading: string | null } | { text: string }> => {
+      const $el = $(el)
+      const text = normalizeString($el.text())
+
+      if ($el.is(groupNameSelector)) return [{ heading: text.replace(/:$/, '') || null }]
+      return text ? [{ text }] : []
+    })
+
+  const itemTexts = entries.flatMap((entry) => ('text' in entry ? [entry.text] : []))
+  const matches = matchIngredientValues(itemTexts, ingredientValues)
+
   const groupings = new Map<string | null, string[]>()
   let currentHeading: string | null = null
+  let itemIndex = 0
 
-  // iterate in document order over headings & items
-  const elements = $(`${groupNameSelector}, ${ingredientSelector}`).toArray()
-
-  for (const el of elements) {
-    const $el = $(el)
-
-    if ($el.is(groupNameSelector)) {
-      // it's a heading
-      const headingText = normalizeString($el.text()).replace(/:$/, '')
-      currentHeading = headingText || null
+  for (const entry of entries) {
+    if ('heading' in entry) {
+      currentHeading = entry.heading
 
       if (!groupings.has(currentHeading)) {
         groupings.set(currentHeading, [])
       }
-    } else if ($el.is(ingredientSelector)) {
-      // it's an ingredient
-      const text = normalizeString($el.text())
-
-      if (!text) {
-        continue
-      }
-
-      const matched = bestMatch(text, ingredientValues)
+    } else {
+      const matched = matches[itemIndex++]
       const heading = currentHeading ?? null
       const items = groupings.get(heading) ?? []
 
@@ -386,6 +424,15 @@ export function groupIngredients(
   }
 
   const nonEmptyGroups = result.filter((group) => group.items.length > 0)
+
+  // Matching is by similarity, so a page item with a long note can claim
+  // another value and leave its own unplaced. Losing an ingredient is worse
+  // than losing the groups, so fall back to the ungrouped list.
+  const placed = new Set(nonEmptyGroups.flatMap((group) => group.items.map((item) => item.value)))
+
+  if (ingredientValues.some((value) => !placed.has(value))) {
+    return stringsToIngredients(ingredientValues)
+  }
 
   if (nonEmptyGroups.length > 0) {
     return nonEmptyGroups

@@ -272,6 +272,34 @@ describe('groupIngredients', () => {
     ])
   })
 
+  it('keeps every Structured Data ingredient when page matching would leave one out', () => {
+    // A long page note makes "15 chestnuts" score closer to the rice than to
+    // its own value, and the jujube in the second group matches the first's.
+    const html = `
+      <div>
+        <h4 class="wprm-recipe-group-name">Main</h4>
+        <li class="wprm-recipe-ingredient">3 cups sweet rice (short grain glutinous rice)</li>
+        <li class="wprm-recipe-ingredient">15 chestnuts (about 120 g, 4.2 ounces) – skin peeled and cut into 3 or 4 smaller pieces (I used frozen ones)</li>
+        <li class="wprm-recipe-ingredient">10 pitted dried jujube (red dates – rinsed and halved)</li>
+        <h4 class="wprm-recipe-group-name">Decoration</h4>
+        <li class="wprm-recipe-ingredient">2 to 3 pitted dried jujube vertically slice the jujube from the top, then roll it up</li>
+      </div>
+    `
+    const $ = cheerio.load(html)
+    const ingredientsList = [
+      '3 cups sweet rice (short grain glutinous rice)',
+      '15 chestnuts',
+      '10 pitted dried jujube (red dates – rinsed and halved)',
+      '2 to 3 pitted dried jujube',
+    ]
+
+    const values = groupIngredients($, ingredientsList).flatMap((group) =>
+      group.items.map((item) => item.value),
+    )
+
+    expect(values).toEqual(ingredientsList)
+  })
+
   it('should group ingredients with WPRM selectors', () => {
     const html = `
       <div>
