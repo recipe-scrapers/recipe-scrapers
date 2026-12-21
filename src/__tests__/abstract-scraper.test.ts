@@ -347,12 +347,12 @@ describe('AbstractScraper.toRecipeObject', () => {
     expect(result.author).toBe('Site team')
   })
 
-  it('rejects an empty author fallback', () => {
+  it('rejects an empty author fallback', async () => {
     const scraper = new MissingAuthorScraper(createMockValues(), {
       fallbackAuthor: '   ',
     })
 
-    expect(scraper.toRecipeObject()).rejects.toThrow(new ExtractorNotFoundException('author'))
+    await expect(scraper.toRecipeObject()).rejects.toThrow(new ExtractorNotFoundException('author'))
   })
 
   it('reports function author fallback errors with source context', async () => {
@@ -426,10 +426,12 @@ describe('AbstractScraper.toRecipeObject', () => {
     expect(result.description).toBe('No description provided')
   })
 
-  it('still fails on a missing description without a fallback', () => {
+  it('still fails on a missing description without a fallback', async () => {
     const scraper = new MissingFieldsScraper(['description'])
 
-    expect(scraper.toRecipeObject()).rejects.toThrow(new ExtractorNotFoundException('description'))
+    await expect(scraper.toRecipeObject()).rejects.toThrow(
+      new ExtractorNotFoundException('description'),
+    )
   })
 
   it('reports function description fallback errors with source context', async () => {
@@ -472,10 +474,10 @@ describe('AbstractScraper.toRecipeObject', () => {
     expect(result.image).toBe('https://host.test/image.jpg')
   })
 
-  it('rejects an empty image fallback', () => {
+  it('rejects an empty image fallback', async () => {
     const scraper = new MissingFieldsScraper(['image'], { fallbackImage: '   ' })
 
-    expect(scraper.toRecipeObject()).rejects.toThrow(new ExtractorNotFoundException('image'))
+    await expect(scraper.toRecipeObject()).rejects.toThrow(new ExtractorNotFoundException('image'))
   })
 
   it('validates the image fallback as a URL', async () => {
@@ -548,13 +550,13 @@ describe('AbstractScraper.toRecipeObject', () => {
     }
   })
 
-  it('throws ValidationException from parse() on validation failure', () => {
+  it('throws ValidationException from parse() on validation failure', async () => {
     const scraper = new TestScraper({
       ...createMockValues(),
       image: 'invalid-url',
     })
 
-    expect(scraper.parse()).rejects.toThrow(ValidationException)
+    await expect(scraper.parse()).rejects.toThrow(ValidationException)
   })
 
   it('returns a failed safeParse result when extraction fails', async () => {
@@ -597,9 +599,9 @@ describe('AbstractScraper.toRecipeObject', () => {
     }
   })
 
-  it('parse() still throws extraction errors before validation', () => {
+  it('parse() still throws extraction errors before validation', async () => {
     const scraper = new ThrowingScraper('', 'https://throw.test')
-    expect(scraper.parse()).rejects.toThrow('Extraction exploded')
+    await expect(scraper.parse()).rejects.toThrow('Extraction exploded')
   })
 
   it('uses schema when provided in options', async () => {

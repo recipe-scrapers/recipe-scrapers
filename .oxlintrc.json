@@ -155,6 +155,7 @@
         "no-console": "off",
         "typescript/await-thenable": "off",
         "typescript/no-unnecessary-type-parameters": "off",
+        "typescript/no-unsafe-class-instance-assignment": "off",
         "typescript/no-unsafe-enum-assignment": "off"
       }
     }
