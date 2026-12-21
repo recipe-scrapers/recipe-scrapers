@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.8.0](https://github.com/recipe-scrapers/recipe-scrapers/compare/3.7.0...3.8.0) (2026-12-21)
+
+
+### Features
+
+* **scrapers:** add 27 hosts ([312df1a](https://github.com/recipe-scrapers/recipe-scrapers/commit/312df1ac00b81c84ecf8da719cfb4329bb2f14aa))
+* **scrapers:** add nordicware.com ([312df1a](https://github.com/recipe-scrapers/recipe-scrapers/commit/312df1ac00b81c84ecf8da719cfb4329bb2f14aa))
+
+
+### Bug Fixes
+
+* **utils:** keep every ingredient when grouping by page headings ([312df1a](https://github.com/recipe-scrapers/recipe-scrapers/commit/312df1ac00b81c84ecf8da719cfb4329bb2f14aa))
+* **utils:** reject negative ISO 8601 durations ([312df1a](https://github.com/recipe-scrapers/recipe-scrapers/commit/312df1ac00b81c84ecf8da719cfb4329bb2f14aa))
+
 ## [3.7.0](https://github.com/recipe-scrapers/recipe-scrapers/compare/3.6.4...3.7.0) (2026-11-16)
 
 
