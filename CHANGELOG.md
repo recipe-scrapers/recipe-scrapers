@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.9.0](https://github.com/recipe-scrapers/recipe-scrapers/compare/3.8.0...3.9.0) (2026-12-21)
+
+
+### Features
+
+* **plugins:** read WP Recipe Maker equipment ([#88](https://github.com/recipe-scrapers/recipe-scrapers/issues/88)) ([8e05dcd](https://github.com/recipe-scrapers/recipe-scrapers/commit/8e05dcdd6769818edacff42b4b050fb1c5b64731))
+* **plugins:** strip Step Labels from instructions ([9400656](https://github.com/recipe-scrapers/recipe-scrapers/commit/94006564ea11810947875b42323ad562ae2a1b50))
+* **scrapers:** add 25 hosts ([919b524](https://github.com/recipe-scrapers/recipe-scrapers/commit/919b524c9757c1914449dde48b969ec5a6c5542f))
+* **utils:** scope page structures to their first container ([9400656](https://github.com/recipe-scrapers/recipe-scrapers/commit/94006564ea11810947875b42323ad562ae2a1b50))
+
+
+### Bug Fixes
+
+* **utils:** remove soft hyphens from text ([919b524](https://github.com/recipe-scrapers/recipe-scrapers/commit/919b524c9757c1914449dde48b969ec5a6c5542f))
+
 ## [3.8.0](https://github.com/recipe-scrapers/recipe-scrapers/compare/3.7.0...3.8.0) (2026-12-21)
 
 
