@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.0.0-rc.1](https://github.com/recipe-scrapers/recipe-scrapers/compare/3.9.0...4.0.0-rc.1) (2026-12-21)
+
+
+### ⚠ BREAKING CHANGES
+
+* `description`, `yields`, `author`, `ratings` and `ratingsCount` can be `null`, meaning the Recipe Page does not publish them. Extraction no longer fails for a missing description, yield or author, a missing rating or count is `null` instead of `0`, a rating with a ratings count of 0 is invalid, and brand names are no longer returned as the author (pass `fallbackAuthor: (siteName) => siteName` to credit the site). RECIPE_SCHEMA_VERSION is 2.0.0.
+
+
+
+### Features
+
+* report unpublished description, yields, author and ratings as null ([610f356](https://github.com/recipe-scrapers/recipe-scrapers/commit/610f356fc0f7e2052953953620a72c52175fa29b))
+
 ## [3.9.0](https://github.com/recipe-scrapers/recipe-scrapers/compare/3.8.0...3.9.0) (2026-12-21)
 
 
