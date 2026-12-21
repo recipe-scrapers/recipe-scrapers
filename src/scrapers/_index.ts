@@ -35,6 +35,7 @@ import { LoveAndLemons } from './loveandlemons'
 import { Maangchi } from './maangchi'
 import { McCormick } from './mccormick'
 import { MyPlate } from './myplate'
+import { NordicWare } from './nordicware'
 import { NYTimes } from './nytimes'
 import { OnceUponAChef } from './onceuponachef'
 import { PopSugar } from './popsugar'
@@ -107,6 +108,7 @@ const customScraperClasses = [
   Maangchi,
   McCormick,
   MyPlate,
+  NordicWare,
   NYTimes,
   OnceUponAChef,
   PopSugar,

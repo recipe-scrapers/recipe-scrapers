@@ -1,0 +1,91 @@
+{
+  "host": "nordicware.com",
+  "title": "Cardamom Cream Bundt Cake",
+  "author": "Nordic Ware",
+  "ingredients": [
+    {
+      "name": "Cake",
+      "items": [
+        {
+          "value": "3 cups all-purpose flour"
+        },
+        {
+          "value": "1 1/2 cup baker’s sugar(finely granulated)"
+        },
+        {
+          "value": "3 teaspoons baking powder"
+        },
+        {
+          "value": "1 tablespoon cardamom, freshly and finely ground with mortar and pestle"
+        },
+        {
+          "value": "1/4 teaspoon kosher salt"
+        },
+        {
+          "value": "5 large eggs, room temperature"
+        },
+        {
+          "value": "2 1/4 cups heavy whipping cream, room temperature"
+        },
+        {
+          "value": "1 teaspoon vanilla extract"
+        }
+      ]
+    },
+    {
+      "name": "Glaze",
+      "items": [
+        {
+          "value": "2 cups confectioner’s sugar, sifted"
+        },
+        {
+          "value": "1 tablespoon butter"
+        },
+        {
+          "value": "1/2 teaspoon vanilla extract"
+        },
+        {
+          "value": "1 teaspoon finely ground cardomom"
+        },
+        {
+          "value": "3 tablespoons whole milk or cream"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Preheat oven to 350F. Grease and flour a 10 cup Cast Aluminum Nordic Ware Bundt pan, or use a baking spray that contains flour. In the bowl of a mixer fitted with a flat beater, combine first five ingredients. Add eggs one at a time and blend until incorporated. Scrape down sides of bowl. Add cream in a slow, steady stream and vanilla. Beat mixture on medium high for 2 minutes. Pour batter into prepared Bundt pan, no more than ¾ full to avoid overflow during baking. Find a firm surface such as a cutting board and firmly tap filled pan against the surface to remove air bubbles from the pan’s crevices. This will result in a dense, bubble-free cake exterior. Bake 60 minutes or until a toothpick comes out clean. Cool in pan precisely 10 minutes before inverting on a cooling rack."
+        },
+        {
+          "value": "While cake is baking, prepare glaze mixture by combining ingredients in a small saucepan on the stove. Whisk to combine, and bring to a simmer, then remove from heat and allow to cool."
+        },
+        {
+          "value": "If you prefer a thinner glaze, apply to warm cake just after inverting from pan. If a thicker glaze is desired, allow cake and glaze to cool completely to room temperature, and pour glaze on just before serving. You can thicken or thin the consistency by adding additional confectioner’s sugar or milk if necessary."
+        }
+      ]
+    }
+  ],
+  "canonicalUrl": "https://www.nordicware.com/recipes/cardamom-cream-bundt-cake/",
+  "image": "https://www.nordicware.com/wp-content/uploads/2021/05/cardamom_cream_bundt_cake.jpg",
+  "totalTime": 90,
+  "cookTime": 60,
+  "prepTime": 30,
+  "ratings": 4.3,
+  "ratingsCount": 4,
+  "yields": "12 servings",
+  "description": "This moist and flavorful Cardamom Cream Bundt Cake is a Nordic Ware classic. Aromatic and decadent, it's perfect for any occasion.",
+  "language": "en-US",
+  "siteName": "Nordic Ware",
+  "cookingMethod": null,
+  "category": [],
+  "cuisine": [],
+  "keywords": [],
+  "dietaryRestrictions": [],
+  "equipment": [],
+  "nutrients": {},
+  "reviews": {}
+}
