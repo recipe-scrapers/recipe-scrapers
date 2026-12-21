@@ -5,10 +5,11 @@ import { parse as parseDuration, toSeconds } from 'iso8601-duration'
 
 /**
  * Invisible characters that carry no meaning in recipe text: the zero-width
- * space and the byte order mark. Joiners (U+200C, U+200D) are kept because
- * they matter in emoji sequences and some scripts.
+ * space, the byte order mark, and the soft hyphen, a line-break hint that
+ * German sites put inside long words ("Berg\u00adkäse"). Joiners (U+200C,
+ * U+200D) are kept because they matter in emoji sequences and some scripts.
  */
-const INVISIBLE_CHARACTERS = /[\u200b\ufeff]/g
+const INVISIBLE_CHARACTERS = /[\u00ad\u200b\ufeff]/g
 
 export function normalizeString(str: string | null | undefined): string {
   return (
