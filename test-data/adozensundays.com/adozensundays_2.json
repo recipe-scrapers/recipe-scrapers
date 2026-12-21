@@ -8,7 +8,16 @@
   "cookingMethod": null,
   "ratings": 0,
   "ratingsCount": 0,
-  "equipment": [],
+  "equipment": [
+    "Stand Mixer",
+    "Weighing Scales",
+    "Baking Sheet",
+    "Greaseproof Paper",
+    "Wire Rack",
+    "Cookie Cutters of Your Choice",
+    "Piping Bag",
+    "Small Nozzle"
+  ],
   "reviews": {},
   "nutrients": {},
   "dietaryRestrictions": [],

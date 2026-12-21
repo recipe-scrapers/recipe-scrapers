@@ -62,7 +62,6 @@ import { RealFoodTesco } from './realfoodtesco'
 import { RicettePerBimby } from './ricetteperbimby'
 import { SaboresAjinomoto } from './saboresajinomoto'
 import { SimplyRecipes } from './simplyrecipes'
-import { Skinnytaste } from './skinnytaste'
 import { Smulweb } from './smulweb'
 import { SouthernLiving } from './southernliving'
 import { SpisBedre } from './spisbedre'
@@ -158,7 +157,6 @@ const customScraperClasses = [
   RicettePerBimby,
   SaboresAjinomoto,
   SimplyRecipes,
-  Skinnytaste,
   Smulweb,
   SouthernLiving,
   SpisBedre,
@@ -246,6 +244,7 @@ const SCHEMA_ORG_ONLY_HOSTS = [
   'seriouseats.com',
   'shelikesfood.com',
   'simplegreensmoothies.com',
+  'skinnytaste.com',
   'sunbasket.com',
   'sweetcsdesigns.com',
   'tastesbetterfromscratch.com',

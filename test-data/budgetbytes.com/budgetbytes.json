@@ -73,7 +73,7 @@
   "category": ["Dinner", "Lunch"],
   "cuisine": ["American"],
   "dietaryRestrictions": [],
-  "equipment": [],
+  "equipment": ["Cast Iron Skillet"],
   "keywords": ["Burger Seasoning", "Cheese Burger", "Smash Burger"],
   "nutrients": {
     "servingSize": "1 burger",

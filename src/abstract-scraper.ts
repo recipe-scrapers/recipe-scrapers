@@ -18,6 +18,7 @@ import { IngredientParserPlugin } from './plugins/ingredient-parser.processor'
 import { OpenGraphPlugin } from './plugins/opengraph.extractor'
 import { SchemaOrgJsonLdParseException, SchemaOrgPlugin } from './plugins/schema-org.extractor'
 import { StepLabelPlugin } from './plugins/step-label.processor'
+import { WprmEquipmentPlugin } from './plugins/wprm-equipment.extractor'
 import { RecipeExtractor } from './recipe-extractor'
 import { createSafeParseFailure } from './safe-parse-result'
 import {
@@ -73,7 +74,11 @@ export abstract class AbstractScraper {
     this.#schemaOrgPlugin = new SchemaOrgPlugin(this.$, logLevel)
     this.#hasExtraExtractors = extraExtractors.length > 0
 
-    const baseExtractors: ExtractorPlugin[] = [new OpenGraphPlugin(this.$), this.#schemaOrgPlugin]
+    const baseExtractors: ExtractorPlugin[] = [
+      new OpenGraphPlugin(this.$),
+      this.#schemaOrgPlugin,
+      new WprmEquipmentPlugin(this.$),
+    ]
 
     const basePostProcessors: PostProcessorPlugin[] = [
       new HtmlStripperPlugin(),

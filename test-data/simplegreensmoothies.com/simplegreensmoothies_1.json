@@ -61,7 +61,7 @@
   "category": ["Smoothie"],
   "cuisine": ["Plant-Based"],
   "dietaryRestrictions": ["GlutenFreeDiet", "VeganDiet", "VegetarianDiet"],
-  "equipment": [],
+  "equipment": ["high-speed blender"],
   "keywords": ["green smoothie", "green smoothies", "spinach smoothie recipe"],
   "nutrients": {
     "calories": "203 kcal",

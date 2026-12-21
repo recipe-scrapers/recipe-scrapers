@@ -8,7 +8,7 @@
   "cookingMethod": null,
   "ratings": 5,
   "ratingsCount": 1,
-  "equipment": [],
+  "equipment": ["crockpot"],
   "reviews": {},
   "nutrients": {
     "servingSize": "2 meatballs",

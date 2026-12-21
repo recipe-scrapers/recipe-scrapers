@@ -8,7 +8,13 @@
   "cookingMethod": null,
   "ratings": 0,
   "ratingsCount": 0,
-  "equipment": [],
+  "equipment": [
+    "1 Weighing Scales",
+    "Teaspoon",
+    "Baking Sheet",
+    "Greaseproof Paper",
+    "Mixing Bowl"
+  ],
   "reviews": {},
   "nutrients": {},
   "dietaryRestrictions": [],

@@ -184,7 +184,7 @@
   "cuisine": ["American"],
   "keywords": ["granola with nuts"],
   "dietaryRestrictions": [],
-  "equipment": [],
+  "equipment": ["Large & small mixing bowls", "Sheet Pan", "Parchment Paper"],
   "nutrients": {},
   "reviews": {}
 }

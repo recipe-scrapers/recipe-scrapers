@@ -100,7 +100,7 @@
   "category": ["Breakfast"],
   "cuisine": ["American"],
   "dietaryRestrictions": [],
-  "equipment": [],
+  "equipment": ["Pastry Blender", "Grater/ Zester"],
   "keywords": ["citrus scones"],
   "nutrients": {
     "calories": "361 kcal",

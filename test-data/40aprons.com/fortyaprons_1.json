@@ -8,7 +8,14 @@
   "cookingMethod": null,
   "ratings": 5,
   "ratingsCount": 1,
-  "equipment": [],
+  "equipment": [
+    "Small bowl",
+    "Muddler",
+    "Small saucepan",
+    "Potato masher",
+    "Fine mesh sieve or nut-milk bag",
+    "Cocktail shaker"
+  ],
   "reviews": {},
   "nutrients": {
     "servingSize": "1 cocktail",
