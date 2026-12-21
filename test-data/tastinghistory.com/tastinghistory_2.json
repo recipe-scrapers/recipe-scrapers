@@ -6,8 +6,8 @@
   "totalTime": null,
   "cuisine": [],
   "cookingMethod": null,
-  "ratings": 0,
-  "ratingsCount": 0,
+  "ratings": null,
+  "ratingsCount": null,
   "equipment": [],
   "reviews": {},
   "nutrients": {},
@@ -68,7 +68,7 @@
       ]
     }
   ],
-  "yields": "Yield not specified",
+  "yields": null,
   "description": "Super rich and delicious dark hot chocolate with cinnamon and cardamom",
   "image": "https://images.squarespace-cdn.com/content/v1/63cdc8f90de33a009e0349bf/680a993b-6c5b-4a1f-9d9e-c28c95001123/Hot+Chocolate.JPG"
 }

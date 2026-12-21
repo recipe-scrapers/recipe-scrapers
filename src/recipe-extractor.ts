@@ -1,5 +1,9 @@
 import type { ExtractorPlugin } from './abstract-extractor-plugin'
-import { getOptionalRecipeFieldDefault, isOptionalRecipeField } from './constants'
+import {
+  getOptionalRecipeFieldDefault,
+  isOptionalRecipeField,
+  isUnpublishedValue,
+} from './constants'
 import {
   ExtractionFailedException,
   ExtractionRuntimeException,
@@ -79,7 +83,7 @@ export class RecipeExtractor {
     }
 
     // 3. Fallback to default values
-    if (!result && isOptionalRecipeField(field)) {
+    if (isUnpublishedValue(field, result) && isOptionalRecipeField(field)) {
       this.logger.debug(`Using default value for: ${field}`)
       // oxlint-disable-next-line typescript/consistent-type-assertions -- the defaults table `satisfies OptionalRecipeFields`, so the default for a narrowed Key is RecipeFields[Key].
       result = getOptionalRecipeFieldDefault(field) as RecipeFields[Key]

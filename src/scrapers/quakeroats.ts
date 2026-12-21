@@ -28,7 +28,6 @@ export class QuakerOats extends AbstractScraper {
   }
 
   protected override readonly extractors = {
-    author: this.author.bind(this),
     cookTime: this.cookTime.bind(this),
     description: this.description.bind(this),
     ingredients: this.ingredients.bind(this),
@@ -38,11 +37,6 @@ export class QuakerOats extends AbstractScraper {
     totalTime: this.totalTime.bind(this),
     yields: this.yields.bind(this),
   } satisfies ScraperExtractors
-
-  /** Recipes are published by the company itself and name no author. */
-  protected author(prevValue: RecipeFields['author'] | undefined): RecipeFields['author'] {
-    return prevValue || 'The Quaker Oats Company'
-  }
 
   protected title(): RecipeFields['title'] {
     const title = normalizeString(this.$('span[id$="_lblRecipeNameDesktop"]').first().text())

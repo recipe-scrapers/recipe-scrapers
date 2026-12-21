@@ -138,12 +138,12 @@ describe('scrapeRecipe', () => {
     expect(recipe.yields).toBe('2 servings')
   })
 
-  it('still fails when recipeYield is omitted without a fallback', async () => {
-    await expect(
-      scrapeRecipe(HTML_WITHOUT_YIELD, 'https://food.com/recipe/1', {
-        wildMode: true,
-      }),
-    ).rejects.toThrow('No extractor found for field: yields')
+  it('reports no yield when a recipe omits recipeYield without a fallback', async () => {
+    const recipe = await scrapeRecipe(HTML_WITHOUT_YIELD, 'https://food.com/recipe/1', {
+      wildMode: true,
+    })
+
+    expect(recipe.yields).toBeNull()
   })
 
   it('uses consumer fallbacks when a recipe has no description or image URL', async () => {
@@ -156,12 +156,12 @@ describe('scrapeRecipe', () => {
     expect(recipe.image).toBe('https://app.example/placeholder.png')
   })
 
-  it('still fails when a recipe has no description without a fallback', async () => {
-    await expect(
-      scrapeRecipe(HTML_WITHOUT_DESCRIPTION_OR_IMAGE, UNSUPPORTED_URL, {
-        fallbackImage: 'https://app.example/placeholder.png',
-      }),
-    ).rejects.toThrow('No extractor found for field: description')
+  it('reports no description when a recipe has none without a fallback', async () => {
+    const recipe = await scrapeRecipe(HTML_WITHOUT_DESCRIPTION_OR_IMAGE, UNSUPPORTED_URL, {
+      fallbackImage: 'https://app.example/placeholder.png',
+    })
+
+    expect(recipe.description).toBeNull()
   })
 
   it('parses unsupported hosts in wild mode by default', async () => {

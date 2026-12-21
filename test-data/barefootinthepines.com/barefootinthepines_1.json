@@ -6,8 +6,8 @@
   "totalTime": 30,
   "cuisine": ["Side Dishes"],
   "cookingMethod": null,
-  "ratings": 0,
-  "ratingsCount": 0,
+  "ratings": null,
+  "ratingsCount": null,
   "equipment": [],
   "reviews": {},
   "nutrients": {

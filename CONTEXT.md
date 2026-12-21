@@ -53,6 +53,26 @@ _Avoid_: OpenGraph when referring specifically to Schema.org-style recipe metada
 One named piece of recipe information that can be extracted and validated as part of a Recipe Object.
 _Avoid_: Property when discussing extraction behavior.
 
+**Published Value**:
+A Recipe Field value that the Recipe Page itself states, in Structured Data or in its visible content.
+_Avoid_: Default, inferred value.
+
+**Unpublished Field**:
+A Recipe Field the Recipe Page does not state. It is reported as absent, never invented.
+_Avoid_: Missing field when the page simply has no value; reserve "missing" for extraction failures.
+
+**Caller Fallback**:
+A value the caller supplies for a Recipe Field in case the Recipe Page does not publish one.
+_Avoid_: Default, when the library itself would be choosing the value.
+
+**Author**:
+The person or organization the Recipe Page credits with the recipe.
+_Avoid_: Brand, publisher, or site name when the page credits no one.
+
+**Step Label**:
+A leading step marker such as "Step 3:" or "Stap 1:" that numbers a step without describing it.
+_Avoid_: Step name, when the text is only a number marker.
+
 **Ingredient Group**:
 A named or unnamed section of ingredient items in a Recipe Object.
 _Avoid_: Section when the group specifically contains ingredients.
@@ -94,6 +114,10 @@ _Avoid_: Snapshot unless referring to a snapshot testing mechanism.
 - **Validation** turns extracted field output into a schema-checked **Recipe Object** or a failure.
 - A **Safe Parse Result** wraps either a valid **Recipe Object** or a structured failure.
 - A **Test Fixture** pairs a saved **Recipe Page** with its expected **Recipe Object**.
+- An **Unpublished Field** is absent from the **Recipe Object** unless a **Caller Fallback** supplies it.
+- A **Site-specific Extractor** may find a **Published Value** somewhere better than the **Structured Data**, such as a byline that credits the **Author**, but never invents one.
+- A **Step Label** is not part of the step it numbers.
+- A site name describes the **Host**, not the recipe, so a **Scraper** may state it for its Host even when the **Recipe Page** does not. An **Author** is a claim about the recipe and is never supplied that way.
 
 ## Example dialogue
 

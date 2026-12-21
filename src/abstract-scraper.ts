@@ -320,22 +320,13 @@ export abstract class AbstractScraper {
   }
 
   private async extractYields(): Promise<RecipeFields['yields']> {
-    try {
-      return await this.extract('yields')
-    } catch (error) {
-      const fallbackYield = this.options.fallbackYield?.trim()
-
-      if (error instanceof ExtractorNotFoundException && fallbackYield) {
-        return fallbackYield
-      }
-
-      throw error
-    }
+    const yields = await this.extract('yields')
+    return yields ?? (this.options.fallbackYield?.trim() || null)
   }
 
   /**
-   * Extracts the rating and ratings count, dropping a rating that has no
-   * count behind it.
+   * Extracts the rating and ratings count, dropping a rating published with
+   * a ratings count of 0.
    */
   private async extractRatings(): Promise<RecipeRatings> {
     const extracted: RecipeRatings = {
@@ -345,7 +336,7 @@ export abstract class AbstractScraper {
     const reconciled = reconcileRecipeRatings(extracted)
 
     if (reconciled !== extracted) {
-      this.logger.warn(`Rating ${extracted.ratings} has no ratings count; ignoring it`)
+      this.logger.warn(`Rating ${extracted.ratings} has a ratings count of 0; ignoring it`)
     }
 
     return reconciled
@@ -375,7 +366,7 @@ export abstract class AbstractScraper {
   private extractAuthor(siteName: RecipeFields['siteName']): Promise<RecipeFields['author']> {
     const { fallbackAuthor } = this.options
 
-    return this.extractWithFallback(
+    return this.extractWithCallerFallback(
       'author',
       'fallbackAuthor',
       isString(fallbackAuthor) || fallbackAuthor === undefined
@@ -387,7 +378,7 @@ export abstract class AbstractScraper {
   private extractDescription(title: RecipeFields['title']): Promise<RecipeFields['description']> {
     const { fallbackDescription } = this.options
 
-    return this.extractWithFallback(
+    return this.extractWithCallerFallback(
       'description',
       'fallbackDescription',
       isString(fallbackDescription) || fallbackDescription === undefined
@@ -397,12 +388,36 @@ export abstract class AbstractScraper {
   }
 
   /**
+   * Extracts a text field that may be an Unpublished Field, using the
+   * caller's fallback when the Recipe Page publishes none. The field is
+   * `null` when neither the page nor the fallback provides text.
+   */
+  private async extractWithCallerFallback(
+    field: 'author' | 'description',
+    source: string,
+    fallback: string | (() => string | null) | undefined,
+  ): Promise<string | null> {
+    const extracted = await this.extract(field)
+    const value = extracted?.trim() ? extracted : null
+
+    if (value !== null || fallback === undefined) {
+      return value
+    }
+
+    try {
+      return (isString(fallback) ? fallback : fallback())?.trim() || null
+    } catch (error) {
+      throw new ExtractionRuntimeException(field, source, error)
+    }
+  }
+
+  /**
    * Extracts a required text field, using a consumer-provided fallback when
    * extraction ends with `extractor_not_found` or returns a blank value.
    * Without a fallback, the extracted value or failure is returned unchanged.
    */
   private async extractWithFallback(
-    field: 'author' | 'description' | 'image',
+    field: 'image',
     source: string,
     fallback: string | (() => string) | undefined,
   ): Promise<string> {

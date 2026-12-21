@@ -66,7 +66,7 @@ For each RecipeFields key:
   4) Field default value fallback (optional fields only)
   5) Consumer-provided author/description/image/yield fallback (when configured)
   ->
-time reconciliation (`reconcileRecipeTimes`)
+time and ratings reconciliation (`reconcileRecipeTimes`, `reconcileRecipeRatings`)
   ->
 RecipeData (internal)
   ->
@@ -82,14 +82,18 @@ Important ordering behavior:
 - extractor plugins are sorted by `priority` descending
 - the first plugin that returns a defined value "wins"
 - site-specific extractor receives that value as `prevValue`
-- `fallbackAuthor` is used only when author extraction ends with
-  `extractor_not_found` or returns a blank value; a function fallback receives
-  the extracted `siteName`, which may be `null`
-- `fallbackDescription` and `fallbackImage` follow the same rules as
-  `fallbackAuthor`; a function description fallback receives the extracted
-  `title`, and `fallbackImage` must still pass image URL validation
-- `fallbackYield` is used only when yield extraction ends with
-  `extractor_not_found`; extracted values and runtime errors take precedence
+- an extracted value that says nothing (missing, blank text, or 0) gets the
+  field's default; for `author`, `description`, `yields`, `ratings` and
+  `ratingsCount` that is `null`, an Unpublished Field (see
+  `docs/adr/0001-unpublished-fields-are-absent.md`). A ratings count of 0 is
+  kept, and `reconcileRecipeRatings` then drops the placeholder rating.
+- `fallbackAuthor`, `fallbackDescription` and `fallbackYield` apply only when
+  the field is `null`; a function author fallback receives the extracted
+  `siteName` (which may be `null`), and a function description fallback the
+  extracted `title`. A fallback that gives no text leaves the field `null`.
+- `fallbackImage` is used only when image extraction ends with
+  `extractor_not_found` or returns a blank value, and must still pass image URL
+  validation; extracted values and runtime errors take precedence
 - recipe notes are currently handled outside the plugin field pipeline and are
   added only when `parseNotes` is enabled
 
@@ -235,7 +239,7 @@ Current validation includes:
 - URL and hostname checks
 - non-empty ingredient/instruction group arrays
 - optional note group validation when `notes` is present
-- ratings range and ratings count consistency
+- ratings range, and no rating alongside a ratings count of 0
 - `totalTime >= cookTime + prepTime` refinement
 - transform to fill `totalTime` when missing and both `cookTime` + `prepTime` exist
 

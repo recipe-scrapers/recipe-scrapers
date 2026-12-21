@@ -25,7 +25,6 @@ export class NordicWare extends AbstractScraper {
   }
 
   protected override readonly extractors = {
-    author: this.author.bind(this),
     description: this.description.bind(this),
     ingredients: this.ingredients.bind(this),
     ratings: this.ratings.bind(this),
@@ -35,11 +34,6 @@ export class NordicWare extends AbstractScraper {
   /** One step per paragraph of the Directions panel. */
   protected override readonly instructionStructure = {
     item: '.recipe-directions > p',
-  }
-
-  /** Recipes are published by Nordic Ware itself and name no author. */
-  protected author(prevValue: RecipeFields['author'] | undefined): RecipeFields['author'] {
-    return prevValue || 'Nordic Ware'
   }
 
   /**

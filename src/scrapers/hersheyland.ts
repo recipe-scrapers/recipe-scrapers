@@ -6,8 +6,8 @@ import { texts } from '@/utils/dom'
 const SITE_NAME = 'Hersheyland'
 
 /**
- * Scraper for hersheyland.com. The Structured Data names neither an author
- * nor a site, and the equipment list appears only on the page.
+ * Scraper for hersheyland.com. The Structured Data names no site, and the
+ * equipment list appears only on the page. Recipes credit no author.
  */
 export class HersheyLand extends AbstractScraper {
   static host() {
@@ -15,15 +15,9 @@ export class HersheyLand extends AbstractScraper {
   }
 
   protected override readonly extractors = {
-    author: this.author.bind(this),
     equipment: this.equipment.bind(this),
     siteName: this.siteName.bind(this),
   } satisfies ScraperExtractors
-
-  /** Recipes are published by Hershey's own Hersheyland site. */
-  protected author(prevValue: RecipeFields['author'] | undefined): RecipeFields['author'] {
-    return prevValue || SITE_NAME
-  }
 
   protected siteName(prevValue: RecipeFields['siteName'] | undefined): RecipeFields['siteName'] {
     return prevValue || SITE_NAME

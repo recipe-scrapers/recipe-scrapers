@@ -6,8 +6,8 @@
   "totalTime": 91,
   "cuisine": ["American"],
   "cookingMethod": null,
-  "ratings": 0,
-  "ratingsCount": 0,
+  "ratings": null,
+  "ratingsCount": null,
   "equipment": [
     "1 Weighing Scales",
     "Teaspoon",

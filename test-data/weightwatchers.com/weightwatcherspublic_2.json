@@ -6,8 +6,8 @@
   "totalTime": 5,
   "cuisine": [],
   "cookingMethod": null,
-  "ratings": 0,
-  "ratingsCount": 0,
+  "ratings": null,
+  "ratingsCount": null,
   "equipment": [],
   "reviews": {},
   "nutrients": {
@@ -16,7 +16,7 @@
   },
   "dietaryRestrictions": [],
   "keywords": ["Laktosefrei", "Vegetarisch", "Nussfrei", "Getreide", "Obst"],
-  "author": "WeightWatchers",
+  "author": null,
   "canonicalUrl": "https://www.weightwatchers.com/de/rezept/sarahs-schnelles-tassen-fruhstck/5ca1d63084dd9c001659e52f",
   "host": "weightwatchers.com",
   "language": "de",
@@ -60,6 +60,6 @@
     }
   ],
   "yields": "1 serving",
-  "description": "No description provided",
+  "description": null,
   "image": "https://cmx.weightwatchers.de/assets-proxy/weight-watchers/image/upload/t_WINE_EXTRALARGE/mx3m5id4qg4vynlk8w33.jpg"
 }

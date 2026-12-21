@@ -15,6 +15,9 @@ const INPUT_DIR = path.resolve(import.meta.dir, '../.temp')
 const OUTPUT_DIR = path.resolve(import.meta.dir, '../test-data')
 
 const DEFAULT_VALUES = {
+  author: null,
+  description: null,
+  yields: null,
   siteName: null,
   category: [],
   cookTime: null,
@@ -22,8 +25,8 @@ const DEFAULT_VALUES = {
   totalTime: null,
   cuisine: [],
   cookingMethod: null,
-  ratings: 0,
-  ratingsCount: 0,
+  ratings: null,
+  ratingsCount: null,
   equipment: [],
   reviews: {},
   nutrients: {},
@@ -251,6 +254,14 @@ function normalizeData(host: string, filename: string, data: Record<string, unkn
 
     result[prop] = value
   }
+
+  // Python writes an Unpublished Field as a blank string or a 0 rating; ours
+  // is null (docs/adr/0001-unpublished-fields-are-absent.md).
+  for (const field of ['author', 'description', 'yields'] as const) {
+    if (isString(result[field]) && !result[field].trim()) result[field] = null
+  }
+
+  if (result.ratings === 0) result.ratings = null
 
   // Clean & group instructions
   if (Array.isArray(result.instructions)) {

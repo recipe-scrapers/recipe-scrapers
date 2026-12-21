@@ -10,16 +10,23 @@ describe('reconcileRecipeRatings', () => {
     })
   })
 
-  it('keeps an unrated recipe unchanged', () => {
-    expect(reconcileRecipeRatings({ ratings: 0, ratingsCount: 0 })).toEqual({
-      ratings: 0,
-      ratingsCount: 0,
+  it('keeps a rating published without a count', () => {
+    expect(reconcileRecipeRatings({ ratings: 4.65, ratingsCount: null })).toEqual({
+      ratings: 4.65,
+      ratingsCount: null,
     })
   })
 
-  it('drops a rating with no count', () => {
+  it('keeps an unrated recipe unchanged', () => {
+    expect(reconcileRecipeRatings({ ratings: null, ratingsCount: null })).toEqual({
+      ratings: null,
+      ratingsCount: null,
+    })
+  })
+
+  it('drops a placeholder rating published with a count of 0, keeping the count', () => {
     expect(reconcileRecipeRatings({ ratings: 4, ratingsCount: 0 })).toEqual({
-      ratings: 0,
+      ratings: null,
       ratingsCount: 0,
     })
   })

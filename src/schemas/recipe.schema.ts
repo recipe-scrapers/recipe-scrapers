@@ -11,7 +11,7 @@ import { zHttpUrl, zNonEmptyArray, zPositiveInteger, zString } from './common.sc
  * Version history:
  * - 1.0.0: Initial schema version
  */
-export const RECIPE_SCHEMA_VERSION = '1.0.0' as const
+export const RECIPE_SCHEMA_VERSION = '2.0.0' as const
 
 /** A quantity and unit found within a parsed ingredient description. */
 export const DescriptionMeasurementSchema = z.object({
@@ -160,7 +160,7 @@ export const RecipeObjectBaseSchema = z.object({
 
   title: zString('Title', { max: 500 }),
 
-  author: zString('Author', { max: 255 }),
+  author: zString('Author', { max: 255 }).nullable().default(null),
 
   ingredients: IngredientsSchema,
   instructions: InstructionsSchema,
@@ -180,16 +180,18 @@ export const RecipeObjectBaseSchema = z.object({
     .number('Ratings must be a number')
     .min(0, 'Ratings must be at least 0')
     .max(5, 'Ratings must be at most 5')
-    .default(0),
+    .nullable()
+    .default(null),
 
   ratingsCount: z
     .int('Ratings count must be an integer')
     .nonnegative('Ratings count must be non-negative')
-    .default(0),
+    .nullable()
+    .default(null),
 
   // String fields
-  yields: zString('Yields'),
-  description: zString('Description'),
+  yields: zString('Yields').nullable().default(null),
+  description: zString('Description').nullable().default(null),
 
   language: zString('Language', { min: 2 }).optional().default('en'),
 
@@ -259,12 +261,12 @@ export function applyRecipeValidations<T extends z.infer<typeof RecipeObjectBase
       },
     )
     .refine(
-      (data) => {
-        return data.ratings === 0 || data.ratingsCount > 0
-      },
+      // A rating published with a count of 0 is a placeholder; a rating with
+      // no published count (null) is kept.
+      ({ ratings, ratingsCount }) => isNull(ratings) || ratingsCount !== 0,
       {
-        message: 'Ratings count should be greater than 0 when ratings exist',
-        path: ['ratingsCount'],
+        message: 'Ratings must be null when the ratings count is 0',
+        path: ['ratings'],
       },
     )
 }

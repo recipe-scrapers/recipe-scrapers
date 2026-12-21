@@ -6,8 +6,8 @@
   "totalTime": 30,
   "cuisine": [],
   "cookingMethod": null,
-  "ratings": 0,
-  "ratingsCount": 0,
+  "ratings": null,
+  "ratingsCount": null,
   "equipment": [],
   "reviews": {},
   "nutrients": {},
@@ -99,5 +99,5 @@
   ],
   "yields": "6 servings",
   "image": "https://sharkninja-cookingcircle.s3.eu-west-1.amazonaws.com/wp-content/uploads/2022/02/23144350/Vegan-Lemon-Cupcakes-2220x1000.jpg",
-  "description": "No description provided"
+  "description": null
 }

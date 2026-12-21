@@ -12,14 +12,14 @@ const DEFAULT_SITE_NAME = 'WeightWatchers'
 /**
  * Scraper for public WeightWatchers recipe pages.
  *
- * The Recipe JSON-LD covers most fields, but it has no author, it renders
+ * The Recipe JSON-LD covers most fields (recipes credit no author), but it renders
  * ingredient notes in the middle of the ingredient line ("2 Stück, rot
  * Paprika"), and it leaves out the WeightWatchers Points value. Those fields
  * are read from the page instead.
  *
  * Some recipes publish an empty description. The page's meta description is
  * an SEO template ("Koche jetzt … in null …"), not a real description, so it
- * is deliberately not used; callers can supply `fallbackDescription`.
+ * is deliberately not used, and the description is `null`.
  */
 export class WeightWatchers extends AbstractScraper {
   static host() {
@@ -27,18 +27,10 @@ export class WeightWatchers extends AbstractScraper {
   }
 
   protected override readonly extractors = {
-    author: this.author.bind(this),
     ingredients: this.ingredients.bind(this),
     nutrients: this.nutrients.bind(this),
     siteName: this.siteName.bind(this),
   } satisfies ScraperExtractors
-
-  /**
-   * Recipes are published by WeightWatchers itself and carry no author.
-   */
-  protected author(prevValue: RecipeFields['author'] | undefined): RecipeFields['author'] {
-    return prevValue || DEFAULT_SITE_NAME
-  }
 
   /**
    * Uses the localized site name from the page title suffix

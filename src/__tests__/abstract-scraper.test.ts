@@ -136,12 +136,20 @@ class TestScraper extends AbstractScraper {
   }
 }
 
+/** Fields that are null, not missing, when the Recipe Page doesn't publish them. */
+const UNPUBLISHED_AS_NULL: ReadonlySet<keyof RecipeFields> = new Set([
+  'author',
+  'description',
+  'yields',
+])
+
+/** A Recipe Page that credits no author. */
 class MissingAuthorScraper extends TestScraper {
   readonly extractedFields: (keyof RecipeFields)[] = []
 
   override async extract<Key extends keyof RecipeFields>(field: Key): Promise<RecipeFields[Key]> {
     this.extractedFields.push(field)
-    if (field === 'author') throw new ExtractorNotFoundException(field)
+    if (field === 'author') return null as RecipeFields[Key]
     return super.extract(field)
   }
 }
@@ -155,7 +163,10 @@ class MissingFieldsScraper extends TestScraper {
   }
 
   override async extract<Key extends keyof RecipeFields>(field: Key): Promise<RecipeFields[Key]> {
-    if (this.missingFields.includes(field)) throw new ExtractorNotFoundException(field)
+    if (this.missingFields.includes(field)) {
+      if (UNPUBLISHED_AS_NULL.has(field)) return null as RecipeFields[Key]
+      throw new ExtractorNotFoundException(field)
+    }
     return super.extract(field)
   }
 }
@@ -295,7 +306,7 @@ describe('AbstractScraper.toRecipeObject', () => {
     })
   })
 
-  it('uses a string author fallback when author extraction fails', async () => {
+  it('uses a string author fallback when the page credits no author', async () => {
     const scraper = new MissingAuthorScraper(createMockValues(), {
       fallbackAuthor: '  Site team  ',
     })
@@ -347,12 +358,20 @@ describe('AbstractScraper.toRecipeObject', () => {
     expect(result.author).toBe('Site team')
   })
 
-  it('rejects an empty author fallback', async () => {
+  it('reports no author when the page credits none and the fallback is blank', async () => {
     const scraper = new MissingAuthorScraper(createMockValues(), {
       fallbackAuthor: '   ',
     })
 
-    await expect(scraper.toRecipeObject()).rejects.toThrow(new ExtractorNotFoundException('author'))
+    const result = await scraper.toRecipeObject()
+
+    expect(result.author).toBeNull()
+  })
+
+  it('reports no author without a fallback when the page credits none', async () => {
+    const result = await new MissingAuthorScraper(createMockValues()).parse()
+
+    expect(result.author).toBeNull()
   })
 
   it('reports function author fallback errors with source context', async () => {
@@ -375,7 +394,7 @@ describe('AbstractScraper.toRecipeObject', () => {
     }
   })
 
-  it('uses a string description fallback when description extraction fails', async () => {
+  it('uses a string description fallback when the page publishes none', async () => {
     const scraper = new MissingFieldsScraper(['description'], {
       fallbackDescription: '  No description provided  ',
     })
@@ -426,12 +445,10 @@ describe('AbstractScraper.toRecipeObject', () => {
     expect(result.description).toBe('No description provided')
   })
 
-  it('still fails on a missing description without a fallback', async () => {
-    const scraper = new MissingFieldsScraper(['description'])
+  it('reports no description without a fallback when the page publishes none', async () => {
+    const result = await new MissingFieldsScraper(['description']).parse()
 
-    await expect(scraper.toRecipeObject()).rejects.toThrow(
-      new ExtractorNotFoundException('description'),
-    )
+    expect(result.description).toBeNull()
   })
 
   it('reports function description fallback errors with source context', async () => {

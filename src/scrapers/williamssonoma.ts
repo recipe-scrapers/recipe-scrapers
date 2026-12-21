@@ -25,7 +25,6 @@ export class WilliamsSonoma extends AbstractScraper {
   }
 
   protected override readonly extractors = {
-    author: this.author.bind(this),
     description: this.description.bind(this),
     instructions: this.instructions.bind(this),
   } satisfies ScraperExtractors
@@ -33,11 +32,6 @@ export class WilliamsSonoma extends AbstractScraper {
   protected override readonly ingredientGroupStructure = {
     heading: '.botLeft > h3',
     item: '.botLeft > ul > li',
-  }
-
-  /** Recipes are published by Williams Sonoma; the Structured Data names no author. */
-  protected author(prevValue: RecipeFields['author'] | undefined): RecipeFields['author'] {
-    return prevValue || 'Williams Sonoma'
   }
 
   /** Unescapes the Structured Data description so its markup can be stripped. */

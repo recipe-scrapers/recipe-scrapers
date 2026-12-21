@@ -91,13 +91,14 @@ export interface RecipeData {
    */
   siteName: string | null
   /**
-   * The author of the recipe. This is typically a person's name
-   * but can sometimes be an organization or the name of the website
-   * the recipe came from. When extraction does not provide an author,
-   * consumers can opt into a fallback with `ScraperOptions.fallbackAuthor`.
+   * The person or organization the Recipe Page credits with the recipe, or
+   * `null` when the page credits no one. A brand or site name is never
+   * supplied in its place; consumers can opt into one with
+   * `ScraperOptions.fallbackAuthor`, which receives the site name.
    * @example 'Good Food team'
+   * @default null
    */
-  author: string
+  author: string | null
   /**
    * The title of the recipe, usually a short sentence or phrase.
    */
@@ -137,13 +138,12 @@ export interface RecipeData {
    */
   links?: Link[]
   /**
-   * A description of the recipe. This is normally a sentence or short
-   * paragraph describing the recipe. Often the website defines the
-   * description, but sometimes it has to be inferred from the page content.
-   * When extraction does not provide a description, consumers can opt into a
+   * A description of the recipe, normally a sentence or short paragraph, or
+   * `null` when the Recipe Page publishes none. Consumers can opt into a
    * fallback with `ScraperOptions.fallbackDescription`.
+   * @default null
    */
-  description: string
+  description: string | null
   /**
    * The ingredients needed to make the recipe.
    *
@@ -212,11 +212,13 @@ export interface RecipeData {
    */
   category: List
   /**
-   * The number of items or servings the recipe will make,
-   * including the quantity and unit of the yield.
+   * The number of items or servings the recipe will make, including the
+   * quantity and unit of the yield, or `null` when the Recipe Page publishes
+   * none. Consumers can opt into a fallback with `ScraperOptions.fallbackYield`.
    * @example '4 servings', '6 items', '12 cookies'.
+   * @default null
    */
-  yields: string
+  yields: string | null
   /**
    * The total time (in minutes) required to complete the recipe.
    * @example 45
@@ -247,16 +249,20 @@ export interface RecipeData {
    */
   cookingMethod: string | null
   /**
-   * The recipe rating. When available, this is usually the average
-   * of all the ratings given to the recipe on the website.
+   * The recipe's average rating, or `null` when the Recipe Page publishes
+   * none. A rating published with a ratings count of 0 is a placeholder and
+   * is `null` too.
    * @example 4.5
+   * @default null
    */
-  ratings: number
+  ratings: number | null
   /**
-   * The total number of ratings contributed to the recipes rating.
+   * The number of ratings behind the average, or `null` when the Recipe Page
+   * publishes no count. A published count of 0 is kept.
    * @example 150
+   * @default null
    */
-  ratingsCount: number
+  ratingsCount: number | null
   /**
    * A list of cooking equipment needed for the recipe.
    * @default Set()
@@ -310,6 +316,9 @@ export type RecipeFields = Omit<RecipeData, 'host'>
  */
 export type OptionalRecipeFields = Pick<
   RecipeFields,
+  | 'author'
+  | 'description'
+  | 'yields'
   | 'siteName'
   | 'category'
   | 'cookTime'

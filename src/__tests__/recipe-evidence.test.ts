@@ -7,7 +7,7 @@ import { GenericScraper } from '@/scrapers/generic'
 import { stringsToIngredients } from '@/utils/ingredients'
 import { stringsToInstructions } from '@/utils/instructions'
 
-const RECIPE_WITHOUT_AUTHOR = `
+const RECIPE_WITHOUT_IMAGE = `
   <script type="application/ld+json">
     {
       "@type":"Recipe",
@@ -52,8 +52,8 @@ class ThrowingSiteScraper extends AbstractScraper {
 }
 
 describe('recipe evidence', () => {
-  it('detects a recipe independently when full parsing stops at author', async () => {
-    const scraper = new GenericScraper(RECIPE_WITHOUT_AUTHOR, 'https://example.com/rice')
+  it('detects a recipe independently when full parsing stops at a required field', async () => {
+    const scraper = new GenericScraper(RECIPE_WITHOUT_IMAGE, 'https://example.com/rice')
 
     expect(await scraper.inspectRecipeEvidence()).toEqual({
       status: 'detected',
@@ -66,7 +66,7 @@ describe('recipe evidence', () => {
     expect(parseResult.success).toBe(false)
     if (!parseResult.success) {
       expect(parseResult.error.code).toBe('extractor_not_found')
-      expect(parseResult.error.context).toEqual({ field: 'author' })
+      expect(parseResult.error.context).toEqual({ field: 'image' })
     }
   })
 

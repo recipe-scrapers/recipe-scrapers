@@ -6,14 +6,14 @@
   "totalTime": null,
   "cuisine": [],
   "cookingMethod": null,
-  "ratings": 0,
-  "ratingsCount": 0,
+  "ratings": null,
+  "ratingsCount": null,
   "equipment": [],
   "reviews": {},
   "nutrients": {},
   "dietaryRestrictions": [],
   "keywords": [],
-  "author": "Costco Connection",
+  "author": null,
   "canonicalUrl": "https://costco.com/",
   "host": "costco.com",
   "language": "en-us",
@@ -75,6 +75,6 @@
     }
   ],
   "yields": "6 servings",
-  "description": "No description provided",
+  "description": null,
   "image": "https://mobilecontent.costco.com/live/resource/img/static-us-connection-march-23/03_23_FTT_ChickenSaladRedGrapesWalnutsBlueCheese.jpg"
 }
