@@ -146,9 +146,23 @@ function parseHumanDurationMinutes(value: string): number | null {
 }
 
 /**
+ * An ISO 8601 duration with a minus sign, such as WP Recipe Maker's
+ * `PT-471406H28M55S`. The ISO parser rejects it, and the human-readable
+ * fallback would read its parts while dropping the sign.
+ */
+const NEGATIVE_ISO_DURATION = /^\s*(?:-P|P[\dT]\S*-)/i
+
+/**
+ * Converts an ISO 8601 or human-readable duration to whole minutes. Throws
+ * when the value cannot be read, including negative ISO 8601 durations.
+ *
  * @TODO Implement [Temporal.Duration](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/Duration) once it lands.
  */
 export function parseMinutes(value: string) {
+  if (NEGATIVE_ISO_DURATION.test(value)) {
+    throw new RangeError(`Negative duration: ${value}`)
+  }
+
   try {
     const duration = parseDuration(value)
     const totalSeconds = toSeconds(duration)

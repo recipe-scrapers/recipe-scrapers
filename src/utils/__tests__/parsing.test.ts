@@ -87,6 +87,11 @@ describe('parseMinutes', () => {
     expect(parseMinutes('P1DT2H')).toBe(1560)
   })
 
+  it('rejects negative ISO 8601 durations instead of dropping the sign', () => {
+    expect(() => parseMinutes('PT-471406H28M55S')).toThrow()
+    expect(() => parseMinutes('-PT5M')).toThrow()
+  })
+
   it('parses human-readable minutes', () => {
     expect(parseMinutes('Cooks in 15 M')).toBe(15)
   })
