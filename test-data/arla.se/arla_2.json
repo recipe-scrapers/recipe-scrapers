@@ -1,0 +1,108 @@
+{
+  "siteName": "Arla",
+  "category": ["Dessert", "Efterrätt"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": null,
+  "cuisine": [],
+  "cookingMethod": null,
+  "ratings": 3.5,
+  "ratingsCount": 215,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "calories": "470 kcal",
+    "fatContent": "26 g",
+    "carbohydrateContent": "55 g",
+    "proteinContent": "4 g",
+    "type": "NutritionInformation"
+  },
+  "dietaryRestrictions": [],
+  "keywords": ["Smulpaj"],
+  "author": "Årets Kock",
+  "canonicalUrl": "https://www.arla.se/recept/trifle-pa-apple-med-smulkrisp-och-vaniljglass/",
+  "host": "arla.se",
+  "language": "sv",
+  "title": "Trifle på äpple med smulkrisp och vaniljglass",
+  "ingredients": [
+    {
+      "name": "Äppelkompott",
+      "items": [
+        {
+          "value": "3 äpplen"
+        },
+        {
+          "value": "1 vaniljstång"
+        },
+        {
+          "value": "½ dl vatten"
+        },
+        {
+          "value": "1 dl strösocker"
+        }
+      ]
+    },
+    {
+      "name": "Smulkrisp",
+      "items": [
+        {
+          "value": "1 dl vetemjöl"
+        },
+        {
+          "value": "½ dl havregryn"
+        },
+        {
+          "value": "¾ dl strösocker"
+        },
+        {
+          "value": "½ tsk flingsalt"
+        },
+        {
+          "value": "75 g Svenskt Smör från Arla®"
+        }
+      ]
+    },
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1½ dl Arla Ko® Syrad grädde"
+        },
+        {
+          "value": "½ tsk vaniljsocker"
+        },
+        {
+          "value": "½ liter vaniljglass"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Skala, kärna ur och skär äpplena i ca 1x1 cm tärningar. Lägg dem i en kastrull."
+        },
+        {
+          "value": "Dela och skrapa ur vaniljstången, lägg ner i kastrullen. Tillsätt vatten och socker, sjud ca 10 min. Ställ kallt."
+        },
+        {
+          "value": "Sätt ugnen på 175° eller 160° varmluft."
+        },
+        {
+          "value": "Nyp ihop alla ingredienser till smulkrispet. Lägg på en plåt med bakplåtspapper och baka i mitten av ugnen ca 10 min."
+        },
+        {
+          "value": "Vispa den syrade grädden, rör i vaniljsockret."
+        },
+        {
+          "value": "Varva kompott, smulkrisp, syrad grädde och glass i portionsglas. Börja med äppelkompott, avsluta med smulkrisp och toppa med glass."
+        }
+      ]
+    }
+  ],
+  "yields": "4 servings",
+  "description": "Som en snabb och underbart god smulpaj på höjden! Trifle är en brittisk dessert-tradition som alltid innehåller någon typ av frukt, grädde och kaka i olika lager – en utsökt tradition.",
+  "image": "https://cdn-rdb.arla.com/Files/arla-se/1800291189/1765383d-98b9-4a7e-b6cb-a4a0d6bcbdbc.jpg?w=1300&h=525&mode=crop&ak=f525e733&hm=697c0698"
+}

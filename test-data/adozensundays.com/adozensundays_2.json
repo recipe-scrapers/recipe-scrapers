@@ -1,0 +1,94 @@
+{
+  "siteName": "A Dozen Sundays",
+  "category": ["Dessert"],
+  "cookTime": 20,
+  "prepTime": 10,
+  "totalTime": 60,
+  "cuisine": ["British"],
+  "cookingMethod": null,
+  "ratings": 0,
+  "ratingsCount": 0,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [
+    "Christmas Cookies",
+    "Cranberry White Chocolate",
+    "Easy Biscuit Recipe",
+    "Shortbread Recipe",
+    "White Chocolate and Cranberry"
+  ],
+  "author": "hello@adozensundays.com",
+  "canonicalUrl": "https://adozensundays.com/cranberry-white-chocolate-shortbread-biscuits/",
+  "host": "adozensundays.com",
+  "language": "en-US",
+  "title": "Easy Cranberry White Chocolate Shortbread Biscuits",
+  "ingredients": [
+    {
+      "name": "For the Cookies",
+      "items": [
+        {
+          "value": "125 grams butter (softened)"
+        },
+        {
+          "value": "60 grams caster sugar (plus extra for dusting)"
+        },
+        {
+          "value": "180 grams plain flour"
+        },
+        {
+          "value": "60 grams dried cranberries"
+        }
+      ]
+    },
+    {
+      "name": "For the Drizzle",
+      "items": [
+        {
+          "value": "100 grams white chocolate (melted)"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Line a baking sheet with greaseproof paper and put to one side for now."
+        },
+        {
+          "value": "In a stand mixer or mixing bowl, add the butter and sugar. Mix together until light, fluffy and smooth."
+        },
+        {
+          "value": "Add the flour and combine to get a smooth paste. It may look a little crumbly, but it will hold together. Add the cranberries."
+        },
+        {
+          "value": "Lightly flour a work surface and roll out your dough to approximately 1cm (1/2 an inch) thick."
+        },
+        {
+          "value": "Using a cutter, cut into 10-12 rounds and place on the baking sheet. You'll probably end up with one biscuit made up of the leftovers from the rest - this is my favourite as it's always the first to get eaten!"
+        },
+        {
+          "value": "Put the biscuits in the fridge for 20-30 minutes to firm up. Preheat the oven to 350 ºF or 175 ºC."
+        },
+        {
+          "value": "Sprinkle some caster sugar on the top, and then pop in the oven for 15-20 minutes or until golden brown on the top."
+        },
+        {
+          "value": "When they're ready, remove the biscuits from the oven and let them cool on a wire rack."
+        },
+        {
+          "value": "While the shortbread biscuits are cooling, melt some white chocolate in a small bowl over a pan of hot water (or using a microwave)."
+        },
+        {
+          "value": "Either using a spoon to drizzle, or a piping bag with small nozzle fitted, drizzle the melted white chocolate over the shortbread biscuits. Make yourself a cup of tea and enjoy!"
+        }
+      ]
+    }
+  ],
+  "yields": "12 servings",
+  "description": "Buttery soft shortbread biscuits with cranberries and white chocolate - so quick and easy to make!",
+  "image": "https://adozensundays.com/wp-content/uploads/2022/07/Easy-White-Chocolate-and-Cranberry-Shortbread-Biscuits-UK-Recipe-A-Dozen-Sundays-Easy-Baking-Tips-and-Recipes-2.jpg"
+}

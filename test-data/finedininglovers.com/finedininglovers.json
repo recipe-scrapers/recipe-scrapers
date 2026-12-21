@@ -1,0 +1,110 @@
+{
+  "siteName": "Fine Dining Lovers",
+  "category": ["Main Course"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 50,
+  "cuisine": [],
+  "cookingMethod": null,
+  "ratings": 3.17,
+  "ratingsCount": 60,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "author": "<a href=\"/people/uno-cookbook\" hreflang=\"en\">Uno Cookbook</a>",
+  "canonicalUrl": "https://www.finedininglovers.com/recipes/main-course/zucchini-raw-vegan-lasagna",
+  "host": "finedininglovers.com",
+  "language": "en",
+  "title": "Zucchini Raw Vegan Lasagna",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Zucchini"
+        },
+        {
+          "value": "Basil"
+        },
+        {
+          "value": "Pine nuts"
+        },
+        {
+          "value": "Extra virgin olive oil"
+        },
+        {
+          "value": "Yeast Flakes"
+        },
+        {
+          "value": "Garlic"
+        },
+        {
+          "value": "Salt"
+        },
+        {
+          "value": "Tomatoes"
+        },
+        {
+          "value": "Sun dried tomatoes"
+        },
+        {
+          "value": "Extra virgin olive oil"
+        },
+        {
+          "value": "Salt"
+        },
+        {
+          "value": "Pepper"
+        },
+        {
+          "value": "Brown sugar"
+        },
+        {
+          "value": "Oregano"
+        },
+        {
+          "value": "Macadamia Nuts"
+        },
+        {
+          "value": "Yeast Flakes"
+        },
+        {
+          "value": "Salt"
+        },
+        {
+          "value": "Limes"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "For the macadamia cheese Pour all ingredients in a blender and mix until a thick cream. Set aside. For the tomato cream Pour all ingredients into a blender and mix until creamy. Set aside. For the basil pesto Pour all ingredients into a blender and mix until creamy. Set aside. Wash zucchini and cut them into very thin slices. Make the raw vegan lasagna alternating a layer of zucchini"
+        },
+        {
+          "value": "a layer of macadamia cheese"
+        },
+        {
+          "value": "a layer of zucchini"
+        },
+        {
+          "value": "a layer of tomato sauce"
+        },
+        {
+          "value": "a layer of zucchini"
+        },
+        {
+          "value": "a layer of basil pesto. Keep the lasagna in the fridge and serve decorated with fresh basil and pine nuts."
+        }
+      ]
+    }
+  ],
+  "yields": "4 servings",
+  "description": "An easy raw vegan lasagna recipe made with zucchini, basil pesto and macadamia cheese: a tasty dish, perfect whether you follow a vegan or a raw food diet. Yum!",
+  "image": "https://www.finedininglovers.com/sites/g/files/xknfdk626/files/Original_2242_zucchini-lasagna-raw-vegan.jpg"
+}

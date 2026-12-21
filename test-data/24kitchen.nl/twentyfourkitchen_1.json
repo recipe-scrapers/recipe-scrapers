@@ -1,0 +1,83 @@
+{
+  "siteName": "24Kitchen",
+  "category": [],
+  "cookTime": null,
+  "prepTime": 30,
+  "totalTime": 30,
+  "cuisine": [],
+  "cookingMethod": null,
+  "ratings": 5,
+  "ratingsCount": 1,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "author": "24Kitchen",
+  "canonicalUrl": "https://www.24kitchen.nl/recepten/vegan-oliebollen",
+  "host": "24kitchen.nl",
+  "language": "nl",
+  "title": "Vegan oliebollen",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "500 gr bloem"
+        },
+        {
+          "value": "500 ml plantaardige melk"
+        },
+        {
+          "value": "7 gr gedroogde gist"
+        },
+        {
+          "value": "50 gr plantaardige magarine"
+        },
+        {
+          "value": "1 el fijne kristalsuiker"
+        },
+        {
+          "value": "1 tl zout"
+        },
+        {
+          "value": "zonnebloemolie (om in te frituren)"
+        },
+        {
+          "value": "poedersuiker"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Verwarm de plantaardige melk in pan op laag vuur tot handwarm (lauwwarm). Voeg de gist en de suiker toe. Doe de plantaardige margarine erbij en laat smelten. Laat staan tot het mengsel begint te schuimen."
+        },
+        {
+          "value": "Zeef de bloem en mix het zout er doorheen. Voeg het schuimige gistmengsel toe en mix goed door."
+        },
+        {
+          "value": "Dek het beslag af met een vochtige theedoek en zet weg op een warme, tochtvrije plek. Laat het beslag 1 uur rijzen of tot het in volume verdubbeld is."
+        },
+        {
+          "value": "Verwarm de olie tot 180°C."
+        },
+        {
+          "value": "Roer het beslag door. Schep met een ijslepel bolletjes beslag in de hete olie. Bak zoveel oliebollen tegelijk als er in de pan passen zonder dat ze elkaar raken."
+        },
+        {
+          "value": "Bak de oliebollen in 6-8 minuten goudbruin en gaar. Draai ze halverwege om."
+        },
+        {
+          "value": "Laat de oliebollen uitlekken op keukenpapier en bestrooi ze met poedersuiker voor het serveren."
+        }
+      ]
+    }
+  ],
+  "yields": "4 servings",
+  "description": "Deze vegan oliebollen zijn knapperig van buiten, luchtig van binnen én hartststikke plantaardig. Probeer het recept van oliebollen-koning Hidde de Brabander.",
+  "image": "https://www.24kitchen.nl/files/styles/social_media_share/public/2024-12/AdobeStock_340976387.jpeg?itok=FYrCCyX9"
+}

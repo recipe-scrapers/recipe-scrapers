@@ -1,0 +1,126 @@
+{
+  "siteName": "A Dozen Sundays",
+  "category": ["Dessert"],
+  "cookTime": 11,
+  "prepTime": 20,
+  "totalTime": 91,
+  "cuisine": ["American"],
+  "cookingMethod": null,
+  "ratings": 0,
+  "ratingsCount": 0,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [
+    "American Style Cookies",
+    "Chewy Cookies",
+    "Filled Cookies",
+    "Nutella Recipes",
+    "Nutella Stuffed Cookies",
+    "Nutella Stuffed Cookies UK"
+  ],
+  "author": "hello@adozensundays.com",
+  "canonicalUrl": "https://adozensundays.com/nutella-stuffed-cookies/",
+  "host": "adozensundays.com",
+  "language": "en-US",
+  "title": "Nutella Stuffed Cookies",
+  "ingredients": [
+    {
+      "name": "For the Cookies",
+      "items": [
+        {
+          "value": "15 teaspoons Nutella (approx 225g) (3/4 cup) frozen in dollops"
+        },
+        {
+          "value": "115 g unsalted butter, softened (1/2 cup)"
+        },
+        {
+          "value": "150 g light brown sugar (3/4 cup, packed)"
+        },
+        {
+          "value": "25 g granulated sugar (2 tbsp)"
+        },
+        {
+          "value": "1 tsp vanilla extract"
+        },
+        {
+          "value": "1 medium egg"
+        },
+        {
+          "value": "275 g plain flour (all-purpose flour) (2 1/4 cups)"
+        },
+        {
+          "value": "½ tsp bicarbonate of soda (baking soda)"
+        },
+        {
+          "value": "½ tsp salt"
+        },
+        {
+          "value": "1 tbsp cornflour (cornstarch)"
+        },
+        {
+          "value": "150 g chocolate chips (1 cup)"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Line a baking tray with parchment paper."
+        },
+        {
+          "value": "Scoop 12 heaped teaspoons of Nutella onto the tray and freeze until firm (60 minutes)."
+        },
+        {
+          "value": "Preheat your oven to 190°C (375°F) or 170°C (340°F) Fan."
+        },
+        {
+          "value": "In a large bowl, beat together the softened butter, brown sugar, and granulated sugar until light and fluffy (about 2 minutes)."
+        },
+        {
+          "value": "Mix in the vanilla extract and egg, beating until smooth."
+        },
+        {
+          "value": "In a separate bowl, whisk together the flour, baking soda, salt, and cornstarch."
+        },
+        {
+          "value": "Gradually add the dry ingredients to the wet mixture, mixing until just combined. Avoid overmixing."
+        },
+        {
+          "value": "Stir in the chocolate chips."
+        },
+        {
+          "value": "Divide the dough into 12 equal(ish) portions."
+        },
+        {
+          "value": "Flatten each portion slightly into a disc shape."
+        },
+        {
+          "value": "Place a frozen Nutella blob in the centre of each dough piece and wrap the dough around it, ensuring it is completely sealed."
+        },
+        {
+          "value": "Roll each filled dough portion into a smooth ball."
+        },
+        {
+          "value": "Line 2 large baking trays with parchment paper and space the cookies at least 5cm (2 inches) apart - they will probably spread a little when baking. I like to put them with the seam facing up so the Nutella doesn't ooze out."
+        },
+        {
+          "value": "Bake for 11-13 minutes or until the edges are lightly golden. The cookies will continue to set as they cool."
+        },
+        {
+          "value": "Let the cookies cool on the tray for 5-10 minutes, then transfer to a wire rack to cool completely."
+        },
+        {
+          "value": "Enjoy while warm for an extra gooey center!"
+        }
+      ]
+    }
+  ],
+  "yields": "12 servings",
+  "description": "Chocolate chip cookies, but BETTER. These Nutella stuffed cookies give you a deliciously hazelnut flavour in every bite!",
+  "image": "https://adozensundays.com/wp-content/uploads/2025/02/Nutella-Stuffed-Chocolate-Chip-Cookie-Recipe-Easy-Cookie-Recipes-A-Dozen-Sundays-9.jpg"
+}

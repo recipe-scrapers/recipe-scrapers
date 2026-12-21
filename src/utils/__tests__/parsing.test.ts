@@ -26,6 +26,10 @@ describe('normalizeString', () => {
     expect(normalizeString('\u200b \u200b')).toBe('')
   })
 
+  it('removes soft hyphens', () => {
+    expect(normalizeString('Berg\u00adkäse und Frisch\u00adkäse')).toBe('Bergkäse und Frischkäse')
+  })
+
   it('keeps zero-width joiners used in emoji sequences', () => {
     expect(normalizeString('chef 👨\u200d🍳')).toBe('chef 👨\u200d🍳')
   })

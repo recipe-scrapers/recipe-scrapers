@@ -1,0 +1,148 @@
+{
+  "siteName": "Ricetteperbimby.it",
+  "category": ["Secondi Piatti"],
+  "cookTime": 70,
+  "prepTime": 20,
+  "totalTime": 90,
+  "cuisine": ["Francese"],
+  "cookingMethod": null,
+  "ratings": 5,
+  "ratingsCount": 4,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["Forno", "Dal mondo", "Senza lievito", "Senza uova"],
+  "author": "Claudia Cornia",
+  "canonicalUrl": "https://www.ricetteperbimby.it/ricette/cottage-pie-bimby",
+  "host": "ricetteperbimby.it",
+  "language": "it",
+  "title": "Cottage pie",
+  "ingredients": [
+    {
+      "name": "Per la carne",
+      "items": [
+        {
+          "value": "mezza cipolla"
+        },
+        {
+          "value": "1 carote"
+        },
+        {
+          "value": "1 sedano"
+        },
+        {
+          "value": "1 spicchio (tritato) aglio"
+        },
+        {
+          "value": "15 g olio extravergine di oliva"
+        },
+        {
+          "value": "400 g macinato di manzo"
+        },
+        {
+          "value": "1 cucchiaino raso sale fino"
+        },
+        {
+          "value": "q.b. pepe"
+        },
+        {
+          "value": "1 cucchiaino vino bianco"
+        },
+        {
+          "value": "1 cucchiaino farina 00"
+        },
+        {
+          "value": "2 cucchiaini pomodoro concentrato"
+        },
+        {
+          "value": "100 g brodo vegetale"
+        },
+        {
+          "value": "2 cucchiaini salsa worcester"
+        },
+        {
+          "value": "2 cucchiaini (tritato) rosmarino"
+        },
+        {
+          "value": "140 g (lessati) piselli"
+        }
+      ]
+    },
+    {
+      "name": "Per il purè",
+      "items": [
+        {
+          "value": "700 g a buccia rossa (pulite) patate"
+        },
+        {
+          "value": "1 cucchiaino raso sale fino"
+        },
+        {
+          "value": "250 g latte"
+        },
+        {
+          "value": "20 g + q.b. burro"
+        },
+        {
+          "value": "q.b. noce moscata"
+        },
+        {
+          "value": "q.b. pangrattato"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Mettere nel boccale la cipolla, la carota e il sedano a pezzetti e l'aglio: 5 sec. vel. 5."
+        },
+        {
+          "value": "Raccogliere sul fondo: 5 sec. vel. 5."
+        },
+        {
+          "value": "Aggiungere l'olio: 3 min. 120° vel. 1 senza misurino."
+        },
+        {
+          "value": "Aggiungere la carne, il sale, il pepe e il vino: 5 min. 120° vel. 1."
+        },
+        {
+          "value": "Aggiungere la farina: 1 min. 120° vel. 1."
+        },
+        {
+          "value": "Aggiungere il pomodoro concentrato, il brodo, la salsa e il rosmarino: 6 min. 120° vel. 1 con il cestello al posto del misurino."
+        },
+        {
+          "value": "Aggiungere i piselli: 4 min. 120° vel. 1 antiorario con il cestello al posto del misurino."
+        },
+        {
+          "value": "Versare in una ciotola e mettere da parte."
+        },
+        {
+          "value": "Posizionare la farfalla e mettere nel boccale (pulito e asciutto) le patate a rondelle spesse 1 cm, il sale e il latte: 30 min. 95° vel. 1 con il cestello al posto del misurino."
+        },
+        {
+          "value": "Aggiungere il burro (20 g) e la noce moscata: 30 sec. vel. 3."
+        },
+        {
+          "value": "Negli stampini distribuire la carne messa da parte, coprire con il purè del boccale, aggiungere in superficie fiocchetti di burro e cospargere con il pangrattato."
+        },
+        {
+          "value": "Infornare in forno preriscaldato statico a 220° per 20 minuti."
+        },
+        {
+          "value": "Poi posizionare gli stampini sotto il grill acceso per 3 minuti."
+        },
+        {
+          "value": "Lasciare riposare 15 minuti prima di servire."
+        }
+      ]
+    }
+  ],
+  "yields": "4 servings",
+  "description": "La cottage pie fatta col Bimby è un piatto unico della tradizione anglosassone a base di patate e di carne di manzo. Ecco la nostra ricetta facile e velocissima.",
+  "image": "https://www.ricetteperbimby.it/foto-ricette/cottage-pie-bimby.jpg"
+}

@@ -1,0 +1,118 @@
+{
+  "siteName": "Betty Bossi",
+  "category": ["Dessert"],
+  "cookTime": 50,
+  "prepTime": 40,
+  "totalTime": 90,
+  "cuisine": ["Dessert", "Patisserie salée et sucrée"],
+  "cookingMethod": null,
+  "ratings": 5,
+  "ratingsCount": 1,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "servingSize": "30 parts",
+    "calories": "135 kcal",
+    "fatContent": "9 g",
+    "carbohydrateContent": "12 g",
+    "proteinContent": "3 g"
+  },
+  "dietaryRestrictions": ["VegetarianDiet"],
+  "keywords": [
+    "biscuits au beurre",
+    "beurre",
+    "fromage frais double crème",
+    "mascarpone",
+    "séré demi-gras",
+    "œufs",
+    "sucre",
+    "sucre vanillé",
+    "citron bio",
+    "liqueur au cassis",
+    "farine",
+    "myrtilles surgelées",
+    "jus de citron"
+  ],
+  "author": "Betty Bossi",
+  "canonicalUrl": "https://bettybossi.ch/",
+  "host": "bettybossi.ch",
+  "language": "fr",
+  "title": "Minicheesecakes",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "120 g de biscuits au beurre (p. ex. petits-beurre)"
+        },
+        {
+          "value": "40 g de beurre, fondu, refroidi"
+        },
+        {
+          "value": "250 g de fromage frais double crème (p. ex. Philadelphia)"
+        },
+        {
+          "value": "250 g de mascarpone"
+        },
+        {
+          "value": "150 g de séré demi-gras"
+        },
+        {
+          "value": "3 œufs, battus"
+        },
+        {
+          "value": "120 g de sucre"
+        },
+        {
+          "value": "1 sachet de sucre vanillé"
+        },
+        {
+          "value": "1 citron bio, zeste râpé et 1 c.s. de jus"
+        },
+        {
+          "value": "2 c.s. de liqueur au cassis ou de sirop de cassis"
+        },
+        {
+          "value": "2 c.s. de farine"
+        },
+        {
+          "value": "250 g de myrtilles surgelées, dégelées"
+        },
+        {
+          "value": "2 c.s. de sucre"
+        },
+        {
+          "value": "1 c.s. de jus de citron"
+        },
+        {
+          "value": "2 c.s. de liqueur au cassis ou de sirop de cassis"
+        },
+        {
+          "value": "1 citron bio, zeste râpé"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Écraser les biscuits dans un sachet en plastique à l’aide d’un rouleau à pâtisserie, mélanger avec le beurre. Répartir sur le fond du moule préparé, bien tasser avec le dos d’une cuillère ou le fond d’un verre, réserver au frais."
+        },
+        {
+          "value": "Bien mélanger au fouet le fromage frais, le mascarpone et le séré. Incorporer les œufs et tous les ingrédients, farine comprise."
+        },
+        {
+          "value": "Bien égoutter les myrtilles et mixer les myrtilles avec le reste des ingrédients, étaler sur le fond de petits-beurre, répartir dessus l’appareil au fromage frais."
+        },
+        {
+          "value": "Cuisson: env. 50 min dans la moitié inférieure du four préchauffé à 180° C. Laisser tiédir ensuite env. 1 h dans le four éteint, en maintenant la porte entrouverte avec le manche d’une spatule en bois. Retirer, laisser refroidir sur une grille. Ôter le bord du moule."
+        }
+      ]
+    }
+  ],
+  "yields": "12 servings",
+  "description": "Ces larges biscuits cachent une crème composée de myrtilles avec un mélange de fromage frais, de séré et de mascarpone et n’attendent que vous pour les couper!",
+  "image": "https://www.bettybossi.ch/rdbimg/bb_blub160501_0070a/bb_blub160501_0070a_r01_v005_x0010.jpg"
+}
