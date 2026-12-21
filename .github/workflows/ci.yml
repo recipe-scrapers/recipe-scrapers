@@ -30,8 +30,22 @@ jobs:
         env:
           CI: true
 
+      # Advisories in cheerio 1.2.0's dependencies are ignored until cheerio
+      # releases fixed versions (#86), so tests run on cheerio as consumers
+      # install it. None is reachable through this library:
+      # - parse5 (GHSA-wp8c-jm64-5g84): src/** imports only cheerio/slim,
+      #   which parses with htmlparser2 and never loads parse5.
+      # - css-what (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942,
+      #   GHSA-9j36-46c5-8qff): these need attacker-controlled selectors, and
+      #   every selector the library uses is a fixed string.
+      # Any other advisory still fails the build.
       - name: Audit 🛡️
-        run: bun audit
+        run: >-
+          bun audit
+          --ignore=GHSA-wp8c-jm64-5g84
+          --ignore=GHSA-4x64-245j-54h4
+          --ignore=GHSA-2xp8-p559-r942
+          --ignore=GHSA-9j36-46c5-8qff
 
       - name: Build 🚧
         run: bun run build
