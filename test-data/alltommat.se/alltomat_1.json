@@ -1,0 +1,79 @@
+{
+  "siteName": "Allt om Mat",
+  "category": ["Hamburgare"],
+  "cookTime": 135,
+  "prepTime": 20,
+  "totalTime": 155,
+  "cuisine": [],
+  "cookingMethod": null,
+  "ratings": 3.8,
+  "ratingsCount": 924,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["sections/recept"],
+  "author": "gunilla von heland",
+  "canonicalUrl": "https://alltommat.expressen.se/recept/briochehamburgerbrod/",
+  "host": "alltommat.se",
+  "language": "sv",
+  "title": "Brioche-hamburgerbröd",
+  "ingredients": [
+    {
+      "name": "Ingredienser",
+      "items": [
+        {
+          "value": "2.5 dl vatten"
+        },
+        {
+          "value": "0.5 dl mjölk"
+        },
+        {
+          "value": "25 g jäst"
+        },
+        {
+          "value": "2.5 msk strösocker"
+        },
+        {
+          "value": "1 tsk salt"
+        },
+        {
+          "value": "1 ägg"
+        },
+        {
+          "value": "7.5 dl vetemjöl"
+        },
+        {
+          "value": "50 g smör"
+        }
+      ]
+    },
+    {
+      "name": "Pensling",
+      "items": [
+        {
+          "value": "1 ägg"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Värm vatten och mjölk till 37°. Rör ut jästen med lite av vätskan och tillsätt socker, salt, ägg och mjöl, spara ca 1/2 dl till utbakning. Arbeta degen i maskin ca 5 min. Klicka ner smöret mot slutet. Låt jäsa övertäckt ca 1 timme."
+        },
+        {
+          "value": "Arbeta degen lätt i maskinen. Ta upp på mjölad arbetsbänk. Dela degen i 12 bitar. Forma bitarna till runda bullar och platta ut dem lätt. Lägg dem på en plåt med bakplåtspapper. Låt jäsa övertäckta ytterligare ca 1 timme. Sätt ugnen på 200°."
+        },
+        {
+          "value": "Pensla bröden med uppvispat ägg och grädda mitt i ugnen ca 15 min. Låt svalna på galler."
+        }
+      ]
+    }
+  ],
+  "yields": "12 servings",
+  "description": "Recept på briochehamburgerbröd. Perfekta hamburgerbröd som är lätt söta och fluffiga. Inkråmet är mjukt och luftigt och tar upp smakerna från en saftig hamburgare bra.",
+  "image": "https://static.cdn-expressen.se/images/8b/46/8b46181ad1eb42e98d7b05cfdf21e0a9/16x9/1920@80.jpg"
+}

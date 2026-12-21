@@ -2,7 +2,9 @@ import { AbstractScraper } from '@/abstract-scraper'
 import type { ScraperOptions } from '@/types/scraper.interface'
 
 import { ACoupleCooks } from './acouplecooks'
+import { AlltOmMat } from './alltommat'
 import { AmericasTestKitchen } from './americastestkitchen'
+import { Arla } from './arla'
 import { BarefootContessa } from './barefootcontessa'
 import { BBCFood } from './bbcfood'
 import { BBCGoodFood } from './bbcgoodfood'
@@ -14,15 +16,24 @@ import { BrianLagerstrom } from './brianlagerstrom'
 import { CookiesAndCups } from './cookiesandcups'
 import { CookingCircle } from './cookingcircle'
 import { CookingLight } from './cookinglight'
+import { Cookomix } from './cookomix'
 import { CooksCountry } from './cookscountry'
 import { CooksIllustrated } from './cooksillustrated'
+import { CookWell } from './cookwell'
 import { Costco } from './costco'
+import { Culy } from './culy'
+import { DagelijkseKost } from './dagelijksekost'
 import { DamnDelicious } from './damndelicious'
 import { Delish } from './delish'
+import { DobruChut } from './dobruchut'
 import { DomesticateMe } from './domesticateme'
+import { EatSmarter } from './eatsmarter'
 import { Epicurious } from './epicurious'
+import { FattoInCasaDaBenedetta } from './fattoincasadabenedetta'
+import { FineDiningLovers } from './finedininglovers'
 import { FoodAndWine } from './foodandwine'
 import { ForksOverKnives } from './forksoverknives'
+import { G750g } from './g750g'
 import { GoodHousekeeping } from './goodhousekeeping'
 import { GreatBritishChefs } from './greatbritishchefs'
 import { HeadbangersKitchen } from './headbangerskitchen'
@@ -47,9 +58,12 @@ import { PopSugar } from './popsugar'
 import { PrimalEdgeHealth } from './primaledgehealth'
 import { PurpleCarrot } from './purplecarrot'
 import { QuakerOats } from './quakeroats'
+import { RealFoodTesco } from './realfoodtesco'
+import { RicettePerBimby } from './ricetteperbimby'
 import { SaboresAjinomoto } from './saboresajinomoto'
 import { SimplyRecipes } from './simplyrecipes'
 import { Skinnytaste } from './skinnytaste'
+import { Smulweb } from './smulweb'
 import { SouthernLiving } from './southernliving'
 import { SpisBedre } from './spisbedre'
 import { StaySnatched } from './staysnatched'
@@ -64,6 +78,7 @@ import { TheModernProper } from './themodernproper'
 import { ThePioneerWoman } from './thepioneerwoman'
 import { TheSpruceEats } from './thespruceeats'
 import { TudoGostoso } from './tudogostoso'
+import { TwentyFourKitchen } from './twentyfourkitchen'
 import { WeightWatchers } from './weightwatchers'
 import { WholeFoodsMarket } from './wholefoodsmarket'
 import { WilliamsSonoma } from './williamssonoma'
@@ -83,7 +98,9 @@ type ScraperClass = {
  */
 const customScraperClasses = [
   ACoupleCooks,
+  AlltOmMat,
   AmericasTestKitchen,
+  Arla,
   BarefootContessa,
   BBCFood,
   BBCGoodFood,
@@ -95,15 +112,24 @@ const customScraperClasses = [
   CookiesAndCups,
   CookingCircle,
   CookingLight,
+  Cookomix,
   CooksCountry,
   CooksIllustrated,
+  CookWell,
   Costco,
+  Culy,
+  DagelijkseKost,
   DamnDelicious,
   Delish,
+  DobruChut,
   DomesticateMe,
+  EatSmarter,
   Epicurious,
+  FattoInCasaDaBenedetta,
+  FineDiningLovers,
   FoodAndWine,
   ForksOverKnives,
+  G750g,
   GoodHousekeeping,
   GreatBritishChefs,
   HeadbangersKitchen,
@@ -128,9 +154,12 @@ const customScraperClasses = [
   PrimalEdgeHealth,
   PurpleCarrot,
   QuakerOats,
+  RealFoodTesco,
+  RicettePerBimby,
   SaboresAjinomoto,
   SimplyRecipes,
   Skinnytaste,
+  Smulweb,
   SouthernLiving,
   SpisBedre,
   StaySnatched,
@@ -145,6 +174,7 @@ const customScraperClasses = [
   ThePioneerWoman,
   TheSpruceEats,
   TudoGostoso,
+  TwentyFourKitchen,
   WeightWatchers,
   WholeFoodsMarket,
   WilliamsSonoma,
@@ -155,44 +185,54 @@ const customScraperClasses = [
  * and do not need dedicated scraper classes.
  */
 const SCHEMA_ORG_ONLY_HOSTS = [
+  '40aprons.com',
   'addapinch.com',
+  'adozensundays.com',
   'afarmgirlsdabbles.com',
   'aflavorjournal.com',
   'akispetretzikis.com',
   'allthehealthythings.com',
   'altonbrown.com',
   'allrecipes.com',
+  'ameessavorydish.com',
   'archanaskitchen.com',
   'barefootinthepines.com',
   'bestrecipes.com.au',
+  'bettybossi.ch',
   'blueapron.com',
   'bonappetit.com',
   'bowlofdelicious.com',
   'brasspine.com',
   'budgetbytes.com',
+  'comidinhasdochef.com',
   'corriecooks.com',
   'cuisineaz.com',
   'eatingwell.com',
   'chefjeanpierre.com',
   'chewoutloud.com',
+  'erinliveswhole.com',
   'familyfoodonthetable.com',
   'farmhouseonboone.com',
   'food.com',
   'halfbakedharvest.com',
   'hassanchef.com',
+  'hofer.at',
   'howtofeedaloon.com',
   'inbloombakery.com',
   'indianhealthyrecipes.com',
   'insanelygoodrecipes.com',
   'joyfoodsunshine.com',
+  'joythebaker.com',
   'kitchendreaming.com',
   'kitchensanctuary.com',
+  'lacucinaitaliana.it',
   'lecker.de',
   'lecremedelacrumb.com',
   'lifestyleofafoodie.com',
   'livelytable.com',
   'marmiton.org',
   'marthastewart.com',
+  'misya.info',
   'mykoreankitchen.com',
   'natashaskitchen.com',
   'naturallyella.com',

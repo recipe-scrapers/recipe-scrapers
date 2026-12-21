@@ -1,0 +1,93 @@
+{
+  "siteName": "Tesco Real Food",
+  "category": ["Lunch"],
+  "cookTime": 12,
+  "prepTime": 10,
+  "totalTime": 22,
+  "cuisine": ["Global"],
+  "cookingMethod": null,
+  "ratings": 5,
+  "ratingsCount": 13,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "calories": "247 calories",
+    "fatContent": "18 grams fat",
+    "saturatedFatContent": "3 grams saturated fat",
+    "carbohydrateContent": "14.3 grams carbohydrate",
+    "sugarContent": "9 grams sugar",
+    "proteinContent": "8.5 grams protein",
+    "fiberContent": "5.6 grams fibre"
+  },
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "author": "Tesco Real Food",
+  "canonicalUrl": "https://realfood.tesco.com/recipes/bbq-cauliflower-steaks-and-herb-sauce.html",
+  "host": "realfood.tesco.com",
+  "language": "en",
+  "title": "BBQ cauliflower steaks and herb sauce",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "2 cauliflowers, outer leaves removed"
+        },
+        {
+          "value": "6 tbsp extra virgin olive oil"
+        },
+        {
+          "value": "1 tsp caraway seeds"
+        },
+        {
+          "value": "2 garlic cloves, crushed"
+        }
+      ]
+    },
+    {
+      "name": "For the herb sauce",
+      "items": [
+        {
+          "value": "30g fresh basil, finely chopped"
+        },
+        {
+          "value": "30g fresh parsley, finely chopped"
+        },
+        {
+          "value": "3 spring onions, trimmed and finely chopped"
+        },
+        {
+          "value": "1 green chilli, finely chopped"
+        },
+        {
+          "value": "1-2 lemons"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Preheat the barbecue. Trim the base of the cauliflowers so that they sit flat, then cut into 2cm-thick slices (see Tip, below)."
+        },
+        {
+          "value": "In a small bowl, mix together 3 tbsp of the oil with the caraway seeds and garlic. Season, then brush the oil all over the cauliflower steaks."
+        },
+        {
+          "value": "Cook on the preheated barbecue, away from the main heat, for 5-6 mins on each side until charred and just tender. Alternatively, cook the steaks (2 at a time, depending on their size) in a griddle pan over a medium-low heat for the same time."
+        },
+        {
+          "value": "Meanwhile, mix together the chopped herbs, spring onions, chilli and remaining 3 tbsp of oil in a small bowl. Squeeze in the juice of ½ a lemon and taste – add a little more lemon juice or oil to taste. Season."
+        },
+        {
+          "value": "Drizzle the herb sauce over the steaks and serve with the remaining lemon cut into wedges."
+        }
+      ]
+    }
+  ],
+  "yields": "4 servings",
+  "description": "BBQ season doesn’t have to just be about meat as these smoky charred cauliflower steaks show. A simple vegan BBQ idea, the steaks are brushed with an aromatic caraway and garlic oil before being grilled and served with a punchy fresh herb dressing.",
+  "image": "https://realfood.tesco.com/media/images/RFO-1400x919-CauliflowerSteaks-9b3cfef8-bc5e-4d41-b25b-1341fa3db1e0-0-1400x919.jpg"
+}

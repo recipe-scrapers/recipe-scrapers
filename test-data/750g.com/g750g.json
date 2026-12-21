@@ -1,0 +1,103 @@
+{
+  "siteName": "750 Grammes",
+  "category": ["Salades"],
+  "cookTime": 15,
+  "prepTime": 20,
+  "totalTime": 35,
+  "cuisine": [],
+  "cookingMethod": null,
+  "ratings": 4,
+  "ratingsCount": 1,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["salade de carottes", "salade de carottes cuites"],
+  "author": "750g La Table",
+  "canonicalUrl": "https://750g.com/",
+  "host": "750g.com",
+  "language": "fr",
+  "title": "Salade de carottes cuites et crues à l'orange",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "500g de carottes"
+        },
+        {
+          "value": "3 jus d'orange"
+        },
+        {
+          "value": "1 c.c de coriandre en grain"
+        },
+        {
+          "value": "1 branche de thym"
+        },
+        {
+          "value": "30g d'huile d'olive"
+        },
+        {
+          "value": "2 oranges"
+        },
+        {
+          "value": "1 fenouil"
+        },
+        {
+          "value": "10 cl de vinaigrette citron"
+        },
+        {
+          "value": "500 g de carottes"
+        },
+        {
+          "value": "1/4 de botte de coriandre hachée"
+        },
+        {
+          "value": "Sel"
+        },
+        {
+          "value": "Piment d'Espelette"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": "Cuisson des carottes",
+      "items": [
+        {
+          "value": "Découpez les carottes en rondelles et faites-les revenir à feu moyen à l'huile d'olive avec les graines de coriandre grossièrement concassées."
+        },
+        {
+          "value": "Déglacez au jus d'orange."
+        },
+        {
+          "value": "Ajoutez la branche de thym ainsi que l'assaisonnement."
+        },
+        {
+          "value": "Laissez cuire avec un couvercle une dizaine de minutes puis laissez refroidir."
+        }
+      ]
+    },
+    {
+      "name": "Préparation de la salade",
+      "items": [
+        {
+          "value": "Râpez les carottes."
+        },
+        {
+          "value": "Dans un saladier, mélangez les carottes râpées, les carottes cuites, le fenouil et les oranges en cubes."
+        },
+        {
+          "value": "Ajoutez la vinaigrette et mélangez."
+        },
+        {
+          "value": "Ajoutez la coriandre ciselée et le piment d'espelette."
+        }
+      ]
+    }
+  ],
+  "yields": "6 servings",
+  "description": "La petite salade détox parfaite pour un déjeuner vitaminé au coeur de l'hiver",
+  "image": "https://static.750g.com/images/600-600/72dcbbdc4c59e14ea2e93632904fc482/salade-de-carottes-cuites-et-crues-a-l-orange.jpg"
+}

@@ -1,0 +1,92 @@
+{
+  "siteName": "HOFER - Homepage",
+  "category": [],
+  "cookTime": 20,
+  "prepTime": 30,
+  "totalTime": 50,
+  "cuisine": ["Hauptspeisen", "Sommer", "Österreich", "Österreichische Spezialitäten"],
+  "cookingMethod": null,
+  "ratings": 0,
+  "ratingsCount": 0,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "author": "HOFER KG",
+  "canonicalUrl": "https://www.hofer.at/de/r.almkaeseknoedel.Article_RZ05173000000000.html",
+  "host": "hofer.at",
+  "language": "de",
+  "title": "Almkäseknödel",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "100 g Weißbrotwürfel"
+        },
+        {
+          "value": "1 Stk. Zwiebel"
+        },
+        {
+          "value": "75 ml MILFINA Vollmilch"
+        },
+        {
+          "value": "1 GOLDLAND Ei"
+        },
+        {
+          "value": "190 g Kartoffeln, mehlig"
+        },
+        {
+          "value": "100 g MILFINA Bergkäse"
+        },
+        {
+          "value": "25 g MILFINA Frischkäse, Sorte: Natur"
+        },
+        {
+          "value": "etwas Schnittlauch"
+        },
+        {
+          "value": "etwas Petersilie"
+        },
+        {
+          "value": "etwas Salz und Pfeffer"
+        },
+        {
+          "value": "etwas Muskatnuss"
+        },
+        {
+          "value": "etwas Knoblauch"
+        },
+        {
+          "value": "etwas GOOD CHOICE Salatmix"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Die Brotwürfel mit der warmen Milch befeuchten. Bergkäse und Frischkäse klein schneiden und hinzugeben."
+        },
+        {
+          "value": "In der Zwischenzeit die Zwiebeln goldgelb anrösten, damit sie ihren vollen Geschmack entfalten können."
+        },
+        {
+          "value": "Zwiebeln, gekochte und passierte Kartoffeln, Ei, Kräuter und Gewürze dazugeben und alles gut vermischen. Knödel formen und portionieren."
+        },
+        {
+          "value": "Knödel in Fett herausbacken, bis sie goldgelb sind."
+        },
+        {
+          "value": "Mit grünem Salat angerichtet servieren."
+        }
+      ]
+    }
+  ],
+  "yields": "4 servings",
+  "description": "Genieße die schmackhaften Almkäseknödel mit frischem grünen Salat. Schritt-für-Schritt zur leckeren Hauptspeise mit unserer Kochanleitung.",
+  "image": "https://s7g10.scene7.com/is/image/aldi/201911010615"
+}

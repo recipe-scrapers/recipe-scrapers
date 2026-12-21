@@ -1,0 +1,59 @@
+{
+  "siteName": "Ricetteperbimby.it",
+  "category": ["Dolci e Dessert"],
+  "cookTime": 10,
+  "prepTime": 5,
+  "totalTime": 15,
+  "cuisine": ["Italiana"],
+  "cookingMethod": null,
+  "ratings": 5,
+  "ratingsCount": 344,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["ricette", "bimby", "Crema pasticcera veloce"],
+  "author": "RicettePerBimby",
+  "canonicalUrl": "https://www.ricetteperbimby.it/ricette/crema-pasticcera-veloce-bimby",
+  "host": "ricetteperbimby.it",
+  "language": "it",
+  "title": "Crema pasticcera Bimby",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "500 g latte intero"
+        },
+        {
+          "value": "150 g zucchero semolato"
+        },
+        {
+          "value": "60 g farina 00"
+        },
+        {
+          "value": "2 tuorli uova"
+        },
+        {
+          "value": "una bustina vanillina"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Mettere tutti gli ingredienti nel boccale: 7 min. 90° vel. 4."
+        },
+        {
+          "value": "Lasciar freddare in una ciotola coperta da pellicola e riporre in frigo."
+        }
+      ]
+    }
+  ],
+  "yields": "750 servings",
+  "description": "Pronta in pochi minuti e perfetta per farcire i tuoi dolci o essere gustata da sola, la crema pasticcera Bimby è una ricetta veloce che ti conquisterà.",
+  "image": "https://www.ricetteperbimby.it/foto-ricette/crema-pasticcera-veloce-bimby.jpg"
+}

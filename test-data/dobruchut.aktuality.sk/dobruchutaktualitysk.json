@@ -1,0 +1,85 @@
+{
+  "siteName": "DobrúChuť.sk",
+  "category": [],
+  "cookTime": 5,
+  "prepTime": 15,
+  "totalTime": 20,
+  "cuisine": [],
+  "cookingMethod": null,
+  "ratings": 5,
+  "ratingsCount": 1,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "author": "Howardcooks",
+  "canonicalUrl": "https://dobruchut.aktuality.sk/recept/79940/tvarohove-knedlicky-s-okamzitou-omackou/",
+  "host": "dobruchut.aktuality.sk",
+  "language": "sk",
+  "title": "Tvarohové knedličky s okamžitou omáčkou",
+  "ingredients": [
+    {
+      "name": "Knedličky",
+      "items": [
+        {
+          "value": "250 g hrudkovitý tvaroh"
+        },
+        {
+          "value": "1 ks vajce"
+        },
+        {
+          "value": "100 g polohrubá múka"
+        },
+        {
+          "value": "1 štipka soľ"
+        }
+      ]
+    },
+    {
+      "name": "Omáčka",
+      "items": [
+        {
+          "value": "200 ml smotana na šľahanie"
+        },
+        {
+          "value": "2 PL bazalkové pesto"
+        },
+        {
+          "value": "50 g parmezán"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Knedličky: na pomúčenej doske spracujeme tvaroh, múku, štipku soli a vajíčko do hladného bochníka. Podľa potreby pridávame múku, aby sa cesto nelepilo."
+        },
+        {
+          "value": "Cesto rozdelíme na dva bochníky a každý ušúľame do tenkého valčeka. Valčeky pokrájame ostrým nožom na malé knedličky."
+        },
+        {
+          "value": "Knedličky dáme variť do osolenej vriacej vody."
+        },
+        {
+          "value": "Omáčka: medzitým si na panvici zahrejeme smotanu, primiešame pesto a strúhaný parmezán."
+        },
+        {
+          "value": "Keď knedličky vyplávajú na povrch, presunieme ich dierovanou lyžicou do omáčky, premiešame a servírujeme."
+        },
+        {
+          "value": "Dobrú chuť!"
+        },
+        {
+          "value": "Ďalšie overené recepty na chutné gnocchi nájdete TU!"
+        }
+      ]
+    }
+  ],
+  "yields": "2 servings",
+  "description": "Rýchle knedličky z tvarohu s ešte rýchlejšou syrovo-bylinkovou omáčkou.",
+  "image": "https://img.aktuality.sk/foto/MHgyMzQ6MjU2MHgxNjc0L2ZpdC1pbi84ODB4NDAwL2ZpbHRlcnM6d2F0ZXJtYXJrKGh0dHA6Ly9sb2NhbGhvc3Q6ODEvaW1nL2RjaDEsLTEwLC0xMCw1MCkvaW1n/-FKw-ZNVSAbTY3mcAAS5LQ.jpg?st=9Dtr7drqJY-DJYKA1up51XKWiqAZ2hLVOvE3M5rbPyo&ts=1720619390&e=0"
+}

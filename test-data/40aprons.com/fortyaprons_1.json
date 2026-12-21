@@ -1,0 +1,133 @@
+{
+  "siteName": "40 Aprons",
+  "category": ["Drinks"],
+  "cookTime": 15,
+  "prepTime": 10,
+  "totalTime": 25,
+  "cuisine": ["American"],
+  "cookingMethod": null,
+  "ratings": 5,
+  "ratingsCount": 1,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "servingSize": "1 cocktail",
+    "calories": "357 kcal",
+    "fatContent": "1 g",
+    "saturatedFatContent": "1 g",
+    "unsaturatedFatContent": "2 g",
+    "carbohydrateContent": "36 g",
+    "sugarContent": "30 g",
+    "proteinContent": "1 g",
+    "sodiumContent": "18 mg",
+    "fiberContent": "4 g"
+  },
+  "dietaryRestrictions": [],
+  "keywords": ["christmas dinner", "holiday drink", "winter flavors"],
+  "author": "Cheryl Malik",
+  "canonicalUrl": "https://40aprons.com/rosemary-raspberry-vodka-fizz/",
+  "host": "40aprons.com",
+  "language": "en-US",
+  "title": "Raspberry Cocktails with Rosemary",
+  "ingredients": [
+    {
+      "name": "For the Raspberry-Rosemary Syrup (Makes Enough for 6–8 Cocktails)",
+      "items": [
+        {
+          "value": "1 tablespoon rosemary needles"
+        },
+        {
+          "value": "1 ½ cups frozen raspberries (defrosted)"
+        },
+        {
+          "value": "juice of 1 lemon (approximately 2 tablespoons)"
+        },
+        {
+          "value": "5 tablespoons sugar (¼ cup + 1 tablespoon)"
+        },
+        {
+          "value": "¾ cup water"
+        },
+        {
+          "value": "1 tablespoon cornstarch"
+        }
+      ]
+    },
+    {
+      "name": "For the Cocktail (Makes Enough for 1 Cocktail)",
+      "items": [
+        {
+          "value": "1 ½ ounces vodka (or gin)"
+        },
+        {
+          "value": "½ ounce St. Germaine elderflower liqueur"
+        },
+        {
+          "value": "1 ½ ounces raspberry-rosemary syrup (made from ingredients above)"
+        },
+        {
+          "value": "ice"
+        },
+        {
+          "value": "1 tablespoon soda water"
+        },
+        {
+          "value": "1 tablespoon champagne"
+        }
+      ]
+    },
+    {
+      "name": "Serving Suggestions (All Optional)",
+      "items": [
+        {
+          "value": "ice"
+        },
+        {
+          "value": "rosemary sprigs"
+        },
+        {
+          "value": "raspberries"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": "For the Syrup (Makes Enough for 6-8 Cocktails)",
+      "items": [
+        {
+          "value": "Add 1 tablespoon rosemary needles to small bowl. Muddle rosemary needles with muddler or back of wooden spoon to release oils."
+        },
+        {
+          "value": "Place small saucepan on stovetop over high heat. Add muddled rosemary needles, 1 ½ cups frozen raspberries, juice of lemon, 5 tablespoons sugar, ¾ cup water, and 1 tablespoon cornstarch to saucepan. Stir to incorporate, then bring mixture to rolling boil."
+        },
+        {
+          "value": "When mixture begins to boil, immediately reduce heat under saucepan to low."
+        },
+        {
+          "value": "Use potato masher to mash raspberries completely, then stir mixture and simmer 10 minutes."
+        },
+        {
+          "value": "After 10 minutes, remove saucepan from heat and set aside. Let mixture cool completely."
+        },
+        {
+          "value": "Once cooled, pour mixture through fine-mesh strainer or nut-milk bag and into airtight container. Use immediately or refrigerate until ready to use."
+        }
+      ]
+    },
+    {
+      "name": "For the Cocktail (Makes Enough for 1 Cocktail)",
+      "items": [
+        {
+          "value": "Add 1 ½ ounces vodka (or gin), ½ ounce St. Germaine elderflower liqueur, 1 ½ ounces raspberry-rosemary syrup, and ice to cocktail shaker. Shake vigorously."
+        },
+        {
+          "value": "Strain cocktail into glass, with or without ice. Add 1 tablespoon soda water and stir to incorporate into drink. Top cocktail with 1 tablespoon champagnethen garnish with rosemary sprigs and raspberries if desired. Serve immediately."
+        }
+      ]
+    }
+  ],
+  "yields": "1 serving",
+  "description": "A flavorful, vibrant cocktail blending fruity raspberry, woodsy rosemary, floral St. Germaine, and bubbly champagne.",
+  "image": "https://40aprons.com/wp-content/uploads/2015/12/raspberry-cocktails-rosemary-01.jpg"
+}

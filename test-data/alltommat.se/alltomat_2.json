@@ -1,0 +1,168 @@
+{
+  "siteName": "Allt om Mat",
+  "category": ["Husmanskost"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 50,
+  "cuisine": [],
+  "cookingMethod": null,
+  "ratings": 3.8,
+  "ratingsCount": 197,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["sections/recept", "topic/recept", "topic/mat"],
+  "author": "cecilia lundin",
+  "canonicalUrl": "https://alltommat.expressen.se/recept/kottbullar-med-potatismos-graddsas-gurka-och-lingon/",
+  "host": "alltommat.se",
+  "language": "sv",
+  "title": "Köttbullar med potatismos, gräddsås, gurka och lingon",
+  "ingredients": [
+    {
+      "name": "Ingredienser",
+      "items": [
+        {
+          "value": "500 g nötfärs"
+        },
+        {
+          "value": "1.5 dl vatten"
+        },
+        {
+          "value": "0.75 dl ströbröd"
+        },
+        {
+          "value": "0.5 gul lök"
+        },
+        {
+          "value": "1 ägg"
+        },
+        {
+          "value": "2 msk konc kalvfond"
+        },
+        {
+          "value": "1 tsk salt"
+        },
+        {
+          "value": "2 krm nymald svartpeppar"
+        },
+        {
+          "value": "2 msk smör"
+        }
+      ]
+    },
+    {
+      "name": "Potatismos",
+      "items": [
+        {
+          "value": "1 kg potatis"
+        },
+        {
+          "value": "2 msk smör"
+        },
+        {
+          "value": "2.5 dl mjölk"
+        },
+        {
+          "value": "1.5 tsk salt"
+        }
+      ]
+    },
+    {
+      "name": "Sås",
+      "items": [
+        {
+          "value": "2 dl vatten"
+        },
+        {
+          "value": "1 dl vispgrädde"
+        },
+        {
+          "value": "2 msk konc kalvfond"
+        },
+        {
+          "value": "1 tsk kinesisk soja"
+        },
+        {
+          "value": "2 krm strösocker"
+        },
+        {
+          "value": "1 krm nymald svartpeppar"
+        },
+        {
+          "value": "2 msk majsstärkelse (Maizena)"
+        }
+      ]
+    },
+    {
+      "name": "Gurka",
+      "items": [
+        {
+          "value": "0.5 gurka"
+        },
+        {
+          "value": "1 msk ättiksprit (12 %)"
+        },
+        {
+          "value": "2 msk strösocker"
+        },
+        {
+          "value": "3 msk vatten"
+        },
+        {
+          "value": "1 krm nymald svartpeppar"
+        },
+        {
+          "value": "2 msk persilja"
+        }
+      ]
+    },
+    {
+      "name": "Rårörda lingon",
+      "items": [
+        {
+          "value": "1.5 dl lingon"
+        },
+        {
+          "value": "0.5 dl strösocker"
+        }
+      ]
+    },
+    {
+      "name": "Garnering",
+      "items": [
+        {
+          "value": "persilja"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Gurka: Blanda ättika, socker, vatten och peppar och rör tills sockret har lösts upp. Hyvla gurkan tunt, t ex med en osthyvel och lägg i lagen. Låt stå i. kylen ca 1 timme. Blanda ner persilja precis före servering."
+        },
+        {
+          "value": "Lingon: Blanda de frysta lingonen med socker. Låt stå i rumstemperatur ca 1 timme. Rör då och då."
+        },
+        {
+          "value": "Sås: Blanda vatten, grädde, fond och soja i en kastrull. Låt koka upp och sjud ca 5 min. Krydda med socker och peppar. Rör ut majsstärkelsen i lite kallt vatten och blanda ner i såsen. Låt koka upp."
+        },
+        {
+          "value": "Blanda vatten och ströbröd och låt stå ca 5 min. Skala och finriv löken. Blanda färsen med ströbrödsblandning, lök, ägg och fon. Krydda med salt och peppar. Forma färsen till stora köttbullar. Stek köttbullarna runtom i smör tills de fått fin färg och är genomstekta, 8–10 min."
+        },
+        {
+          "value": "Mos: Skala och skär potatisen i mindre bitar. Koka den mjuk i lättsaltat vatten. Låt potatisen rinna och ånga av. Mosa den tillsammans med smör med en elvisp. Koka up mjölken. Häll mjölken över potatisen och vispa kraftigt till ett luftigt mos. Krydda med salt."
+        },
+        {
+          "value": "Servera köttbullarna med mos, sås, gurka och lingon. Garnera med hackad persilja."
+        }
+      ]
+    }
+  ],
+  "yields": "4 servings",
+  "description": "Recept på köttbullar med potatismos. Klassisk husmanskost när den är som allra bäst. Blir det köttbullar över är det goda att ha kalla på en macka. Vill du äta vegetariskt byts nötfärsen ut mot fryst och tinad, formbar vegofärs och kalvfonden mot koncentrerad grönsaksfond.",
+  "image": "https://static.cdn-expressen.se/images/aa/eb/aaeb4b38c3994b3ab57625533ca3e9b7/16x9/1920@80.jpg"
+}
