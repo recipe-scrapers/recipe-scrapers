@@ -123,19 +123,19 @@ describe('bundle-size command', () => {
   }
 
   it('exits 0 when every entry is within budget', async () => {
-    const { exitCode, stdout } = await run({ index: 1000, schema: 1000, utils: 1000 })
+    const { exitCode, stdout } = await run({ index: 1000, zod: 1000, utils: 1000 })
     expect(exitCode).toBe(0)
     expect(stdout).toContain('| `index` |')
   })
 
   it('exits 1 when an entry is over budget', async () => {
-    const { exitCode, stderr } = await run({ index: 1, schema: 1000, utils: 1000 })
+    const { exitCode, stderr } = await run({ index: 1, zod: 1000, utils: 1000 })
     expect(exitCode).toBe(1)
     expect(stderr).toContain('index over gzip budget')
   })
 
   it('exits 1 when an entry has no budget', async () => {
-    const { exitCode, stderr } = await run({ index: 1000, schema: 1000 })
+    const { exitCode, stderr } = await run({ index: 1000, zod: 1000 })
     expect(exitCode).toBe(1)
     expect(stderr).toContain('utils has no gzip budget')
   })
@@ -149,13 +149,37 @@ describe('bundle-size command', () => {
   })
 
   it('reports the change from --base', async () => {
-    const { exitCode, stdout } = await run(
-      { index: 1000, schema: 1000, utils: 1000 },
-      '--base',
-      dir,
-    )
+    const { exitCode, stdout } = await run({ index: 1000, zod: 1000, utils: 1000 }, '--base', dir)
     expect(exitCode).toBe(0)
     expect(stdout).toContain('(change from base)')
     expect(stdout).toContain('(no change)')
+  })
+
+  it('reports an entry the base does not have without a change', async () => {
+    const base = await mkdtemp(path.join(tmpdir(), 'bundle-size-base-'))
+
+    try {
+      // A base branch from before the `zod` entry existed.
+      await Promise.all(
+        [...ENTRIES]
+          .filter(([entry]) => entry !== 'zod')
+          .map(([, file]) =>
+            writeFile(path.join(base, file), `export const value = ${JSON.stringify(file)}\n`),
+          ),
+      )
+
+      const { exitCode, stdout } = await run(
+        { index: 1000, zod: 1000, utils: 1000 },
+        '--base',
+        base,
+      )
+      const zodRow = stdout.split('\n').find((line) => line.startsWith('| `zod` |'))
+
+      expect(exitCode).toBe(0)
+      expect(zodRow).toBeDefined()
+      expect(zodRow).not.toContain('change')
+    } finally {
+      await rm(base, { recursive: true, force: true })
+    }
   })
 })

@@ -26,23 +26,26 @@ See [Acknowledgments](#acknowledgments).
 
 ## Installation
 
-Add the `recipe-scrapers` package and its peer dependencies.
+Add the `recipe-scrapers` package and Cheerio, which it parses Recipe Pages with.
 
 ```bash
-npm install recipe-scrapers cheerio zod
+npm install recipe-scrapers cheerio
 # or
-yarn add recipe-scrapers cheerio zod
+yarn add recipe-scrapers cheerio
 # or
-pnpm add recipe-scrapers cheerio zod
+pnpm add recipe-scrapers cheerio
 # or
-bun add recipe-scrapers cheerio zod
+bun add recipe-scrapers cheerio
 ```
 
-Schema and utility subpath consumers do not need Cheerio:
+`parse()` and `safeParse()` validate with the built-in Zod schema unless you pass
+your own `schema`. Install Zod to use it:
 
 ```bash
-npm install recipe-scrapers zod
+npm install zod
 ```
+
+The `recipe-scrapers/zod` and `recipe-scrapers/utils` subpaths do not need Cheerio.
 
 Ingredient parsing is optional. Install its peer dependency only when enabling
 the `parseIngredients` option:
@@ -50,6 +53,53 @@ the `parseIngredients` option:
 ```bash
 npm install parse-ingredient
 ```
+
+## Migrating to 4.0
+
+4.0 has two breaking changes.
+
+### Fields a Recipe Page doesn't publish are `null`
+
+`description`, `yields`, `author`, `ratings` and `ratingsCount` are `null` when the
+Recipe Page doesn't publish them, instead of failing extraction or defaulting
+to `0`.
+
+| Before 4.0                                                               | 4.0                                                |
+| ------------------------------------------------------------------------ | -------------------------------------------------- |
+| A missing description, yield or author failed with `extractor_not_found` | The field is `null`                                |
+| A missing rating or count was `0`                                        | It is `null`                                       |
+| A rating published without a count was dropped to `0`                    | It is kept, with `ratingsCount: null`              |
+| A rating published with a count of `0` was dropped to `0`                | `ratings` is `null`, `ratingsCount` is `0`         |
+| Some sites returned the brand as the author                              | `author` is `null` unless the page credits someone |
+
+Handle `null` for those five fields. The `fallbackDescription`, `fallbackYield` and
+`fallbackAuthor` options still fill a field the page doesn't publish; to credit
+the site as before, pass `fallbackAuthor: (siteName) => siteName`.
+`RECIPE_SCHEMA_VERSION` is `2.0.0`.
+
+### Zod is optional
+
+Zod is now an optional peer dependency. Install it if you use `parse()` or
+`safeParse()` without your own `schema`; without it, they throw an error that
+explains how to install Zod or pass another Standard Schema-compatible schema.
+`toRecipeObject()` needs no validator.
+
+| Before 4.0                                                                                    | 4.0                                                                                          |
+| --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `import { RecipeObjectSchema } from 'recipe-scrapers'`                                        | `import { RecipeObjectSchema } from 'recipe-scrapers/zod'`                                   |
+| `import { RecipeObjectSchema } from 'recipe-scrapers/schema'`                                 | `import { RecipeObjectSchema } from 'recipe-scrapers/zod'`                                   |
+| `import { RECIPE_SCHEMA_VERSION, safeParseWithStandardSchema } from 'recipe-scrapers/schema'` | `import { RECIPE_SCHEMA_VERSION, safeParseWithStandardSchema } from 'recipe-scrapers/utils'` |
+| `import type { RecipeObject } from 'recipe-scrapers/schema'`                                  | `import type { RecipeObject } from 'recipe-scrapers'`                                        |
+
+Every Zod schema (`RecipeObjectBaseSchema`, `applyRecipeValidations`,
+`IngredientGroupSchema` and the rest) moved to `recipe-scrapers/zod`. The recipe
+types are now plain TypeScript interfaces owned by the library instead of
+`z.infer` types; their shape is unchanged apart from the `null` fields above.
+
+`safeParse()` now throws, instead of returning a failure, when the validation
+schema itself is unavailable or not Standard Schema-compatible, since that is a
+setup error rather than a problem with the Recipe Page. A Scraper subclass's
+`getSchema()` may return a Promise.
 
 ## Usage
 
@@ -191,30 +241,33 @@ Inspection does not populate the full recipe cache, so calling `parse()` or
 
 ### Validation Schema
 
-By default, recipe data is validated with the built-in Zod schema.
+By default, `parse()` and `safeParse()` validate with the built-in Zod schema,
+loaded on first use from the optional `zod` peer dependency.
 
-Browser code that only needs schemas, recipe types, or safe-parse helpers should
-use the browser-safe `recipe-scrapers/schema` subpath. It does not import
-Cheerio or the scraping runtime.
+Browser code that needs the Zod schemas should use the `recipe-scrapers/zod`
+subpath. It does not import Cheerio or the scraping runtime. Recipe types can
+be imported from the root as types only.
 
 ```typescript
-import {
-  RECIPE_SCHEMA_VERSION,
-  RecipeObjectSchema,
-  type RecipeObject,
-} from 'recipe-scrapers/schema'
+import type { RecipeObject } from 'recipe-scrapers'
+import { RECIPE_SCHEMA_VERSION, RecipeObjectSchema } from 'recipe-scrapers/zod'
 
 const result = RecipeObjectSchema.safeParse(candidate)
 ```
 
-Browser code that only needs general utilities should use the dedicated
-browser-safe utilities subpath:
+Browser code that only needs general utilities or the Standard Schema helpers
+should use the browser-safe utilities subpath, which needs neither Cheerio nor
+Zod:
 
 ```typescript
-import { parseYields } from 'recipe-scrapers/utils'
+import {
+  parseYields,
+  RECIPE_SCHEMA_VERSION,
+  safeParseWithStandardSchema,
+} from 'recipe-scrapers/utils'
 ```
 
-You can also validate with any [Standard Schema](https://github.com/standard-schema/standard-schema) compatible schema (for example Valibot).
+You can also validate with any [Standard Schema](https://github.com/standard-schema/standard-schema) compatible schema (for example Valibot). Zod is not needed then.
 
 ```typescript
 import { scrapeRecipe } from 'recipe-scrapers'

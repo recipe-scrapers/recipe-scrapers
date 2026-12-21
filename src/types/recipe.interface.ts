@@ -1,38 +1,61 @@
-import type { z } from 'zod'
-
-import type {
-  DescriptionMeasurementSchema,
-  IngredientGroupSchema,
-  IngredientItemSchema,
-  InstructionGroupSchema,
-  InstructionItemSchema,
-  LinkSchema,
-  NoteGroupSchema,
-  NoteItemSchema,
-  NotesSchema,
-  ParsedIngredientSchema,
-  RecipeObjectSchema,
-} from '@/schemas/recipe.schema'
+import type { RECIPE_SCHEMA_VERSION } from '@/recipe-schema-version'
 
 export type List = Set<string>
 
 /** A quantity and unit found within a parsed ingredient description. */
-export type DescriptionMeasurement = z.infer<typeof DescriptionMeasurementSchema>
+export interface DescriptionMeasurement {
+  quantity: number
+  quantity2: number | null
+  unitOfMeasureID: string
+  unitOfMeasure: string
+  unitType: 'volume' | 'mass' | 'length' | 'count' | 'other' | null
+  text: string
+  startIndex: number
+  endIndex: number
+  sourceStartIndex: number | null
+  sourceEndIndex: number | null
+}
 
 /**
- * Parsed ingredient data from the parse-ingredient library
+ * Parsed ingredient data from the parse-ingredient library.
+ * @see https://github.com/jakeboone02/parse-ingredient
  */
-export type ParsedIngredient = z.infer<typeof ParsedIngredientSchema>
+export interface ParsedIngredient {
+  /** The primary quantity (the lower quantity in a range, if applicable) */
+  quantity: number | null
+  /** The secondary quantity (the upper quantity in a range, or null if not applicable) */
+  quantity2: number | null
+  /** The unit of measure identifier (normalized key) */
+  unitOfMeasureID: string | null
+  /** The unit of measure as written in the ingredient string */
+  unitOfMeasure: string | null
+  /** The ingredient description (name of the ingredient) */
+  description: string
+  /** Whether the "ingredient" is actually a group header, e.g. "For icing:" */
+  isGroupHeader: boolean
+  /** Quantity/unit pairs found within the ingredient description */
+  descriptionMeasurements?: DescriptionMeasurement[]
+}
 
 /**
  * A single ingredient item
  */
-export type IngredientItem = z.infer<typeof IngredientItemSchema>
+export interface IngredientItem {
+  value: string
+  /**
+   * Parsed ingredient data from the parse-ingredient library.
+   * Only present when parsing is enabled via the `parseIngredients` option.
+   */
+  parsed?: ParsedIngredient | null
+}
 
 /**
  * A group of ingredients with an optional group name
  */
-export type IngredientGroup = z.infer<typeof IngredientGroupSchema>
+export interface IngredientGroup {
+  name: string | null
+  items: IngredientItem[]
+}
 
 /**
  * All recipe ingredients as an array of groups
@@ -42,12 +65,17 @@ export type Ingredients = IngredientGroup[]
 /**
  * A single instruction step
  */
-export type InstructionItem = z.infer<typeof InstructionItemSchema>
+export interface InstructionItem {
+  value: string
+}
 
 /**
  * A group of instruction steps with an optional group name
  */
-export type InstructionGroup = z.infer<typeof InstructionGroupSchema>
+export interface InstructionGroup {
+  name: string | null
+  items: InstructionItem[]
+}
 
 /**
  * All recipe instructions as an array of groups
@@ -57,27 +85,65 @@ export type Instructions = InstructionGroup[]
 /**
  * A single recipe note
  */
-export type NoteItem = z.infer<typeof NoteItemSchema>
+export interface NoteItem {
+  value: string
+}
 
 /**
  * A group of recipe notes with an optional group name
  */
-export type NoteGroup = z.infer<typeof NoteGroupSchema>
+export interface NoteGroup {
+  name: string | null
+  items: NoteItem[]
+}
 
 /**
  * All recipe notes as an array of groups
  */
-export type Notes = z.infer<typeof NotesSchema>
-
-/**
- * The complete recipe object
- */
-export type RecipeObject = z.infer<typeof RecipeObjectSchema>
+export type Notes = NoteGroup[]
 
 /**
  * A link with href and display text
  */
-export type Link = z.infer<typeof LinkSchema>
+export interface Link {
+  href: string
+  text: string
+}
+
+/**
+ * The complete, validated recipe object returned by `parse()` and
+ * `safeParse()`. The library owns this type; the Zod schema in
+ * `recipe-scrapers/zod` validates against it.
+ */
+export interface RecipeObject {
+  schemaVersion: typeof RECIPE_SCHEMA_VERSION
+  host: string
+  title: string
+  author: string | null
+  ingredients: Ingredients
+  instructions: Instructions
+  notes?: Notes
+  canonicalUrl: string
+  image: string
+  totalTime: number | null
+  cookTime: number | null
+  prepTime: number | null
+  ratings: number | null
+  ratingsCount: number | null
+  yields: string | null
+  description: string | null
+  language: string
+  siteName: string | null
+  cookingMethod: string | null
+  category: string[]
+  cuisine: string[]
+  keywords: string[]
+  dietaryRestrictions: string[]
+  equipment: string[]
+  links?: Link[]
+  nutrients: Record<string, string>
+  reviews: Record<string, string>
+}
 
 export interface RecipeData {
   /**

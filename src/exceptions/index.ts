@@ -65,3 +65,19 @@ export class ValidationException extends Error {
     this.name = 'ValidationException'
   }
 }
+
+/**
+ * Thrown when `parse()` or `safeParse()` needs the default Zod schema but the
+ * optional `zod` peer dependency is not installed.
+ */
+export class DefaultSchemaUnavailableException extends Error {
+  constructor(cause: unknown) {
+    super(
+      'Validating with the default recipe schema requires the optional "zod" package. ' +
+        'Install it (for example `npm install zod`), or pass a Standard Schema-compatible ' +
+        '`schema` option to validate with another library.',
+      { cause },
+    )
+    this.name = 'DefaultSchemaUnavailableException'
+  }
+}

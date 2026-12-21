@@ -1,17 +1,11 @@
 import { z } from 'zod'
 
+import { RECIPE_SCHEMA_VERSION } from '@/recipe-schema-version'
 import { isNull } from '@/utils'
 
 import { zHttpUrl, zNonEmptyArray, zPositiveInteger, zString } from './common.schema'
 
-/**
- * Current schema version for recipe objects.
- * Increment this when making breaking changes to the schema.
- *
- * Version history:
- * - 1.0.0: Initial schema version
- */
-export const RECIPE_SCHEMA_VERSION = '2.0.0' as const
+export { RECIPE_SCHEMA_VERSION }
 
 /** A quantity and unit found within a parsed ingredient description. */
 export const DescriptionMeasurementSchema = z.object({
@@ -138,7 +132,7 @@ export const LinkSchema = z.object({
  *
  * @example
  * ```ts
- * import { RecipeObjectBaseSchema, applyRecipeValidations } from 'recipe-scrapers-js'
+ * import { RecipeObjectBaseSchema, applyRecipeValidations } from 'recipe-scrapers/zod'
  *
  * const MyCustomRecipeSchema = RecipeObjectBaseSchema.extend({
  *   customField: z.string(),

@@ -3,7 +3,7 @@ import { defineConfig } from 'tsdown'
 export default defineConfig({
   entry: {
     index: './src/index.ts',
-    schema: './src/schema.ts',
+    zod: './src/zod.ts',
     utils: './src/utils-entry.ts',
   },
   outDir: 'dist',

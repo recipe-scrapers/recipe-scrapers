@@ -1,10 +1,8 @@
-import type { StandardSchemaV1 } from '@standard-schema/spec'
 import * as cheerio from 'cheerio/slim'
-
-import { RecipeObjectSchema } from '@/schemas/recipe.schema'
 
 import type { ExtractorPlugin } from './abstract-extractor-plugin'
 import type { PostProcessorPlugin } from './abstract-postprocessor-plugin'
+import { loadDefaultRecipeSchema, type RecipeSchema } from './default-schema'
 import {
   ExtractionRuntimeException,
   ExtractorNotFoundException,
@@ -52,7 +50,7 @@ export abstract class AbstractScraper {
   readonly #schemaOrgPlugin: SchemaOrgPlugin
   readonly #hasExtraExtractors: boolean
   #recipeEvidencePromise: Promise<RecipeEvidence> | null = null
-  private validationSchema: StandardSchemaV1<unknown, RecipeObject> | null = null
+  private validationSchema: RecipeSchema | null = null
 
   public readonly $: cheerio.CheerioAPI
   public recipeData: RecipeData | null = null
@@ -521,12 +519,15 @@ export abstract class AbstractScraper {
   }
 
   /**
-   * Get the default schema used for validation.
+   * Get the default schema used for validation: the Zod Recipe Object schema,
+   * loaded on first use from the optional `zod` peer dependency.
    * Subclasses can override this method to customize the default schema.
    * For custom validation schemas, pass `schema` in options.
+   *
+   * @throws {DefaultSchemaUnavailableException} When `zod` is not installed
    */
-  protected getSchema() {
-    return RecipeObjectSchema
+  protected getSchema(): RecipeSchema | Promise<RecipeSchema> {
+    return loadDefaultRecipeSchema()
   }
 
   /**
@@ -536,12 +537,12 @@ export abstract class AbstractScraper {
    * 1) `options.schema`
    * 2) default schema from `getSchema()`
    */
-  protected getValidationSchema(): StandardSchemaV1<unknown, RecipeObject> {
+  protected async getValidationSchema(): Promise<RecipeSchema> {
     if (this.validationSchema) {
       return this.validationSchema
     }
 
-    const schema = this.options.schema ?? this.getSchema()
+    const schema = this.options.schema ?? (await this.getSchema())
 
     if (!isStandardSchemaV1<RecipeObject>(schema)) {
       throw new Error('Validation schema must be Standard Schema v1 compatible.')
@@ -560,7 +561,7 @@ export abstract class AbstractScraper {
    */
   async parse(): Promise<RecipeObject> {
     const raw = await this.toRecipeObject()
-    const result = await safeParseWithStandardSchema(this.getValidationSchema(), raw)
+    const result = await safeParseWithStandardSchema(await this.getValidationSchema(), raw)
 
     if (!result.success) {
       throw new ValidationException(result.error.issues, result.error.cause)
@@ -576,9 +577,13 @@ export abstract class AbstractScraper {
    * @returns Result object with either data or error
    */
   async safeParse(): Promise<SafeParseResult<RecipeObject>> {
+    // Resolved first: a missing or invalid schema is a setup error, not a
+    // failure of this Recipe Page, so it throws instead of returning a result.
+    const schema = await this.getValidationSchema()
+
     try {
       const raw = await this.toRecipeObject()
-      return safeParseWithStandardSchema(this.getValidationSchema(), raw)
+      return safeParseWithStandardSchema(schema, raw)
     } catch (error) {
       return createSafeParseFailure({ type: 'extraction', error })
     }

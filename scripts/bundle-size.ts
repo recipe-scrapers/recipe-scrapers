@@ -28,7 +28,7 @@ const HEADROOM = 1.1
 /** Published entry name to its built file in `dist/`. */
 export const ENTRIES: ReadonlyMap<string, string> = new Map([
   ['index', 'index.mjs'],
-  ['schema', 'schema.mjs'],
+  ['zod', 'zod.mjs'],
   ['utils', 'utils.mjs'],
 ])
 
@@ -156,10 +156,20 @@ async function measureEntry(distDir: string, file: string, external: string[]): 
   }
 }
 
-async function measureBuild(distDir: string, external: string[]): Promise<Sizes> {
+/**
+ * Measures each entry in a build. With `skipMissing`, entries the build does
+ * not have are left out, as when the base branch predates a new or renamed
+ * entry.
+ */
+async function measureBuild(
+  distDir: string,
+  external: string[],
+  { skipMissing = false } = {},
+): Promise<Sizes> {
   const sizes = new Map<string, Size>()
 
   for (const [entry, file] of ENTRIES) {
+    if (skipMissing && !(await Bun.file(path.join(distDir, file)).exists())) continue
     sizes.set(entry, await measureEntry(distDir, file, external))
   }
 
@@ -184,7 +194,9 @@ async function main(): Promise<number> {
   const external = peerDependencies.flatMap((name) => [name, `${name}/*`])
 
   const current = await measureBuild(path.resolve(args.dist), external)
-  const base = args.base ? await measureBuild(path.resolve(args.base), external) : undefined
+  const base = args.base
+    ? await measureBuild(path.resolve(args.base), external, { skipMissing: true })
+    : undefined
 
   if (args['update-budgets']) {
     await writeFile(args.budgets, `${JSON.stringify(computeBudgets(current), null, 2)}\n`)

@@ -1,9 +1,16 @@
-import { z } from 'zod'
-
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
 import { ExtractionFailedException } from '@/exceptions'
 import type { Ingredients, RecipeFields } from '@/types/recipe.interface'
+import { isString } from '@/utils'
 import { embeddedPayload } from '@/utils/embedded-payload'
+import {
+  type GuardType,
+  isArrayOf,
+  isBoolean,
+  isNullish,
+  isOptional,
+  isShape,
+} from '@/utils/guards'
 import {
   createIngredientGroup,
   createIngredientItem,
@@ -19,60 +26,50 @@ const INGREDIENT_GROUPS: IngredientGroupStructure = {
   item: '[class*="RecipeIngredient"] label',
 }
 
-const recipeIngredientItemSchema = z.object({
-  fields: z.object({
-    qty: z.string(),
-    preText: z.string(),
-    postText: z.string(),
-    measurement: z.string().nullable(),
-    pluralIngredient: z.boolean(),
-    ingredient: z.object({
-      contentType: z.string(),
-      fields: z.object({
-        title: z.string(),
-        pluralTitle: z.string(),
-        kind: z.string(),
+const isRecipeIngredientItem = isShape({
+  fields: isShape({
+    qty: isString,
+    preText: isString,
+    postText: isString,
+    measurement: isNullish(isString),
+    pluralIngredient: isBoolean,
+    ingredient: isShape({
+      contentType: isString,
+      fields: isShape({
+        title: isString,
+        pluralTitle: isString,
+        kind: isString,
       }),
     }),
   }),
 })
 
-type RecipeIngredientItem = z.infer<typeof recipeIngredientItemSchema>
+type RecipeIngredientItem = GuardType<typeof isRecipeIngredientItem>
 
-const recipeIngredientGroupSchema = z.object({
-  fields: z.object({
-    title: z.string(),
-    recipeIngredientItems: z.array(recipeIngredientItemSchema),
-  }),
-})
-
-const recipeInstructionSchema = z.object({
-  fields: z.object({
-    content: z.string(),
-  }),
-})
-
-const recipeDataSchema = z.object({
-  recipeTimeNote: z.string().optional(),
-  ingredientGroups: z.array(recipeIngredientGroupSchema),
-  headnote: z.string().nullish(),
-  instructions: z.array(recipeInstructionSchema),
-  metaData: z.object({
-    fields: z.object({
-      photo: z.object({
-        url: z.url(),
+const isRecipeData = isShape({
+  recipeTimeNote: isOptional(isString),
+  ingredientGroups: isArrayOf(
+    isShape({
+      fields: isShape({
+        title: isString,
+        recipeIngredientItems: isArrayOf(isRecipeIngredientItem),
       }),
     }),
+  ),
+  headnote: isNullish(isString),
+  instructions: isArrayOf(isShape({ fields: isShape({ content: isString }) })),
+  metaData: isShape({
+    fields: isShape({
+      photo: isShape({ url: isString }),
+    }),
   }),
 })
 
-type RecipeData = z.infer<typeof recipeDataSchema>
+type RecipeData = GuardType<typeof isRecipeData>
 
-const pagePropsDataSchema = z.object({
-  props: z.object({
-    pageProps: z.object({
-      data: recipeDataSchema,
-    }),
+const isPageProps = isShape({
+  props: isShape({
+    pageProps: isShape({ data: isRecipeData }),
   }),
 })
 
@@ -80,7 +77,7 @@ export class AmericasTestKitchen extends AbstractScraper {
   private readonly getRecipeData = embeddedPayload<RecipeData>(this.$, {
     selector: 'script[type="application/json"]',
     name: "America's Test Kitchen page data",
-    parse: (data) => pagePropsDataSchema.parse(data).props.pageProps.data,
+    parse: (data) => (isPageProps(data) ? data.props.pageProps.data : null),
     logger: this.logger,
   })
 

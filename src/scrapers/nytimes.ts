@@ -1,38 +1,38 @@
-import { z } from 'zod'
-
 import { AbstractScraper } from '@/abstract-scraper'
 import type { RecipeData } from '@/types/recipe.interface'
+import { isString } from '@/utils'
 import { texts } from '@/utils/dom'
 import { embeddedPayload } from '@/utils/embedded-payload'
+import { type GuardType, isArrayOf, isOptional, isShape } from '@/utils/guards'
 import { stringsToNotes } from '@/utils/notes'
 import { normalizeString } from '@/utils/parsing'
 
-const legacyRecipeSchema = z.object({
-  tips: z.array(z.string()).optional(),
+const isLegacyRecipe = isShape({
+  tips: isOptional(isArrayOf(isString)),
 })
 
-const scoopTipSchema = z.object({
-  details: z.object({
-    doc: z.object({
-      content: z.array(
-        z.object({
-          content: z.array(z.object({ text: z.string().optional() })).optional(),
+const isScoopTip = isShape({
+  details: isShape({
+    doc: isShape({
+      content: isArrayOf(
+        isShape({
+          content: isOptional(isArrayOf(isShape({ text: isOptional(isString) }))),
         }),
       ),
     }),
   }),
 })
 
-const nextDataSchema = z.object({
-  props: z.object({
-    pageProps: z.object({
-      recipe: legacyRecipeSchema.optional(),
-      scoopRecipe: z.object({ tips: z.array(scoopTipSchema).optional() }).optional(),
+const isNextData = isShape({
+  props: isShape({
+    pageProps: isShape({
+      recipe: isOptional(isLegacyRecipe),
+      scoopRecipe: isOptional(isShape({ tips: isOptional(isArrayOf(isScoopTip)) })),
     }),
   }),
 })
 
-function scoopTipText(tip: z.infer<typeof scoopTipSchema>): string {
+function scoopTipText(tip: GuardType<typeof isScoopTip>): string {
   return tip.details.doc.content
     .map((block) => block.content?.map(({ text = '' }) => text).join('') ?? '')
     .join(' ')
@@ -42,7 +42,7 @@ export class NYTimes extends AbstractScraper {
   private readonly nextData = embeddedPayload(this.$, {
     selector: '#__NEXT_DATA__',
     name: 'NYTimes __NEXT_DATA__',
-    parse: (data) => nextDataSchema.parse(data),
+    parse: (data) => (isNextData(data) ? data : null),
     logger: this.logger,
   })
 

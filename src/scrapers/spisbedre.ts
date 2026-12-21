@@ -1,9 +1,9 @@
-import { z } from 'zod'
-
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
 import { ExtractionFailedException, NoIngredientsFoundException } from '@/exceptions'
 import type { IngredientGroup, InstructionGroup, RecipeFields } from '@/types/recipe.interface'
+import { isString } from '@/utils'
 import { embeddedPayload } from '@/utils/embedded-payload'
+import { type GuardType, isArrayOf, isNullish, isNumber, isShape } from '@/utils/guards'
 import { createIngredientGroup, createIngredientItem } from '@/utils/ingredients'
 import { createInstructionGroup, createInstructionItem } from '@/utils/instructions'
 import { normalizeString } from '@/utils/parsing'
@@ -17,62 +17,58 @@ const SERVING_UNIT_ID = 1
 /** Fractional parts the site renders as vulgar fraction glyphs. */
 const FRACTION_GLYPHS: Record<number, string> = { 0.25: '¼', 0.5: '½', 0.75: '¾' }
 
-const nameSchema = z.object({
-  name_singular: z.string().nullish(),
-  name_plural: z.string().nullish(),
+const nameShape = {
+  name_singular: isNullish(isString),
+  name_plural: isNullish(isString),
+}
+
+const isNames = isShape(nameShape)
+
+const isIngredient = isShape({
+  amount: isNullish(isNumber),
+  unit_id: isNullish(isNumber),
+  unit_inflection: isNullish(isString),
+  unit: isNullish(isShape({ ...nameShape, abbreviation: isNullish(isString) })),
+  ingredient_inflection: isNullish(isString),
+  ingredient: isNullish(isNames),
+  prefix: isNullish(isString),
+  suffix: isNullish(isString),
 })
 
-const unitSchema = nameSchema.extend({ abbreviation: z.string().nullish() })
-
-const ingredientSchema = z.object({
-  amount: z.number().nullish(),
-  unit_id: z.number().nullish(),
-  unit_inflection: z.string().nullish(),
-  unit: unitSchema.nullish(),
-  ingredient_inflection: z.string().nullish(),
-  ingredient: nameSchema.nullish(),
-  prefix: z.string().nullish(),
-  suffix: z.string().nullish(),
-})
-
-const recipeSchema = z.object({
-  serving_size: z.number().nullish(),
-  serving_size_unit_id: z.number().nullish(),
-  tags: z.array(z.object({ name: z.string() })).nullish(),
-  grouped_ingredients: z
-    .array(z.object({ title: z.string().nullish(), ingredients: z.array(ingredientSchema) }))
-    .nullish(),
-  grouped_instructions: z
-    .array(
-      z.object({
-        title: z.string().nullish(),
-        instructions: z.array(z.object({ instruction: z.string().nullish() })),
+const isRecipe = isShape({
+  serving_size: isNullish(isNumber),
+  serving_size_unit_id: isNullish(isNumber),
+  tags: isNullish(isArrayOf(isShape({ name: isString }))),
+  grouped_ingredients: isNullish(
+    isArrayOf(isShape({ title: isNullish(isString), ingredients: isArrayOf(isIngredient) })),
+  ),
+  grouped_instructions: isNullish(
+    isArrayOf(
+      isShape({
+        title: isNullish(isString),
+        instructions: isArrayOf(isShape({ instruction: isNullish(isString) })),
       }),
-    )
-    .nullish(),
-  grouped_equipment: z
-    .array(z.object({ equipment: z.array(z.object({ name: z.string().nullish() })) }))
-    .nullish(),
-  nutrition: z
-    .object({
-      calories: z.number().nullish(),
-      fat: z.number().nullish(),
-      carbohydrates: z.number().nullish(),
-      protein: z.number().nullish(),
-    })
-    .nullish(),
+    ),
+  ),
+  grouped_equipment: isNullish(
+    isArrayOf(isShape({ equipment: isArrayOf(isShape({ name: isNullish(isString) })) })),
+  ),
+  nutrition: isNullish(
+    isShape({
+      calories: isNullish(isNumber),
+      fat: isNullish(isNumber),
+      carbohydrates: isNullish(isNumber),
+      protein: isNullish(isNumber),
+    }),
+  ),
 })
 
-const pageSchema = z.object({ props: z.object({ recipe: recipeSchema }) })
+const isPage = isShape({ props: isShape({ recipe: isRecipe }) })
 
-type Recipe = z.infer<typeof recipeSchema>
-type Ingredient = z.infer<typeof ingredientSchema>
-type Names = z.infer<typeof nameSchema>
+type Recipe = GuardType<typeof isRecipe>
+type Ingredient = GuardType<typeof isIngredient>
+type Names = GuardType<typeof isNames>
 
-/**
- * Picks the singular or plural name the way the site does: an explicit
- * inflection wins, otherwise amounts between 0 and 2 are singular.
- */
 function inflect(names: Names, inflection: string | null | undefined, amount: number | null) {
   if (inflection === 'singular') return names.name_singular
   if (inflection === 'plural') return names.name_plural
@@ -128,7 +124,7 @@ export class SpisBedre extends AbstractScraper {
     selector: '#app',
     attribute: 'data-page',
     name: 'SpisBedre data-page',
-    parse: (data) => pageSchema.parse(data).props.recipe,
+    parse: (data) => (isPage(data) ? data.props.recipe : null),
     logger: this.logger,
   })
 

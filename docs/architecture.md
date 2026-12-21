@@ -16,7 +16,20 @@ By default this uses Zod, but any Standard Schema-compatible schema can be used.
 
 ## Public API
 
-The public entry point is `src/index.ts`.
+The public entry points are:
+
+- `src/index.ts` (`recipe-scrapers`): extraction, parsing, and the recipe types. It
+  never imports Zod statically; the default schema is loaded with a dynamic
+  import (`src/default-schema.ts`) the first time `parse()` or `safeParse()`
+  needs it, so Zod is an optional peer dependency.
+- `src/zod.ts` (`recipe-scrapers/zod`): the Zod schemas, browser-safe.
+- `src/utils-entry.ts` (`recipe-scrapers/utils`): `RECIPE_SCHEMA_VERSION`, the
+  Standard Schema helpers and general utilities, needing neither Cheerio nor Zod.
+
+The recipe types in `src/types/recipe.interface.ts` are owned by the library;
+the Zod schema is checked against them at the type level
+(`src/schemas/__tests__/recipe-types.test.ts`). `scripts/check-browser-entries.ts`
+checks the built entries' import graphs for these rules.
 
 ### Exports
 
@@ -230,8 +243,14 @@ Validation is built around:
 
 - `RecipeObjectBaseSchema`
 - `applyRecipeValidations(schema)`
-- `RecipeObjectSchema` (base schema + recipe-level refinements/transforms)
-- Standard Schema-compatible schemas (`schema` option)
+- `RecipeObjectSchema` (base schema + recipe-level refinements/transforms), the
+  default, loaded lazily by `getSchema()`
+- Standard Schema-compatible schemas (`schema` option), which take precedence
+  and never load Zod
+
+The schema is resolved before extraction, so a missing `zod` package or a
+schema that isn't Standard Schema-compatible throws from both `parse()` and
+`safeParse()` instead of becoming a failed result.
 
 Current validation includes:
 

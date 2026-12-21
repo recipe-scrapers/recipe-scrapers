@@ -45,9 +45,9 @@
       "types": "./dist/index.d.mts",
       "import": "./dist/index.mjs"
     },
-    "./schema": {
-      "types": "./dist/schema.d.mts",
-      "import": "./dist/schema.mjs"
+    "./zod": {
+      "types": "./dist/zod.d.mts",
+      "import": "./dist/zod.mjs"
     },
     "./utils": {
       "types": "./dist/utils.d.mts",
@@ -99,6 +99,9 @@
       "optional": true
     },
     "parse-ingredient": {
+      "optional": true
+    },
+    "zod": {
       "optional": true
     }
   },
