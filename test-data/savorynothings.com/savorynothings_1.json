@@ -76,7 +76,7 @@
   "category": ["Dessert"],
   "cuisine": ["American"],
   "dietaryRestrictions": [],
-  "equipment": [],
+  "equipment": ["Cookie Scoop", "Baking Sheet"],
   "keywords": ["chocolate", "christmas", "cookies"],
   "nutrients": {},
   "reviews": {}

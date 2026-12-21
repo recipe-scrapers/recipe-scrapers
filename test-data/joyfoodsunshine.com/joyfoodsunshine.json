@@ -95,7 +95,15 @@
   "category": ["bread", "Main Course"],
   "cuisine": ["American", "Italian"],
   "dietaryRestrictions": ["VeganDiet", "VegetarianDiet"],
-  "equipment": [],
+  "equipment": [
+    "glass batter bowl",
+    "measuring spoons",
+    "measuring cups",
+    "rolling pin",
+    "pizza stone",
+    "Pizza Peel",
+    "Pizza scissors"
+  ],
   "keywords": [
     "best pizza dough",
     "best pizza dough recipe",

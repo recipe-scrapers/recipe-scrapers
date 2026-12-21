@@ -114,7 +114,11 @@
   "category": ["Appetizers"],
   "cuisine": ["Filipino"],
   "dietaryRestrictions": [],
-  "equipment": [],
+  "equipment": [
+    "1-gallon zip top bag",
+    "Charcoal grill",
+    "12 8-inch wooden skewers, smoked in water"
+  ],
   "keywords": ["Grill", "Pork", "skewer"],
   "nutrients": {},
   "reviews": {}

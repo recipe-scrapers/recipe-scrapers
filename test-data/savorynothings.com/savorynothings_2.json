@@ -101,7 +101,7 @@
   "category": ["Breakfast"],
   "cuisine": ["American"],
   "dietaryRestrictions": ["VegetarianDiet"],
-  "equipment": [],
+  "equipment": ["5×9 inch loaf pan", "Baking Parchment", "Medium Mixing Bowl", "whisk", "spatula"],
   "keywords": [
     "banana",
     "banana bread",

@@ -8,7 +8,7 @@
   "cookingMethod": null,
   "ratings": 4.81,
   "ratingsCount": 47,
-  "equipment": [],
+  "equipment": ["Cutting board", "Chefs Knife", "Measuring cups & spoons"],
   "reviews": {},
   "nutrients": {
     "servingSize": "1 serving",

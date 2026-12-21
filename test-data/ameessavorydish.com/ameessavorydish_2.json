@@ -8,7 +8,7 @@
   "cookingMethod": null,
   "ratings": 0,
   "ratingsCount": 0,
-  "equipment": [],
+  "equipment": ["Microwave", "small saucepan"],
   "reviews": {},
   "nutrients": {
     "servingSize": "1 serving",

@@ -84,7 +84,13 @@
   "category": ["Dessert"],
   "cuisine": ["American"],
   "dietaryRestrictions": [],
-  "equipment": [],
+  "equipment": [
+    "springform pan",
+    "electric hand mixer",
+    "small round pan",
+    "aluminum foil",
+    "plastic wrap"
+  ],
   "keywords": ["christmas cheesecake recipes", "holiday dessert", "st. patrick's day"],
   "nutrients": {
     "calories": "466 kcal",
