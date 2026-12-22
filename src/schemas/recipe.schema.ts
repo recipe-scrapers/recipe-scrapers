@@ -2,6 +2,7 @@ import { z } from 'zod'
 
 import { RECIPE_SCHEMA_VERSION, readSchemaVersion } from '@/recipe-schema-version'
 import { upgradeRecipeObject } from '@/recipe-upgrade'
+import type { CallerFallbackField } from '@/types/recipe.interface'
 import { isNull } from '@/utils'
 
 import { zHttpUrl, zNonEmptyArray, zPositiveInteger, zString } from './common.schema'
@@ -142,6 +143,14 @@ export const LinkSchema = z.object({
   text: zString('Link text'),
 })
 
+/** Schemas for the text a caller can guarantee, before `null` is allowed. */
+const callerFallbackFields = {
+  author: zString('Author', { max: 255 }),
+  description: zString('Description'),
+  language: zString('Language', { min: 2 }),
+  yields: zString('Yields'),
+} satisfies Record<CallerFallbackField, z.ZodType<string>>
+
 /**
  * Base RecipeObject schema without cross-field validations.
  * Use this schema when you need to extend the recipe object with custom fields.
@@ -192,7 +201,7 @@ export const RecipeObjectBaseSchema = z.object({
 
   title: zString('Title', { max: 500 }),
 
-  author: zString('Author', { max: 255 }).nullable().default(null),
+  author: callerFallbackFields.author.nullable().default(null),
 
   ingredients: IngredientsSchema,
   instructions: InstructionsSchema,
@@ -211,10 +220,10 @@ export const RecipeObjectBaseSchema = z.object({
   rating: RatingSchema.nullable().default(null),
 
   // String fields
-  yields: zString('Yields').nullable().default(null),
-  description: zString('Description').nullable().default(null),
+  yields: callerFallbackFields.yields.nullable().default(null),
+  description: callerFallbackFields.description.nullable().default(null),
 
-  language: zString('Language', { min: 2 }).nullable().default(null),
+  language: callerFallbackFields.language.nullable().default(null),
 
   siteName: zString('Site name').nullable(),
 
@@ -240,6 +249,32 @@ export const RecipeObjectBaseSchema = z.object({
 
   reviews: z.record(z.string(), z.string(), 'Reviews must be an object').default({}),
 })
+
+/**
+ * Creates a `RecipeObjectBaseSchema` that requires text in the given fields,
+ * for recipes whose fields you always fill. Extend it like the base schema,
+ * then wrap it with `applyRecipeValidations`.
+ *
+ * @param fields - The fields that may not be `null` or left out
+ * @returns A Zod object schema whose output matches `RecipeObjectWith`
+ *
+ * @example
+ * ```ts
+ * const StoredRecipeSchema = applyRecipeValidations(
+ *   recipeObjectBaseSchemaWith(['author', 'yields']),
+ * )
+ * ```
+ */
+export function recipeObjectBaseSchemaWith<Field extends CallerFallbackField>(
+  fields: readonly Field[],
+) {
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- fromEntries widens the keys to string; they are exactly `fields`.
+  const required = Object.fromEntries(
+    fields.map((field) => [field, callerFallbackFields[field]]),
+  ) as Pick<typeof callerFallbackFields, Field>
+
+  return RecipeObjectBaseSchema.extend(required)
+}
 
 /**
  * Applies recipe-specific transformations and validations to a schema.

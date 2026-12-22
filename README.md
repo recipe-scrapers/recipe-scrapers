@@ -71,7 +71,9 @@ to `0` or `'en'`. `ratings` and `ratingsCount` are now one field,
 Handle `null` for those five fields, and read `rating.value` and
 `rating.count` where you read `ratings` and `ratingsCount`. `fallbackDescription`, `fallbackYield`,
 `fallbackAuthor` and the new `fallbackLanguage` fill a field the page doesn't
-publish; pass `fallbackLanguage: 'en'` for 3.x's default.
+publish; pass `fallbackLanguage: 'en'` for 3.x's default. A field with a
+fallback is typed `string`, so it needs no `null` handling (see
+[Fields you always fill](#fields-you-always-fill)).
 `RECIPE_SCHEMA_VERSION` is `3` (see [Schema versions](#schema-versions)).
 
 ### Logging
@@ -188,6 +190,46 @@ const recipeWithFallbacks = await scrapeRecipe(html, url, {
   fallbackImage: 'https://example.com/placeholder.png',
 })
 ```
+
+### Fields You Always Fill
+
+`author`, `description`, `language` and `yields` are `string | null`. Pass a
+fallback that always gives text, and the result types that field as `string`:
+
+```typescript
+const recipe = await scrapeRecipe(html, url, {
+  fallbackAuthor: (siteName) => siteName ?? 'Unknown author',
+  fallbackYield: 'Yield not specified',
+})
+
+recipe.author // string
+recipe.yields // string
+recipe.description // string | null
+```
+
+This also applies to `safeParse: true`, and to `parse()` and `safeParse()` on a
+scraper from `getScraper`. A function that can return `null`, or options typed as
+plain `ScraperOptions`, leave the field `string | null`. If a fallback is needed
+but blank, extraction fails with `extractor_not_found`.
+
+For recipes you store, require the same fields in the type and the schema. The
+schema keeps the library's validations and still upgrades older records:
+
+```typescript
+import {
+  applyRecipeValidations,
+  recipeObjectBaseSchemaWith,
+  type RecipeObjectWith,
+} from 'recipe-scrapers/schema'
+
+type StoredRecipe = RecipeObjectWith<'author' | 'yields'>
+
+const StoredRecipeSchema = applyRecipeValidations(recipeObjectBaseSchemaWith(['author', 'yields']))
+```
+
+To add your own fields, call `.extend({ ... })` on the base schema before
+wrapping it. A schema passed as the `schema` option gives the result its own
+output type, whatever the fallbacks.
 
 ### Safe Parse Error Shape
 
@@ -340,14 +382,16 @@ interface ScraperOptions {
    * the extracted website name, or `null` when unavailable; pass
    * `(siteName) => siteName` to credit the site. Extracted author values always
    * take precedence.
-   * When omitted, or when it gives no text, `author` is `null`.
+   * When omitted, or when the function returns `null`, `author` is `null`.
+   * A blank fallback that is needed fails extraction.
    */
   fallbackAuthor?: string | ((siteName: string | null) => string | null)
   /**
    * Value to use when the Recipe Page publishes no description.
    * A function receives the extracted recipe title.
    * Extracted description values always take precedence.
-   * When omitted, or when it gives no text, `description` is `null`.
+   * When omitted, or when the function returns `null`, `description` is `null`.
+   * A blank fallback that is needed fails extraction.
    */
   fallbackDescription?: string | ((title: string) => string | null)
   /**
@@ -360,13 +404,15 @@ interface ScraperOptions {
   /**
    * Value to use when the Recipe Page publishes no yield.
    * Extracted yield values always take precedence.
-   * When omitted, or when it is blank, `yields` is `null`.
+   * When omitted, `yields` is `null`.
+   * A blank fallback that is needed fails extraction.
    */
   fallbackYield?: string
   /**
    * Language to use when the Recipe Page declares none, such as 'en'.
    * A declared language always takes precedence.
-   * When omitted, or when it is blank, `language` is `null`.
+   * When omitted, `language` is `null`.
+   * A blank fallback that is needed fails extraction.
    */
   fallbackLanguage?: string
   /**
