@@ -20,7 +20,7 @@ import {
 import { parseJsonWithRepair } from '@/utils/json'
 import { extractRecipeMicrodata } from '@/utils/microdata'
 import { parseYields } from '@/utils/parse-yields'
-import { normalizeString, parseMinutes, splitToList } from '@/utils/parsing'
+import { languageTag, normalizeString, parseMinutes, splitToList } from '@/utils/parsing'
 
 import type { Person, SchemaOrgData, Recipe as SchemaRecipe, Thing } from './schema-org.interface'
 import {
@@ -78,6 +78,9 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
   private people: Record<string, Person> = {}
   private ratingsData: Record<string, AggregateRating> = {}
   private websiteName: string | null = null
+  /** The `inLanguage` of the page's WebPage and WebSite entities, if any. */
+  private webPageLanguage: string | null = null
+  private websiteLanguage: string | null = null
   private jsonLdParseErrors: unknown[] = []
   private hasRecipeEntity = false
 
@@ -85,7 +88,6 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     [K in keyof RecipeFields]?: () => RecipeFields[K]
   } = {
     siteName: this.siteName.bind(this),
-    language: this.language.bind(this),
     title: this.title.bind(this),
     author: this.author.bind(this),
     description: this.description.bind(this),
@@ -241,6 +243,15 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     return undefined
   }
 
+  /**
+   * An `inLanguage` value as a language tag: a string, or a Language entity's
+   * `alternateName` ("en") before its `name` ("English"). `null` when neither
+   * is shaped like a language tag.
+   */
+  private inLanguage(value: unknown): string | null {
+    return languageTag(this.getSchemaTextValue(value, ['alternateName', 'name']))
+  }
+
   private getSchemaTextValue(
     value: unknown,
     props: string[] = ['textValue', 'name', 'title', '@id'],
@@ -352,10 +363,15 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     // Extract website info
     if (isWebSite(obj)) {
       this.websiteName = this.getSchemaTextValue(obj)
+      this.websiteLanguage ||= this.inLanguage(obj.inLanguage)
     }
 
-    if (isWebPage(obj) && isBaseType(obj.mainEntity)) {
-      this.processSchemaItem(obj.mainEntity)
+    if (isWebPage(obj)) {
+      this.webPageLanguage ||= this.inLanguage(obj.inLanguage)
+
+      if (isBaseType(obj.mainEntity)) {
+        this.processSchemaItem(obj.mainEntity)
+      }
     }
 
     // Extract person info
@@ -500,8 +516,13 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     return this.websiteName
   }
 
+  /**
+   * The `inLanguage` the Structured Data declares: the Recipe's, or else the
+   * page's WebPage or WebSite entity's, such as a Yoast graph declares.
+   */
   public language(): RecipeFields['language'] {
-    const language = this.getSchemaTextValue(this.recipe.inLanguage)
+    const language =
+      this.inLanguage(this.recipe.inLanguage) || this.webPageLanguage || this.websiteLanguage
 
     if (!language) {
       throw new SchemaOrgException('language')

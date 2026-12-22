@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'bun:test'
 
-import { normalizeString, parseMinutes, splitToList, stripLeadingBullet } from '../parsing'
+import {
+  languageTag,
+  normalizeString,
+  parseMinutes,
+  splitToList,
+  stripLeadingBullet,
+} from '../parsing'
 
 describe('normalizeString', () => {
   it('trims leading and trailing whitespace', () => {
@@ -151,5 +157,23 @@ describe('parseMinutes', () => {
 
   it('throws on invalid input', () => {
     expect(() => parseMinutes('')).toThrow('invalid duration')
+  })
+})
+
+describe('languageTag', () => {
+  it('returns a trimmed tag with any script, region or variant subtags', () => {
+    for (const tag of ['en', 'en-US', 'pt-br', 'zh-Hant-TW', 'fil']) {
+      expect(languageTag(` ${tag} `)).toBe(tag)
+    }
+  })
+
+  it('reads a POSIX locale underscore as a hyphen', () => {
+    expect(languageTag('en_US')).toBe('en-US')
+  })
+
+  it('is null for anything not shaped like a language tag', () => {
+    for (const value of [undefined, null, '', '  ', 'e', 'English', 'en-']) {
+      expect(languageTag(value)).toBeNull()
+    }
   })
 })

@@ -55,19 +55,21 @@ npm install parse-ingredient
 
 ### Fields a Recipe Page doesn't publish are `null`
 
-`description`, `yields`, `author`, `ratings` and `ratingsCount` are `null` when the
-Recipe Page doesn't publish them, instead of failing extraction or defaulting
-to `0`.
+`description`, `yields`, `author`, `ratings`, `ratingsCount` and `language` are
+`null` when the Recipe Page doesn't publish them, instead of failing extraction
+or defaulting to `0` or `'en'`.
 
-| 3.x                                                                                                       | 4.0                                        |
-| --------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
-| A missing description, yield or author failed with `extractor_not_found`                                  | The field is `null`                        |
-| A missing rating or count was `0`                                                                         | It is `null`                               |
-| A rating published without a count was dropped to `0` (from 3.6.0) or stored with a count of `0` (before) | It is kept, with `ratingsCount: null`      |
-| A rating published with a count of `0` was dropped to `0`                                                 | `ratings` is `null`, `ratingsCount` is `0` |
+| 3.x                                                                                                       | 4.0                                                                  |
+| --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| A missing description, yield or author failed with `extractor_not_found`                                  | The field is `null`                                                  |
+| A missing rating or count was `0`                                                                         | It is `null`                                                         |
+| A page that declared no language got `'en'`                                                               | `language` is `null`; its Structured Data `inLanguage` is read first |
+| A rating published without a count was dropped to `0` (from 3.6.0) or stored with a count of `0` (before) | It is kept, with `ratingsCount: null`                                |
+| A rating published with a count of `0` was dropped to `0`                                                 | `ratings` is `null`, `ratingsCount` is `0`                           |
 
-Handle `null` for those five fields. `fallbackDescription`, `fallbackYield` and
-`fallbackAuthor` still fill a field the page doesn't publish.
+Handle `null` for those six fields. `fallbackDescription`, `fallbackYield`,
+`fallbackAuthor` and the new `fallbackLanguage` fill a field the page doesn't
+publish; pass `fallbackLanguage: 'en'` for 3.x's default.
 `RECIPE_SCHEMA_VERSION` is `3` (see [Schema versions](#schema-versions)).
 
 ### Logging
@@ -357,6 +359,12 @@ interface ScraperOptions {
    * When omitted, or when it is blank, `yields` is `null`.
    */
   fallbackYield?: string
+  /**
+   * Language to use when the Recipe Page declares none, such as 'en'.
+   * A declared language always takes precedence.
+   * When omitted, or when it is blank, `language` is `null`.
+   */
+  fallbackLanguage?: string
   /**
    * Whether link extraction is enabled.
    * @default false

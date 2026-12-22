@@ -57,6 +57,13 @@ export interface ScraperOptions {
    */
   fallbackYield?: string
   /**
+   * Language to use when the Recipe Page declares none, such as `'en'`.
+   * A declared language always takes precedence.
+   *
+   * When omitted, or when it is blank, `language` is `null`.
+   */
+  fallbackLanguage?: string
+  /**
    * Whether link extraction is enabled.
    * @default false
    */

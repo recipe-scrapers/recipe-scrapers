@@ -195,7 +195,7 @@ export const RecipeObjectBaseSchema = z.object({
   yields: zString('Yields').nullable().default(null),
   description: zString('Description').nullable().default(null),
 
-  language: zString('Language', { min: 2 }).optional().default('en'),
+  language: zString('Language', { min: 2 }).nullable().default(null),
 
   siteName: zString('Site name').nullable(),
 

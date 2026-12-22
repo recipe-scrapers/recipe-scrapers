@@ -132,7 +132,7 @@ export interface RecipeObject {
   ratingsCount: number | null
   yields: string | null
   description: string | null
-  language: string
+  language: string | null
   siteName: string | null
   cookingMethod: string | null
   category: string[]
@@ -184,7 +184,10 @@ export interface RecipeData {
    */
   canonicalUrl: string
   /**
-   * The language of the recipe page, as defined within the page's HTML.
+   * The language the Recipe Page declares (its HTML, content-language meta tag
+   * or Structured Data `inLanguage`), or `null` when it declares none. A
+   * declared value that isn't shaped like a language tag, such as "English",
+   * is skipped.
    * This is typically a two-letter BCP 47 language code, such as 'en' for
    * English or 'de' for German, but may also include the dialect or
    * variation, such as 'en-US' for American English.
@@ -194,9 +197,9 @@ export interface RecipeData {
    * refer to this GitHub Gist:
    * @ref https://gist.github.com/typpo/b2b828a35e683b9bf8db91b5404f1bd1
    *
-   * @default 'en'
+   * @default null
    */
-  language: string
+  language: string | null
   /**
    * An list of all links found in the page HTML defined within an anchor
    * `<a>` element.

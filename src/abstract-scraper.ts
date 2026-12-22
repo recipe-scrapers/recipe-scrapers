@@ -6,6 +6,7 @@ import { RecipeObjectSchema } from '@/schemas/recipe.schema'
 import type { ExtractorPlugin } from './abstract-extractor-plugin'
 import type { PostProcessorPlugin } from './abstract-postprocessor-plugin'
 import {
+  ExtractionFailedException,
   ExtractionRuntimeException,
   ExtractorNotFoundException,
   NotImplementedException,
@@ -33,6 +34,7 @@ import { isPlainObject, isString } from './utils'
 import { extractWprmNotes } from './utils/extract-wprm-notes'
 import { type IngredientGroupStructure, recoverIngredientGroups } from './utils/ingredients'
 import { type InstructionStructure, readPageInstructions } from './utils/instructions'
+import { languageTag } from './utils/parsing'
 import { reconcileRecipeRatings, type RecipeRatings } from './utils/ratings'
 import { reconcileRecipeTimes, type RecipeTimes } from './utils/times'
 
@@ -193,8 +195,14 @@ export abstract class AbstractScraper {
     return canonicalLink ? new URL(canonicalLink, base).href : base.href
   }
 
+  /**
+   * The language the Recipe Page declares: its `<html lang>`, its
+   * `content-language` meta tag, or its Structured Data `inLanguage`, in that
+   * order, skipping any that isn't shaped like a language tag. When it
+   * declares none, the caller's `fallbackLanguage`, or `null`.
+   */
   language(): RecipeFields['language'] {
-    const langAttr = this.$('html').attr('lang')
+    const langAttr = languageTag(this.$('html').attr('lang'))
 
     if (langAttr) {
       return langAttr
@@ -202,13 +210,21 @@ export abstract class AbstractScraper {
 
     // Deprecated: check for a meta http-equiv header
     // See: https://www.w3.org/International/questions/qa-http-and-lang
-    const metaLang = this.$('meta[http-equiv="content-language"]').attr('content')
+    const metaLang = languageTag(
+      this.$('meta[http-equiv="content-language"]').attr('content')?.split(',')[0],
+    )
 
     if (metaLang) {
-      return metaLang.split(',')[0]
+      return metaLang
     }
 
-    return 'en' // Default to English if not found
+    try {
+      return this.#schemaOrgPlugin.language()
+    } catch (error) {
+      if (!(error instanceof ExtractionFailedException)) throw error
+    }
+
+    return this.options.fallbackLanguage?.trim() || null
   }
 
   links(): RecipeFields['links'] {

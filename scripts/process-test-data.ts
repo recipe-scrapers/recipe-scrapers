@@ -1,6 +1,7 @@
 import { readdir } from 'node:fs/promises'
 import path from 'node:path'
 
+import { GenericScraper } from '../src/scrapers/generic'
 import type { IngredientGroup, InstructionGroup, RecipeFields } from '../src/types/recipe.interface'
 import { isPlainObject, isString } from '../src/utils'
 import { createIngredientGroup, createIngredientItem } from '../src/utils/ingredients'
@@ -327,6 +328,15 @@ async function processJson(host: string, inPath: string, outPath: string) {
   }
 
   const filename = path.basename(inPath, '.json')
+
+  // Python falls back to 'en' when a page declares no language and ignores
+  // Structured Data inLanguage; ours reads what the page declares, or null.
+  const htmlPath = inPath.replace(/\.json$/, '.testhtml')
+  if (await Bun.file(htmlPath).exists()) {
+    const html = await Bun.file(htmlPath).text()
+    data.language = new GenericScraper(html, `https://${host}/`).language()
+  }
+
   const output = normalizeData(host, filename, data)
   const content = JSON.stringify(output, null, 2)
 

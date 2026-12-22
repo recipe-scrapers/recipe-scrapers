@@ -69,9 +69,9 @@ describe('AbstractScraper utility methods', () => {
       expect(scraper.language()).toBe('de')
     })
 
-    it('defaults to "en" when none found', () => {
+    it('is null when the page declares no language', () => {
       scraper = new DummyScraper('<html></html>', 'url', {})
-      expect(scraper.language()).toBe('en')
+      expect(scraper.language()).toBeNull()
     })
   })
 
