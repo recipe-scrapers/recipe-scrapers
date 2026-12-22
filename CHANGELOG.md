@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.0.0-rc.5](https://github.com/recipe-scrapers/recipe-scrapers/compare/4.0.0-rc.3...4.0.0-rc.5) (2026-12-22)
+
+
+### Features
+
+* report which fields came from fallbacks ([b4b4d0b](https://github.com/recipe-scrapers/recipe-scrapers/commit/b4b4d0bf7bfc82e98aae1f48c9abfcb7df9c321e))
+* type results by the fields a caller always fills ([8ffe19c](https://github.com/recipe-scrapers/recipe-scrapers/commit/8ffe19c959ce1ecd900fb9741c36f60d18da39f4))
+
 ## [4.0.0-rc.3](https://github.com/recipe-scrapers/recipe-scrapers/compare/4.0.0-rc.2...4.0.0-rc.3) (2026-12-22)
 
 
