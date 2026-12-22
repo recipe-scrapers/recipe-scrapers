@@ -71,6 +71,27 @@ describe('recipeObjectBaseSchemaWith', () => {
     ])
   })
 
+  it('leaves fields nullable when the list might not contain them', () => {
+    const listed: CallerFallbackField[] = ['author']
+    const plainArray = recipeObjectBaseSchemaWith(listed)
+    const constant = recipeObjectBaseSchemaWith(['author', 'yields'] as const)
+    const either = (field: 'author' | 'yields') => recipeObjectBaseSchemaWith([field, 'language'])
+    const eitherList = (fields: ['author'] | ['author', 'yields']) =>
+      recipeObjectBaseSchemaWith(fields)
+
+    expectTypeOf<z.output<typeof plainArray>>().toEqualTypeOf<RecipeObject>()
+    expectTypeOf<z.output<typeof constant>>().toEqualTypeOf<RecipeObjectWith<'author' | 'yields'>>()
+    expectTypeOf<z.output<ReturnType<typeof either>>>().toEqualTypeOf<
+      RecipeObjectWith<'language'>
+    >()
+    expectTypeOf<z.output<ReturnType<typeof eitherList>>>().toEqualTypeOf<
+      RecipeObjectWith<'author'>
+    >()
+    // The listed fields are still required at runtime.
+    expect(plainArray.shape.author.safeParse(null).success).toBe(false)
+    expect(plainArray.shape.yields.safeParse(null).success).toBe(true)
+  })
+
   it('can be extended with custom fields', () => {
     const schema = applyRecipeValidations(
       recipeObjectBaseSchemaWith(['author', 'yields']).extend({ tags: z.array(z.string()) }),
