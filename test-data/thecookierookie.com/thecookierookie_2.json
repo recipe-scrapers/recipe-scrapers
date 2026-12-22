@@ -81,8 +81,10 @@
   ],
   "language": "en-US",
   "prepTime": 5,
-  "ratings": 4.68,
-  "ratingsCount": 331,
+  "rating": {
+    "value": 4.68,
+    "count": 331
+  },
   "siteName": "The Cookie Rookie®",
   "title": "Grilled Salmon with Avocado Salsa Recipe",
   "totalTime": 10,

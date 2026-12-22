@@ -6,8 +6,7 @@
   "totalTime": 8,
   "cuisine": ["Shrimp"],
   "cookingMethod": "Stovetop",
-  "ratings": null,
-  "ratingsCount": null,
+  "rating": null,
   "equipment": [],
   "reviews": {},
   "nutrients": {

@@ -67,8 +67,10 @@
   ],
   "language": "en-US",
   "prepTime": 15,
-  "ratings": 4.8,
-  "ratingsCount": 387,
+  "rating": {
+    "value": 4.8,
+    "count": 387
+  },
   "siteName": "Savory Nothings",
   "title": "Chewy Chocolate Crinkle Cookies",
   "totalTime": 105,

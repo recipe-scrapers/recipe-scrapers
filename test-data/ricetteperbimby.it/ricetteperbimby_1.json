@@ -6,8 +6,10 @@
   "totalTime": 15,
   "cuisine": ["Italiana"],
   "cookingMethod": null,
-  "ratings": 5,
-  "ratingsCount": 344,
+  "rating": {
+    "value": 5,
+    "count": 344
+  },
   "equipment": [],
   "reviews": {},
   "nutrients": {},

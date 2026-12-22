@@ -103,6 +103,19 @@ export interface NoteGroup {
 export type Notes = NoteGroup[]
 
 /**
+ * A Recipe Page's aggregate rating.
+ */
+export interface Rating {
+  /** The average rating: greater than 0, and at most 5. */
+  value: number
+  /**
+   * How many ratings the average is based on, a positive integer, or `null`
+   * when the page publishes no count.
+   */
+  count: number | null
+}
+
+/**
  * A link with href and display text
  */
 export interface Link {
@@ -128,8 +141,7 @@ export interface RecipeObject {
   totalTime: number | null
   cookTime: number | null
   prepTime: number | null
-  ratings: number | null
-  ratingsCount: number | null
+  rating: Rating | null
   yields: string | null
   description: string | null
   language: string | null
@@ -318,20 +330,13 @@ export interface RecipeData {
    */
   cookingMethod: string | null
   /**
-   * The recipe's average rating, or `null` when the Recipe Page publishes
-   * none. A rating published with a ratings count of 0 is a placeholder and
-   * is `null` too.
-   * @example 4.5
+   * The recipe's average rating and how many ratings it's based on, or
+   * `null` when the Recipe Page publishes no rating. An average published
+   * with a count of 0 is a placeholder, and is `null` too.
+   * @example { value: 4.5, count: 150 }
    * @default null
    */
-  ratings: number | null
-  /**
-   * The number of ratings behind the average, or `null` when the Recipe Page
-   * publishes no count. A published count of 0 is kept.
-   * @example 150
-   * @default null
-   */
-  ratingsCount: number | null
+  rating: Rating | null
   /**
    * A list of cooking equipment needed for the recipe.
    * @default Set()
@@ -395,8 +400,7 @@ export type OptionalRecipeFields = Pick<
   | 'totalTime'
   | 'cuisine'
   | 'cookingMethod'
-  | 'ratings'
-  | 'ratingsCount'
+  | 'rating'
   | 'equipment'
   | 'reviews'
   | 'nutrients'

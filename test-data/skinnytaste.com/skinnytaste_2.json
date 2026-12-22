@@ -6,8 +6,10 @@
   "totalTime": 35,
   "cuisine": ["Asian", "Chinese-American"],
   "cookingMethod": null,
-  "ratings": 4.74,
-  "ratingsCount": 19,
+  "rating": {
+    "value": 4.74,
+    "count": 19
+  },
   "equipment": ["large deep skillet"],
   "reviews": {},
   "nutrients": {

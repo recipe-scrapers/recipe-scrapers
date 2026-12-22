@@ -156,8 +156,10 @@
   "totalTime": null,
   "cookTime": null,
   "prepTime": null,
-  "ratings": 4.6,
-  "ratingsCount": 629,
+  "rating": {
+    "value": 4.6,
+    "count": 629
+  },
   "yields": "4 servings",
   "description": "This rich, delicious dish is great for special occasions like birthdays, Christmas, Chuseok (Korean Thanksgiving), or Seollal (New Year's Day), but you can have it any time you want something amazing. It's tender, sweet, savory, and irresistible, and the meat is almost falling off the rib bones!",
   "language": "en-US",

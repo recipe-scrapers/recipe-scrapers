@@ -64,8 +64,10 @@
   ],
   "language": "en-US",
   "prepTime": 1,
-  "ratings": 4.97,
-  "ratingsCount": 1642,
+  "rating": {
+    "value": 4.97,
+    "count": 1642
+  },
   "siteName": "Bowl of Delicious",
   "title": "Six-Minute Seared Ahi Tuna Steaks",
   "totalTime": 6,

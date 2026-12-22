@@ -96,8 +96,10 @@
   ],
   "language": "en-US",
   "prepTime": 20,
-  "ratings": 4.8,
-  "ratingsCount": 263,
+  "rating": {
+    "value": 4.8,
+    "count": 263
+  },
   "siteName": "The Mediterranean Dish",
   "title": "Baked Chicken Thighs Recipe",
   "totalTime": 60,

@@ -4,6 +4,7 @@ import type { RecipeFields } from '@/types/recipe.interface'
 import { textGroups } from '@/utils/dom'
 import { createIngredientGroup, createIngredientItem } from '@/utils/ingredients'
 import { normalizeString } from '@/utils/parsing'
+import { createRating } from '@/utils/ratings'
 
 /** Bold paragraph naming the ingredient list below it, such as "Cake:". */
 const GROUP_HEADING = '.recipe-ingredients p:has(> strong)'
@@ -28,8 +29,7 @@ export class NordicWare extends AbstractScraper {
     author: this.author.bind(this),
     description: this.description.bind(this),
     ingredients: this.ingredients.bind(this),
-    ratings: this.ratings.bind(this),
-    ratingsCount: this.ratingsCount.bind(this),
+    rating: this.rating.bind(this),
   } satisfies ScraperExtractors
 
   /**
@@ -88,20 +88,13 @@ export class NordicWare extends AbstractScraper {
     return groups
   }
 
-  protected ratings(prevValue: RecipeFields['ratings'] | undefined): RecipeFields['ratings'] {
-    const match = this.ratingMatch()
-    return match ? Number.parseFloat(match[1]) : (prevValue ?? 0)
-  }
-
-  protected ratingsCount(
-    prevValue: RecipeFields['ratingsCount'] | undefined,
-  ): RecipeFields['ratingsCount'] {
-    const match = this.ratingMatch()
-    return match ? Number.parseInt(match[2], 10) : (prevValue ?? 0)
-  }
-
-  private ratingMatch(): RegExpMatchArray | null {
+  /** The page's rating summary, "4.3 based on 4 reviews". */
+  protected rating(prevValue: RecipeFields['rating'] | undefined): RecipeFields['rating'] {
     const text = normalizeString(this.$('.stars-avg-rating .rating-text').first().text())
-    return RATING_PATTERN.exec(text)
+    const match = RATING_PATTERN.exec(text)
+
+    if (!match) return prevValue ?? null
+
+    return createRating(Number.parseFloat(match[1]), Number.parseInt(match[2], 10))
   }
 }

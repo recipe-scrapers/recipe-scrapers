@@ -55,19 +55,21 @@ npm install parse-ingredient
 
 ### Fields a Recipe Page doesn't publish are `null`
 
-`description`, `yields`, `author`, `ratings`, `ratingsCount` and `language` are
-`null` when the Recipe Page doesn't publish them, instead of failing extraction
-or defaulting to `0` or `'en'`.
+`description`, `yields`, `author`, `rating` and `language` are `null` when the
+Recipe Page doesn't publish them, instead of failing extraction or defaulting
+to `0` or `'en'`. `ratings` and `ratingsCount` are now one field,
+`rating: { value, count } | null`.
 
 | 3.x                                                                                                       | 4.0                                                                  |
 | --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
 | A missing description, yield or author failed with `extractor_not_found`                                  | The field is `null`                                                  |
-| A missing rating or count was `0`                                                                         | It is `null`                                                         |
+| A missing rating was `ratings: 0`, `ratingsCount: 0`                                                      | `rating` is `null`                                                   |
 | A page that declared no language got `'en'`                                                               | `language` is `null`; its Structured Data `inLanguage` is read first |
-| A rating published without a count was dropped to `0` (from 3.6.0) or stored with a count of `0` (before) | It is kept, with `ratingsCount: null`                                |
-| A rating published with a count of `0` was dropped to `0`                                                 | `ratings` is `null`, `ratingsCount` is `0`                           |
+| A rating published without a count was dropped to `0` (from 3.6.0) or stored with a count of `0` (before) | `rating` is `{ value, count: null }`                                 |
+| A rating published with a count of `0` was dropped to `0`                                                 | `rating` is `null`: no one has rated it                              |
 
-Handle `null` for those six fields. `fallbackDescription`, `fallbackYield`,
+Handle `null` for those five fields, and read `rating.value` and
+`rating.count` where you read `ratings` and `ratingsCount`. `fallbackDescription`, `fallbackYield`,
 `fallbackAuthor` and the new `fallbackLanguage` fill a field the page doesn't
 publish; pass `fallbackLanguage: 'en'` for 3.x's default.
 `RECIPE_SCHEMA_VERSION` is `3` (see [Schema versions](#schema-versions)).
@@ -93,15 +95,15 @@ Recipes saved by 3.x have `schemaVersion: '1.0.0'` and use `0` for a rating or
 count the page didn't publish; before 3.6.0, a rating whose page gave no count
 was also stored with a count of `0`. You don't need to migrate them yourself:
 `RecipeObjectSchema`, and any schema built with `applyRecipeValidations`,
-accepts every earlier version and returns a current record. A rating of `0`
-becomes `null`, and a 3.x count of `0` becomes `null` while the rating is kept.
+accepts every earlier version and returns a current record. `ratings` and
+`ratingsCount` become `rating`: a rating of `0` is no rating, and a 3.x count of
+`0` is no count, so 4.6 with a count of 0 becomes `{ value: 4.6, count: null }`.
 Records saved by the 4.0.0 release candidates (`schemaVersion: '2.0.0'`) are
 upgraded too.
 
-A record without a `schemaVersion` is read as the current version, since 4.x
-`toRecipeObject()` output has none. Records stored from 3.x `parse()` or
-`safeParse()` always have one; if you stored raw 3.x `toRecipeObject()` output,
-set `schemaVersion: '1.0.0'` on it first.
+A record without a `schemaVersion` is read as the current version, unless it
+still has the old `ratings` or `ratingsCount` fields, as raw 3.x
+`toRecipeObject()` output does; then it's upgraded like any older record.
 
 ```typescript
 import { RecipeObjectSchema } from 'recipe-scrapers'
@@ -118,10 +120,12 @@ import { upgradeRecipeObject } from 'recipe-scrapers/utils'
 const result = await mySchema['~standard'].validate(upgradeRecipeObject(stored))
 ```
 
-`RecipeObjectBaseSchema` also accepts every earlier version and returns the
-current one, so a schema you extend from it keeps validating stored records
-across future major versions. It doesn't upgrade their content on its own: wrap
-it with `applyRecipeValidations`, or call `upgradeRecipeObject` first.
+A schema you extend from `RecipeObjectBaseSchema` and wrap with
+`applyRecipeValidations` upgrades stored records the same way, so it keeps
+validating them across future major versions. `RecipeObjectBaseSchema` on its
+own accepts only the current version, because it can't upgrade content: it
+would strip an older record's `ratings` and label the rest current. Wrap it, or
+call `upgradeRecipeObject` first.
 
 ### Schema versions
 
@@ -166,7 +170,7 @@ const safeResult = await scrapeRecipe(html, url, { safeParse: true })
 const recipeWithNotes = await scrapeRecipe(html, url, { parseNotes: true })
 
 // Fields the Recipe Page doesn't publish (author, description, yields,
-// ratings, ratingsCount) are null. Fallbacks opt into a value instead.
+// rating, language) are null. Fallbacks opt into a value instead.
 
 // Supply a fallback when the source does not specify a yield
 const recipeWithFallbackYield = await scrapeRecipe(html, url, {

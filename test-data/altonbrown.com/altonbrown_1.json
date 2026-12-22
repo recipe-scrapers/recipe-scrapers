@@ -73,8 +73,10 @@
   ],
   "language": "en-US",
   "prepTime": 120,
-  "ratings": 4.29,
-  "ratingsCount": 276,
+  "rating": {
+    "value": 4.29,
+    "count": 276
+  },
   "siteName": "Alton Brown",
   "title": "A Far, Far Better Cake",
   "totalTime": 210,

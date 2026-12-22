@@ -6,8 +6,10 @@
   "totalTime": 10,
   "cuisine": ["Middle Eastern"],
   "cookingMethod": null,
-  "ratings": 4.9,
-  "ratingsCount": 1917,
+  "rating": {
+    "value": 4.9,
+    "count": 1917
+  },
   "equipment": [],
   "reviews": {},
   "nutrients": {

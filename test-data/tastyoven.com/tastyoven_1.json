@@ -52,8 +52,10 @@
   ],
   "language": "en-US",
   "prepTime": 5,
-  "ratings": 4.43,
-  "ratingsCount": 466,
+  "rating": {
+    "value": 4.43,
+    "count": 466
+  },
   "siteName": "Tasty Oven",
   "title": "Air Fryer Baby Potatoes",
   "totalTime": 20,

@@ -76,8 +76,10 @@
   ],
   "language": "pt-BR",
   "prepTime": null,
-  "ratings": 4,
-  "ratingsCount": 81,
+  "rating": {
+    "value": 4,
+    "count": 81
+  },
   "siteName": "CyberCook",
   "title": "Strogonoff de Frango",
   "totalTime": 30,

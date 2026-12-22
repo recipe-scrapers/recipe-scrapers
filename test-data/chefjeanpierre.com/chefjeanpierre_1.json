@@ -82,8 +82,10 @@
   ],
   "language": "en-US",
   "prepTime": null,
-  "ratings": 4.34,
-  "ratingsCount": 355,
+  "rating": {
+    "value": 4.34,
+    "count": 355
+  },
   "siteName": "Chef Jean-Pierre",
   "title": "Awesome Beef Bourguignon Recipe!",
   "totalTime": null,

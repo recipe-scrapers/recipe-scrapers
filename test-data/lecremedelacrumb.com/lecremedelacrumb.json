@@ -61,8 +61,10 @@
   ],
   "language": "en-US",
   "prepTime": 15,
-  "ratings": 4.85,
-  "ratingsCount": 165,
+  "rating": {
+    "value": 4.85,
+    "count": 165
+  },
   "siteName": "Creme De La Crumb",
   "title": "Instant Pot Shredded Chicken Tacos",
   "totalTime": 35,

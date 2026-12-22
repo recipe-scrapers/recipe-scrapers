@@ -84,8 +84,10 @@
   ],
   "language": "en-US",
   "prepTime": 15,
-  "ratings": 5,
-  "ratingsCount": 4164,
+  "rating": {
+    "value": 5,
+    "count": 4164
+  },
   "siteName": "Add a Pinch",
   "title": "The Best Chocolate Cake Recipe {Ever}",
   "totalTime": 45,

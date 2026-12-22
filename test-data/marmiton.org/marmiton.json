@@ -88,8 +88,10 @@
   ],
   "language": "fr",
   "prepTime": 25,
-  "ratings": 4.8,
-  "ratingsCount": 413,
+  "rating": {
+    "value": 4.8,
+    "count": 413
+  },
   "siteName": "Marmiton",
   "title": "Ratatouille",
   "totalTime": 80,

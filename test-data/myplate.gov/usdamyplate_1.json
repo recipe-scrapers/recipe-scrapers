@@ -79,8 +79,10 @@
   ],
   "language": "en",
   "prepTime": 45,
-  "ratings": 3.44,
-  "ratingsCount": 9,
+  "rating": {
+    "value": 3.44,
+    "count": 9
+  },
   "siteName": "MyPlate",
   "title": "Fabulous Fig Bars",
   "totalTime": 75,

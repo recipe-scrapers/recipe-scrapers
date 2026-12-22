@@ -6,8 +6,7 @@
   "totalTime": 75,
   "cuisine": ["American"],
   "cookingMethod": null,
-  "ratings": null,
-  "ratingsCount": null,
+  "rating": null,
   "equipment": ["9-inch springform pan", "heavy-duty aluminum foil", "mixer"],
   "reviews": {},
   "nutrients": {

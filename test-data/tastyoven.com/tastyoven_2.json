@@ -75,8 +75,10 @@
   ],
   "language": "en-US",
   "prepTime": 10,
-  "ratings": 5,
-  "ratingsCount": 29,
+  "rating": {
+    "value": 5,
+    "count": 29
+  },
   "siteName": "Tasty Oven",
   "title": "Mint Chocolate Cheesecake with Oreo Crust",
   "totalTime": 385,

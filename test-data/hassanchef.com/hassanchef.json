@@ -6,8 +6,10 @@
   "totalTime": 30,
   "cuisine": ["Indo Chinese"],
   "cookingMethod": null,
-  "ratings": 4,
-  "ratingsCount": 5,
+  "rating": {
+    "value": 4,
+    "count": 5
+  },
   "equipment": [],
   "reviews": {},
   "nutrients": {

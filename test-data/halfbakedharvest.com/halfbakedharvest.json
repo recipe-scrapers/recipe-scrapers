@@ -73,8 +73,10 @@
   ],
   "language": "en-US",
   "prepTime": 15,
-  "ratings": 4.59,
-  "ratingsCount": 179,
+  "rating": {
+    "value": 4.59,
+    "count": 179
+  },
   "siteName": "Half Baked Harvest",
   "title": "Brown Butter Corn and Feta Orzo with Crispy Prosciutto",
   "totalTime": 25,

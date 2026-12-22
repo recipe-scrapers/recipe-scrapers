@@ -120,6 +120,21 @@ export const NotesSchema = z
   .min(1, 'Recipe must have at least one note group')
 
 /**
+ * Schema for a Recipe Page's aggregate rating. An average of 0, or one
+ * published with a count of 0, is no rating, so neither is accepted here.
+ */
+export const RatingSchema = z.object({
+  value: z
+    .number('Rating value must be a number')
+    .positive('Rating value must be greater than 0')
+    .max(5, 'Rating value must be at most 5'),
+  count: z
+    .int('Rating count must be an integer')
+    .positive('Rating count must be greater than 0')
+    .nullable(),
+})
+
+/**
  * Schema for a link object
  */
 export const LinkSchema = z.object({
@@ -145,14 +160,29 @@ export const LinkSchema = z.object({
  */
 export const RecipeObjectBaseSchema = z.object({
   // Schema version for migrations
-  // Any version the library can read is accepted, and the output is always
-  // the current one, so stored records keep validating across majors. Their
-  // content is upgraded by upgradeRecipeObject, which applyRecipeValidations
-  // runs first; the base schema alone only relabels the version.
+  // The base schema accepts only the current version. Older records must have
+  // their content upgraded first: applyRecipeValidations runs
+  // upgradeRecipeObject before this schema, and so does RecipeObjectSchema.
+  // Accepting an older version here would strip its old fields (such as
+  // `ratings`) and label what is left as current.
   schemaVersion: z
     .unknown()
-    .refine((version) => version === undefined || readSchemaVersion(version) !== null, {
-      message: `Schema version must be one this library can read, up to ${RECIPE_SCHEMA_VERSION}`,
+    .superRefine((value, ctx) => {
+      if (value === undefined) return
+
+      const version = readSchemaVersion(value)
+
+      if (version === null) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `Schema version must be one this library can read, up to ${RECIPE_SCHEMA_VERSION}`,
+        })
+      } else if (version < RECIPE_SCHEMA_VERSION) {
+        ctx.addIssue({
+          code: 'custom',
+          message: `Schema version ${version} must be upgraded to ${RECIPE_SCHEMA_VERSION} first: wrap the schema with applyRecipeValidations, or call upgradeRecipeObject`,
+        })
+      }
     })
     .transform(() => RECIPE_SCHEMA_VERSION)
     .describe('Schema version for recipe data migrations'),
@@ -178,18 +208,7 @@ export const RecipeObjectBaseSchema = z.object({
   prepTime: zPositiveInteger('Prep time'),
 
   // Ratings
-  ratings: z
-    .number('Ratings must be a number')
-    .min(0, 'Ratings must be at least 0')
-    .max(5, 'Ratings must be at most 5')
-    .nullable()
-    .default(null),
-
-  ratingsCount: z
-    .int('Ratings count must be an integer')
-    .nonnegative('Ratings count must be non-negative')
-    .nullable()
-    .default(null),
+  rating: RatingSchema.nullable().default(null),
 
   // String fields
   yields: zString('Yields').nullable().default(null),
@@ -261,15 +280,6 @@ export function applyRecipeValidations<T extends z.infer<typeof RecipeObjectBase
       {
         message: 'Total time should be at least the sum of cook time and prep time',
         path: ['totalTime'],
-      },
-    )
-    .refine(
-      // A rating published with a count of 0 is a placeholder; a rating with
-      // no published count (null) is kept.
-      ({ ratings, ratingsCount }) => isNull(ratings) || ratingsCount !== 0,
-      {
-        message: 'Ratings must be null when the ratings count is 0',
-        path: ['ratings'],
       },
     )
 }

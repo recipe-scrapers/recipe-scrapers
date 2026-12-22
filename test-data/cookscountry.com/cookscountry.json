@@ -6,8 +6,10 @@
   "totalTime": 75,
   "cuisine": ["Latin America & Caribbean", "Mexican"],
   "cookingMethod": null,
-  "ratings": 4.2,
-  "ratingsCount": 56,
+  "rating": {
+    "value": 4.2,
+    "count": 56
+  },
   "equipment": [],
   "reviews": {},
   "nutrients": {

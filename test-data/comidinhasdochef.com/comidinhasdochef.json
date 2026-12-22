@@ -6,8 +6,10 @@
   "totalTime": 30,
   "cuisine": ["Brasileira"],
   "cookingMethod": null,
-  "ratings": 4.8,
-  "ratingsCount": 75,
+  "rating": {
+    "value": 4.8,
+    "count": 75
+  },
   "equipment": [],
   "reviews": {},
   "nutrients": {

@@ -75,8 +75,10 @@
   ],
   "language": "en-US",
   "prepTime": 5,
-  "ratings": 4.92,
-  "ratingsCount": 199,
+  "rating": {
+    "value": 4.92,
+    "count": 199
+  },
   "siteName": "The Recipe Critic",
   "title": "Creamy Parmesan Garlic Mushroom Chicken",
   "totalTime": 25,

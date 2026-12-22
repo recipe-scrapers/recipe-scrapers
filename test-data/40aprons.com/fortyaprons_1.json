@@ -6,8 +6,10 @@
   "totalTime": 25,
   "cuisine": ["American"],
   "cookingMethod": null,
-  "ratings": 5,
-  "ratingsCount": 1,
+  "rating": {
+    "value": 5,
+    "count": 1
+  },
   "equipment": [
     "Small bowl",
     "Muddler",

@@ -6,8 +6,7 @@
   "totalTime": 165,
   "cuisine": ["Eastern European or Russian"],
   "cookingMethod": null,
-  "ratings": null,
-  "ratingsCount": null,
+  "rating": null,
   "equipment": [],
   "reviews": {},
   "nutrients": {

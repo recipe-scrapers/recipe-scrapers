@@ -43,8 +43,10 @@
   ],
   "language": "en-US",
   "prepTime": 5,
-  "ratings": 4.73,
-  "ratingsCount": 11,
+  "rating": {
+    "value": 4.73,
+    "count": 11
+  },
   "siteName": "The Incredible Bulks",
   "title": "Greek Chicken Marinade",
   "totalTime": 17,

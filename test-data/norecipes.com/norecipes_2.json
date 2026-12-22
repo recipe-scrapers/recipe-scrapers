@@ -95,8 +95,10 @@
   ],
   "language": "en-US",
   "prepTime": 5,
-  "ratings": 4.43,
-  "ratingsCount": 14,
+  "rating": {
+    "value": 4.43,
+    "count": 14
+  },
   "siteName": "Norecipes - Elevating Everyday Meals",
   "title": "Best Orange Chicken",
   "totalTime": 30,

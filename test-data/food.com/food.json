@@ -58,8 +58,10 @@
   ],
   "language": "en",
   "prepTime": 45,
-  "ratings": 5,
-  "ratingsCount": 2,
+  "rating": {
+    "value": 5,
+    "count": 2
+  },
   "siteName": "Food.com",
   "title": "Chicken Noodle Soup With Carrots, Parsnips and Dill",
   "totalTime": 45,

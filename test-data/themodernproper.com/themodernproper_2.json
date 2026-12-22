@@ -6,8 +6,10 @@
   "totalTime": 35,
   "cuisine": ["Asian"],
   "cookingMethod": null,
-  "ratings": 5,
-  "ratingsCount": 3,
+  "rating": {
+    "value": 5,
+    "count": 3
+  },
   "equipment": [],
   "reviews": {},
   "nutrients": {

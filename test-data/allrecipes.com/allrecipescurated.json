@@ -6,8 +6,10 @@
   "totalTime": 40,
   "cuisine": ["Italian Inspired"],
   "cookingMethod": null,
-  "ratings": 4.8,
-  "ratingsCount": 489,
+  "rating": {
+    "value": 4.8,
+    "count": 489
+  },
   "equipment": [],
   "reviews": {},
   "nutrients": {

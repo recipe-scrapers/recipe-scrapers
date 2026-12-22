@@ -84,8 +84,10 @@
   ],
   "language": "en-US",
   "prepTime": 5,
-  "ratings": 5,
-  "ratingsCount": 297,
+  "rating": {
+    "value": 5,
+    "count": 297
+  },
   "siteName": "The Big Man's World ®",
   "title": "Coconut Cake Recipe",
   "totalTime": 35,

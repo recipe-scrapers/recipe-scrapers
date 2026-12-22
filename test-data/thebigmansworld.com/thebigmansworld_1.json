@@ -58,8 +58,10 @@
   ],
   "language": "en-US",
   "prepTime": 10,
-  "ratings": 5,
-  "ratingsCount": 15,
+  "rating": {
+    "value": 5,
+    "count": 15
+  },
   "siteName": "The Big Man's World ®",
   "title": "Hanger Steak",
   "totalTime": 18,

@@ -6,8 +6,10 @@
   "totalTime": 51,
   "cuisine": ["Méditerranéenne"],
   "cookingMethod": null,
-  "ratings": 4.89,
-  "ratingsCount": 2110,
+  "rating": {
+    "value": 4.89,
+    "count": 2110
+  },
   "equipment": [],
   "reviews": {},
   "nutrients": {

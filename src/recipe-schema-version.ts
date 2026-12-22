@@ -11,7 +11,8 @@
  * - 1: 3.x, written as the string `'1.0.0'`
  * - 2: the 4.0.0 release candidates, written as `'2.0.0'`: `author`,
  *   `description`, `yields`, `ratings` and `ratingsCount` became nullable
- * - 3: 4.0.0: versions became integers
+ * - 3: 4.0.0: versions became integers, `ratings` and `ratingsCount` became
+ *   one `rating`, and `language` became nullable
  */
 export const RECIPE_SCHEMA_VERSION = 3 as const
 

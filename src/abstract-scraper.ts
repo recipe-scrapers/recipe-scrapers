@@ -35,7 +35,6 @@ import { extractWprmNotes } from './utils/extract-wprm-notes'
 import { type IngredientGroupStructure, recoverIngredientGroups } from './utils/ingredients'
 import { type InstructionStructure, readPageInstructions } from './utils/instructions'
 import { languageTag } from './utils/parsing'
-import { reconcileRecipeRatings, type RecipeRatings } from './utils/ratings'
 import { reconcileRecipeTimes, type RecipeTimes } from './utils/times'
 
 export type RecipeFieldExtractor<Key extends keyof RecipeFields> = (
@@ -327,17 +326,6 @@ export abstract class AbstractScraper {
   }
 
   /**
-   * Extracts the rating and ratings count, dropping a rating published with
-   * a ratings count of 0.
-   */
-  private async extractRatings(): Promise<RecipeRatings> {
-    return reconcileRecipeRatings({
-      ratings: await this.extract('ratings'),
-      ratingsCount: await this.extract('ratingsCount'),
-    })
-  }
-
-  /**
    * Extracts the total, cook, and prep times and repairs published values
    * where cook plus prep is longer than the total.
    */
@@ -444,7 +432,6 @@ export abstract class AbstractScraper {
     const author = await this.extractAuthor(siteName)
     const title = await this.extract('title')
     const { cookTime, prepTime, totalTime } = await this.extractTimes()
-    const { ratings, ratingsCount } = await this.extractRatings()
 
     this.recipeData = {
       author,
@@ -466,8 +453,7 @@ export abstract class AbstractScraper {
       links: this.links(),
       nutrients: await this.extract('nutrients'),
       prepTime,
-      ratings,
-      ratingsCount,
+      rating: await this.extract('rating'),
       reviews: await this.extract('reviews'),
       siteName,
       title,

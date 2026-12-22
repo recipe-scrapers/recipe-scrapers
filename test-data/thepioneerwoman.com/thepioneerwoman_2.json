@@ -6,8 +6,10 @@
   "totalTime": 40,
   "cuisine": ["American", "Comfort Food"],
   "cookingMethod": null,
-  "ratings": 4.17,
-  "ratingsCount": 12,
+  "rating": {
+    "value": 4.17,
+    "count": 12
+  },
   "equipment": [],
   "reviews": {},
   "nutrients": {},

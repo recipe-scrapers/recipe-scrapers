@@ -189,8 +189,10 @@
   ],
   "language": "en-US",
   "prepTime": 45,
-  "ratings": 4.93,
-  "ratingsCount": 380,
+  "rating": {
+    "value": 4.93,
+    "count": 380
+  },
   "siteName": "Baking with Butters",
   "title": "The Best Cinnamon Rolls Ever",
   "totalTime": 225,

@@ -6,8 +6,7 @@
   "totalTime": 35,
   "cuisine": ["Middle Eastern"],
   "cookingMethod": null,
-  "ratings": null,
-  "ratingsCount": null,
+  "rating": null,
   "equipment": [],
   "reviews": {},
   "nutrients": {

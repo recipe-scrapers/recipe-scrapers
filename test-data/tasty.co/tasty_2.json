@@ -127,8 +127,10 @@
   ],
   "language": "en",
   "prepTime": 30,
-  "ratings": 4.9,
-  "ratingsCount": 19961,
+  "rating": {
+    "value": 4.9,
+    "count": 19961
+  },
   "siteName": "Tasty",
   "title": "Homemade Cinnamon Rolls Recipe by Tasty",
   "totalTime": 151,

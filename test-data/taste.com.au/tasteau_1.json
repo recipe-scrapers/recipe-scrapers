@@ -6,8 +6,10 @@
   "totalTime": 70,
   "cuisine": ["mexican"],
   "cookingMethod": "baking",
-  "ratings": 4.6,
-  "ratingsCount": 15,
+  "rating": {
+    "value": 4.6,
+    "count": 15
+  },
   "equipment": [],
   "reviews": {},
   "nutrients": {

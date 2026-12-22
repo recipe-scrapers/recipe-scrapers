@@ -73,8 +73,10 @@
   ],
   "language": "en-US",
   "prepTime": 15,
-  "ratings": 5,
-  "ratingsCount": 3795,
+  "rating": {
+    "value": 5,
+    "count": 3795
+  },
   "siteName": "NYT Cooking",
   "title": "Brown Butter Chocolate Chip Cookies",
   "totalTime": 110,

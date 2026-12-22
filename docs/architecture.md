@@ -66,7 +66,10 @@ For each RecipeFields key:
   4) Field default value fallback (optional fields only)
   5) Consumer-provided author/description/image/yield fallback (when configured)
   ->
-time and ratings reconciliation (`reconcileRecipeTimes`, `reconcileRecipeRatings`)
+language: the page's declaration (`<html lang>`, content-language meta,
+Structured Data `inLanguage`), else `fallbackLanguage`, else null
+  ->
+time reconciliation (`reconcileRecipeTimes`)
   ->
 RecipeData (internal)
   ->
@@ -83,12 +86,16 @@ Important ordering behavior:
 - the first plugin that returns a defined value "wins"
 - site-specific extractor receives that value as `prevValue`
 - an extracted value that says nothing (missing, blank text, or 0) gets the
-  field's default; for `author`, `description`, `yields`, `ratings` and
-  `ratingsCount` that is `null`, an Unpublished Field (see
-  `docs/adr/0001-unpublished-fields-are-absent.md`). A ratings count of 0 is
-  kept, and `reconcileRecipeRatings` then drops the placeholder rating.
-- `fallbackAuthor`, `fallbackDescription` and `fallbackYield` apply only when
-  the field is `null`; a function author fallback receives the extracted
+  field's default; for `author`, `description`, `yields` and `rating` that is
+  `null`, an Unpublished Field (see
+  `docs/adr/0001-unpublished-fields-are-absent.md`). Extractors build a
+  `rating` with `createRating`, which reads an average of 0, or one published
+  with a count of 0 (a placeholder), as no rating.
+- `language` is read outside the plugin pipeline, by
+  `AbstractScraper.language()`: the first declaration shaped like a language
+  tag wins, and a page that declares none is an Unpublished Field too
+- `fallbackAuthor`, `fallbackDescription`, `fallbackYield` and
+  `fallbackLanguage` apply only when the field is `null`; a function author fallback receives the extracted
   `siteName` (which may be `null`), and a function description fallback the
   extracted `title`. A fallback that gives no text leaves the field `null`.
 - `fallbackImage` is used only when image extraction ends with
@@ -239,7 +246,7 @@ Current validation includes:
 - URL and hostname checks
 - non-empty ingredient/instruction group arrays
 - optional note group validation when `notes` is present
-- ratings range, and no rating alongside a ratings count of 0
+- a rating's value (above 0, at most 5) and count (a positive integer, or `null`)
 - `totalTime >= cookTime + prepTime` refinement
 - transform to fill `totalTime` when missing and both `cookTime` + `prepTime` exist
 

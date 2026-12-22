@@ -76,8 +76,10 @@
   ],
   "language": "en-US",
   "prepTime": 20,
-  "ratings": 4.94,
-  "ratingsCount": 16,
+  "rating": {
+    "value": 4.94,
+    "count": 16
+  },
   "siteName": "Chew Out Loud",
   "title": "White Cheddar Mac and Cheese",
   "totalTime": 50,

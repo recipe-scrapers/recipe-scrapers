@@ -87,8 +87,10 @@
   ],
   "language": "pt-br",
   "prepTime": 10,
-  "ratings": 4.6,
-  "ratingsCount": 273,
+  "rating": {
+    "value": 4.6,
+    "count": 273
+  },
   "siteName": "TudoGostoso",
   "title": "Bolo de chocolate simples",
   "totalTime": 40,

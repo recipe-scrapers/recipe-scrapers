@@ -6,8 +6,10 @@
   "totalTime": 40,
   "cuisine": ["Amerikansk"],
   "cookingMethod": null,
-  "ratings": 4.4,
-  "ratingsCount": 19,
+  "rating": {
+    "value": 4.4,
+    "count": 19
+  },
   "equipment": [],
   "reviews": {},
   "nutrients": {

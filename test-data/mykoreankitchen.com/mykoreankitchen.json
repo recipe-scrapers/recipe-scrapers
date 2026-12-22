@@ -6,8 +6,10 @@
   "totalTime": 70,
   "cuisine": ["Korean"],
   "cookingMethod": null,
-  "ratings": 4.88,
-  "ratingsCount": 8,
+  "rating": {
+    "value": 4.88,
+    "count": 8
+  },
   "equipment": [],
   "reviews": {},
   "nutrients": {

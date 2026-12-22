@@ -6,8 +6,10 @@
   "totalTime": 13,
   "cuisine": ["Breakfast"],
   "cookingMethod": "Skillet",
-  "ratings": 4.4,
-  "ratingsCount": 28,
+  "rating": {
+    "value": 4.4,
+    "count": 28
+  },
   "equipment": [],
   "reviews": {},
   "nutrients": {

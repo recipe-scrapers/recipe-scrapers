@@ -82,8 +82,10 @@
   ],
   "language": "en-US",
   "prepTime": 15,
-  "ratings": 5,
-  "ratingsCount": 39,
+  "rating": {
+    "value": 5,
+    "count": 39
+  },
   "siteName": "Damn Delicious",
   "title": "Salmon with Garlic Cream Sauce",
   "totalTime": 30,

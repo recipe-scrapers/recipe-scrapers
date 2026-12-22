@@ -52,8 +52,10 @@
   ],
   "language": "en-US",
   "prepTime": 3,
-  "ratings": 4.85,
-  "ratingsCount": 1939,
+  "rating": {
+    "value": 4.85,
+    "count": 1939
+  },
   "siteName": "Simple Green Smoothies",
   "title": "Best Green Smoothie Recipe",
   "totalTime": 5,

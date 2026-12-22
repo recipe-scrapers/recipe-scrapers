@@ -6,8 +6,7 @@
   "totalTime": 45,
   "cuisine": [],
   "cookingMethod": null,
-  "ratings": null,
-  "ratingsCount": null,
+  "rating": null,
   "equipment": [
     "Round Baking Pans",
     "Measuring Cups and Spoons",

@@ -6,8 +6,10 @@
   "totalTime": 20,
   "cuisine": ["Chinese"],
   "cookingMethod": null,
-  "ratings": 4.81,
-  "ratingsCount": 47,
+  "rating": {
+    "value": 4.81,
+    "count": 47
+  },
   "equipment": ["Cutting board", "Chefs Knife", "Measuring cups & spoons"],
   "reviews": {},
   "nutrients": {

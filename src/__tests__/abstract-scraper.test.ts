@@ -204,8 +204,7 @@ function createMockValues(): Partial<Record<keyof RecipeFields, unknown>> {
     cookTime: 10,
     prepTime: 20,
     cookingMethod: 'bake',
-    ratings: 4.2,
-    ratingsCount: 100,
+    rating: { value: 4.2, count: 100 },
     category: new Set(['cat1', 'cat2']),
     cuisine: new Set(['cui']),
     dietaryRestrictions: new Set(['veg']),
@@ -265,8 +264,7 @@ describe('AbstractScraper.toRecipeObject', () => {
       cookTime: 10,
       prepTime: 20,
       cookingMethod: 'bake',
-      ratings: 4.2,
-      ratingsCount: 100,
+      rating: { value: 4.2, count: 100 },
     }
 
     expect(result).toMatchObject({

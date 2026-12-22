@@ -6,8 +6,10 @@
   "totalTime": 35,
   "cuisine": ["Chinese"],
   "cookingMethod": null,
-  "ratings": 4.82,
-  "ratingsCount": 27,
+  "rating": {
+    "value": 4.82,
+    "count": 27
+  },
   "equipment": [],
   "reviews": {},
   "nutrients": {

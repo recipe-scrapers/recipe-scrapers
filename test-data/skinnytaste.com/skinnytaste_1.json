@@ -55,8 +55,10 @@
   ],
   "language": "en-US",
   "prepTime": 2,
-  "ratings": 4.8,
-  "ratingsCount": 24,
+  "rating": {
+    "value": 4.8,
+    "count": 24
+  },
   "siteName": "Skinnytaste",
   "title": "Grilled Chicken with Spinach and Melted Mozzarella",
   "totalTime": 17,

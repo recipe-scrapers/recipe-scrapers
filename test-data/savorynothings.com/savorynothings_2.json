@@ -92,8 +92,10 @@
   ],
   "language": "en-US",
   "prepTime": 15,
-  "ratings": 4.58,
-  "ratingsCount": 203,
+  "rating": {
+    "value": 4.58,
+    "count": 203
+  },
   "siteName": "Savory Nothings",
   "title": "Whole Wheat Cinnamon Crunch Banana Bread",
   "totalTime": 75,

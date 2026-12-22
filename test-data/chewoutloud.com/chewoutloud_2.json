@@ -69,8 +69,10 @@
   ],
   "language": "en-US",
   "prepTime": 20,
-  "ratings": 4.75,
-  "ratingsCount": 316,
+  "rating": {
+    "value": 4.75,
+    "count": 316
+  },
   "siteName": "Chew Out Loud",
   "title": "Lemon Garlic Swordfish Recipe",
   "totalTime": 30,

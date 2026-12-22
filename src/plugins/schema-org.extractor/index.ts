@@ -21,6 +21,7 @@ import { parseJsonWithRepair } from '@/utils/json'
 import { extractRecipeMicrodata } from '@/utils/microdata'
 import { parseYields } from '@/utils/parse-yields'
 import { languageTag, normalizeString, parseMinutes, splitToList } from '@/utils/parsing'
+import { createRating } from '@/utils/ratings'
 
 import type { Person, SchemaOrgData, Recipe as SchemaRecipe, Thing } from './schema-org.interface'
 import {
@@ -101,8 +102,7 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     prepTime: this.prepTime.bind(this),
     cuisine: this.cuisine.bind(this),
     cookingMethod: this.cookingMethod.bind(this),
-    ratings: this.ratings.bind(this),
-    ratingsCount: this.ratingsCount.bind(this),
+    rating: this.rating.bind(this),
     nutrients: this.nutrients.bind(this),
     keywords: this.keywords.bind(this),
     dietaryRestrictions: this.dietaryRestrictions.bind(this),
@@ -682,30 +682,29 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     return cookingMethod
   }
 
-  public ratings(): RecipeFields['ratings'] {
-    let ratings = this.recipe.aggregateRating ?? this.findEntity(this.recipe, 'AggregateRating') // @TODO needed?
+  /** The Recipe's AggregateRating, resolving an `@id` reference to the full entity. */
+  private aggregateRating(): AggregateRating | null {
+    const rating = this.recipe.aggregateRating ?? this.findEntity(this.recipe, 'AggregateRating')
 
-    let ratingValue: string | undefined
+    if (!isAggregateRating(rating)) return null
 
-    if (isAggregateRating(ratings)) {
-      const ratingId = ratings['@id']
+    const ratingId = rating['@id']
+    return (ratingId && this.ratingsData[ratingId]) || rating
+  }
 
-      if (ratingId && this.ratingsData[ratingId]) {
-        ratings = this.ratingsData[ratingId]
-      }
+  /**
+   * The published average on a 0–5 scale. Averages on a larger published
+   * scale (`bestRating` above 5) are rescaled.
+   */
+  private ratingValue(rating: AggregateRating): number | null {
+    const text = this.getSchemaTextValue(rating.ratingValue)
+    let value = Number.parseFloat(text)
 
-      ratingValue = this.getSchemaTextValue(ratings.ratingValue)
-    }
+    if (Number.isNaN(value)) return null
 
-    if (!ratingValue) {
-      throw new SchemaOrgException('ratings')
-    }
-
-    let value = Number.parseFloat(ratingValue)
-
-    if (isAggregateRating(ratings) && value > 5) {
-      const bestRating = Number.parseFloat(this.getSchemaTextValue(ratings.bestRating))
-      const worstRating = Number.parseFloat(this.getSchemaTextValue(ratings.worstRating))
+    if (value > 5) {
+      const bestRating = Number.parseFloat(this.getSchemaTextValue(rating.bestRating))
+      const worstRating = Number.parseFloat(this.getSchemaTextValue(rating.worstRating))
 
       if (!Number.isNaN(bestRating) && bestRating > 5) {
         const lowerBound = Number.isNaN(worstRating) ? 0 : worstRating
@@ -720,28 +719,24 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     return Math.round(value * 100) / 100
   }
 
-  public ratingsCount(): RecipeFields['ratingsCount'] {
-    let ratings = this.recipe.aggregateRating ?? this.findEntity(this.recipe, 'AggregateRating')
+  public rating(): RecipeFields['rating'] {
+    const aggregate = this.aggregateRating()
 
-    let ratingsCount: string | undefined
-
-    if (isAggregateRating(ratings)) {
-      const ratingId = ratings['@id']
-
-      if (ratingId && this.ratingsData[ratingId]) {
-        ratings = this.ratingsData[ratingId]
-      }
-
-      ratingsCount =
-        this.getSchemaTextValue(ratings.ratingCount) || this.getSchemaTextValue(ratings.reviewCount)
+    if (!aggregate) {
+      throw new SchemaOrgException('rating')
     }
 
-    if (!ratingsCount) {
-      throw new SchemaOrgException('ratingsCount')
+    const countText =
+      this.getSchemaTextValue(aggregate.ratingCount) ||
+      this.getSchemaTextValue(aggregate.reviewCount)
+    const count = countText ? Math.floor(Number.parseFloat(countText)) : null
+    const rating = createRating(this.ratingValue(aggregate), Number.isNaN(count) ? null : count)
+
+    if (!rating) {
+      throw new SchemaOrgException('rating')
     }
 
-    const count = Number.parseFloat(ratingsCount)
-    return count !== 0 ? Math.floor(count) : 0
+    return rating
   }
 
   public nutrients(): RecipeFields['nutrients'] {

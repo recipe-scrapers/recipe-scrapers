@@ -98,8 +98,10 @@
   "totalTime": 25,
   "cookTime": 15,
   "prepTime": 10,
-  "ratings": 5,
-  "ratingsCount": 505,
+  "rating": {
+    "value": 5,
+    "count": 505
+  },
   "yields": "4 servings",
   "description": "The perfect smash burger should have edges that are lacy and crisp, smashed out until they are so thin that they shatter when you bite into them. The key is using beef with around an 80-20 lean-to-fat ratio (ground chuck works well), forming it into balls and smashing it onto an unoiled steel surface (you want the meat to stick when you smash it), and using a stiff, thin metal spatula to scrape up the edges of the cooked meat.",
   "language": "en-US",

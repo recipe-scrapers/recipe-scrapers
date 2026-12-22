@@ -46,8 +46,10 @@
   ],
   "language": "pt-br",
   "prepTime": 5,
-  "ratings": 4.8,
-  "ratingsCount": 25,
+  "rating": {
+    "value": 4.8,
+    "count": 25
+  },
   "siteName": "TudoGostoso",
   "title": "Caipirinha - Original",
   "totalTime": 5,

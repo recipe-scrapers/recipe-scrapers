@@ -109,8 +109,10 @@
   ],
   "language": "en",
   "prepTime": 20,
-  "ratings": 4.9,
-  "ratingsCount": 2053,
+  "rating": {
+    "value": 4.9,
+    "count": 2053
+  },
   "siteName": "Bong Eats",
   "title": "Lau Chingri",
   "totalTime": 60,

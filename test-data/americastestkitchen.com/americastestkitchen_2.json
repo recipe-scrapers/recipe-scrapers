@@ -102,8 +102,10 @@
     "unsaturatedFatContent": "9 grams"
   },
   "prepTime": null,
-  "ratings": 3.9,
-  "ratingsCount": 597,
+  "rating": {
+    "value": 3.9,
+    "count": 597
+  },
   "reviews": {},
   "siteName": "America's Test Kitchen",
   "title": "Classic Sloppy Joes",

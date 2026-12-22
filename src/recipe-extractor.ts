@@ -55,7 +55,7 @@ export class RecipeExtractor {
     }
 
     // 3. Fallback to default values
-    if (isUnpublishedValue(field, result) && isOptionalRecipeField(field)) {
+    if (isUnpublishedValue(result) && isOptionalRecipeField(field)) {
       // oxlint-disable-next-line typescript/consistent-type-assertions -- the defaults table `satisfies OptionalRecipeFields`, so the default for a narrowed Key is RecipeFields[Key].
       result = getOptionalRecipeFieldDefault(field) as RecipeFields[Key]
     }

@@ -86,8 +86,10 @@
   ],
   "language": "en-US",
   "prepTime": 5,
-  "ratings": 4.98,
-  "ratingsCount": 730,
+  "rating": {
+    "value": 4.98,
+    "count": 730
+  },
   "siteName": "JoyFoodSunshine",
   "title": "Easy Homemade Pizza Dough",
   "totalTime": 30,

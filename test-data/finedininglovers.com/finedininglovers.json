@@ -6,8 +6,10 @@
   "totalTime": 50,
   "cuisine": [],
   "cookingMethod": null,
-  "ratings": 3.17,
-  "ratingsCount": 60,
+  "rating": {
+    "value": 3.17,
+    "count": 60
+  },
   "equipment": [],
   "reviews": {},
   "nutrients": {},

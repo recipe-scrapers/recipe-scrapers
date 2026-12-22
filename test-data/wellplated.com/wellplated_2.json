@@ -81,8 +81,10 @@
   ],
   "language": "en-US",
   "prepTime": 15,
-  "ratings": 4.9,
-  "ratingsCount": 161,
+  "rating": {
+    "value": 4.9,
+    "count": 161
+  },
   "siteName": "Well Plated by Erin",
   "title": "Crockpot Potato Soup",
   "totalTime": 480,
