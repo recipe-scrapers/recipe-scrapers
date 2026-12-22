@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.0.0-rc.6](https://github.com/recipe-scrapers/recipe-scrapers/compare/4.0.0-rc.5...4.0.0-rc.6) (2026-12-22)
+
+
+### ⚠ BREAKING CHANGES
+
+* The Zod schemas and `applyRecipeValidations` are no longer exported from `recipe-scrapers`; import them from `recipe-scrapers/schema`. `safeParse()` throws for a `schema` that isn't a Standard Schema.
+
+### Features
+
+* apply the total time rules with any validation schema ([5e9a72b](https://github.com/recipe-scrapers/recipe-scrapers/commit/5e9a72bf845235e7051d2fec52f2d638a37eb3e8))
+* export the Zod schemas only from recipe-scrapers/schema ([5e9a72b](https://github.com/recipe-scrapers/recipe-scrapers/commit/5e9a72bf845235e7051d2fec52f2d638a37eb3e8))
+
 ## [4.0.0-rc.5](https://github.com/recipe-scrapers/recipe-scrapers/compare/4.0.0-rc.3...4.0.0-rc.5) (2026-12-22)
 
 
