@@ -212,6 +212,26 @@ scraper from `getScraper`. A function that can return `null`, or options typed a
 plain `ScraperOptions`, leave the field `string | null`. If a fallback is needed
 but blank, extraction fails with `extractor_not_found`.
 
+To tell what the page published from what your fallbacks filled, use
+`safeParse`. A successful result lists the filled fields in `filledByFallback`,
+for example to try another extraction route or to ask the user:
+
+```typescript
+const result = await scrapeRecipe(html, url, {
+  safeParse: true,
+  fallbackAuthor: 'Unknown author',
+  fallbackYield: 'Yield not specified',
+})
+
+if (result.success && result.filledByFallback.includes('author')) {
+  // the page credits no one
+}
+```
+
+The list can hold `author`, `description`, `image`, `language` and `yields`. It's
+empty when no fallback was needed. A field that is `null` in `data` isn't listed,
+and the Recipe Object itself doesn't record any of this.
+
 For recipes you store, require the same fields in the type and the schema. The
 schema keeps the library's validations and still upgrades older records:
 

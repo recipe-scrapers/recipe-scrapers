@@ -39,12 +39,16 @@ export interface SafeParseError {
   context?: SafeParseErrorContext
 }
 
+/** The failure side of a Safe Parse Result. */
+export interface SafeParseFailureResult {
+  success: false
+  error: SafeParseError
+}
+
 /**
  * Library-agnostic safe parse result.
  */
-export type SafeParseResult<T> =
-  | { success: true; data: T }
-  | { success: false; error: SafeParseError }
+export type SafeParseResult<T> = { success: true; data: T } | SafeParseFailureResult
 
 export type SafeParseFailure =
   | {
@@ -81,7 +85,7 @@ const normalizeIssuePath = (path?: ReadonlyArray<PropertyKey | StandardSchemaV1.
 const createValidationFailure = (
   issues: readonly StandardSchemaV1.Issue[],
   cause?: unknown,
-): SafeParseResult<never> => ({
+): SafeParseFailureResult => ({
   success: false,
   error: {
     type: 'validation',
@@ -96,7 +100,7 @@ const createValidationFailure = (
   },
 })
 
-const createExtractionFailure = (error: unknown): SafeParseResult<never> => {
+const createExtractionFailure = (error: unknown): SafeParseFailureResult => {
   if (error instanceof ExtractorNotFoundException) {
     return {
       success: false,
@@ -168,7 +172,7 @@ const createExtractionFailure = (error: unknown): SafeParseResult<never> => {
 /**
  * Converts validation or extraction failures into a Safe Parse Result.
  */
-export function createSafeParseFailure(failure: SafeParseFailure): SafeParseResult<never> {
+export function createSafeParseFailure(failure: SafeParseFailure): SafeParseFailureResult {
   return failure.type === 'validation'
     ? createValidationFailure(failure.issues, failure.cause)
     : createExtractionFailure(failure.error)

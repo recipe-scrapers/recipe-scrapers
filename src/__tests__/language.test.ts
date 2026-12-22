@@ -73,6 +73,15 @@ describe('language', () => {
     expect(await language(page({}), { fallbackLanguage: 'en' })).toBe('en')
   })
 
+  it('reports a fallbackLanguage that was used', async () => {
+    const options = { fallbackLanguage: 'en' }
+    const parse = (html: string) =>
+      new GenericScraper(html, 'https://example.com/rice', options).safeParse()
+
+    expect(await parse(page({}))).toMatchObject({ filledByFallback: ['language'] })
+    expect(await parse(page({ htmlLang: 'fr' }))).toMatchObject({ filledByFallback: [] })
+  })
+
   it('fails when a blank fallbackLanguage is needed', async () => {
     const blank = { fallbackLanguage: '  ' }
 

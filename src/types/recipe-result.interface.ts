@@ -1,5 +1,6 @@
 import type { StandardSchemaV1 } from '@standard-schema/spec'
 
+import type { SafeParseFailureResult } from '../safe-parse-result'
 import type { CallerFallbackField, RecipeObject, RecipeObjectWith } from './recipe.interface'
 import type { ScraperOptions } from './scraper.interface'
 
@@ -43,6 +44,25 @@ export type RecipeResult<Options extends ScraperOptions> = Options extends unkno
       : RecipeObject
     : RecipeObjectWith<GuaranteedField<Options>>
   : never
+
+/** A field that a `fallback*` option can fill. */
+export type FallbackField = CallerFallbackField | 'image'
+
+/**
+ * The Safe Parse Result of a Recipe Page, which also reports the fields the
+ * page didn't publish and a Caller Fallback filled.
+ */
+export type RecipeSafeParseResult<Recipe extends RecipeObject = RecipeObject> =
+  | {
+      success: true
+      data: Recipe
+      /**
+       * The fields a `fallback*` option filled, in alphabetical order; empty
+       * when none was needed. A field that is `null` in `data` isn't listed.
+       */
+      filledByFallback: FallbackField[]
+    }
+  | SafeParseFailureResult
 
 /**
  * Rejects keys `Known` doesn't have, which a type parameter would otherwise

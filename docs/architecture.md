@@ -101,6 +101,8 @@ Important ordering behavior:
   `null`; a blank fallback fails with `extractor_not_found`, because
   `RecipeResult` (`src/types/recipe-result.interface.ts`) types a field with a
   text fallback as `string`
+- a successful `safeParse()` lists the fields that fallbacks filled in
+  `filledByFallback`; the Recipe Object doesn't record them
 - `fallbackImage` is used only when image extraction ends with
   `extractor_not_found` or returns a blank value, and must still pass image URL
   validation; extracted values and runtime errors take precedence

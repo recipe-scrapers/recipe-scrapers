@@ -360,6 +360,38 @@ describe('AbstractScraper.toRecipeObject', () => {
     })
   })
 
+  it('reports the fields that fallbacks filled', async () => {
+    const scraper = new MissingFieldsScraper(['yields', 'image', 'author', 'description'], {
+      fallbackAuthor: 'Site team',
+      fallbackDescription: () => null,
+      fallbackImage: 'https://example.com/placeholder.png',
+      fallbackYield: '4 servings',
+    })
+    const filledByFallback = ['author', 'image', 'yields']
+
+    expect(await scraper.safeParse()).toMatchObject({ success: true, filledByFallback })
+    // The extracted recipe is cached, and so is where its fields came from.
+    expect(await scraper.safeParse()).toMatchObject({ success: true, filledByFallback })
+    expect(await scraper.parse()).not.toHaveProperty('filledByFallback')
+  })
+
+  it('reports no fields when the fallbacks were not needed', async () => {
+    const scraper = new TestScraper(createMockValues(), {
+      fallbackAuthor: 'Site team',
+      fallbackDescription: 'None',
+      fallbackImage: 'https://example.com/placeholder.png',
+      fallbackYield: '4 servings',
+    })
+
+    expect(await scraper.safeParse()).toMatchObject({ success: true, filledByFallback: [] })
+  })
+
+  it('reports no fields when a missing field has no fallback', async () => {
+    const result = await new MissingFieldsScraper(['author']).safeParse()
+
+    expect(result).toMatchObject({ success: true, data: { author: null }, filledByFallback: [] })
+  })
+
   it('ignores a blank fallback when the page publishes the field', async () => {
     const scraper = new TestScraper(createMockValues(), { fallbackAuthor: '' })
 
