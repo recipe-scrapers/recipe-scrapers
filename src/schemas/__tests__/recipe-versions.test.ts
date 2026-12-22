@@ -69,6 +69,30 @@ describe('stored Recipe Objects from earlier schema versions', () => {
     expect(recipe.ratingsCount).toBeNull()
   })
 
+  it('accept a 4.0.0 release candidate record, keeping its published count of 0', () => {
+    const recipe = RecipeObjectSchema.parse({
+      ...stored3x,
+      schemaVersion: '2.0.0',
+      ratings: null,
+      ratingsCount: 0,
+    })
+
+    expect(recipe.schemaVersion).toBe(RECIPE_SCHEMA_VERSION)
+    expect(recipe.ratingsCount).toBe(0)
+  })
+
+  it('reject a newer version instead of dropping fields they do not know', () => {
+    const result = RecipeObjectSchema.safeParse({
+      ...stored3x,
+      schemaVersion: RECIPE_SCHEMA_VERSION + 1,
+    })
+
+    expect(result.success).toBe(false)
+    expect(result.error?.issues[0]?.message).toContain(
+      'Schema version must be one this library can read',
+    )
+  })
+
   it('reject an unknown version', () => {
     expect(RecipeObjectSchema.safeParse({ ...stored3x, schemaVersion: '9.0.0' }).success).toBe(
       false,

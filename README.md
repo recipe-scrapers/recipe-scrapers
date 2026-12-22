@@ -68,7 +68,7 @@ to `0`.
 
 Handle `null` for those five fields. `fallbackDescription`, `fallbackYield` and
 `fallbackAuthor` still fill a field the page doesn't publish.
-`RECIPE_SCHEMA_VERSION` is `2.0.0`.
+`RECIPE_SCHEMA_VERSION` is `3` (see [Schema versions](#schema-versions)).
 
 ### Logging
 
@@ -91,9 +91,10 @@ Recipes saved by 3.x have `schemaVersion: '1.0.0'` and use `0` for a rating or
 count the page didn't publish; before 3.6.0, a rating whose page gave no count
 was also stored with a count of `0`. You don't need to migrate them yourself:
 `RecipeObjectSchema`, and any schema built with `applyRecipeValidations`,
-accepts every earlier version and returns a current `2.0.0` record. A rating of
-`0` becomes `null`, and a 1.0.0 count of `0` becomes `null` while the rating is
-kept.
+accepts every earlier version and returns a current record. A rating of `0`
+becomes `null`, and a 3.x count of `0` becomes `null` while the rating is kept.
+Records saved by the 4.0.0 release candidates (`schemaVersion: '2.0.0'`) are
+upgraded too.
 
 A record without a `schemaVersion` is read as the current version, since 4.x
 `toRecipeObject()` output has none. Records stored from 3.x `parse()` or
@@ -103,7 +104,7 @@ set `schemaVersion: '1.0.0'` on it first.
 ```typescript
 import { RecipeObjectSchema } from 'recipe-scrapers'
 
-const recipe = RecipeObjectSchema.parse(stored) // a 1.0.0 record becomes 2.0.0
+const recipe = RecipeObjectSchema.parse(stored) // a '1.0.0' record becomes version 3
 ```
 
 With your own Standard Schema, or to upgrade without validating, call
@@ -115,11 +116,20 @@ import { upgradeRecipeObject } from 'recipe-scrapers/utils'
 const result = await mySchema['~standard'].validate(upgradeRecipeObject(stored))
 ```
 
-`RecipeObjectBaseSchema` also accepts every earlier version number and returns
-the current one, so a schema you extend from it keeps validating stored records
+`RecipeObjectBaseSchema` also accepts every earlier version and returns the
+current one, so a schema you extend from it keeps validating stored records
 across future major versions. It doesn't upgrade their content on its own: wrap
-it with `applyRecipeValidations`, or call `upgradeRecipeObject` first. A record
-with a version newer than the library knows is rejected.
+it with `applyRecipeValidations`, or call `upgradeRecipeObject` first.
+
+### Schema versions
+
+`schemaVersion` is now an integer (`3`), not a semver string. It increases with
+every change to the Recipe Object's shape. A reader accepts every version up to
+its own, upgrading older records, and rejects newer ones rather than dropping
+fields it doesn't know, so an app on an older release can't re-save a newer
+record and lose data. `readSchemaVersion(value)` tells you whether this release
+can read a stored record's version. The strings 3.x (`'1.0.0'`) and the 4.0.0
+release candidates (`'2.0.0'`) wrote are read as versions 1 and 2.
 
 ## Usage
 

@@ -1,7 +1,7 @@
 import { z } from 'zod'
 
-import { RECIPE_SCHEMA_VERSION } from '@/recipe-schema-version'
-import { RECIPE_SCHEMA_VERSIONS, upgradeRecipeObject } from '@/recipe-upgrade'
+import { RECIPE_SCHEMA_VERSION, readSchemaVersion } from '@/recipe-schema-version'
+import { upgradeRecipeObject } from '@/recipe-upgrade'
 import { isNull } from '@/utils'
 
 import { zHttpUrl, zNonEmptyArray, zPositiveInteger, zString } from './common.schema'
@@ -150,8 +150,10 @@ export const RecipeObjectBaseSchema = z.object({
   // content is upgraded by upgradeRecipeObject, which applyRecipeValidations
   // runs first; the base schema alone only relabels the version.
   schemaVersion: z
-    .enum(RECIPE_SCHEMA_VERSIONS)
-    .default(RECIPE_SCHEMA_VERSION)
+    .unknown()
+    .refine((version) => version === undefined || readSchemaVersion(version) !== null, {
+      message: `Schema version must be one this library can read, up to ${RECIPE_SCHEMA_VERSION}`,
+    })
     .transform(() => RECIPE_SCHEMA_VERSION)
     .describe('Schema version for recipe data migrations'),
 

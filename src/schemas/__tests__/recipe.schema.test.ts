@@ -372,7 +372,7 @@ describe('RecipeObjectSchema', () => {
 
   it('should add default schemaVersion', () => {
     const result = RecipeObjectSchema.parse(validRecipe)
-    expect(result.schemaVersion).toBe('2.0.0')
+    expect(result.schemaVersion).toBe(RECIPE_SCHEMA_VERSION)
   })
 
   it('should allow omitting links field', () => {
