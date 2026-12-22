@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.0.0-rc.7](https://github.com/recipe-scrapers/recipe-scrapers/compare/4.0.0-rc.6...4.0.0-rc.7) (2026-12-22)
+
+
+### Bug Fixes
+
+* make the Recipe Object types assignable to JSON types ([1ccc36b](https://github.com/recipe-scrapers/recipe-scrapers/commit/1ccc36b94fcdf0dfa63f887fc9f5c5779c58e86f))
+
 ## [4.0.0-rc.6](https://github.com/recipe-scrapers/recipe-scrapers/compare/4.0.0-rc.5...4.0.0-rc.6) (2026-12-22)
 
 
