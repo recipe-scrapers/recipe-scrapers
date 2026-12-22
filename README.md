@@ -76,6 +76,25 @@ fallback is typed `string`, so it needs no `null` handling (see
 [Fields you always fill](#fields-you-always-fill)).
 `RECIPE_SCHEMA_VERSION` is `3` (see [Schema versions](#schema-versions)).
 
+### Schema imports
+
+Import the Zod schemas from `recipe-scrapers/schema`; the root entry no longer
+exports them. This covers `RecipeObjectSchema`, `RecipeObjectBaseSchema`,
+`applyRecipeValidations` and the schemas for parts of a recipe. Types and
+`RECIPE_SCHEMA_VERSION` are still exported from both.
+
+```diff
+-import { RecipeObjectSchema } from 'recipe-scrapers'
++import { RecipeObjectSchema } from 'recipe-scrapers/schema'
+```
+
+### Validating with your own schema
+
+A missing `totalTime` is filled from cook plus prep time, and a total shorter
+than cook plus prep fails validation, whichever `schema` you pass. In 3.x only
+the built-in schema did this. A `schema` that isn't a Standard Schema now throws
+from `safeParse` too, instead of being reported as a failure of the page.
+
 ### Logging
 
 The library no longer logs. 3.x wrote warnings to `console`, such as a duration
@@ -108,7 +127,7 @@ still has the old `ratings` or `ratingsCount` fields, as raw 3.x
 `toRecipeObject()` output does; then it's upgraded like any older record.
 
 ```typescript
-import { RecipeObjectSchema } from 'recipe-scrapers'
+import { RecipeObjectSchema } from 'recipe-scrapers/schema'
 
 const recipe = RecipeObjectSchema.parse(stored) // a '1.0.0' record becomes version 3
 ```
@@ -339,7 +358,8 @@ Inspection does not populate the full recipe cache, so calling `parse()` or
 
 ### Validation Schema
 
-By default, recipe data is validated with the built-in Zod schema.
+By default, recipe data is validated with the built-in Zod schema, which loads
+the first time it's needed.
 
 Browser code that only needs schemas, recipe types, or safe-parse helpers should
 use the browser-safe `recipe-scrapers/schema` subpath. It does not import
@@ -375,6 +395,9 @@ const result = await scrapeRecipe(html, url, {
   schema: ValibotRecipeSchema,
 })
 ```
+
+The rules that span fields hold with any schema: a missing `totalTime` is filled
+from cook plus prep time, and a total shorter than their sum fails validation.
 
 ### Options
 

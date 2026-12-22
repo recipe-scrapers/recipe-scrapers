@@ -1,3 +1,10 @@
+/**
+ * Checks the built entries' import graphs:
+ *
+ * - The browser-safe entries (`schema`, `utils`) never import Cheerio.
+ * - The root entry imports Zod only through the dynamic import that loads the
+ *   default schema, its type declarations never do, and neither does `utils`.
+ */
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
@@ -6,8 +13,21 @@ const DIST_DIR = path.resolve(import.meta.dir, '../dist')
 const RELATIVE_MODULE_PATTERN = /\b(?:import|export)(?:\s+[^'"]*?\s+from)?\s*['"](\.[^'"]+)['"]/g
 const DYNAMIC_IMPORT_PATTERN = /\bimport\s*\(\s*['"](\.[^'"]+)['"]\s*\)/g
 const CHEERIO_IMPORT_PATTERN = /\b(?:from\s*|import\s*(?:\(\s*)?)['"]cheerio(?:\/[^'"]*)?['"]/
+const ZOD_IMPORT_PATTERN = /\b(?:from\s*|import\s*(?:\(\s*)?)['"]zod(?:\/[^'"]*)?['"]/
 
-async function collectReachableModules(entryFile: string): Promise<Map<string, string>> {
+/**
+ * Declaration files name their siblings by runtime file (`./chunk.mjs`), so from
+ * a `.d.mts` file the matching declarations are read instead.
+ */
+function resolveModule(fromFile: string, specifier: string): string {
+  const resolved = path.resolve(path.dirname(fromFile), specifier)
+  return fromFile.endsWith('.d.mts') ? resolved.replace(/(?<!\.d)\.mjs$/, '.d.mts') : resolved
+}
+
+async function collectReachableModules(
+  entryFile: string,
+  followDynamicImports: boolean,
+): Promise<Map<string, string>> {
   const modules = new Map<string, string>()
   const pending = [entryFile]
 
@@ -20,28 +40,45 @@ async function collectReachableModules(entryFile: string): Promise<Map<string, s
 
     const specifiers = [
       ...source.matchAll(RELATIVE_MODULE_PATTERN),
-      ...source.matchAll(DYNAMIC_IMPORT_PATTERN),
+      ...(followDynamicImports ? source.matchAll(DYNAMIC_IMPORT_PATTERN) : []),
     ]
 
     for (const match of specifiers) {
       const specifier = match[1]
-      if (specifier) pending.push(path.resolve(path.dirname(file), specifier))
+      if (specifier) pending.push(resolveModule(file, specifier))
     }
   }
 
   return modules
 }
 
-const cheerioImports: string[] = []
+/** The built files reachable from `entry` that import the package `pattern` matches. */
+async function modulesImporting(entry: string, pattern: RegExp, followDynamicImports = true) {
+  const modules = await collectReachableModules(path.join(DIST_DIR, entry), followDynamicImports)
+
+  return [...modules]
+    .filter(([, source]) => pattern.test(source))
+    .map(([file]) => path.relative(DIST_DIR, file))
+}
 
 for (const entry of ['schema.mjs', 'utils.mjs']) {
-  const modules = await collectReachableModules(path.join(DIST_DIR, entry))
-
-  cheerioImports.push(
-    ...[...modules.entries()]
-      .filter(([, source]) => CHEERIO_IMPORT_PATTERN.test(source))
-      .map(([file]) => path.relative(DIST_DIR, file)),
+  assert.deepEqual(
+    await modulesImporting(entry, CHEERIO_IMPORT_PATTERN),
+    [],
+    `Browser-safe entry ${entry} must not import Cheerio`,
   )
 }
 
-assert.deepEqual(cheerioImports, [], 'Browser-safe entries must not import Cheerio')
+assert.deepEqual(
+  await modulesImporting('index.mjs', ZOD_IMPORT_PATTERN, false),
+  [],
+  'The root entry must not import Zod statically',
+)
+
+for (const entry of ['index.d.mts', 'utils.mjs', 'utils.d.mts']) {
+  assert.deepEqual(
+    await modulesImporting(entry, ZOD_IMPORT_PATTERN),
+    [],
+    `${entry} must not import Zod`,
+  )
+}

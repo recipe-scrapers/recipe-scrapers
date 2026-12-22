@@ -1,9 +1,9 @@
 import { z } from 'zod'
 
+import { fillTotalTime, hasConsistentTimes, INCONSISTENT_TIMES_ISSUE } from '@/recipe-rules'
 import { RECIPE_SCHEMA_VERSION, readSchemaVersion } from '@/recipe-schema-version'
 import { upgradeRecipeObject } from '@/recipe-upgrade'
 import type { CallerFallbackField } from '@/types/recipe.interface'
-import { isNull } from '@/utils'
 
 import { zHttpUrl, zNonEmptyArray, zPositiveInteger, zString } from './common.schema'
 
@@ -157,7 +157,7 @@ const callerFallbackFields = {
  *
  * @example
  * ```ts
- * import { RecipeObjectBaseSchema, applyRecipeValidations } from 'recipe-scrapers-js'
+ * import { RecipeObjectBaseSchema, applyRecipeValidations } from 'recipe-scrapers/schema'
  *
  * const MyCustomRecipeSchema = RecipeObjectBaseSchema.extend({
  *   customField: z.string(),
@@ -296,27 +296,13 @@ export function recipeObjectBaseSchemaWith<Field extends CallerFallbackField>(
 export function applyRecipeValidations<T extends z.infer<typeof RecipeObjectBaseSchema>>(
   schema: z.ZodType<T>,
 ) {
-  return z
-    .preprocess(upgradeRecipeObject, schema)
-    .transform((data) => {
-      // Auto-fix: calculate totalTime if missing but cook and prep times exist
-      if (!data.totalTime && !isNull(data.cookTime) && !isNull(data.prepTime)) {
-        data.totalTime = data.cookTime + data.prepTime
-      }
-      return data
-    })
-    .refine(
-      ({ totalTime, cookTime, prepTime }) => {
-        if (!isNull(totalTime) && !isNull(cookTime) && !isNull(prepTime)) {
-          return totalTime >= cookTime + prepTime
-        }
-        return true
-      },
-      {
-        message: 'Total time should be at least the sum of cook time and prep time',
-        path: ['totalTime'],
-      },
-    )
+  return (
+    z
+      .preprocess(upgradeRecipeObject, schema)
+      .transform((data) => fillTotalTime(data))
+      // A copy, because Zod modifies the object it is given.
+      .refine((data) => hasConsistentTimes(data), { ...INCONSISTENT_TIMES_ISSUE })
+  )
 }
 
 /**

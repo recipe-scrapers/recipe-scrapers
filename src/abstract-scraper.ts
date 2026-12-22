@@ -1,8 +1,6 @@
 import type { StandardSchemaV1 } from '@standard-schema/spec'
 import * as cheerio from 'cheerio/slim'
 
-import { RecipeObjectSchema } from '@/schemas/recipe.schema'
-
 import type { ExtractorPlugin } from './abstract-extractor-plugin'
 import type { PostProcessorPlugin } from './abstract-postprocessor-plugin'
 import {
@@ -20,8 +18,13 @@ import { SchemaOrgJsonLdParseException, SchemaOrgPlugin } from './plugins/schema
 import { StepLabelPlugin } from './plugins/step-label.processor'
 import { WprmEquipmentPlugin } from './plugins/wprm-equipment.extractor'
 import { RecipeExtractor } from './recipe-extractor'
+import { fillTotalTime, hasConsistentTimes, INCONSISTENT_TIMES_ISSUE } from './recipe-rules'
 import { createSafeParseFailure } from './safe-parse-result'
-import { isStandardSchemaV1, safeParseWithStandardSchema } from './schema-adapter'
+import {
+  isStandardSchemaV1,
+  type SafeParseResult,
+  safeParseWithStandardSchema,
+} from './schema-adapter'
 import type { IngredientParserOptions } from './types/ingredient-parser.interface'
 import type { RecipeEvidence, RecipeEvidenceReason } from './types/recipe-evidence.interface'
 import type {
@@ -338,15 +341,18 @@ export abstract class AbstractScraper<Options extends ScraperOptions = ScraperOp
   }
 
   /**
-   * Extracts the total, cook, and prep times and repairs published values
-   * where cook plus prep is longer than the total.
+   * Extracts the total, cook, and prep times, repairs published values where
+   * cook plus prep is longer than the total, and fills a missing total from
+   * cook plus prep.
    */
   private async extractTimes(): Promise<RecipeTimes> {
-    return reconcileRecipeTimes({
-      totalTime: await this.extract('totalTime'),
-      cookTime: await this.extract('cookTime'),
-      prepTime: await this.extract('prepTime'),
-    })
+    return fillTotalTime(
+      reconcileRecipeTimes({
+        totalTime: await this.extract('totalTime'),
+        cookTime: await this.extract('cookTime'),
+        prepTime: await this.extract('prepTime'),
+      }),
+    )
   }
 
   private extractAuthor(siteName: RecipeFields['siteName']): Promise<RecipeFields['author']> {
@@ -530,12 +536,13 @@ export abstract class AbstractScraper<Options extends ScraperOptions = ScraperOp
   }
 
   /**
-   * Get the default schema used for validation.
+   * Get the default schema used for validation: the Zod Recipe Object schema,
+   * loaded on first use so that callers who pass their own never load Zod.
    * Subclasses can override this method to customize the default schema.
    * For custom validation schemas, pass `schema` in options.
    */
-  protected getSchema() {
-    return RecipeObjectSchema
+  protected async getSchema(): Promise<StandardSchemaV1<unknown, RecipeObject>> {
+    return (await import('./schemas/recipe.schema')).RecipeObjectSchema
   }
 
   /**
@@ -545,12 +552,12 @@ export abstract class AbstractScraper<Options extends ScraperOptions = ScraperOp
    * 1) `options.schema`
    * 2) default schema from `getSchema()`
    */
-  protected getValidationSchema(): StandardSchemaV1<unknown, RecipeResult<Options>> {
+  protected async getValidationSchema(): Promise<StandardSchemaV1<unknown, RecipeResult<Options>>> {
     if (this.validationSchema) {
       return this.validationSchema
     }
 
-    const schema = this.options.schema ?? this.getSchema()
+    const schema = this.options.schema ?? (await this.getSchema())
 
     // `RecipeResult` describes this schema's output: a caller's schema by its own
     // type, and the default one by the fallbacks that `scrape()` has applied.
@@ -563,6 +570,21 @@ export abstract class AbstractScraper<Options extends ScraperOptions = ScraperOp
   }
 
   /**
+   * Validates an extracted recipe, and checks the rule that spans fields after
+   * any schema accepts it. The default schema has its own copy of that rule, so
+   * it fails first and the issue is reported once.
+   */
+  async #validate(
+    schema: StandardSchemaV1<unknown, RecipeResult<Options>>,
+  ): Promise<SafeParseResult<RecipeResult<Options>>> {
+    const result = await safeParseWithStandardSchema(schema, await this.toRecipeObject())
+
+    return !result.success || hasConsistentTimes(result.data)
+      ? result
+      : createSafeParseFailure({ type: 'validation', issues: [INCONSISTENT_TIMES_ISSUE] })
+  }
+
+  /**
    * Extract and validate recipe data.
    * Throws ValidationException if validation fails.
    *
@@ -570,8 +592,7 @@ export abstract class AbstractScraper<Options extends ScraperOptions = ScraperOp
    * @throws {ValidationException} If validation fails
    */
   async parse(): Promise<RecipeResult<Options>> {
-    const raw = await this.toRecipeObject()
-    const result = await safeParseWithStandardSchema(this.getValidationSchema(), raw)
+    const result = await this.#validate(await this.getValidationSchema())
 
     if (!result.success) {
       throw new ValidationException(result.error.issues, result.error.cause)
@@ -581,16 +602,19 @@ export abstract class AbstractScraper<Options extends ScraperOptions = ScraperOp
   }
 
   /**
-   * Extract and validate recipe data without throwing.
-   * Returns a result object indicating success or failure.
+   * Extract and validate recipe data, returning a result object instead of
+   * throwing when the Recipe Page fails extraction or validation. A schema
+   * that can't be loaded or isn't a Standard Schema still throws: that is a
+   * setup error, not a failure of the page.
    *
    * @returns Result object with either the data, and the fields a fallback
    * filled, or the error
    */
   async safeParse(): Promise<RecipeSafeParseResult<RecipeResult<Options>>> {
+    const schema = await this.getValidationSchema()
+
     try {
-      const raw = await this.toRecipeObject()
-      const result = await safeParseWithStandardSchema(this.getValidationSchema(), raw)
+      const result = await this.#validate(schema)
 
       if (!result.success) return result
 
