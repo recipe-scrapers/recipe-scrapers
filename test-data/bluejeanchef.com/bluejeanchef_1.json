@@ -6,8 +6,10 @@
   "totalTime": 22,
   "cuisine": ["Tex-Mex"],
   "cookingMethod": null,
-  "ratings": 4.34,
-  "ratingsCount": 3,
+  "rating": {
+    "value": 4.34,
+    "count": 3
+  },
   "equipment": [],
   "reviews": {},
   "nutrients": {

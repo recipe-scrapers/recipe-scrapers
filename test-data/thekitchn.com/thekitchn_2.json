@@ -6,8 +6,10 @@
   "totalTime": 50,
   "cuisine": ["Southern", "United states"],
   "cookingMethod": null,
-  "ratings": 5,
-  "ratingsCount": 1,
+  "rating": {
+    "value": 5,
+    "count": 1
+  },
   "equipment": [],
   "reviews": {},
   "nutrients": {

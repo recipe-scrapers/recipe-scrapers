@@ -64,8 +64,10 @@
   ],
   "language": "en-US",
   "prepTime": 10,
-  "ratings": 4.5,
-  "ratingsCount": 20,
+  "rating": {
+    "value": 4.5,
+    "count": 20
+  },
   "siteName": "Budget Bytes",
   "title": "Smash Burgers",
   "totalTime": 40,

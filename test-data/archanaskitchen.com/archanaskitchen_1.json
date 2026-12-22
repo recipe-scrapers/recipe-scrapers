@@ -73,8 +73,10 @@
   ],
   "language": "en",
   "prepTime": 15,
-  "ratings": 4.94,
-  "ratingsCount": 1078,
+  "rating": {
+    "value": 4.94,
+    "count": 1078
+  },
   "siteName": "Archana's Kitchen - Simple Recipes & Cooking Ideas",
   "title": "Roasted Peppers And Mushroom Tortilla Pizza Recipe",
   "totalTime": 30,

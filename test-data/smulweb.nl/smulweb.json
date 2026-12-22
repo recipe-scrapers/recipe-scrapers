@@ -6,8 +6,10 @@
   "totalTime": 30,
   "cuisine": ["Nederlands"],
   "cookingMethod": null,
-  "ratings": 3,
-  "ratingsCount": 14,
+  "rating": {
+    "value": 3,
+    "count": 14
+  },
   "equipment": [],
   "reviews": {},
   "nutrients": {

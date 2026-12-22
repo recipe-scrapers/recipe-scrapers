@@ -52,8 +52,10 @@
   ],
   "language": "en-US",
   "prepTime": 10,
-  "ratings": 5,
-  "ratingsCount": 2,
+  "rating": {
+    "value": 5,
+    "count": 2
+  },
   "siteName": "The Mediterranean Dish",
   "title": "Savory Yogurt Bowls",
   "totalTime": 10,

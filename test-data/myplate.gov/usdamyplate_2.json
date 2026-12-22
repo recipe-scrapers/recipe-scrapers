@@ -64,8 +64,10 @@
   ],
   "language": "en",
   "prepTime": 30,
-  "ratings": 3.46,
-  "ratingsCount": 164,
+  "rating": {
+    "value": 3.46,
+    "count": 164
+  },
   "siteName": "MyPlate",
   "title": "Asparagus, Mandarin Orange, Chicken, and Rice",
   "totalTime": 30,

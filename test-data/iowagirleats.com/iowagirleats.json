@@ -6,8 +6,10 @@
   "totalTime": 5,
   "cuisine": ["Mexican"],
   "cookingMethod": null,
-  "ratings": 5,
-  "ratingsCount": 5,
+  "rating": {
+    "value": 5,
+    "count": 5
+  },
   "equipment": [],
   "reviews": {},
   "nutrients": {

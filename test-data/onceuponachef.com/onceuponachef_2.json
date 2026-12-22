@@ -91,8 +91,10 @@
   ],
   "language": "en-US",
   "prepTime": null,
-  "ratings": 5,
-  "ratingsCount": 532,
+  "rating": {
+    "value": 5,
+    "count": 532
+  },
   "siteName": "Once Upon a Chef",
   "title": "Black Bean & Corn Salad with Chipotle-Honey Vinaigrette",
   "totalTime": 30,

@@ -67,8 +67,10 @@
   ],
   "language": "en-US",
   "prepTime": 5,
-  "ratings": 4.87,
-  "ratingsCount": 499,
+  "rating": {
+    "value": 4.87,
+    "count": 499
+  },
   "siteName": "A Flavor Journal",
   "title": "Restaurant Ranch Dressing Recipe",
   "totalTime": 5,

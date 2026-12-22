@@ -78,8 +78,10 @@
   ],
   "language": "en-US",
   "prepTime": 5,
-  "ratings": 5,
-  "ratingsCount": 2,
+  "rating": {
+    "value": 5,
+    "count": 2
+  },
   "siteName": "Family Food on the Table",
   "title": "Creamy Tuscan Chicken",
   "totalTime": 30,

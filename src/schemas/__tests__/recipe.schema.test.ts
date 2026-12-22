@@ -349,8 +349,7 @@ describe('RecipeObjectSchema', () => {
     totalTime: 45,
     cookTime: 30,
     prepTime: 15,
-    ratings: 4.5,
-    ratingsCount: 100,
+    rating: { value: 4.5, count: 100 },
     siteName: null,
     cookingMethod: null,
     category: ['Dessert'],
@@ -372,7 +371,7 @@ describe('RecipeObjectSchema', () => {
 
   it('should add default schemaVersion', () => {
     const result = RecipeObjectSchema.parse(validRecipe)
-    expect(result.schemaVersion).toBe('2.0.0')
+    expect(result.schemaVersion).toBe(RECIPE_SCHEMA_VERSION)
   })
 
   it('should allow omitting links field', () => {
@@ -463,24 +462,13 @@ describe('RecipeObjectSchema', () => {
     expect(result.prepTime).toBeNull()
   })
 
-  it('should reject ratings below 0', () => {
-    const recipe = { ...validRecipe, ratings: -1 }
-    expect(() => RecipeObjectSchema.parse(recipe)).toThrow('Ratings must be at least 0')
-  })
-
-  it('should reject ratings above 5', () => {
-    const recipe = { ...validRecipe, ratings: 6 }
-    expect(() => RecipeObjectSchema.parse(recipe)).toThrow('Ratings must be at most 5')
-  })
-
-  it('should reject negative ratingsCount', () => {
-    const recipe = { ...validRecipe, ratingsCount: -1 }
-    expect(() => RecipeObjectSchema.parse(recipe)).toThrow('Ratings count must be non-negative')
-  })
-
-  it('should reject non-integer ratingsCount', () => {
-    const recipe = { ...validRecipe, ratingsCount: 10.5 }
-    expect(() => RecipeObjectSchema.parse(recipe)).toThrow('Ratings count must be an integer')
+  it.each([
+    ['a value of 0', { value: 0, count: 10 }, 'Rating value must be greater than 0'],
+    ['a value above 5', { value: 6, count: 10 }, 'Rating value must be at most 5'],
+    ['a count of 0', { value: 4.5, count: 0 }, 'Rating count must be greater than 0'],
+    ['a non-integer count', { value: 4.5, count: 10.5 }, 'Rating count must be an integer'],
+  ])('should reject a rating with %s', (_case, rating, message) => {
+    expect(() => RecipeObjectSchema.parse({ ...validRecipe, rating })).toThrow(message)
   })
 
   it('should apply default values for optional arrays', () => {
@@ -509,8 +497,7 @@ describe('RecipeObjectSchema', () => {
     expect(result.keywords).toEqual([])
     expect(result.dietaryRestrictions).toEqual([])
     expect(result.equipment).toEqual([])
-    expect(result.ratings).toBeNull()
-    expect(result.ratingsCount).toBeNull()
+    expect(result.rating).toBeNull()
     expect(result.schemaVersion).toBe(RECIPE_SCHEMA_VERSION)
   })
 
@@ -518,15 +505,13 @@ describe('RecipeObjectSchema', () => {
     const { author: _author, description: _description, yields: _yields, ...recipe } = validRecipe
     const result = RecipeObjectSchema.parse({
       ...recipe,
-      ratings: undefined,
-      ratingsCount: undefined,
+      rating: undefined,
     })
 
     expect(result.author).toBeNull()
     expect(result.description).toBeNull()
     expect(result.yields).toBeNull()
-    expect(result.ratings).toBeNull()
-    expect(result.ratingsCount).toBeNull()
+    expect(result.rating).toBeNull()
   })
 
   it('accepts null for Unpublished Fields', () => {
@@ -535,8 +520,7 @@ describe('RecipeObjectSchema', () => {
       author: null,
       description: null,
       yields: null,
-      ratings: null,
-      ratingsCount: null,
+      rating: null,
     })
 
     expect(result.author).toBeNull()
@@ -587,40 +571,19 @@ describe('RecipeObjectSchema', () => {
     expect(result.totalTime).toBe(10)
   })
 
-  it('should reject a rating published with ratingsCount = 0', () => {
-    const recipe = {
-      ...validRecipe,
-      ratings: 4.5,
-      ratingsCount: 0,
-    }
-    expect(() => RecipeObjectSchema.parse(recipe)).toThrow(
-      'Ratings must be null when the ratings count is 0',
-    )
-  })
-
-  it('should accept ratingsCount = 0 with no rating', () => {
-    const result = RecipeObjectSchema.parse({ ...validRecipe, ratings: null, ratingsCount: 0 })
-
-    expect(result.ratings).toBeNull()
-    expect(result.ratingsCount).toBe(0)
-  })
-
   it('should accept a rating published without a count', () => {
-    const result = RecipeObjectSchema.parse({ ...validRecipe, ratings: 4.65, ratingsCount: null })
+    const result = RecipeObjectSchema.parse({
+      ...validRecipe,
+      rating: { value: 4.65, count: null },
+    })
 
-    expect(result.ratings).toBe(4.65)
-    expect(result.ratingsCount).toBeNull()
+    expect(result.rating).toEqual({ value: 4.65, count: null })
   })
 
-  it('should accept ratings > 0 with ratingsCount > 0', () => {
-    const recipe = {
-      ...validRecipe,
-      ratings: 4.5,
-      ratingsCount: 10,
-    }
-    const result = RecipeObjectSchema.parse(recipe)
-    expect(result.ratings).toBe(4.5)
-    expect(result.ratingsCount).toBe(10)
+  it('should accept a rating and its count', () => {
+    const result = RecipeObjectSchema.parse({ ...validRecipe, rating: { value: 4.5, count: 10 } })
+
+    expect(result.rating).toEqual({ value: 4.5, count: 10 })
   })
 
   it('should reject empty arrays items in lists', () => {
@@ -677,8 +640,7 @@ describe('Schema type inference', () => {
       equipment: [],
       nutrients: {},
       reviews: {},
-      ratings: null,
-      ratingsCount: null,
+      rating: null,
     })
 
     expectTypeOf(recipe).toEqualTypeOf<RecipeObject>()

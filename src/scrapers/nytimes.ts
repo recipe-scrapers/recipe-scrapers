@@ -41,9 +41,7 @@ function scoopTipText(tip: z.infer<typeof scoopTipSchema>): string {
 export class NYTimes extends AbstractScraper {
   private readonly nextData = embeddedPayload(this.$, {
     selector: '#__NEXT_DATA__',
-    name: 'NYTimes __NEXT_DATA__',
     parse: (data) => nextDataSchema.parse(data),
-    logger: this.logger,
   })
 
   static host() {

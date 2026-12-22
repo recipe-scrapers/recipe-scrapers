@@ -6,8 +6,7 @@
   "totalTime": null,
   "cuisine": ["Indian"],
   "cookingMethod": null,
-  "ratings": null,
-  "ratingsCount": null,
+  "rating": null,
   "equipment": [],
   "reviews": {},
   "nutrients": {

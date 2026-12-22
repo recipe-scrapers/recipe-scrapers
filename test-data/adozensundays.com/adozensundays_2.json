@@ -6,8 +6,7 @@
   "totalTime": 60,
   "cuisine": ["British"],
   "cookingMethod": null,
-  "ratings": null,
-  "ratingsCount": null,
+  "rating": null,
   "equipment": [
     "Stand Mixer",
     "Weighing Scales",

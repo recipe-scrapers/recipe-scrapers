@@ -95,8 +95,10 @@
   ],
   "language": "en-US",
   "prepTime": 20,
-  "ratings": 5,
-  "ratingsCount": 6,
+  "rating": {
+    "value": 5,
+    "count": 6
+  },
   "siteName": "Simple Green Smoothies",
   "title": "Ultimate Gluten-Free Crepes",
   "totalTime": 40,

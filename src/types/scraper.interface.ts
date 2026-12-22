@@ -2,7 +2,6 @@ import type { StandardSchemaV1 } from '@standard-schema/spec'
 
 import type { ExtractorPlugin } from '@/abstract-extractor-plugin'
 import type { PostProcessorPlugin } from '@/abstract-postprocessor-plugin'
-import type { LogLevel } from '@/logger'
 
 import type { IngredientParserOptions } from './ingredient-parser.interface'
 import type { RecipeFields, RecipeObject } from './recipe.interface'
@@ -58,16 +57,17 @@ export interface ScraperOptions {
    */
   fallbackYield?: string
   /**
+   * Language to use when the Recipe Page declares none, such as `'en'`.
+   * A declared language always takes precedence.
+   *
+   * When omitted, or when it is blank, `language` is `null`.
+   */
+  fallbackLanguage?: string
+  /**
    * Whether link extraction is enabled.
    * @default false
    */
   linksEnabled?: boolean
-  /**
-   * Logging level for the scraper.
-   * This controls the verbosity of logs produced by the scraper.
-   * @default LogLevel.Warn
-   */
-  logLevel?: LogLevel
   /**
    * Enable ingredient parsing using the parse-ingredient library.
    * When enabled, each ingredient item will include a `parsed` field

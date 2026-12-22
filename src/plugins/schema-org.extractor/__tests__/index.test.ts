@@ -3,7 +3,6 @@ import { describe, expect, it } from 'bun:test'
 import { load } from 'cheerio'
 
 import { ExtractionFailedException, UnsupportedFieldException } from '@/exceptions'
-import { LogLevel } from '@/logger'
 import type { RecipeFields } from '@/types/recipe.interface'
 import { isIngredients } from '@/utils/ingredients'
 import { isInstructions } from '@/utils/instructions'
@@ -111,7 +110,6 @@ describe('SchemaOrgPlugin', () => {
   it('treats unparseable durations as missing', () => {
     const templatedPlugin = new SchemaOrgPlugin(
       load(minimalJsonLd.replace('"cookTime": "PT5M"', '"cookTime": "PTnullM"')),
-      LogLevel.ERROR,
     )
 
     expect(templatedPlugin.extract('cookTime')).toBeNull()
@@ -214,9 +212,38 @@ describe('SchemaOrgPlugin', () => {
     ])
   })
 
-  it('extracts ratings and counts correctly', () => {
-    expect(plugin.extract('ratings')).toBe(4.5)
-    expect(plugin.extract('ratingsCount')).toBe(10)
+  it('extracts the rating and its count', () => {
+    expect(plugin.extract('rating')).toEqual({ value: 4.5, count: 10 })
+  })
+
+  it.each([
+    ['no count', '"ratingValue": "4.6"', { value: 4.6, count: null }],
+    [
+      'a review count when there is no rating count',
+      '"ratingValue": "4", "reviewCount": "7"',
+      { value: 4, count: 7 },
+    ],
+  ])('extracts a rating with %s', (_case, fields, rating) => {
+    const ratedPlugin = new SchemaOrgPlugin(
+      load(
+        `<script type="application/ld+json">{"@type": "Recipe", "name": "Rice", "aggregateRating": {"@type": "AggregateRating", ${fields}}}</script>`,
+      ),
+    )
+
+    expect(ratedPlugin.extract('rating')).toEqual(rating)
+  })
+
+  it.each([
+    ['a count of 0, a placeholder', '"ratingValue": "4", "ratingCount": "0"'],
+    ['an average of 0', '"ratingValue": "0", "ratingCount": "0"'],
+  ])('reports no rating for %s', (_case, fields) => {
+    const placeholderPlugin = new SchemaOrgPlugin(
+      load(
+        `<script type="application/ld+json">{"@type": "Recipe", "name": "Rice", "aggregateRating": {"@type": "AggregateRating", ${fields}}}</script>`,
+      ),
+    )
+
+    expect(() => placeholderPlugin.extract('rating')).toThrow()
   })
 
   it('normalizes percentage-style ratings to a 5-point scale', () => {
@@ -237,7 +264,7 @@ describe('SchemaOrgPlugin', () => {
 
     const percentageRatingPlugin = new SchemaOrgPlugin(load(percentageRatingJson))
 
-    expect(percentageRatingPlugin.extract('ratings')).toBe(4.9)
+    expect(percentageRatingPlugin.extract('rating')).toEqual({ value: 4.9, count: 2053 })
   })
 
   it('extracts nutrients and dietary restrictions', () => {
@@ -332,7 +359,7 @@ line2"}}
       </script>
     `
 
-    const plugin = new SchemaOrgPlugin(load(irreparableMalformedJsonLd), LogLevel.ERROR)
+    const plugin = new SchemaOrgPlugin(load(irreparableMalformedJsonLd))
 
     expect(() => plugin.extract('author')).toThrow(SchemaOrgJsonLdParseException)
     expect(() => plugin.extract('author')).toThrow(
@@ -443,7 +470,6 @@ line2"}}
             {"@type":"Recipe","name":"Broken"
           </script>
         `),
-        LogLevel.ERROR,
       )
 
       expect(malformedPlugin.inspectRecipeEvidence()).toEqual({
@@ -469,7 +495,6 @@ line2"}}
             }
           </script>
         `),
-        LogLevel.ERROR,
       )
 
       expect(mixedPlugin.inspectRecipeEvidence()).toEqual({

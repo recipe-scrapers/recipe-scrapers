@@ -195,8 +195,10 @@
   ],
   "language": "en-US",
   "prepTime": 900,
-  "ratings": 4.9,
-  "ratingsCount": 333,
+  "rating": {
+    "value": 4.9,
+    "count": 333
+  },
   "siteName": "The Clever Carrot",
   "title": "Soft Sourdough Cinnamon Rolls",
   "totalTime": 930,

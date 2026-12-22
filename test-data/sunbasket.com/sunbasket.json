@@ -58,8 +58,10 @@
   ],
   "language": "en",
   "prepTime": null,
-  "ratings": 5,
-  "ratingsCount": 1340,
+  "rating": {
+    "value": 5,
+    "count": 1340
+  },
   "siteName": "Sunbasket",
   "title": "Lemongrass-turkey salad with rice noodles and pear",
   "totalTime": 15,

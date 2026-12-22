@@ -135,8 +135,10 @@
   ],
   "language": "en-US",
   "prepTime": 30,
-  "ratings": 4.35,
-  "ratingsCount": 163,
+  "rating": {
+    "value": 4.35,
+    "count": 163
+  },
   "siteName": "Zestful Kitchen",
   "title": "Blueberry–Lemon Curd Tart",
   "totalTime": 300,

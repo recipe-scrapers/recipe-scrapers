@@ -6,8 +6,7 @@
   "totalTime": 50,
   "cuisine": ["British"],
   "cookingMethod": null,
-  "ratings": null,
-  "ratingsCount": null,
+  "rating": null,
   "equipment": [],
   "reviews": {},
   "nutrients": {

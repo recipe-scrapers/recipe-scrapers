@@ -121,8 +121,10 @@
   ],
   "language": "en",
   "prepTime": null,
-  "ratings": 4.7,
-  "ratingsCount": 168,
+  "rating": {
+    "value": 4.7,
+    "count": 168
+  },
   "siteName": "Tasty",
   "title": "Red Wine-Braised Short Ribs With Cashew Cauliflower Mash Recipe by Tasty",
   "totalTime": null,

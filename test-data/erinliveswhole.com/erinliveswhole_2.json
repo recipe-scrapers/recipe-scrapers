@@ -6,8 +6,10 @@
   "totalTime": 50,
   "cuisine": ["American"],
   "cookingMethod": "oven",
-  "ratings": 5,
-  "ratingsCount": 120,
+  "rating": {
+    "value": 5,
+    "count": 120
+  },
   "equipment": [],
   "reviews": {},
   "nutrients": {

@@ -77,10 +77,12 @@
       ]
     }
   ],
-  "language": "en",
+  "language": null,
   "prepTime": 15,
-  "ratings": 4.8,
-  "ratingsCount": 182,
+  "rating": {
+    "value": 4.8,
+    "count": 182
+  },
   "siteName": "Australia's Best Recipes",
   "title": "Aussie Meat Pie Recipe",
   "totalTime": 55,

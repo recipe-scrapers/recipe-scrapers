@@ -79,8 +79,10 @@
   ],
   "language": "en",
   "prepTime": 30,
-  "ratings": 4.93,
-  "ratingsCount": 3151,
+  "rating": {
+    "value": 4.93,
+    "count": 3151
+  },
   "siteName": "Archana's Kitchen - Simple Recipes & Cooking Ideas",
   "title": "Classic Greek salad Recipe",
   "totalTime": 30,

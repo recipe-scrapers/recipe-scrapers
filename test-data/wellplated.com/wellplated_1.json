@@ -76,8 +76,10 @@
   ],
   "language": "en-US",
   "prepTime": 10,
-  "ratings": 4.98,
-  "ratingsCount": 35,
+  "rating": {
+    "value": 4.98,
+    "count": 35
+  },
   "siteName": "Well Plated by Erin",
   "title": "Egg Fried Rice",
   "totalTime": 25,

@@ -23,6 +23,25 @@ export function normalizeString(str: string | null | undefined): string {
   )
 }
 
+/**
+ * A primary language subtag of two or three letters, then any subtags for
+ * script, region or variant: "en", "en-US", "pt-br", "zh-Hant-TW".
+ */
+const LANGUAGE_TAG = /^[a-z]{2,3}(?:-[a-z0-9]{1,8})*$/i
+
+/**
+ * The value as a BCP 47 language tag, or `null` when it isn't shaped like one
+ * (a language name such as "English", a lone letter, or nothing). A POSIX
+ * locale's underscore, as in "en_US", is read as the tag's hyphen.
+ *
+ * @param value A declared language, such as an `<html lang>` attribute
+ */
+export function languageTag(value: string | null | undefined): string | null {
+  const tag = normalizeString(value).replaceAll('_', '-')
+
+  return LANGUAGE_TAG.test(tag) ? tag : null
+}
+
 export function stripLeadingBullet(value: string): string {
   return normalizeString(value.replace(/^[\u2022\u25aa*-]\s*/, ''))
 }

@@ -114,8 +114,10 @@
   ],
   "language": "en-US",
   "prepTime": 30,
-  "ratings": 4.75,
-  "ratingsCount": 4,
+  "rating": {
+    "value": 4.75,
+    "count": 4
+  },
   "siteName": "A Farmgirl's Dabbles",
   "title": "Apple Cake with Fluffy Brown Sugar Buttercream",
   "totalTime": 80,

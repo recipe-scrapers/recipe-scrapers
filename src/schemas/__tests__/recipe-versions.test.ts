@@ -37,8 +37,7 @@ describe('stored Recipe Objects from earlier schema versions', () => {
     const recipe = RecipeObjectSchema.parse(stored3x)
 
     expect(recipe.schemaVersion).toBe(RECIPE_SCHEMA_VERSION)
-    expect(recipe.ratings).toBeNull()
-    expect(recipe.ratingsCount).toBeNull()
+    expect(recipe.rating).toBeNull()
   })
 
   it('upgrade with an app schema built on the base schema', () => {
@@ -50,23 +49,64 @@ describe('stored Recipe Objects from earlier schema versions', () => {
 
     expect(recipe.schemaVersion).toBe(RECIPE_SCHEMA_VERSION)
     expect(recipe.savedAt).toBe('2026-01-01')
-    expect(recipe.ratings).toBeNull()
+    expect(recipe.rating).toBeNull()
   })
 
   it('keep a rating 3.x stored with a count of 0, which meant no count', () => {
     const recipe = RecipeObjectSchema.parse({ ...stored3x, ratings: 4.6, ratingsCount: 0 })
 
-    expect(recipe.ratings).toBe(4.6)
-    expect(recipe.ratingsCount).toBeNull()
+    expect(recipe.rating).toEqual({ value: 4.6, count: null })
   })
 
-  it('are accepted by the base schema alone, which upgrades their content after upgradeRecipeObject', () => {
-    expect(RecipeObjectBaseSchema.parse(stored3x).schemaVersion).toBe(RECIPE_SCHEMA_VERSION)
+  it('are rejected by the base schema alone, which would strip their old fields', () => {
+    const result = RecipeObjectBaseSchema.safeParse({ ...stored3x, ratings: 4.6, ratingsCount: 12 })
 
-    const recipe = RecipeObjectBaseSchema.parse(upgradeRecipeObject(stored3x))
+    expect(result.success).toBe(false)
+    expect(result.error?.issues[0]?.message).toContain('must be upgraded to 3 first')
+  })
 
-    expect(recipe.ratings).toBeNull()
-    expect(recipe.ratingsCount).toBeNull()
+  it('are accepted by the base schema once upgradeRecipeObject has upgraded them', () => {
+    const recipe = RecipeObjectBaseSchema.parse(
+      upgradeRecipeObject({ ...stored3x, ratings: 4.6, ratingsCount: 12 }),
+    )
+
+    expect(recipe.schemaVersion).toBe(RECIPE_SCHEMA_VERSION)
+    expect(recipe.rating).toEqual({ value: 4.6, count: 12 })
+  })
+
+  it('accept a 4.0.0 release candidate record, whose count of 0 without a rating is no rating', () => {
+    const recipe = RecipeObjectSchema.parse({
+      ...stored3x,
+      schemaVersion: '2.0.0',
+      ratings: null,
+      ratingsCount: 0,
+    })
+
+    expect(recipe.schemaVersion).toBe(RECIPE_SCHEMA_VERSION)
+    expect(recipe.rating).toBeNull()
+  })
+
+  it('upgrade a release candidate rating published without a count', () => {
+    const recipe = RecipeObjectSchema.parse({
+      ...stored3x,
+      schemaVersion: '2.0.0',
+      ratings: 4.3,
+      ratingsCount: null,
+    })
+
+    expect(recipe.rating).toEqual({ value: 4.3, count: null })
+  })
+
+  it('reject a newer version instead of dropping fields they do not know', () => {
+    const result = RecipeObjectSchema.safeParse({
+      ...stored3x,
+      schemaVersion: RECIPE_SCHEMA_VERSION + 1,
+    })
+
+    expect(result.success).toBe(false)
+    expect(result.error?.issues[0]?.message).toContain(
+      'Schema version must be one this library can read',
+    )
   })
 
   it('reject an unknown version', () => {
@@ -75,11 +115,14 @@ describe('stored Recipe Objects from earlier schema versions', () => {
     )
   })
 
-  it('still reject a current record with a rating and a published count of 0', () => {
-    const current = { ...stored3x, schemaVersion: RECIPE_SCHEMA_VERSION }
+  it('reject a current record whose rating has a count of 0', () => {
+    const { ratings: _ratings, ratingsCount: _ratingsCount, ...rest } = stored3x
+    const current = {
+      ...rest,
+      schemaVersion: RECIPE_SCHEMA_VERSION,
+      rating: { value: 4.5, count: 0 },
+    }
 
-    expect(
-      RecipeObjectSchema.safeParse({ ...current, ratings: 4.5, ratingsCount: 0 }).success,
-    ).toBe(false)
+    expect(RecipeObjectSchema.safeParse(current).success).toBe(false)
   })
 })

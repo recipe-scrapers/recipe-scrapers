@@ -12,8 +12,6 @@ import { RecipeExtractor } from '../recipe-extractor'
 import type { RecipeFields } from '../types/recipe.interface'
 
 describe('RecipeExtractor', () => {
-  const scraperName = 'TestScraper'
-
   it('uses a single plugin to extract a field', async () => {
     const pluginA = {
       name: 'PluginA',
@@ -23,7 +21,7 @@ describe('RecipeExtractor', () => {
       extract: async (_: keyof RecipeFields) => 'PluginA-Name',
     } as ExtractorPlugin
 
-    const extractor = new RecipeExtractor([pluginA], scraperName)
+    const extractor = new RecipeExtractor([pluginA])
     const result = await extractor.extract('title')
     expect(result).toBe('PluginA-Name')
   })
@@ -48,7 +46,7 @@ describe('RecipeExtractor', () => {
     const spyLow = spyOn(low, 'extract')
     const spyHigh = spyOn(high, 'extract')
 
-    const extractor = new RecipeExtractor([low, high], scraperName)
+    const extractor = new RecipeExtractor([low, high])
     const result = await extractor.extract('title')
     expect(result).toBe('H1')
     expect(spyHigh).toHaveBeenCalled()
@@ -64,7 +62,7 @@ describe('RecipeExtractor', () => {
       extract: () => 'X',
     } as ExtractorPlugin
 
-    const extractor = new RecipeExtractor([plugin], scraperName)
+    const extractor = new RecipeExtractor([plugin])
     const siteValue = await extractor.extract('title', (prev) => {
       expect(prev).toBeUndefined()
       return 'SiteName'
@@ -81,7 +79,7 @@ describe('RecipeExtractor', () => {
       extract: () => 'FromPlugin',
     } as ExtractorPlugin
 
-    const extractor = new RecipeExtractor([plugin], scraperName)
+    const extractor = new RecipeExtractor([plugin])
     const final = await extractor.extract('title', (prev) => {
       expect(prev).toBe('FromPlugin')
       return `${prev}-Site`
@@ -98,7 +96,7 @@ describe('RecipeExtractor', () => {
       extract: () => 'X',
     } as ExtractorPlugin
 
-    const extractor = new RecipeExtractor([plugin], scraperName)
+    const extractor = new RecipeExtractor([plugin])
     await expect(extractor.extract('title')).rejects.toThrow(ExtractorNotFoundException)
     await expect(extractor.extract('title')).rejects.toThrow('No extractor found for field: title')
   })
@@ -122,7 +120,7 @@ describe('RecipeExtractor', () => {
       extract: () => 'Recovered title',
     } as ExtractorPlugin
 
-    const extractor = new RecipeExtractor([low, high], scraperName)
+    const extractor = new RecipeExtractor([low, high])
     const result = await extractor.extract('title')
 
     expect(result).toBe('Recovered title')
@@ -139,7 +137,7 @@ describe('RecipeExtractor', () => {
       },
     } as ExtractorPlugin
 
-    const extractor = new RecipeExtractor([plugin], scraperName)
+    const extractor = new RecipeExtractor([plugin])
 
     await expect(extractor.extract('totalTime')).rejects.toThrow(ExtractionRuntimeException)
     await expect(extractor.extract('totalTime')).rejects.toThrow(
@@ -148,7 +146,7 @@ describe('RecipeExtractor', () => {
   })
 
   it('throws ExtractionRuntimeException for unexpected site-specific errors', async () => {
-    const extractor = new RecipeExtractor([], scraperName)
+    const extractor = new RecipeExtractor([])
 
     await expect(
       extractor.extract('title', () => {
@@ -174,7 +172,7 @@ describe('RecipeExtractor', () => {
       extract: () => 'X',
     } as ExtractorPlugin
 
-    const extractor = new RecipeExtractor([plugin], scraperName)
+    const extractor = new RecipeExtractor([plugin])
 
     const firstCategory = await extractor.extract('category')
     const secondCategory = await extractor.extract('category')

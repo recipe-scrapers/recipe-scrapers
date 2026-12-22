@@ -6,8 +6,10 @@
   "totalTime": 25,
   "cuisine": ["Mexican"],
   "cookingMethod": null,
-  "ratings": 4.84,
-  "ratingsCount": 18,
+  "rating": {
+    "value": 4.84,
+    "count": 18
+  },
   "equipment": ["Dutch oven"],
   "reviews": {},
   "nutrients": {

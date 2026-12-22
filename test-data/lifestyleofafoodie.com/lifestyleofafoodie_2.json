@@ -6,8 +6,10 @@
   "totalTime": 13,
   "cuisine": ["American"],
   "cookingMethod": null,
-  "ratings": 5,
-  "ratingsCount": 10,
+  "rating": {
+    "value": 5,
+    "count": 10
+  },
   "equipment": ["Ninja air fryer"],
   "reviews": {},
   "nutrients": {},

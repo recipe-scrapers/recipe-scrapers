@@ -6,8 +6,10 @@
   "totalTime": 30,
   "cuisine": ["African"],
   "cookingMethod": null,
-  "ratings": 5,
-  "ratingsCount": 62,
+  "rating": {
+    "value": 5,
+    "count": 62
+  },
   "equipment": [],
   "reviews": {},
   "nutrients": {

@@ -6,8 +6,10 @@
   "totalTime": 30,
   "cuisine": ["Japanese"],
   "cookingMethod": null,
-  "ratings": 4.67,
-  "ratingsCount": 68,
+  "rating": {
+    "value": 4.67,
+    "count": 68
+  },
   "equipment": [],
   "reviews": {},
   "nutrients": {

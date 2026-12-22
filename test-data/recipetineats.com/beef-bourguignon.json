@@ -220,8 +220,10 @@
     "servingSize": "1 serving"
   },
   "prepTime": 40,
-  "ratings": 4.96,
-  "ratingsCount": 190,
+  "rating": {
+    "value": 4.96,
+    "count": 190
+  },
   "reviews": {},
   "siteName": "RecipeTin Eats",
   "title": "Beef Bourguignon (Beef Burgundy)",

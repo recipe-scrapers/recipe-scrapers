@@ -1,7 +1,5 @@
 import type { CheerioAPI } from 'cheerio'
 
-import type { Logger } from '@/logger'
-
 import { parseJsonWithRepair } from './json'
 
 export interface EmbeddedPayloadOptions<T> {
@@ -15,15 +13,11 @@ export interface EmbeddedPayloadOptions<T> {
   attribute?: string
   /**
    * Validates the parsed JSON, returning the payload, or `null` (or throwing)
-   * when it does not have the expected shape. A thrown error is logged with
-   * the warning. Kept library-agnostic so Scrapers can use a type guard or
+   * when it does not have the expected shape; a thrown error is treated as
+   * `null`. Kept library-agnostic so Scrapers can use a type guard or
    * any synchronous validator.
    */
   parse: (data: unknown) => T | null
-  /** Logger used to report missing, malformed, or invalid payloads. */
-  logger: Logger
-  /** Payload name used in log messages. Defaults to the selector. */
-  name?: string
 }
 
 /**
@@ -31,12 +25,12 @@ export interface EmbeddedPayloadOptions<T> {
  * `__NEXT_DATA__` script or a `data-page` attribute.
  *
  * The payload is read once and the result is cached, including failures. The
- * reader never throws: a missing, malformed, or invalid payload is logged as a
- * warning and returns `null`, leaving any fallback to the Scraper.
+ * reader never throws: a missing, malformed, or invalid payload returns
+ * `null`, leaving any fallback to the Scraper.
  */
 export function embeddedPayload<T>(
   $: CheerioAPI,
-  { selector, attribute, parse, logger, name = selector }: EmbeddedPayloadOptions<T>,
+  { selector, attribute, parse }: EmbeddedPayloadOptions<T>,
 ): () => T | null {
   let result: { value: T | null } | undefined
 
@@ -45,7 +39,6 @@ export function embeddedPayload<T>(
     const raw = attribute ? element.attr(attribute) : element.html()
 
     if (!raw?.trim()) {
-      logger.warn(`Could not find ${name} payload`)
       return null
     }
 
@@ -53,21 +46,13 @@ export function embeddedPayload<T>(
 
     try {
       data = parseJsonWithRepair(raw).data
-    } catch (error) {
-      logger.warn(`Failed to parse ${name} payload`, error)
+    } catch {
       return null
     }
 
     try {
-      const value = parse(data)
-
-      if (value === null) {
-        logger.warn(`${name} payload does not have the expected shape`)
-      }
-
-      return value
-    } catch (error) {
-      logger.warn(`Failed to validate ${name} payload`, error)
+      return parse(data)
+    } catch {
       return null
     }
   }

@@ -81,8 +81,10 @@
   ],
   "language": "en-US",
   "prepTime": 15,
-  "ratings": 4.6,
-  "ratingsCount": 32,
+  "rating": {
+    "value": 4.6,
+    "count": 32
+  },
   "siteName": "Unsophisticook",
   "title": "Hungarian Paprika Sour Cream Pork Chops",
   "totalTime": 35,

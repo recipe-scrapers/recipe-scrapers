@@ -103,6 +103,19 @@ export interface NoteGroup {
 export type Notes = NoteGroup[]
 
 /**
+ * A Recipe Page's aggregate rating.
+ */
+export interface Rating {
+  /** The average rating: greater than 0, and at most 5. */
+  value: number
+  /**
+   * How many ratings the average is based on, a positive integer, or `null`
+   * when the page publishes no count.
+   */
+  count: number | null
+}
+
+/**
  * A link with href and display text
  */
 export interface Link {
@@ -128,11 +141,10 @@ export interface RecipeObject {
   totalTime: number | null
   cookTime: number | null
   prepTime: number | null
-  ratings: number | null
-  ratingsCount: number | null
+  rating: Rating | null
   yields: string | null
   description: string | null
-  language: string
+  language: string | null
   siteName: string | null
   cookingMethod: string | null
   category: string[]
@@ -184,7 +196,10 @@ export interface RecipeData {
    */
   canonicalUrl: string
   /**
-   * The language of the recipe page, as defined within the page's HTML.
+   * The language the Recipe Page declares (its HTML, content-language meta tag
+   * or Structured Data `inLanguage`), or `null` when it declares none. A
+   * declared value that isn't shaped like a language tag, such as "English",
+   * is skipped.
    * This is typically a two-letter BCP 47 language code, such as 'en' for
    * English or 'de' for German, but may also include the dialect or
    * variation, such as 'en-US' for American English.
@@ -194,9 +209,9 @@ export interface RecipeData {
    * refer to this GitHub Gist:
    * @ref https://gist.github.com/typpo/b2b828a35e683b9bf8db91b5404f1bd1
    *
-   * @default 'en'
+   * @default null
    */
-  language: string
+  language: string | null
   /**
    * An list of all links found in the page HTML defined within an anchor
    * `<a>` element.
@@ -315,20 +330,13 @@ export interface RecipeData {
    */
   cookingMethod: string | null
   /**
-   * The recipe's average rating, or `null` when the Recipe Page publishes
-   * none. A rating published with a ratings count of 0 is a placeholder and
-   * is `null` too.
-   * @example 4.5
+   * The recipe's average rating and how many ratings it's based on, or
+   * `null` when the Recipe Page publishes no rating. An average published
+   * with a count of 0 is a placeholder, and is `null` too.
+   * @example { value: 4.5, count: 150 }
    * @default null
    */
-  ratings: number | null
-  /**
-   * The number of ratings behind the average, or `null` when the Recipe Page
-   * publishes no count. A published count of 0 is kept.
-   * @example 150
-   * @default null
-   */
-  ratingsCount: number | null
+  rating: Rating | null
   /**
    * A list of cooking equipment needed for the recipe.
    * @default Set()
@@ -392,8 +400,7 @@ export type OptionalRecipeFields = Pick<
   | 'totalTime'
   | 'cuisine'
   | 'cookingMethod'
-  | 'ratings'
-  | 'ratingsCount'
+  | 'rating'
   | 'equipment'
   | 'reviews'
   | 'nutrients'

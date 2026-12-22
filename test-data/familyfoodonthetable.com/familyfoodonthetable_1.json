@@ -69,8 +69,10 @@
   ],
   "language": "en-US",
   "prepTime": 5,
-  "ratings": 4.4,
-  "ratingsCount": 2879,
+  "rating": {
+    "value": 4.4,
+    "count": 2879
+  },
   "siteName": "Family Food on the Table",
   "title": "15-Minute Honey Garlic Chicken",
   "totalTime": 15,

@@ -6,8 +6,7 @@
   "totalTime": 35,
   "cuisine": ["Thai"],
   "cookingMethod": null,
-  "ratings": null,
-  "ratingsCount": null,
+  "rating": null,
   "equipment": [],
   "reviews": {},
   "nutrients": {

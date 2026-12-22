@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, spyOn } from 'bun:test'
+import { describe, expect, it } from 'bun:test'
 
 import type { StandardSchemaV1 } from '@standard-schema/spec'
 
@@ -9,7 +9,6 @@ import {
   NotImplementedException,
   ValidationException,
 } from '@/exceptions'
-import { Logger } from '@/logger'
 import type { RecipeFields, RecipeObject } from '@/types/recipe.interface'
 import type { ScraperOptions } from '@/types/scraper.interface'
 import { stringsToIngredients } from '@/utils/ingredients'
@@ -57,20 +56,10 @@ describe('AbstractScraper utility methods', () => {
   })
 
   describe('language()', () => {
-    let warnSpy: ReturnType<typeof spyOn>
-
-    beforeEach(() => {
-      warnSpy = spyOn(Logger.prototype, 'warn').mockImplementation(() => {})
-    })
-    afterEach(() => {
-      warnSpy.mockRestore()
-    })
-
     it('reads html lang attribute', () => {
       const html = '<html lang="fr"><body></body></html>'
       scraper = new DummyScraper(html, 'url', {})
       expect(scraper.language()).toBe('fr')
-      expect(warnSpy).not.toHaveBeenCalled()
     })
 
     it('falls back to meta http-equiv content-language', () => {
@@ -78,13 +67,11 @@ describe('AbstractScraper utility methods', () => {
         '<html><head><meta http-equiv="content-language" content="de, en"/></head></html>'
       scraper = new DummyScraper(html, 'url', {})
       expect(scraper.language()).toBe('de')
-      expect(warnSpy).not.toHaveBeenCalled()
     })
 
-    it('defaults to "en" and logs warning when none found', () => {
+    it('is null when the page declares no language', () => {
       scraper = new DummyScraper('<html></html>', 'url', {})
-      expect(scraper.language()).toBe('en')
-      expect(warnSpy).toHaveBeenCalledWith('Could not determine language')
+      expect(scraper.language()).toBeNull()
     })
   })
 
@@ -217,8 +204,7 @@ function createMockValues(): Partial<Record<keyof RecipeFields, unknown>> {
     cookTime: 10,
     prepTime: 20,
     cookingMethod: 'bake',
-    ratings: 4.2,
-    ratingsCount: 100,
+    rating: { value: 4.2, count: 100 },
     category: new Set(['cat1', 'cat2']),
     cuisine: new Set(['cui']),
     dietaryRestrictions: new Set(['veg']),
@@ -278,8 +264,7 @@ describe('AbstractScraper.toRecipeObject', () => {
       cookTime: 10,
       prepTime: 20,
       cookingMethod: 'bake',
-      ratings: 4.2,
-      ratingsCount: 100,
+      rating: { value: 4.2, count: 100 },
     }
 
     expect(result).toMatchObject({

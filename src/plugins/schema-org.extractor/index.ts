@@ -3,7 +3,6 @@ import type { AggregateRating } from 'schema-dts'
 
 import { ExtractorPlugin } from '@/abstract-extractor-plugin'
 import { ExtractionFailedException, UnsupportedFieldException } from '@/exceptions'
-import { Logger, type LogLevel } from '@/logger'
 import type { RecipeEvidence, RecipeEvidenceReason } from '@/types/recipe-evidence.interface'
 import type { RecipeFields } from '@/types/recipe.interface'
 import { isFunction, isNumber, isPlainObject, isString, resolveErrorMessage } from '@/utils'
@@ -21,7 +20,8 @@ import {
 import { parseJsonWithRepair } from '@/utils/json'
 import { extractRecipeMicrodata } from '@/utils/microdata'
 import { parseYields } from '@/utils/parse-yields'
-import { normalizeString, parseMinutes, splitToList } from '@/utils/parsing'
+import { languageTag, normalizeString, parseMinutes, splitToList } from '@/utils/parsing'
+import { createRating } from '@/utils/ratings'
 
 import type { Person, SchemaOrgData, Recipe as SchemaRecipe, Thing } from './schema-org.interface'
 import {
@@ -74,12 +74,14 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
   // High priority - structured data is very reliable
   priority = 90
 
-  private logger: Logger
   private schemaData: SchemaOrgData[] = []
   private recipe: SchemaRecipe = { '@type': 'Recipe' }
   private people: Record<string, Person> = {}
   private ratingsData: Record<string, AggregateRating> = {}
   private websiteName: string | null = null
+  /** The `inLanguage` of the page's WebPage and WebSite entities, if any. */
+  private webPageLanguage: string | null = null
+  private websiteLanguage: string | null = null
   private jsonLdParseErrors: unknown[] = []
   private hasRecipeEntity = false
 
@@ -87,7 +89,6 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     [K in keyof RecipeFields]?: () => RecipeFields[K]
   } = {
     siteName: this.siteName.bind(this),
-    language: this.language.bind(this),
     title: this.title.bind(this),
     author: this.author.bind(this),
     description: this.description.bind(this),
@@ -101,17 +102,15 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     prepTime: this.prepTime.bind(this),
     cuisine: this.cuisine.bind(this),
     cookingMethod: this.cookingMethod.bind(this),
-    ratings: this.ratings.bind(this),
-    ratingsCount: this.ratingsCount.bind(this),
+    rating: this.rating.bind(this),
     nutrients: this.nutrients.bind(this),
     keywords: this.keywords.bind(this),
     dietaryRestrictions: this.dietaryRestrictions.bind(this),
   }
 
-  constructor($: CheerioAPI, logLevel?: LogLevel) {
+  constructor($: CheerioAPI) {
     super($)
 
-    this.logger = new Logger(SchemaOrgPlugin.name, logLevel)
     this.extractJsonLdData()
     this.extractMicrodataData()
     this.processSchemaData()
@@ -201,13 +200,7 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
         const json = this.$(el).html()?.trim()
 
         if (json) {
-          const { data, repaired } = parseJsonWithRepair(json)
-
-          if (repaired) {
-            this.logger.debug(
-              'Recovered malformed JSON-LD by repairing its syntax (see repairJson)',
-            )
-          }
+          const { data } = parseJsonWithRepair(json)
 
           if (Array.isArray(data)) {
             for (const item of data) {
@@ -220,7 +213,6 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
           }
         }
       } catch (error) {
-        this.logger.warn('Failed to parse JSON-LD', error)
         this.jsonLdParseErrors.push(error)
       }
     })
@@ -249,6 +241,15 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     }
 
     return undefined
+  }
+
+  /**
+   * An `inLanguage` value as a language tag: a string, or a Language entity's
+   * `alternateName` ("en") before its `name` ("English"). `null` when neither
+   * is shaped like a language tag.
+   */
+  private inLanguage(value: unknown): string | null {
+    return languageTag(this.getSchemaTextValue(value, ['alternateName', 'name']))
   }
 
   private getSchemaTextValue(
@@ -362,10 +363,15 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     // Extract website info
     if (isWebSite(obj)) {
       this.websiteName = this.getSchemaTextValue(obj)
+      this.websiteLanguage ||= this.inLanguage(obj.inLanguage)
     }
 
-    if (isWebPage(obj) && isBaseType(obj.mainEntity)) {
-      this.processSchemaItem(obj.mainEntity)
+    if (isWebPage(obj)) {
+      this.webPageLanguage ||= this.inLanguage(obj.inLanguage)
+
+      if (isBaseType(obj.mainEntity)) {
+        this.processSchemaItem(obj.mainEntity)
+      }
     }
 
     // Extract person info
@@ -391,18 +397,17 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     if (!value) return null
 
     if (isNumber(value)) {
-      this.logger.warn(`Duration field "${key}" is a number: ${value}`)
       return value
     }
 
     if (isString(value)) {
-      return this.parseDurationText(key, value)
+      return this.parseDurationText(value)
     }
 
     // Handle QuantitativeValue objects
     if (isBaseType(value) && 'maxValue' in value) {
       const maxValue = this.getSchemaTextValue(value.maxValue)
-      return this.parseDurationText(key, maxValue)
+      return this.parseDurationText(maxValue)
     }
 
     return null
@@ -412,11 +417,10 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
    * Parses a duration string, treating unparseable values (e.g. a templated
    * `PTnullM`) as missing instead of failing the whole field.
    */
-  private parseDurationText(key: keyof SchemaRecipe, value: string): number | null {
+  private parseDurationText(value: string): number | null {
     try {
       return parseMinutes(value)
     } catch {
-      this.logger.warn(`Duration field "${key}" could not be parsed: ${value}`)
       return null
     }
   }
@@ -512,8 +516,13 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     return this.websiteName
   }
 
+  /**
+   * The `inLanguage` the Structured Data declares: the Recipe's, or else the
+   * page's WebPage or WebSite entity's, such as a Yoast graph declares.
+   */
   public language(): RecipeFields['language'] {
-    const language = this.getSchemaTextValue(this.recipe.inLanguage)
+    const language =
+      this.inLanguage(this.recipe.inLanguage) || this.webPageLanguage || this.websiteLanguage
 
     if (!language) {
       throw new SchemaOrgException('language')
@@ -673,30 +682,29 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     return cookingMethod
   }
 
-  public ratings(): RecipeFields['ratings'] {
-    let ratings = this.recipe.aggregateRating ?? this.findEntity(this.recipe, 'AggregateRating') // @TODO needed?
+  /** The Recipe's AggregateRating, resolving an `@id` reference to the full entity. */
+  private aggregateRating(): AggregateRating | null {
+    const rating = this.recipe.aggregateRating ?? this.findEntity(this.recipe, 'AggregateRating')
 
-    let ratingValue: string | undefined
+    if (!isAggregateRating(rating)) return null
 
-    if (isAggregateRating(ratings)) {
-      const ratingId = ratings['@id']
+    const ratingId = rating['@id']
+    return (ratingId && this.ratingsData[ratingId]) || rating
+  }
 
-      if (ratingId && this.ratingsData[ratingId]) {
-        ratings = this.ratingsData[ratingId]
-      }
+  /**
+   * The published average on a 0–5 scale. Averages on a larger published
+   * scale (`bestRating` above 5) are rescaled.
+   */
+  private ratingValue(rating: AggregateRating): number | null {
+    const text = this.getSchemaTextValue(rating.ratingValue)
+    let value = Number.parseFloat(text)
 
-      ratingValue = this.getSchemaTextValue(ratings.ratingValue)
-    }
+    if (Number.isNaN(value)) return null
 
-    if (!ratingValue) {
-      throw new SchemaOrgException('ratings')
-    }
-
-    let value = Number.parseFloat(ratingValue)
-
-    if (isAggregateRating(ratings) && value > 5) {
-      const bestRating = Number.parseFloat(this.getSchemaTextValue(ratings.bestRating))
-      const worstRating = Number.parseFloat(this.getSchemaTextValue(ratings.worstRating))
+    if (value > 5) {
+      const bestRating = Number.parseFloat(this.getSchemaTextValue(rating.bestRating))
+      const worstRating = Number.parseFloat(this.getSchemaTextValue(rating.worstRating))
 
       if (!Number.isNaN(bestRating) && bestRating > 5) {
         const lowerBound = Number.isNaN(worstRating) ? 0 : worstRating
@@ -711,28 +719,24 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     return Math.round(value * 100) / 100
   }
 
-  public ratingsCount(): RecipeFields['ratingsCount'] {
-    let ratings = this.recipe.aggregateRating ?? this.findEntity(this.recipe, 'AggregateRating')
+  public rating(): RecipeFields['rating'] {
+    const aggregate = this.aggregateRating()
 
-    let ratingsCount: string | undefined
-
-    if (isAggregateRating(ratings)) {
-      const ratingId = ratings['@id']
-
-      if (ratingId && this.ratingsData[ratingId]) {
-        ratings = this.ratingsData[ratingId]
-      }
-
-      ratingsCount =
-        this.getSchemaTextValue(ratings.ratingCount) || this.getSchemaTextValue(ratings.reviewCount)
+    if (!aggregate) {
+      throw new SchemaOrgException('rating')
     }
 
-    if (!ratingsCount) {
-      throw new SchemaOrgException('ratingsCount')
+    const countText =
+      this.getSchemaTextValue(aggregate.ratingCount) ||
+      this.getSchemaTextValue(aggregate.reviewCount)
+    const count = countText ? Math.floor(Number.parseFloat(countText)) : null
+    const rating = createRating(this.ratingValue(aggregate), Number.isNaN(count) ? null : count)
+
+    if (!rating) {
+      throw new SchemaOrgException('rating')
     }
 
-    const count = Number.parseFloat(ratingsCount)
-    return count !== 0 ? Math.floor(count) : 0
+    return rating
   }
 
   public nutrients(): RecipeFields['nutrients'] {

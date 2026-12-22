@@ -6,8 +6,10 @@
   "totalTime": 45,
   "cuisine": ["American"],
   "cookingMethod": null,
-  "ratings": 4.84,
-  "ratingsCount": 900,
+  "rating": {
+    "value": 4.84,
+    "count": 900
+  },
   "equipment": [],
   "reviews": {},
   "nutrients": {},
@@ -82,5 +84,5 @@
   "yields": "9 servings",
   "description": "The BEST Chewy Brownies are just as chewy as the boxed brownies but packed with way more chocolate flavor. One bowl recipe made in less than 1 hour!",
   "image": "https://handletheheat.com/wp-content/uploads/2017/03/Chewy-Brownies-Square-1.jpg",
-  "language": "en"
+  "language": "en-US"
 }

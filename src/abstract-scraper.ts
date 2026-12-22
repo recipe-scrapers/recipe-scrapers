@@ -6,12 +6,12 @@ import { RecipeObjectSchema } from '@/schemas/recipe.schema'
 import type { ExtractorPlugin } from './abstract-extractor-plugin'
 import type { PostProcessorPlugin } from './abstract-postprocessor-plugin'
 import {
+  ExtractionFailedException,
   ExtractionRuntimeException,
   ExtractorNotFoundException,
   NotImplementedException,
   ValidationException,
 } from './exceptions'
-import { Logger, LogLevel } from './logger'
 import { PluginManager } from './plugin-manager'
 import { HtmlStripperPlugin } from './plugins/html-stripper.processor'
 import { IngredientParserPlugin } from './plugins/ingredient-parser.processor'
@@ -34,7 +34,7 @@ import { isPlainObject, isString } from './utils'
 import { extractWprmNotes } from './utils/extract-wprm-notes'
 import { type IngredientGroupStructure, recoverIngredientGroups } from './utils/ingredients'
 import { type InstructionStructure, readPageInstructions } from './utils/instructions'
-import { reconcileRecipeRatings, type RecipeRatings } from './utils/ratings'
+import { languageTag } from './utils/parsing'
 import { reconcileRecipeTimes, type RecipeTimes } from './utils/times'
 
 export type RecipeFieldExtractor<Key extends keyof RecipeFields> = (
@@ -46,7 +46,6 @@ export type ScraperExtractors = {
 }
 
 export abstract class AbstractScraper {
-  protected readonly logger: Logger
   protected readonly pluginManager: PluginManager
   protected readonly recipeExtractor: RecipeExtractor
   readonly #schemaOrgPlugin: SchemaOrgPlugin
@@ -62,16 +61,10 @@ export abstract class AbstractScraper {
     protected readonly url: string,
     protected readonly options: ScraperOptions = {},
   ) {
-    const {
-      extraExtractors = [],
-      extraPostProcessors = [],
-      logLevel = LogLevel.WARN,
-      parseIngredients = false,
-    } = options
+    const { extraExtractors = [], extraPostProcessors = [], parseIngredients = false } = options
 
-    this.logger = new Logger(this.constructor.name, logLevel)
     this.$ = cheerio.load(html)
-    this.#schemaOrgPlugin = new SchemaOrgPlugin(this.$, logLevel)
+    this.#schemaOrgPlugin = new SchemaOrgPlugin(this.$)
     this.#hasExtraExtractors = extraExtractors.length > 0
 
     const baseExtractors: ExtractorPlugin[] = [
@@ -100,11 +93,7 @@ export abstract class AbstractScraper {
       extraPostProcessors,
     )
 
-    this.recipeExtractor = new RecipeExtractor(
-      this.pluginManager.getExtractors(),
-      this.constructor.name,
-      { logLevel },
-    )
+    this.recipeExtractor = new RecipeExtractor(this.pluginManager.getExtractors())
   }
 
   /**
@@ -205,8 +194,14 @@ export abstract class AbstractScraper {
     return canonicalLink ? new URL(canonicalLink, base).href : base.href
   }
 
+  /**
+   * The language the Recipe Page declares: its `<html lang>`, its
+   * `content-language` meta tag, or its Structured Data `inLanguage`, in that
+   * order, skipping any that isn't shaped like a language tag. When it
+   * declares none, the caller's `fallbackLanguage`, or `null`.
+   */
   language(): RecipeFields['language'] {
-    const langAttr = this.$('html').attr('lang')
+    const langAttr = languageTag(this.$('html').attr('lang'))
 
     if (langAttr) {
       return langAttr
@@ -214,15 +209,21 @@ export abstract class AbstractScraper {
 
     // Deprecated: check for a meta http-equiv header
     // See: https://www.w3.org/International/questions/qa-http-and-lang
-    const metaLang = this.$('meta[http-equiv="content-language"]').attr('content')
+    const metaLang = languageTag(
+      this.$('meta[http-equiv="content-language"]').attr('content')?.split(',')[0],
+    )
 
     if (metaLang) {
-      return metaLang.split(',')[0]
+      return metaLang
     }
 
-    this.logger.warn('Could not determine language')
+    try {
+      return this.#schemaOrgPlugin.language()
+    } catch (error) {
+      if (!(error instanceof ExtractionFailedException)) throw error
+    }
 
-    return 'en' // Default to English if not found
+    return this.options.fallbackLanguage?.trim() || null
   }
 
   links(): RecipeFields['links'] {
@@ -325,42 +326,15 @@ export abstract class AbstractScraper {
   }
 
   /**
-   * Extracts the rating and ratings count, dropping a rating published with
-   * a ratings count of 0.
-   */
-  private async extractRatings(): Promise<RecipeRatings> {
-    const extracted: RecipeRatings = {
-      ratings: await this.extract('ratings'),
-      ratingsCount: await this.extract('ratingsCount'),
-    }
-    const reconciled = reconcileRecipeRatings(extracted)
-
-    if (reconciled !== extracted) {
-      this.logger.warn(`Rating ${extracted.ratings} has a ratings count of 0; ignoring it`)
-    }
-
-    return reconciled
-  }
-
-  /**
    * Extracts the total, cook, and prep times and repairs published values
    * where cook plus prep is longer than the total.
    */
   private async extractTimes(): Promise<RecipeTimes> {
-    const extracted: RecipeTimes = {
+    return reconcileRecipeTimes({
       totalTime: await this.extract('totalTime'),
       cookTime: await this.extract('cookTime'),
       prepTime: await this.extract('prepTime'),
-    }
-    const reconciled = reconcileRecipeTimes(extracted)
-
-    if (reconciled !== extracted) {
-      this.logger.warn(
-        `Cook time (${extracted.cookTime}) plus prep time (${extracted.prepTime}) exceeds total time (${extracted.totalTime}); using cook time ${reconciled.cookTime} and prep time ${reconciled.prepTime}`,
-      )
-    }
-
-    return reconciled
+    })
   }
 
   private extractAuthor(siteName: RecipeFields['siteName']): Promise<RecipeFields['author']> {
@@ -458,7 +432,6 @@ export abstract class AbstractScraper {
     const author = await this.extractAuthor(siteName)
     const title = await this.extract('title')
     const { cookTime, prepTime, totalTime } = await this.extractTimes()
-    const { ratings, ratingsCount } = await this.extractRatings()
 
     this.recipeData = {
       author,
@@ -480,8 +453,7 @@ export abstract class AbstractScraper {
       links: this.links(),
       nutrients: await this.extract('nutrients'),
       prepTime,
-      ratings,
-      ratingsCount,
+      rating: await this.extract('rating'),
       reviews: await this.extract('reviews'),
       siteName,
       title,

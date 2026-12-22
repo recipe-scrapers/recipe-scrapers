@@ -1,36 +1,57 @@
-import { RECIPE_SCHEMA_VERSION } from './recipe-schema-version'
-import { isPlainObject } from './utils'
+import {
+  RECIPE_SCHEMA_VERSION,
+  type RecipeSchemaVersion,
+  readSchemaVersion,
+} from './recipe-schema-version'
+import type { Rating } from './types/recipe.interface'
+import { isNumber, isPlainObject } from './utils'
+import { createRating } from './utils/ratings'
 
-/** Every Recipe Object schema version the library can read, oldest first. */
-export const RECIPE_SCHEMA_VERSIONS = ['1.0.0', RECIPE_SCHEMA_VERSION] as const
+/** The last version that stored the rating as separate `ratings` and `ratingsCount`. */
+const LAST_SPLIT_RATING_VERSION = 2
 
-/** A Recipe Object schema version the library can read. */
-export type RecipeSchemaVersion = (typeof RECIPE_SCHEMA_VERSIONS)[number]
+/**
+ * The `rating` a version 1 or 2 record's separate `ratings` and
+ * `ratingsCount` stand for. Both versions wrote `0` for a rating the page
+ * didn't publish, and 3.x before 3.6.0 kept a rating whose page gave no
+ * count with a count of `0` (4.6 and 0), so a count of 0 is no count.
+ */
+function legacyRating(ratings: unknown, ratingsCount: unknown): Rating | null {
+  // Unlike a published count of 0, which createRating reads as a placeholder.
+  const count = isNumber(ratingsCount) && ratingsCount !== 0 ? ratingsCount : null
 
-function isKnownVersion(value: unknown): value is RecipeSchemaVersion {
-  return RECIPE_SCHEMA_VERSIONS.some((version) => version === value)
+  return createRating(isNumber(ratings) ? ratings : null, count)
+}
+
+/**
+ * The schema version a stored record was written with, or `null` when this
+ * library can't read it. A record without one is current, unless it still has
+ * the split rating fields, as raw 3.x `toRecipeObject()` output does.
+ */
+function recordVersion(record: Record<string, unknown>): RecipeSchemaVersion | null {
+  if (record.schemaVersion !== undefined) return readSchemaVersion(record.schemaVersion)
+
+  return 'ratings' in record || 'ratingsCount' in record
+    ? LAST_SPLIT_RATING_VERSION
+    : RECIPE_SCHEMA_VERSION
 }
 
 /**
  * Upgrades a stored Recipe Object from any earlier schema version to the
  * current one, so it can be validated again; for example, records saved by
- * 3.x (schema 1.0.0). It needs no validation library: validate the result
- * with the default schema, which also applies this upgrade, or your own.
+ * 3.x (`schemaVersion: '1.0.0'`) or the 4.0.0 release candidates (`'2.0.0'`).
+ * It needs no validation library: validate the result with the default
+ * schema, which also applies this upgrade, or your own. See
+ * `RECIPE_SCHEMA_VERSION` for the version policy.
  *
- * - 1.0.0 to 2.0.0: 3.x wrote `0` for a rating or count the Recipe Page
- *   didn't publish, and before 3.6.0 it kept a published rating whose page
- *   gave no count with a count of `0` (4.6 and 0). A count of 0 becomes
- *   `null`, keeping the rating, and a rating of 0 becomes `null`.
- * - In any version, a rating of 0 means none and becomes `null`. A 2.0.0
- *   record's count of 0 is a published count and is kept.
+ * - From 1 and 2: the separate `ratings` and `ratingsCount` become one
+ *   `rating`. A rating of 0 is no rating (`null`), and a count of 0 is no
+ *   count, keeping the rating: `4.6` / `0` becomes `{ value: 4.6, count: null }`.
  *
- * A record without a version is read as the current version, because
- * unvalidated 4.x output (`toRecipeObject()`) has none; reading it as 1.0.0
- * would erase its published counts of 0. Records stored from 3.x's `parse()`
- * or `safeParse()` always carry `schemaVersion: '1.0.0'`; set it on raw 3.x
- * `toRecipeObject()` output before upgrading. A record with an unknown
- * version, or a value that isn't an object, is returned unchanged for
- * validation to reject.
+ * A record without a version is read as the current version, unless it still
+ * has the old `ratings` or `ratingsCount` fields, as raw 3.x
+ * `toRecipeObject()` output does. A record with an unknown version, or a
+ * value that isn't an object, is returned unchanged for validation to reject.
  *
  * @param record A stored Recipe Object of any known version
  * @returns The record as a current Recipe Object, ready to validate
@@ -38,22 +59,20 @@ function isKnownVersion(value: unknown): value is RecipeSchemaVersion {
 export function upgradeRecipeObject(record: unknown): unknown {
   if (!isPlainObject(record)) return record
 
-  const { schemaVersion } = record
+  const version = recordVersion(record)
 
-  if (schemaVersion !== undefined && !isKnownVersion(schemaVersion)) {
-    return record
+  if (version === null) return record
+
+  if (version >= RECIPE_SCHEMA_VERSION) {
+    return { ...record, schemaVersion: RECIPE_SCHEMA_VERSION }
   }
 
-  const upgraded: Record<string, unknown> = { ...record, schemaVersion: RECIPE_SCHEMA_VERSION }
+  // Versions up to LAST_SPLIT_RATING_VERSION stored the rating as two fields.
+  const { ratings, ratingsCount, ...rest } = record
 
-  if (record.ratings === 0) {
-    upgraded.ratings = null
+  return {
+    ...rest,
+    schemaVersion: RECIPE_SCHEMA_VERSION,
+    rating: legacyRating(ratings, ratingsCount),
   }
-
-  // In 1.0.0 a count of 0 always meant "not published", whatever the rating.
-  if (schemaVersion === '1.0.0' && record.ratingsCount === 0) {
-    upgraded.ratingsCount = null
-  }
-
-  return upgraded
 }

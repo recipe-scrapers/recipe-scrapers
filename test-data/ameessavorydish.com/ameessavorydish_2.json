@@ -6,8 +6,7 @@
   "totalTime": 10,
   "cuisine": ["Mexican"],
   "cookingMethod": null,
-  "ratings": null,
-  "ratingsCount": null,
+  "rating": null,
   "equipment": ["Microwave", "small saucepan"],
   "reviews": {},
   "nutrients": {

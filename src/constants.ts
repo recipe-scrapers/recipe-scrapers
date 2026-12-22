@@ -13,8 +13,7 @@ const OPTIONAL_RECIPE_FIELD_DEFAULT_VALUES = {
   totalTime: null,
   cuisine: new Set<string>(),
   cookingMethod: null,
-  ratings: null,
-  ratingsCount: null,
+  rating: null,
   equipment: new Set<string>(),
   reviews: new Map<string, string>(),
   nutrients: new Map<string, string>(),
@@ -35,12 +34,9 @@ export function isOptionalRecipeField(
 
 /**
  * Whether an extracted value says nothing about the field, so its default
- * applies: missing, blank text, or 0. A ratings count of 0 is a Published
- * Value: it marks the rating published with it as a placeholder.
+ * applies: missing, blank text, or 0.
  */
-export function isUnpublishedValue(field: keyof RecipeFields, value: unknown): boolean {
-  if (field === 'ratingsCount' && value === 0) return false
-
+export function isUnpublishedValue(value: unknown): boolean {
   return !value || (isString(value) && value.trim() === '')
 }
 

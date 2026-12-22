@@ -61,8 +61,10 @@
   ],
   "language": "en-US",
   "prepTime": 20,
-  "ratings": 4.99,
-  "ratingsCount": 575,
+  "rating": {
+    "value": 4.99,
+    "count": 575
+  },
   "siteName": "NatashasKitchen.com",
   "title": "Christmas Sugar Cookies Recipe",
   "totalTime": 30,

@@ -6,8 +6,10 @@
   "totalTime": 25,
   "cuisine": ["American"],
   "cookingMethod": null,
-  "ratings": 3.96,
-  "ratingsCount": 24,
+  "rating": {
+    "value": 3.96,
+    "count": 24
+  },
   "equipment": [],
   "reviews": {},
   "nutrients": {

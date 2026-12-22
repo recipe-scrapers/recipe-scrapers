@@ -70,8 +70,10 @@
   ],
   "language": "en-US",
   "prepTime": 4,
-  "ratings": 4.6,
-  "ratingsCount": 13,
+  "rating": {
+    "value": 4.6,
+    "count": 13
+  },
   "siteName": "BAKE WITH ZOHA",
   "title": "BEST MOLTEN LAVA MUG CAKE RECIPE",
   "totalTime": 5,

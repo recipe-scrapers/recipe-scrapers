@@ -95,8 +95,10 @@
   ],
   "language": "en-US",
   "prepTime": 10,
-  "ratings": 4.99,
-  "ratingsCount": 867,
+  "rating": {
+    "value": 4.99,
+    "count": 867
+  },
   "siteName": "NatashasKitchen.com",
   "title": "Cranberry Bread with Orange Glaze",
   "totalTime": 60,

@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'bun:test'
 
-import { LogLevel } from '@/logger'
 import { SpisBedre } from '@/scrapers/spisbedre'
 
 function pageHtml(recipe: Record<string, unknown>): string {
@@ -23,7 +22,7 @@ function ingredient(amount: number | null, overrides: Record<string, unknown> = 
 }
 
 async function ingredientValues(recipe: Record<string, unknown>) {
-  const scraper = new SpisBedre(pageHtml(recipe), 'spisbedre.dk', { logLevel: LogLevel.ERROR })
+  const scraper = new SpisBedre(pageHtml(recipe), 'spisbedre.dk')
   const groups = await scraper.extract('ingredients')
   return groups.flatMap((group) => group.items.map((item) => item.value))
 }
@@ -76,7 +75,6 @@ describe('SpisBedre', () => {
     const scraper = new SpisBedre(
       pageHtml({ serving_size: 12, serving_size_unit_id: 4 }),
       'spisbedre.dk',
-      { logLevel: LogLevel.ERROR },
     )
 
     expect(await scraper.extract('yields')).toBe('12 items')

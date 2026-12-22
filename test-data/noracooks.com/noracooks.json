@@ -116,8 +116,10 @@
   ],
   "language": "en-US",
   "prepTime": 20,
-  "ratings": 4.96,
-  "ratingsCount": 1806,
+  "rating": {
+    "value": 4.96,
+    "count": 1806
+  },
   "siteName": "Nora Cooks",
   "title": "The Best Vegan Chocolate Cake",
   "totalTime": 55,

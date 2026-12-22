@@ -4,7 +4,7 @@ import path from 'node:path'
 import { test } from 'vitest'
 
 import type { AbstractScraper } from '@/abstract-scraper'
-import { getScraper, LogLevel, scrapeRecipe, type ScraperOptions } from '@/index'
+import { getScraper, scrapeRecipe, type ScraperOptions } from '@/index'
 
 const DATA_DIR = path.resolve(import.meta.dirname, '../test-data')
 
@@ -25,13 +25,12 @@ export function benchPage(fixture: string, options: ScraperOptions = {}) {
   const [host] = fixture.split('/')
   const html = readFileSync(path.join(DATA_DIR, `${fixture}.testhtml`), 'utf8')
   const url = `https://${host}/`
-  const scraperOptions = { logLevel: LogLevel.ERROR, ...options }
 
   test(path.basename(fixture), async ({ bench }) => {
     // Benchmark functions must be `async` functions: CodSpeed only awaits
     // functions whose constructor is AsyncFunction.
     await bench('scrape', async () => {
-      await scrapeRecipe(html, url, scraperOptions)
+      await scrapeRecipe(html, url, options)
     }).run()
 
     const Scraper = getScraper(url)
@@ -41,7 +40,7 @@ export function benchPage(fixture: string, options: ScraperOptions = {}) {
       'extract',
       {
         beforeEach: () => {
-          scraper = new Scraper(html, url, scraperOptions)
+          scraper = new Scraper(html, url, options)
         },
       },
       async () => {

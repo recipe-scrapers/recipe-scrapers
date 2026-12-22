@@ -175,8 +175,10 @@
   ],
   "language": "en-US",
   "prepTime": 20,
-  "ratings": 5,
-  "ratingsCount": 233,
+  "rating": {
+    "value": 5,
+    "count": 233
+  },
   "siteName": "Cooking Korean food with Maangchi",
   "title": "Pepper fried chicken (Yuringi: 유린기)",
   "totalTime": 34,

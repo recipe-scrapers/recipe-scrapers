@@ -76,8 +76,10 @@
   ],
   "language": "en-US",
   "prepTime": 20,
-  "ratings": 5,
-  "ratingsCount": 2400,
+  "rating": {
+    "value": 5,
+    "count": 2400
+  },
   "siteName": "Once Upon a Chef",
   "title": "Pumpkin Bread",
   "totalTime": 90,

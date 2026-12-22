@@ -85,8 +85,10 @@
   ],
   "language": "en",
   "prepTime": null,
-  "ratings": 4.32,
-  "ratingsCount": 2319,
+  "rating": {
+    "value": 4.32,
+    "count": 2319
+  },
   "siteName": "Blue Apron",
   "title": "BBQ Chickpeas & Farro with Corn, Cucumbers & Hard-Boiled Eggs",
   "totalTime": 30,

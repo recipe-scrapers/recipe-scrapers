@@ -73,8 +73,10 @@
   ],
   "language": "en-US",
   "prepTime": 20,
-  "ratings": 4.99,
-  "ratingsCount": 744,
+  "rating": {
+    "value": 4.99,
+    "count": 744
+  },
   "siteName": "Tastes Better From Scratch",
   "title": "How to make Pulled Pork",
   "totalTime": 320,

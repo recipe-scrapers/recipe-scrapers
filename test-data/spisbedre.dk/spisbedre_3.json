@@ -6,8 +6,10 @@
   "totalTime": 60,
   "cuisine": [],
   "cookingMethod": null,
-  "ratings": 4,
-  "ratingsCount": 2,
+  "rating": {
+    "value": 4,
+    "count": 2
+  },
   "equipment": ["en lille créme brûée-gasbrænder", "et sukker eller stegetermometer"],
   "reviews": {},
   "nutrients": {

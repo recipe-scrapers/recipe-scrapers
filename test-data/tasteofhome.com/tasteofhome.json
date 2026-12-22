@@ -6,8 +6,10 @@
   "totalTime": 40,
   "cuisine": ["Europe", "German"],
   "cookingMethod": null,
-  "ratings": 3.78,
-  "ratingsCount": 9,
+  "rating": {
+    "value": 3.78,
+    "count": 9
+  },
   "equipment": [],
   "reviews": {},
   "nutrients": {

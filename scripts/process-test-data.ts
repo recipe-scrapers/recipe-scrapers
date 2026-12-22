@@ -1,8 +1,9 @@
 import { readdir } from 'node:fs/promises'
 import path from 'node:path'
 
+import { GenericScraper } from '../src/scrapers/generic'
 import type { IngredientGroup, InstructionGroup, RecipeFields } from '../src/types/recipe.interface'
-import { isPlainObject, isString } from '../src/utils'
+import { isNumber, isPlainObject, isString } from '../src/utils'
 import { createIngredientGroup, createIngredientItem } from '../src/utils/ingredients'
 import {
   createInstructionGroup,
@@ -10,6 +11,7 @@ import {
   removeInstructionHeading,
 } from '../src/utils/instructions'
 import { normalizeString, splitToList } from '../src/utils/parsing'
+import { createRating } from '../src/utils/ratings'
 
 const INPUT_DIR = path.resolve(import.meta.dir, '../.temp')
 const OUTPUT_DIR = path.resolve(import.meta.dir, '../test-data')
@@ -25,8 +27,7 @@ const DEFAULT_VALUES = {
   totalTime: null,
   cuisine: [],
   cookingMethod: null,
-  ratings: null,
-  ratingsCount: null,
+  rating: null,
   equipment: [],
   reviews: {},
   nutrients: {},
@@ -261,7 +262,17 @@ function normalizeData(host: string, filename: string, data: Record<string, unkn
     if (isString(result[field]) && !result[field].trim()) result[field] = null
   }
 
-  if (result.ratings === 0) result.ratings = null
+  // Python's separate ratings and ratings count are one Rating here, by the
+  // same rules extraction uses: no average (or 0), or a count of 0, is none.
+  if ('ratings' in result || 'ratingsCount' in result) {
+    const { ratings, ratingsCount } = result
+    result.rating = createRating(
+      isNumber(ratings) ? ratings : null,
+      isNumber(ratingsCount) ? ratingsCount : null,
+    )
+    delete result.ratings
+    delete result.ratingsCount
+  }
 
   // Clean & group instructions
   if (Array.isArray(result.instructions)) {
@@ -327,6 +338,15 @@ async function processJson(host: string, inPath: string, outPath: string) {
   }
 
   const filename = path.basename(inPath, '.json')
+
+  // Python falls back to 'en' when a page declares no language and ignores
+  // Structured Data inLanguage; ours reads what the page declares, or null.
+  const htmlPath = inPath.replace(/\.json$/, '.testhtml')
+  if (await Bun.file(htmlPath).exists()) {
+    const html = await Bun.file(htmlPath).text()
+    data.language = new GenericScraper(html, `https://${host}/`).language()
+  }
+
   const output = normalizeData(host, filename, data)
   const content = JSON.stringify(output, null, 2)
 

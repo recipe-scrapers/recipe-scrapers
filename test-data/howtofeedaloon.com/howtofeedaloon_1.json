@@ -88,8 +88,10 @@
   ],
   "language": "en-US",
   "prepTime": 20,
-  "ratings": 4.93,
-  "ratingsCount": 258,
+  "rating": {
+    "value": 4.93,
+    "count": 258
+  },
   "siteName": "How To Feed A Loon",
   "title": "Best-Ever Chicken Salad",
   "totalTime": 70,

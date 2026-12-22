@@ -6,8 +6,10 @@
   "totalTime": 10,
   "cuisine": ["French"],
   "cookingMethod": null,
-  "ratings": 4.2,
-  "ratingsCount": 44,
+  "rating": {
+    "value": 4.2,
+    "count": 44
+  },
   "equipment": [],
   "reviews": {},
   "nutrients": {

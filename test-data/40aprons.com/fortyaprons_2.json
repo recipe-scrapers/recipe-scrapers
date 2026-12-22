@@ -6,8 +6,7 @@
   "totalTime": 20,
   "cuisine": ["American"],
   "cookingMethod": null,
-  "ratings": null,
-  "ratingsCount": null,
+  "rating": null,
   "equipment": ["Large saucepan", "whisk", "Pastry brush"],
   "reviews": {},
   "nutrients": {

@@ -40,8 +40,10 @@
   ],
   "language": "en-US",
   "prepTime": 10,
-  "ratings": 4.5,
-  "ratingsCount": 386,
+  "rating": {
+    "value": 4.5,
+    "count": 386
+  },
   "siteName": "Unsophisticook",
   "title": "Grilled Cheese In The Oven",
   "totalTime": 20,

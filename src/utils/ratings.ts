@@ -1,20 +1,24 @@
-import type { RecipeFields } from '@/types/recipe.interface'
+import type { Rating } from '@/types/recipe.interface'
 
-export type RecipeRatings = Pick<RecipeFields, 'ratings' | 'ratingsCount'>
+import { isNumber } from '.'
 
 /**
- * Drops a rating published with a ratings count of 0. Some sites publish a
- * placeholder average that way, and the count shows no one rated the recipe.
- * The count of 0 is kept, since the page published it. A rating with no
- * published count (`null`) is kept: the average can still be real.
+ * Builds a Recipe Page's Rating from the average and count it publishes.
  *
- * @param ratings - The extracted average rating and ratings count
- * @returns Ratings where a rating is never backed by a count of 0
+ * - No average, or an average of 0, is no rating: `null`.
+ * - An average published with a count of 0 is a placeholder (no one rated
+ *   the recipe), so it is `null` too.
+ * - A count that is missing or not a positive number is `null`: the average
+ *   is kept without one.
+ *
+ * @param value The published average, on a scale of 0 to 5
+ * @param count The published number of ratings behind it
  */
-export function reconcileRecipeRatings(ratings: RecipeRatings): RecipeRatings {
-  if (ratings.ratings !== null && ratings.ratingsCount === 0) {
-    return { ratings: null, ratingsCount: 0 }
-  }
+export function createRating(
+  value: number | null | undefined,
+  count: number | null | undefined,
+): Rating | null {
+  if (!isNumber(value) || !(value > 0) || count === 0) return null
 
-  return ratings
+  return { value, count: isNumber(count) && count > 0 ? count : null }
 }

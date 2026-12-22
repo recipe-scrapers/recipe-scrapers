@@ -61,8 +61,10 @@
   ],
   "language": "en-US",
   "prepTime": 5,
-  "ratings": 4.98,
-  "ratingsCount": 223,
+  "rating": {
+    "value": 4.98,
+    "count": 223
+  },
   "siteName": "Organically Addison",
   "title": "Baked Halibut Recipe",
   "totalTime": 17,

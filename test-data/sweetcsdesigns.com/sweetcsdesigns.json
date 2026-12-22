@@ -64,8 +64,10 @@
   ],
   "language": "en-US",
   "prepTime": 10,
-  "ratings": 4.9,
-  "ratingsCount": 544,
+  "rating": {
+    "value": 4.9,
+    "count": 544
+  },
   "siteName": "Sweet Cs Designs",
   "title": "The Best Easy Air Fryer French Fries",
   "totalTime": 85,

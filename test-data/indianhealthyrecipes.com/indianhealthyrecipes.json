@@ -99,8 +99,10 @@
   ],
   "language": "en-US",
   "prepTime": 10,
-  "ratings": 4.96,
-  "ratingsCount": 373,
+  "rating": {
+    "value": 4.96,
+    "count": 373
+  },
   "siteName": "Swasthi's Recipes",
   "title": "Banana Cake Recipe",
   "totalTime": 50,

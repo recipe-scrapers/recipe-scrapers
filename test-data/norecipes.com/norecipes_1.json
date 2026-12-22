@@ -61,8 +61,10 @@
   ],
   "language": "en-US",
   "prepTime": 5,
-  "ratings": 4.45,
-  "ratingsCount": 238,
+  "rating": {
+    "value": 4.45,
+    "count": 238
+  },
   "siteName": "Norecipes - Elevating Everyday Meals",
   "title": "Best Burnt Basque Cheesecake",
   "totalTime": 27,

@@ -4,6 +4,7 @@ import { texts } from '@/utils/dom'
 import { createIngredientGroup, createIngredientItem } from '@/utils/ingredients'
 import { createInstructionGroup, createInstructionItem } from '@/utils/instructions'
 import { normalizeString } from '@/utils/parsing'
+import { createRating } from '@/utils/ratings'
 
 export class Maangchi extends AbstractScraper {
   static host() {
@@ -13,8 +14,7 @@ export class Maangchi extends AbstractScraper {
   protected override readonly extractors = {
     ingredients: this.ingredients.bind(this),
     instructions: this.instructions.bind(this),
-    ratings: this.ratings.bind(this),
-    ratingsCount: this.ratingsCount.bind(this),
+    rating: this.rating.bind(this),
     yields: this.yields.bind(this),
   } satisfies ScraperExtractors
 
@@ -38,16 +38,17 @@ export class Maangchi extends AbstractScraper {
     return groups.length > 0 ? groups : (prevValue ?? [])
   }
 
-  protected ratings(prevValue: RecipeFields['ratings'] | undefined): RecipeFields['ratings'] {
+  /**
+   * The average and vote count of the page's rating widget, when it shows one.
+   * Either one the widget leaves out comes from the Structured Data.
+   */
+  protected rating(prevValue: RecipeFields['rating'] | undefined): RecipeFields['rating'] {
     const value = Number.parseFloat(this.$('.js-rmp-avg-rating').first().text())
-    return Number.isNaN(value) ? (prevValue ?? 0) : value
-  }
+    const count = Number.parseInt(this.$('.js-rmp-vote-count').first().text(), 10)
 
-  protected ratingsCount(
-    prevValue: RecipeFields['ratingsCount'] | undefined,
-  ): RecipeFields['ratingsCount'] {
-    const value = Number.parseInt(this.$('.js-rmp-vote-count').first().text(), 10)
-    return Number.isNaN(value) ? (prevValue ?? 0) : value
+    if (Number.isNaN(value)) return prevValue ?? null
+
+    return createRating(value, Number.isNaN(count) ? (prevValue?.count ?? null) : count)
   }
 
   protected yields(prevValue: RecipeFields['yields'] | undefined): RecipeFields['yields'] {

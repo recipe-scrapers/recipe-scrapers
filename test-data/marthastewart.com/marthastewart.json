@@ -52,8 +52,10 @@
   ],
   "language": "en",
   "prepTime": 25,
-  "ratings": 3.2,
-  "ratingsCount": 292,
+  "rating": {
+    "value": 3.2,
+    "count": 292
+  },
   "siteName": "Martha Stewart",
   "title": "Breaded Chicken Breasts",
   "totalTime": 25,

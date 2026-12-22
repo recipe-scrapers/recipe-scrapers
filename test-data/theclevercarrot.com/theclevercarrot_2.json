@@ -86,8 +86,10 @@
   ],
   "language": "en-US",
   "prepTime": null,
-  "ratings": 4.3,
-  "ratingsCount": 3,
+  "rating": {
+    "value": 4.3,
+    "count": 3
+  },
   "siteName": "The Clever Carrot",
   "title": "dinner tonight: sweet chili shrimp stir-fry",
   "totalTime": 20,

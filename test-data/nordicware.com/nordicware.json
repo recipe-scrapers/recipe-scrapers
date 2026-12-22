@@ -74,8 +74,10 @@
   "totalTime": 90,
   "cookTime": 60,
   "prepTime": 30,
-  "ratings": 4.3,
-  "ratingsCount": 4,
+  "rating": {
+    "value": 4.3,
+    "count": 4
+  },
   "yields": "12 servings",
   "description": "This moist and flavorful Cardamom Cream Bundt Cake is a Nordic Ware classic. Aromatic and decadent, it's perfect for any occasion.",
   "language": "en-US",
