@@ -1,6 +1,12 @@
 import { describe, expect, expectTypeOf, it } from 'bun:test'
 
-import { getScraper, type RecipeResult, type ScrapeRecipeOptions, scrapeRecipe } from '@/index'
+import {
+  type FallbackField,
+  getScraper,
+  type RecipeResult,
+  type ScrapeRecipeOptions,
+  scrapeRecipe,
+} from '@/index'
 import { applyRecipeValidations, recipeObjectBaseSchemaWith } from '@/schemas/recipe.schema'
 import type { RecipeObject, RecipeObjectWith } from '@/types/recipe.interface'
 
@@ -50,7 +56,9 @@ describe('results typed by their options', () => {
 
     if (!result.success) throw new Error('Expected success')
     expectTypeOf(result.data.author).toEqualTypeOf<string>()
+    expectTypeOf(result.filledByFallback).toEqualTypeOf<FallbackField[]>()
     expect(result.data.author).toBe('Unknown')
+    expect(result.filledByFallback).toEqual(['author'])
   })
 
   it('narrows parse() and safeParse() on a scraper from getScraper', async () => {

@@ -9,6 +9,7 @@ export type {
   SafeParseErrorCode,
   SafeParseErrorContext,
   SafeParseErrorType,
+  SafeParseFailureResult,
   SafeParseResult,
   ValidationIssue,
 } from './safe-parse-result'

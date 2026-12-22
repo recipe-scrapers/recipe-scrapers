@@ -21,20 +21,15 @@ import { StepLabelPlugin } from './plugins/step-label.processor'
 import { WprmEquipmentPlugin } from './plugins/wprm-equipment.extractor'
 import { RecipeExtractor } from './recipe-extractor'
 import { createSafeParseFailure } from './safe-parse-result'
-import {
-  isStandardSchemaV1,
-  type SafeParseResult,
-  safeParseWithStandardSchema,
-} from './schema-adapter'
+import { isStandardSchemaV1, safeParseWithStandardSchema } from './schema-adapter'
 import type { IngredientParserOptions } from './types/ingredient-parser.interface'
 import type { RecipeEvidence, RecipeEvidenceReason } from './types/recipe-evidence.interface'
-import type { RecipeResult } from './types/recipe-result.interface'
 import type {
-  CallerFallbackField,
-  RecipeData,
-  RecipeFields,
-  RecipeObject,
-} from './types/recipe.interface'
+  FallbackField,
+  RecipeResult,
+  RecipeSafeParseResult,
+} from './types/recipe-result.interface'
+import type { RecipeData, RecipeFields, RecipeObject } from './types/recipe.interface'
 import type { ScraperOptions } from './types/scraper.interface'
 import { isPlainObject, isString } from './utils'
 import { extractWprmNotes } from './utils/extract-wprm-notes'
@@ -42,6 +37,15 @@ import { type IngredientGroupStructure, recoverIngredientGroups } from './utils/
 import { type InstructionStructure, readPageInstructions } from './utils/instructions'
 import { languageTag } from './utils/parsing'
 import { reconcileRecipeTimes, type RecipeTimes } from './utils/times'
+
+/** Every field a `fallback*` option can fill, in the order they are reported. */
+const FALLBACK_FIELDS: readonly FallbackField[] = [
+  'author',
+  'description',
+  'image',
+  'language',
+  'yields',
+]
 
 export type RecipeFieldExtractor<Key extends keyof RecipeFields> = (
   prevValue: RecipeFields[Key] | undefined,
@@ -60,6 +64,7 @@ export abstract class AbstractScraper<Options extends ScraperOptions = ScraperOp
   protected readonly recipeExtractor: RecipeExtractor
   readonly #schemaOrgPlugin: SchemaOrgPlugin
   readonly #hasExtraExtractors: boolean
+  readonly #filledByFallback = new Set<FallbackField>()
   #recipeEvidencePromise: Promise<RecipeEvidence> | null = null
   private validationSchema: StandardSchemaV1<unknown, RecipeResult<Options>> | null = null
 
@@ -397,15 +402,17 @@ export abstract class AbstractScraper<Options extends ScraperOptions = ScraperOp
   }
 
   /**
-   * Trims a Caller Fallback. A blank one fails rather than giving `null`,
+   * Trims a Caller Fallback and records that it filled the field. A blank one fails rather than giving `null`,
    * because a caller who passes text is promised text (see `RecipeResult`).
    */
-  private fallbackText(field: CallerFallbackField, value: string | null | undefined) {
+  private fallbackText(field: FallbackField, value: string | null | undefined) {
     if (value === null || value === undefined) return null
 
     const text = value.trim()
 
     if (!text) throw new ExtractorNotFoundException(field)
+
+    this.#filledByFallback.add(field)
     return text
   }
 
@@ -440,6 +447,8 @@ export abstract class AbstractScraper<Options extends ScraperOptions = ScraperOp
     }
 
     if (!value) throw new ExtractorNotFoundException(field)
+
+    this.#filledByFallback.add(field)
     return value
   }
 
@@ -575,12 +584,20 @@ export abstract class AbstractScraper<Options extends ScraperOptions = ScraperOp
    * Extract and validate recipe data without throwing.
    * Returns a result object indicating success or failure.
    *
-   * @returns Result object with either data or error
+   * @returns Result object with either the data, and the fields a fallback
+   * filled, or the error
    */
-  async safeParse(): Promise<SafeParseResult<RecipeResult<Options>>> {
+  async safeParse(): Promise<RecipeSafeParseResult<RecipeResult<Options>>> {
     try {
       const raw = await this.toRecipeObject()
-      return safeParseWithStandardSchema(this.getValidationSchema(), raw)
+      const result = await safeParseWithStandardSchema(this.getValidationSchema(), raw)
+
+      if (!result.success) return result
+
+      return {
+        ...result,
+        filledByFallback: FALLBACK_FIELDS.filter((field) => this.#filledByFallback.has(field)),
+      }
     } catch (error) {
       return createSafeParseFailure({ type: 'extraction', error })
     }

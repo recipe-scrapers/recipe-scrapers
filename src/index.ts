@@ -1,8 +1,11 @@
-import type { SafeParseResult } from './schema-adapter'
 import { type ScraperClass, scrapers } from './scrapers/_index'
 import { GenericScraper } from './scrapers/generic'
 import type { RecipeEvidence } from './types/recipe-evidence.interface'
-import type { NoUnknownKeys, RecipeResult } from './types/recipe-result.interface'
+import type {
+  NoUnknownKeys,
+  RecipeResult,
+  RecipeSafeParseResult,
+} from './types/recipe-result.interface'
 import type { RecipeObject } from './types/recipe.interface'
 import type { ScraperOptions } from './types/scraper.interface'
 import { getHostName } from './utils'
@@ -17,7 +20,11 @@ export { upgradeRecipeObject } from './recipe-upgrade'
 export * from '@/types/ingredient-parser.interface'
 export * from '@/types/recipe.interface'
 export * from '@/types/recipe-evidence.interface'
-export type { RecipeResult } from '@/types/recipe-result.interface'
+export type {
+  FallbackField,
+  RecipeResult,
+  RecipeSafeParseResult,
+} from '@/types/recipe-result.interface'
 export * from '@/types/scraper.interface'
 export * from './abstract-extractor-plugin'
 export * from './abstract-postprocessor-plugin'
@@ -96,12 +103,12 @@ export function scrapeRecipe<Options extends ScrapeRecipeSafeParseOptions>(
   html: string,
   url: string,
   options: Options & NoUnknownKeys<Options, ScrapeRecipeSafeParseOptions>,
-): Promise<SafeParseResult<RecipeResult<Options>>>
+): Promise<RecipeSafeParseResult<RecipeResult<Options>>>
 export function scrapeRecipe(
   html: string,
   url: string,
   options: ScrapeRecipeSafeParseOptions,
-): Promise<SafeParseResult<RecipeObject>>
+): Promise<RecipeSafeParseResult>
 export function scrapeRecipe<Options extends ScrapeRecipeOptions>(
   html: string,
   url: string,
@@ -120,7 +127,7 @@ export async function scrapeRecipe(
     wildMode = true,
     ...scraperOptions
   }: ScrapeRecipeOptions | ScrapeRecipeSafeParseOptions = {},
-): Promise<RecipeObject | SafeParseResult<RecipeObject>> {
+): Promise<RecipeObject | RecipeSafeParseResult> {
   const Scraper = getScraper(url, { wildMode })
   const scraper = new Scraper(html, url, scraperOptions)
   return safeParse ? scraper.safeParse() : scraper.parse()
