@@ -1,9 +1,12 @@
 import type { RECIPE_SCHEMA_VERSION } from '@/recipe-schema-version'
 
+// The Recipe Object's types are type aliases, not interfaces: only an alias can
+// be assigned to an index-signature type, such as a JSON value.
+
 export type List = Set<string>
 
 /** A quantity and unit found within a parsed ingredient description. */
-export interface DescriptionMeasurement {
+export type DescriptionMeasurement = {
   quantity: number
   quantity2: number | null
   unitOfMeasureID: string
@@ -20,7 +23,7 @@ export interface DescriptionMeasurement {
  * Parsed ingredient data from the parse-ingredient library.
  * @see https://github.com/jakeboone02/parse-ingredient
  */
-export interface ParsedIngredient {
+export type ParsedIngredient = {
   /** The primary quantity (the lower quantity in a range, if applicable) */
   quantity: number | null
   /** The secondary quantity (the upper quantity in a range, or null if not applicable) */
@@ -40,7 +43,7 @@ export interface ParsedIngredient {
 /**
  * A single ingredient item
  */
-export interface IngredientItem {
+export type IngredientItem = {
   value: string
   /**
    * Parsed ingredient data from the parse-ingredient library.
@@ -52,7 +55,7 @@ export interface IngredientItem {
 /**
  * A group of ingredients with an optional group name
  */
-export interface IngredientGroup {
+export type IngredientGroup = {
   name: string | null
   items: IngredientItem[]
 }
@@ -65,14 +68,14 @@ export type Ingredients = IngredientGroup[]
 /**
  * A single instruction step
  */
-export interface InstructionItem {
+export type InstructionItem = {
   value: string
 }
 
 /**
  * A group of instruction steps with an optional group name
  */
-export interface InstructionGroup {
+export type InstructionGroup = {
   name: string | null
   items: InstructionItem[]
 }
@@ -85,14 +88,14 @@ export type Instructions = InstructionGroup[]
 /**
  * A single recipe note
  */
-export interface NoteItem {
+export type NoteItem = {
   value: string
 }
 
 /**
  * A group of recipe notes with an optional group name
  */
-export interface NoteGroup {
+export type NoteGroup = {
   name: string | null
   items: NoteItem[]
 }
@@ -105,7 +108,7 @@ export type Notes = NoteGroup[]
 /**
  * A Recipe Page's aggregate rating.
  */
-export interface Rating {
+export type Rating = {
   /** The average rating: greater than 0, and at most 5. */
   value: number
   /**
@@ -118,7 +121,7 @@ export interface Rating {
 /**
  * A link with href and display text
  */
-export interface Link {
+export type Link = {
   href: string
   text: string
 }
@@ -128,7 +131,7 @@ export interface Link {
  * `safeParse()`. The library owns this type; the Zod schema in
  * `recipe-scrapers/schema` validates against it.
  */
-export interface RecipeObject {
+export type RecipeObject = {
   schemaVersion: typeof RECIPE_SCHEMA_VERSION
   host: string
   title: string

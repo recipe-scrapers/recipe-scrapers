@@ -14,6 +14,7 @@ import type {
   Notes,
   ParsedIngredient,
   RecipeObject,
+  RecipeObjectWith,
 } from '@/types/recipe.interface'
 
 import type {
@@ -47,5 +48,17 @@ describe('Zod schema output matches the library-owned types', () => {
     expectTypeOf<z.output<typeof NoteItemSchema>>().toEqualTypeOf<NoteItem>()
     expectTypeOf<z.output<typeof NotesSchema>>().toEqualTypeOf<Notes>()
     expectTypeOf<z.output<typeof LinkSchema>>().toEqualTypeOf<Link>()
+  })
+})
+
+type JSONValue = string | number | boolean | null | JSONValue[] | { [key: string]: JSONValue }
+
+// Only type aliases have an implicit index signature; an interface anywhere in
+// the Recipe Object would make these fail.
+describe('Recipe Object types are plain data', () => {
+  it('can be passed where JSON or a string-keyed record is expected', () => {
+    expectTypeOf<RecipeObject>().toExtend<JSONValue>()
+    expectTypeOf<RecipeObject>().toExtend<Record<string, unknown>>()
+    expectTypeOf<RecipeObjectWith<'author'>>().toExtend<JSONValue>()
   })
 })
