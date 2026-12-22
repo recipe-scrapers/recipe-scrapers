@@ -18,8 +18,17 @@ export class CookWell extends AbstractScraper {
   }
 
   protected override readonly extractors = {
+    siteName: this.siteName.bind(this),
     nutrients: this.nutrients.bind(this),
   } satisfies ScraperExtractors
+
+  /**
+   * The page publishes no site name; this one is from its title suffix. A
+   * site name describes the Host, so the Scraper may state it.
+   */
+  protected siteName(prevValue: RecipeFields['siteName'] | undefined): RecipeFields['siteName'] {
+    return prevValue || 'CookWell'
+  }
 
   protected nutrients(prevValue: RecipeFields['nutrients'] | undefined): RecipeFields['nutrients'] {
     const nutrients = new Map(prevValue)

@@ -1,4 +1,5 @@
 import { AbstractScraper } from '@/abstract-scraper'
+import type { RecipeFields } from '@/types/recipe.interface'
 import type { ScraperOptions } from '@/types/scraper.interface'
 
 import { ACoupleCooks } from './acouplecooks'
@@ -521,13 +522,30 @@ const SCHEMA_ORG_ONLY_HOSTS = [
   'yemek.com',
 ] as const satisfies readonly string[]
 
+/**
+ * Site names for Schema.org-only Hosts whose pages publish none, taken from
+ * their page titles. A site name describes the Host, so it may be stated.
+ */
+const SCHEMA_ORG_ONLY_SITE_NAMES: Readonly<Record<string, string>> = {
+  'cybercook.com.br': 'CyberCook',
+  'sunbasket.com': 'Sunbasket',
+}
+
 function createSchemaOrgOnlyScraper(host: string): ScraperClass {
+  const siteName = SCHEMA_ORG_ONLY_SITE_NAMES[host]
+
   return class extends AbstractScraper {
     static readonly schemaOrgOnly = true
 
     static host() {
       return host
     }
+
+    protected override readonly extractors = siteName
+      ? {
+          siteName: (prevValue: RecipeFields['siteName'] | undefined) => prevValue || siteName,
+        }
+      : {}
   }
 }
 

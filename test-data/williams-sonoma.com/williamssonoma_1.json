@@ -13,7 +13,7 @@
   "nutrients": {},
   "dietaryRestrictions": [],
   "keywords": ["our catalogx spr1 23"],
-  "author": null,
+  "author": "Gavin Kaysen",
   "canonicalUrl": "https://www.williams-sonoma.com/recipe/bacon-fat-hash-browns.html",
   "host": "williams-sonoma.com",
   "language": "en",
@@ -55,9 +55,6 @@
         },
         {
           "value": "Transfer the hash browns to a serving plate, sprinkle with flaky sea salt and serve. Serves 3 or 4."
-        },
-        {
-          "value": "Adapted from At Home by Gavin Kaysen (Spoon Thief Publishing, 2023)"
         }
       ]
     }

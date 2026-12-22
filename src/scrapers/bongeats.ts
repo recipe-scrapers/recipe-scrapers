@@ -10,8 +10,17 @@ export class BongEats extends AbstractScraper {
   }
 
   protected override readonly extractors = {
+    siteName: this.siteName.bind(this),
     ingredients: this.ingredients.bind(this),
   } satisfies ScraperExtractors
+
+  /**
+   * The page publishes no site name; this one is from its title suffix. A
+   * site name describes the Host, so the Scraper may state it.
+   */
+  protected siteName(prevValue: RecipeFields['siteName'] | undefined): RecipeFields['siteName'] {
+    return prevValue || 'Bong Eats'
+  }
 
   protected override readonly instructionStructure = {
     item: '.recipe-process li',

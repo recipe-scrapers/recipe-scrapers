@@ -27,10 +27,21 @@ export class WeightWatchers extends AbstractScraper {
   }
 
   protected override readonly extractors = {
+    author: this.author.bind(this),
     ingredients: this.ingredients.bind(this),
     nutrients: this.nutrients.bind(this),
     siteName: this.siteName.bind(this),
   } satisfies ScraperExtractors
+
+  /**
+   * A first-party publisher: WeightWatchers makes these recipes in-house, and the
+   * page credits no one, so the company is the Author
+   * (docs/adr/0001-unpublished-fields-are-absent.md). A credit the page
+   * publishes wins.
+   */
+  protected author(prevValue: RecipeFields['author'] | undefined): RecipeFields['author'] {
+    return prevValue || DEFAULT_SITE_NAME
+  }
 
   /**
    * Uses the localized site name from the page title suffix

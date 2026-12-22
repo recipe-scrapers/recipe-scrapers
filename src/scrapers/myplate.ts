@@ -11,11 +11,20 @@ export class MyPlate extends AbstractScraper {
   }
 
   protected override readonly extractors = {
+    siteName: this.siteName.bind(this),
     cookTime: this.cookTime.bind(this),
     ingredients: this.ingredients.bind(this),
     prepTime: this.prepTime.bind(this),
     totalTime: this.totalTime.bind(this),
   } satisfies ScraperExtractors
+
+  /**
+   * The page publishes no site name; this one is from its title suffix. A
+   * site name describes the Host, so the Scraper may state it.
+   */
+  protected siteName(prevValue: RecipeFields['siteName'] | undefined): RecipeFields['siteName'] {
+    return prevValue || 'MyPlate'
+  }
 
   protected override readonly instructionStructure = {
     item: '.field--name-field-instructions li',

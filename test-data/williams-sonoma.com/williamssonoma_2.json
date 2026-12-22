@@ -22,7 +22,7 @@
     "20 favorite chocolate",
     "ws brand recipes"
   ],
-  "author": null,
+  "author": "Williams-Sonoma Test Kitchen",
   "canonicalUrl": "https://www.williams-sonoma.com/recipe/double-chocolate-layer-cake.html",
   "host": "williams-sonoma.com",
   "language": "en",
@@ -108,9 +108,6 @@
         },
         {
           "value": "To assemble the cake, place 1 cake layer, top side up, on a cake stand or serving plate. Using an icing spatula, generously spread the cake layer with about a third of the frosting. Repeat the process with remaining cake layers, spreading the remaining frosting on the last layer. Lightly dust the top of the cake with cocoa powder before cutting into slices and serving. Serves 12."
-        },
-        {
-          "value": "Williams-Sonoma Test Kitchen"
         }
       ]
     }
