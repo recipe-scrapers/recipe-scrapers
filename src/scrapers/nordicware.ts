@@ -25,11 +25,22 @@ export class NordicWare extends AbstractScraper {
   }
 
   protected override readonly extractors = {
+    author: this.author.bind(this),
     description: this.description.bind(this),
     ingredients: this.ingredients.bind(this),
     ratings: this.ratings.bind(this),
     ratingsCount: this.ratingsCount.bind(this),
   } satisfies ScraperExtractors
+
+  /**
+   * A first-party publisher: Nordic Ware makes these recipes in-house, and the
+   * page credits no one, so the company is the Author
+   * (docs/adr/0001-unpublished-fields-are-absent.md). A credit the page
+   * publishes wins.
+   */
+  protected author(prevValue: RecipeFields['author'] | undefined): RecipeFields['author'] {
+    return prevValue || 'Nordic Ware'
+  }
 
   /** One step per paragraph of the Directions panel. */
   protected override readonly instructionStructure = {

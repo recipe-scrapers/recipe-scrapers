@@ -28,6 +28,7 @@ export class Costco extends AbstractScraper {
   }
 
   protected override readonly extractors = {
+    author: this.author.bind(this),
     image: this.image.bind(this),
     ingredients: this.ingredients.bind(this),
     instructions: this.instructions.bind(this),
@@ -35,6 +36,16 @@ export class Costco extends AbstractScraper {
     title: this.title.bind(this),
     yields: this.yields.bind(this),
   } satisfies ScraperExtractors
+
+  /**
+   * A first-party publisher: the Costco Connection magazine makes these recipes in-house, and the
+   * page credits no one, so the company is the Author
+   * (docs/adr/0001-unpublished-fields-are-absent.md). A credit the page
+   * publishes wins.
+   */
+  protected author(prevValue: RecipeFields['author'] | undefined): RecipeFields['author'] {
+    return prevValue || 'Costco Connection'
+  }
 
   protected siteName(prevValue: RecipeFields['siteName'] | undefined): RecipeFields['siteName'] {
     return prevValue || 'Costco'

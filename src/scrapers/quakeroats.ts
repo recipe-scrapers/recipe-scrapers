@@ -28,6 +28,8 @@ export class QuakerOats extends AbstractScraper {
   }
 
   protected override readonly extractors = {
+    siteName: this.siteName.bind(this),
+    author: this.author.bind(this),
     cookTime: this.cookTime.bind(this),
     description: this.description.bind(this),
     ingredients: this.ingredients.bind(this),
@@ -37,6 +39,24 @@ export class QuakerOats extends AbstractScraper {
     totalTime: this.totalTime.bind(this),
     yields: this.yields.bind(this),
   } satisfies ScraperExtractors
+
+  /**
+   * The page publishes no site name; this one is from its title suffix. A
+   * site name describes the Host, so the Scraper may state it.
+   */
+  protected siteName(prevValue: RecipeFields['siteName'] | undefined): RecipeFields['siteName'] {
+    return prevValue || 'Quaker Oats'
+  }
+
+  /**
+   * A first-party publisher: Quaker Oats makes these recipes in-house, and the
+   * page credits no one, so the company is the Author
+   * (docs/adr/0001-unpublished-fields-are-absent.md). A credit the page
+   * publishes wins.
+   */
+  protected author(prevValue: RecipeFields['author'] | undefined): RecipeFields['author'] {
+    return prevValue || 'The Quaker Oats Company'
+  }
 
   protected title(): RecipeFields['title'] {
     const title = normalizeString(this.$('span[id$="_lblRecipeNameDesktop"]').first().text())

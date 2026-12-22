@@ -66,8 +66,12 @@ A value the caller supplies for a Recipe Field in case the Recipe Page does not 
 _Avoid_: Default, when the library itself would be choosing the value.
 
 **Author**:
-The person or organization the Recipe Page credits with the recipe.
-_Avoid_: Brand, publisher, or site name when the page credits no one.
+The person or organization the Recipe Page credits with the recipe, or, when the page credits no one and the Host is a First-party Publisher, that publisher.
+_Avoid_: Brand, publisher, or site name for a Host whose recipes are not all made in-house.
+
+**First-party Publisher**:
+A Host whose recipes are all created by the company that publishes them, such as a food brand's test kitchen. Whether a Host is one is verified per Host, never assumed.
+_Avoid_: Brand site, when the site also publishes recipes by contributors, chefs or cookbooks.
 
 **Step Label**:
 A leading step marker such as "Step 3:" or "Stap 1:" that numbers a step without describing it.
@@ -117,7 +121,8 @@ _Avoid_: Snapshot unless referring to a snapshot testing mechanism.
 - An **Unpublished Field** is absent from the **Recipe Object** unless a **Caller Fallback** supplies it.
 - A **Site-specific Extractor** may find a **Published Value** somewhere better than the **Structured Data**, such as a byline that credits the **Author**, but never invents one.
 - A **Step Label** is not part of the step it numbers.
-- A site name describes the **Host**, not the recipe, so a **Scraper** may state it for its Host even when the **Recipe Page** does not. An **Author** is a claim about the recipe and is never supplied that way.
+- A site name describes the **Host**, not the recipe, so a **Scraper** may state it for its Host even when the **Recipe Page** does not.
+- An **Author** is a claim about the recipe. A **Scraper** supplies one the page doesn't state only for a **First-party Publisher**, and a credit the page does state always wins.
 
 ## Example dialogue
 
