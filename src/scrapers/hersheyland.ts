@@ -5,6 +5,9 @@ import { texts } from '@/utils/dom'
 
 const SITE_NAME = 'Hersheyland'
 
+/** The company behind Hersheyland, which makes its recipes in-house. */
+const PUBLISHER = 'The Hershey Company'
+
 /**
  * Scraper for hersheyland.com. The Structured Data names no site, and the
  * equipment list appears only on the page. Recipes credit no author.
@@ -27,7 +30,7 @@ export class HersheyLand extends AbstractScraper {
    * publishes wins.
    */
   protected author(prevValue: RecipeFields['author'] | undefined): RecipeFields['author'] {
-    return prevValue || SITE_NAME
+    return prevValue || PUBLISHER
   }
 
   protected siteName(prevValue: RecipeFields['siteName'] | undefined): RecipeFields['siteName'] {

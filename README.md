@@ -59,12 +59,12 @@ npm install parse-ingredient
 Recipe Page doesn't publish them, instead of failing extraction or defaulting
 to `0`.
 
-| 3.x                                                                      | 4.0                                        |
-| ------------------------------------------------------------------------ | ------------------------------------------ |
-| A missing description, yield or author failed with `extractor_not_found` | The field is `null`                        |
-| A missing rating or count was `0`                                        | It is `null`                               |
-| A rating published without a count was dropped to `0`                    | It is kept, with `ratingsCount: null`      |
-| A rating published with a count of `0` was dropped to `0`                | `ratings` is `null`, `ratingsCount` is `0` |
+| 3.x                                                                                                       | 4.0                                        |
+| --------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| A missing description, yield or author failed with `extractor_not_found`                                  | The field is `null`                        |
+| A missing rating or count was `0`                                                                         | It is `null`                               |
+| A rating published without a count was dropped to `0` (from 3.6.0) or stored with a count of `0` (before) | It is kept, with `ratingsCount: null`      |
+| A rating published with a count of `0` was dropped to `0`                                                 | `ratings` is `null`, `ratingsCount` is `0` |
 
 Handle `null` for those five fields. `fallbackDescription`, `fallbackYield` and
 `fallbackAuthor` still fill a field the page doesn't publish.
@@ -82,10 +82,17 @@ the blog's name rather than its writer's.
 ### Stored recipes
 
 Recipes saved by 3.x have `schemaVersion: '1.0.0'` and use `0` for a rating or
-count the page didn't publish, which 4.0 reads as no rating. You don't need to
-migrate them yourself: `RecipeObjectSchema`, and any schema built with
-`applyRecipeValidations`, accepts every earlier version and returns a current
-`2.0.0` record, turning those `0`s into `null`.
+count the page didn't publish; before 3.6.0, a rating whose page gave no count
+was also stored with a count of `0`. You don't need to migrate them yourself:
+`RecipeObjectSchema`, and any schema built with `applyRecipeValidations`,
+accepts every earlier version and returns a current `2.0.0` record. A rating of
+`0` becomes `null`, and a 1.0.0 count of `0` becomes `null` while the rating is
+kept.
+
+A record without a `schemaVersion` is read as the current version, since 4.x
+`toRecipeObject()` output has none. Records stored from 3.x `parse()` or
+`safeParse()` always have one; if you stored raw 3.x `toRecipeObject()` output,
+set `schemaVersion: '1.0.0'` on it first.
 
 ```typescript
 import { RecipeObjectSchema } from 'recipe-scrapers'
@@ -102,10 +109,11 @@ import { upgradeRecipeObject } from 'recipe-scrapers/utils'
 const result = await mySchema['~standard'].validate(upgradeRecipeObject(stored))
 ```
 
-`RecipeObjectBaseSchema` also accepts every earlier version and returns the
-current one, so a schema you extend from it keeps validating stored records
-across future major versions. A record with a version newer than the library
-knows is rejected.
+`RecipeObjectBaseSchema` also accepts every earlier version number and returns
+the current one, so a schema you extend from it keeps validating stored records
+across future major versions. It doesn't upgrade their content on its own: wrap
+it with `applyRecipeValidations`, or call `upgradeRecipeObject` first. A record
+with a version newer than the library knows is rejected.
 
 ## Usage
 

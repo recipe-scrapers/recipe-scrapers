@@ -16,6 +16,20 @@ describe('upgradeRecipeObject', () => {
     })
   })
 
+  it('keeps a rating 3.x stored with a count of 0, which meant no count', () => {
+    expect(upgradeRecipeObject({ schemaVersion: '1.0.0', ratings: 4.6, ratingsCount: 0 })).toEqual({
+      schemaVersion: RECIPE_SCHEMA_VERSION,
+      ratings: 4.6,
+      ratingsCount: null,
+    })
+  })
+
+  it('reads a 0 rating as none in a current record too, keeping its published count', () => {
+    expect(
+      upgradeRecipeObject({ schemaVersion: RECIPE_SCHEMA_VERSION, ratings: 0, ratingsCount: 0 }),
+    ).toEqual({ schemaVersion: RECIPE_SCHEMA_VERSION, ratings: null, ratingsCount: 0 })
+  })
+
   it('keeps real ratings', () => {
     expect(upgradeRecipeObject({ schemaVersion: '1.0.0', ratings: 4.5, ratingsCount: 12 })).toEqual(
       { schemaVersion: RECIPE_SCHEMA_VERSION, ratings: 4.5, ratingsCount: 12 },
@@ -36,11 +50,16 @@ describe('upgradeRecipeObject', () => {
     expect(upgradeRecipeObject(current)).toEqual(current)
   })
 
-  it('upgrades a record without a version', () => {
+  it('reads a record without a version as current, as unvalidated 4.x output is', () => {
     expect(upgradeRecipeObject({ ratings: 0, ratingsCount: 0 })).toEqual({
       schemaVersion: RECIPE_SCHEMA_VERSION,
       ratings: null,
-      ratingsCount: null,
+      ratingsCount: 0,
+    })
+    expect(upgradeRecipeObject({ ratings: null, ratingsCount: 0 })).toEqual({
+      schemaVersion: RECIPE_SCHEMA_VERSION,
+      ratings: null,
+      ratingsCount: 0,
     })
   })
 

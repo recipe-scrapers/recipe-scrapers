@@ -15,26 +15,30 @@ function decodeEntities(value: string): string {
   return load(value, null, false).root().text()
 }
 
+/** The phrase that opens a credit line: "Adapted from", "Recipe courtesy of". */
+const CREDIT_PREFIX = /^(?:adapted from|recipe (?:from|by|courtesy of)|courtesy of)\s+/i
+
+/** A credit to a kitchen: "Williams-Sonoma Test Kitchen". */
+const TEST_KITCHEN = /^[^.!?]{1,60}\btest kitchen\.?$/i
+
 /**
- * The credit line that ends a recipe's method: "Adapted from At Home by
- * Gavin Kaysen (Spoon Thief Publishing, 2023)", "Williams-Sonoma Test Kitchen".
+ * The person, kitchen or publication a recipe's closing credit line credits,
+ * or `null` when the line isn't a credit. A cookbook credit names its author
+ * after the last "by" ("Adapted from Cooking by Hand by Paul Bertolli
+ * (Clarkson Potter, 2003)"); a credit without "by" credits what follows its
+ * opening phrase ("Recipe courtesy of Jane Doe", "Adapted from Bon Appétit").
  */
-const CREDIT_LINE =
-  /^(?:adapted from|recipe (?:from|by|courtesy of)|courtesy of)\b|\btest kitchen$/i
+function creditedAuthor(line: string): string | null {
+  const text = normalizeString(line)
 
-/** Whether a line credits the recipe's source instead of describing a step. */
-function isCreditLine(line: string): boolean {
-  return CREDIT_LINE.test(normalizeString(line))
-}
+  if (TEST_KITCHEN.test(text)) return text.replace(/\.$/, '')
+  if (!CREDIT_PREFIX.test(text)) return null
 
-/** The credited name after "by" in a cookbook credit, up to the publisher. */
-const CREDITED_BY = /\bby\s+(.+?)\s*(?:\(|,|$)/i
+  const credit = text.replace(/\s*\([^)]*\)\.?$/, '')
+  const byName = /.*\bby\s+(.+)$/i.exec(credit)?.[1]
+  const name = (byName ?? credit.replace(CREDIT_PREFIX, '')).split(',')[0]?.trim()
 
-/** The person or kitchen a credit line credits. */
-function creditedAuthor(credit: string): string | null {
-  if (/\btest kitchen$/i.test(credit)) return credit
-
-  return CREDITED_BY.exec(credit)?.[1]?.trim() || null
+  return name?.replace(/\.$/, '') || null
 }
 
 /**
@@ -75,36 +79,41 @@ export class WilliamsSonoma extends AbstractScraper {
 
   /** Credits whoever the method's closing credit line names. */
   protected author(prevValue: RecipeFields['author'] | undefined): RecipeFields['author'] {
-    const credit = this.creditLine()
-    return (credit && creditedAuthor(credit)) || prevValue || null
+    const lastLine = this.methodLines().at(-1)
+    return (lastLine && creditedAuthor(lastLine)) || prevValue || null
   }
 
   /**
    * Unescapes the Structured Data steps so their markup can be stripped, and
-   * drops the closing credit line, which is the Author, not a step.
+   * drops the method's closing credit line, which is the Author, not a step.
+   * Only the last step is checked, the same line the Author is read from.
    */
   protected instructions(
     prevValue: RecipeFields['instructions'] | undefined,
   ): RecipeFields['instructions'] {
-    return (prevValue ?? []).map((group) =>
+    const groups = (prevValue ?? []).map((group) =>
       createInstructionGroup(
         group.name,
-        group.items
-          .map((item) => createInstructionItem(decodeEntities(item.value)))
-          .filter((item) => !isCreditLine(item.value)),
+        group.items.map((item) => createInstructionItem(decodeEntities(item.value))),
       ),
     )
+    const lastGroup = groups.at(-1)
+    const lastStep = lastGroup?.items.at(-1)
+
+    if (lastGroup && lastStep && creditedAuthor(lastStep.value)) {
+      lastGroup.items.pop()
+    }
+
+    return groups.filter((group) => group.items.length > 0)
   }
 
-  /** The last line of the page's method, when it is a credit line. */
-  private creditLine(): string | null {
+  /** The lines of the page's method, which separates them with `<br>`. */
+  private methodLines(): string[] {
     const method = this.$('div.directions p').last().html() ?? ''
-    const lines = method
+
+    return method
       .split(/<br\s*\/?>/i)
       .map((line) => normalizeString(load(line, null, false).root().text()))
       .filter(Boolean)
-    const last = lines.at(-1)
-
-    return last && isCreditLine(last) ? last : null
   }
 }

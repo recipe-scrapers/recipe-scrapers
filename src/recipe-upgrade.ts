@@ -17,14 +17,20 @@ function isKnownVersion(value: unknown): value is RecipeSchemaVersion {
  * 3.x (schema 1.0.0). It needs no validation library: validate the result
  * with the default schema, which also applies this upgrade, or your own.
  *
- * - 1.0.0 to 2.0.0: 3.x wrote a rating and count of `0` when a Recipe Page
- *   published none. A rating of 0 becomes `null`, and so does a count of 0
- *   alongside it. A current record's published count of 0 with no rating is
- *   kept.
+ * - 1.0.0 to 2.0.0: 3.x wrote `0` for a rating or count the Recipe Page
+ *   didn't publish, and before 3.6.0 it kept a published rating whose page
+ *   gave no count with a count of `0` (4.6 and 0). A count of 0 becomes
+ *   `null`, keeping the rating, and a rating of 0 becomes `null`.
+ * - In any version, a rating of 0 means none and becomes `null`. A 2.0.0
+ *   record's count of 0 is a published count and is kept.
  *
- * A record without a version is read as one of the known versions. A record
- * with an unknown version, or a value that isn't an object, is returned
- * unchanged for validation to reject.
+ * A record without a version is read as the current version, because
+ * unvalidated 4.x output (`toRecipeObject()`) has none; reading it as 1.0.0
+ * would erase its published counts of 0. Records stored from 3.x's `parse()`
+ * or `safeParse()` always carry `schemaVersion: '1.0.0'`; set it on raw 3.x
+ * `toRecipeObject()` output before upgrading. A record with an unknown
+ * version, or a value that isn't an object, is returned unchanged for
+ * validation to reject.
  *
  * @param record A stored Recipe Object of any known version
  * @returns The record as a current Recipe Object, ready to validate
@@ -42,7 +48,11 @@ export function upgradeRecipeObject(record: unknown): unknown {
 
   if (record.ratings === 0) {
     upgraded.ratings = null
-    if (record.ratingsCount === 0) upgraded.ratingsCount = null
+  }
+
+  // In 1.0.0 a count of 0 always meant "not published", whatever the rating.
+  if (schemaVersion === '1.0.0' && record.ratingsCount === 0) {
+    upgraded.ratingsCount = null
   }
 
   return upgraded

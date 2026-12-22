@@ -146,7 +146,9 @@ export const LinkSchema = z.object({
 export const RecipeObjectBaseSchema = z.object({
   // Schema version for migrations
   // Any version the library can read is accepted, and the output is always
-  // the current one, so stored records keep validating across majors.
+  // the current one, so stored records keep validating across majors. Their
+  // content is upgraded by upgradeRecipeObject, which applyRecipeValidations
+  // runs first; the base schema alone only relabels the version.
   schemaVersion: z
     .enum(RECIPE_SCHEMA_VERSIONS)
     .default(RECIPE_SCHEMA_VERSION)
@@ -174,14 +176,12 @@ export const RecipeObjectBaseSchema = z.object({
   prepTime: zPositiveInteger('Prep time'),
 
   // Ratings
-  // A rating of 0 means none (what 3.x wrote by default), so it reads as null.
   ratings: z
     .number('Ratings must be a number')
     .min(0, 'Ratings must be at least 0')
     .max(5, 'Ratings must be at most 5')
     .nullable()
-    .default(null)
-    .transform((ratings) => (ratings === 0 ? null : ratings)),
+    .default(null),
 
   ratingsCount: z
     .int('Ratings count must be an integer')

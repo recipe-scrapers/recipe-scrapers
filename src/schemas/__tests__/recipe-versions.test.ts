@@ -2,6 +2,8 @@ import { describe, expect, it } from 'bun:test'
 
 import { z } from 'zod'
 
+import { upgradeRecipeObject } from '@/recipe-upgrade'
+
 import {
   applyRecipeValidations,
   RECIPE_SCHEMA_VERSION,
@@ -51,11 +53,20 @@ describe('stored Recipe Objects from earlier schema versions', () => {
     expect(recipe.ratings).toBeNull()
   })
 
-  it('are accepted by the base schema alone, which returns the current version', () => {
-    const recipe = RecipeObjectBaseSchema.parse(stored3x)
+  it('keep a rating 3.x stored with a count of 0, which meant no count', () => {
+    const recipe = RecipeObjectSchema.parse({ ...stored3x, ratings: 4.6, ratingsCount: 0 })
 
-    expect(recipe.schemaVersion).toBe(RECIPE_SCHEMA_VERSION)
+    expect(recipe.ratings).toBe(4.6)
+    expect(recipe.ratingsCount).toBeNull()
+  })
+
+  it('are accepted by the base schema alone, which upgrades their content after upgradeRecipeObject', () => {
+    expect(RecipeObjectBaseSchema.parse(stored3x).schemaVersion).toBe(RECIPE_SCHEMA_VERSION)
+
+    const recipe = RecipeObjectBaseSchema.parse(upgradeRecipeObject(stored3x))
+
     expect(recipe.ratings).toBeNull()
+    expect(recipe.ratingsCount).toBeNull()
   })
 
   it('reject an unknown version', () => {
@@ -64,9 +75,11 @@ describe('stored Recipe Objects from earlier schema versions', () => {
     )
   })
 
-  it('still reject a real rating published with a count of 0', () => {
+  it('still reject a current record with a rating and a published count of 0', () => {
+    const current = { ...stored3x, schemaVersion: RECIPE_SCHEMA_VERSION }
+
     expect(
-      RecipeObjectSchema.safeParse({ ...stored3x, ratings: 4.5, ratingsCount: 0 }).success,
+      RecipeObjectSchema.safeParse({ ...current, ratings: 4.5, ratingsCount: 0 }).success,
     ).toBe(false)
   })
 })
