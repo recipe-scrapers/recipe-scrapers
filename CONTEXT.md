@@ -98,7 +98,7 @@ Checking an extracted Recipe Object against the configured recipe schema before 
 _Avoid_: Scraping when referring specifically to schema checks after extraction.
 
 **Safe Parse Result**:
-A success-or-failure result returned instead of throwing when safe parsing is enabled.
+A success-or-failure result returned instead of throwing when extracting or validating a Recipe Page fails and safe parsing is enabled. A setup error, such as an invalid validation schema, still throws.
 _Avoid_: Error object when referring to the whole result.
 
 **Test Fixture**:

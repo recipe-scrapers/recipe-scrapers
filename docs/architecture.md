@@ -24,7 +24,7 @@ The public entry point is `src/index.ts`.
 - `getScraper(url, options?)`
 - `GenericScraper`
 - `scrapers` (host -> scraper class registry)
-- schemas and types from `src/schemas/*` and `src/types/*`
+- types from `src/types/*` (the Zod schemas are in `recipe-scrapers/schema`)
 - plugin base classes
 
 ### Typical Usage
@@ -69,7 +69,8 @@ For each RecipeFields key:
 language: the page's declaration (`<html lang>`, content-language meta,
 Structured Data `inLanguage`), else `fallbackLanguage`, else null
   ->
-time reconciliation (`reconcileRecipeTimes`)
+time reconciliation (`reconcileRecipeTimes`), then a missing total is filled
+(`fillTotalTime`)
   ->
 RecipeData (internal)
   ->
@@ -244,8 +245,23 @@ Validation is built around:
 - `recipeObjectBaseSchemaWith(fields)`, the base schema with the given fields
   required to be text
 - `applyRecipeValidations(schema)`
-- `RecipeObjectSchema` (base schema + recipe-level refinements/transforms)
-- Standard Schema-compatible schemas (`schema` option)
+- `RecipeObjectSchema` (base schema + recipe-level refinements/transforms), the
+  default, which `getSchema()` loads with a dynamic import on first use
+- Standard Schema-compatible schemas (`schema` option), which take precedence
+  and never load the Zod schemas
+
+The Zod schemas are exported from `recipe-scrapers/schema` only. The root entry
+and its type declarations never import Zod statically, which
+`scripts/check-browser-entries.ts` checks on the built files, and Scrapers check
+page data with the type guards in `src/utils/guards.ts`.
+
+The rules that span fields live in `src/recipe-rules.ts`, with no validation
+library. `applyRecipeValidations` wraps them for the Zod schemas; the Scraper
+fills the total during extraction and checks the times after any schema
+succeeds, so the default schema never reports the same issue twice.
+
+The schema is resolved before extraction. One that can't be loaded, or isn't a
+Standard Schema, throws from both `parse()` and `safeParse()`.
 
 Current validation includes:
 

@@ -10,8 +10,8 @@ import type { RecipeObject } from './types/recipe.interface'
 import type { ScraperOptions } from './types/scraper.interface'
 import { getHostName } from './utils'
 
-export * from '@/schemas/recipe.schema'
 export {
+  RECIPE_SCHEMA_VERSION,
   RECIPE_SCHEMA_VERSIONS,
   type RecipeSchemaVersion,
   readSchemaVersion,
