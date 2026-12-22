@@ -176,9 +176,8 @@ export const RecipeObjectBaseSchema = z.object({
   // `ratings`) and label what is left as current.
   schemaVersion: z
     .unknown()
+    .default(RECIPE_SCHEMA_VERSION)
     .superRefine((value, ctx) => {
-      if (value === undefined) return
-
       const version = readSchemaVersion(value)
 
       if (version === null) {

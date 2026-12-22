@@ -145,8 +145,9 @@ A schema you extend from `RecipeObjectBaseSchema` and wrap with
 `applyRecipeValidations` upgrades stored records the same way, so it keeps
 validating them across future major versions. `RecipeObjectBaseSchema` on its
 own accepts only the current version, because it can't upgrade content: it
-would strip an older record's `ratings` and label the rest current. Wrap it, or
-call `upgradeRecipeObject` first.
+would strip an older record's `ratings` and label the rest current. It reads a
+record without a `schemaVersion` as current. For stored records, wrap it or call
+`upgradeRecipeObject` first.
 
 ### Schema versions
 
