@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.0.0-rc.3](https://github.com/recipe-scrapers/recipe-scrapers/compare/4.0.0-rc.2...4.0.0-rc.3) (2026-12-22)
+
+
+### ⚠ BREAKING CHANGES
+
+* The library no longer logs: `Logger`, `LogLevel` and the `logLevel` option are removed, and nothing is written to `console`.
+* `schemaVersion` and `RECIPE_SCHEMA_VERSION` are integers (`3`) instead of strings, and so are `RECIPE_SCHEMA_VERSIONS` and the `RecipeSchemaVersion` type. Stored '1.0.0' and '2.0.0' records are still read and upgraded; a newer version is rejected.
+* `language` is `null` when the Recipe Page declares no language, instead of `'en'`. Pass `fallbackLanguage: 'en'` for the old default.
+* `ratings` and `ratingsCount` are replaced by `rating: { value, count } | null`. Read `rating?.value` and `rating?.count`; stored records are converted by `upgradeRecipeObject` and the default schema, and `RecipeObjectBaseSchema` alone accepts only the current version.
+
+### Features
+
+* combine ratings and ratingsCount into one rating ([e614b7d](https://github.com/recipe-scrapers/recipe-scrapers/commit/e614b7dff352553bc9de991499302c350d650702))
+* make the Recipe Object schema version an integer ([e614b7d](https://github.com/recipe-scrapers/recipe-scrapers/commit/e614b7dff352553bc9de991499302c350d650702))
+* remove the library's logging ([e614b7d](https://github.com/recipe-scrapers/recipe-scrapers/commit/e614b7dff352553bc9de991499302c350d650702))
+* report a language the page doesn't declare as null ([e614b7d](https://github.com/recipe-scrapers/recipe-scrapers/commit/e614b7dff352553bc9de991499302c350d650702))
+
 ## [4.0.0-rc.2](https://github.com/recipe-scrapers/recipe-scrapers/compare/4.0.0-rc.1...4.0.0-rc.2) (2026-12-22)
 
 
