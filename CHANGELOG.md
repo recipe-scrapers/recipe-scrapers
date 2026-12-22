@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.0.0-rc.8](https://github.com/recipe-scrapers/recipe-scrapers/compare/4.0.0-rc.7...4.0.0-rc.8) (2026-12-22)
+
+
+### docs
+
+* **schema:** note that a record without a version is read as current ([7230d8e](https://github.com/recipe-scrapers/recipe-scrapers/commit/7230d8e64c353fa3cfd90ed2079bc6dd6420c87e))
+
+
+### Bug Fixes
+
+* **schema:** keep fields nullable when the required list isn't known ([7230d8e](https://github.com/recipe-scrapers/recipe-scrapers/commit/7230d8e64c353fa3cfd90ed2079bc6dd6420c87e))
+* **schema:** read a record without a version as current in the base schema ([7230d8e](https://github.com/recipe-scrapers/recipe-scrapers/commit/7230d8e64c353fa3cfd90ed2079bc6dd6420c87e))
+* **schema:** type every field given to recipeObjectBaseSchemaWith as text ([7230d8e](https://github.com/recipe-scrapers/recipe-scrapers/commit/7230d8e64c353fa3cfd90ed2079bc6dd6420c87e))
+
 ## [4.0.0-rc.7](https://github.com/recipe-scrapers/recipe-scrapers/compare/4.0.0-rc.6...4.0.0-rc.7) (2026-12-22)
 
 
