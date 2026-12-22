@@ -3,6 +3,19 @@ import { describe, expectTypeOf, it } from 'bun:test'
 import type { z } from 'zod'
 
 import type {
+  DescriptionMeasurementSchema,
+  IngredientGroupSchema,
+  IngredientItemSchema,
+  InstructionGroupSchema,
+  InstructionItemSchema,
+  LinkSchema,
+  NoteGroupSchema,
+  NoteItemSchema,
+  NotesSchema,
+  ParsedIngredientSchema,
+  RecipeObjectSchema,
+} from '@/schemas/recipe.schema'
+import type {
   DescriptionMeasurement,
   IngredientGroup,
   IngredientItem,
@@ -16,20 +29,6 @@ import type {
   RecipeObject,
   RecipeObjectWith,
 } from '@/types/recipe.interface'
-
-import type {
-  DescriptionMeasurementSchema,
-  IngredientGroupSchema,
-  IngredientItemSchema,
-  InstructionGroupSchema,
-  InstructionItemSchema,
-  LinkSchema,
-  NoteGroupSchema,
-  NoteItemSchema,
-  NotesSchema,
-  ParsedIngredientSchema,
-  RecipeObjectSchema,
-} from '../recipe.schema'
 
 // The library owns the Recipe Object types; the Zod schema must produce
 // exactly those types, so the two cannot drift. `tsc` checks this file.

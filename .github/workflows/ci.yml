@@ -53,6 +53,9 @@ jobs:
       - name: Verify browser-safe exports 🌐
         run: bun run test:browser-exports
 
+      - name: Check published types 🏷️
+        run: bun run test:dist-types
+
   bundle-size:
     runs-on: ubuntu-latest
     steps:

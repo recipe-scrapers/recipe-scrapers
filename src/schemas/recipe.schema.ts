@@ -249,6 +249,19 @@ export const RecipeObjectBaseSchema = z.object({
   reviews: z.record(z.string(), z.string(), 'Reviews must be an object').default({}),
 })
 
+type BaseShape = typeof RecipeObjectBaseSchema.shape
+
+/**
+ * The base schema's shape with text required in the given fields. Written out
+ * because the type that Zod's `extend` infers here changes when the declaration
+ * is emitted: with two or more fields, each became nullable again.
+ */
+type BaseShapeWith<Field extends CallerFallbackField> = {
+  [Key in keyof BaseShape]: Key extends Field
+    ? (typeof callerFallbackFields)[Key & CallerFallbackField]
+    : BaseShape[Key]
+}
+
 /**
  * Creates a `RecipeObjectBaseSchema` that requires text in the given fields,
  * for recipes whose fields you always fill. Extend it like the base schema,
@@ -266,13 +279,11 @@ export const RecipeObjectBaseSchema = z.object({
  */
 export function recipeObjectBaseSchemaWith<Field extends CallerFallbackField>(
   fields: readonly Field[],
-) {
-  // oxlint-disable-next-line typescript/consistent-type-assertions -- fromEntries widens the keys to string; they are exactly `fields`.
-  const required = Object.fromEntries(
-    fields.map((field) => [field, callerFallbackFields[field]]),
-  ) as Pick<typeof callerFallbackFields, Field>
+): z.ZodObject<BaseShapeWith<Field>> {
+  const required = Object.fromEntries(fields.map((field) => [field, callerFallbackFields[field]]))
 
-  return RecipeObjectBaseSchema.extend(required)
+  // oxlint-disable-next-line typescript/consistent-type-assertions -- fromEntries widens the keys to string; they are exactly `fields`, so the shape is BaseShapeWith<Field>.
+  return RecipeObjectBaseSchema.extend(required) as unknown as z.ZodObject<BaseShapeWith<Field>>
 }
 
 /**
