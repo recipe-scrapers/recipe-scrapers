@@ -1,17 +1,12 @@
 import { z } from 'zod'
 
+import { RECIPE_SCHEMA_VERSION } from '@/recipe-schema-version'
+import { RECIPE_SCHEMA_VERSIONS, upgradeRecipeObject } from '@/recipe-upgrade'
 import { isNull } from '@/utils'
 
 import { zHttpUrl, zNonEmptyArray, zPositiveInteger, zString } from './common.schema'
 
-/**
- * Current schema version for recipe objects.
- * Increment this when making breaking changes to the schema.
- *
- * Version history:
- * - 1.0.0: Initial schema version
- */
-export const RECIPE_SCHEMA_VERSION = '2.0.0' as const
+export { RECIPE_SCHEMA_VERSION }
 
 /** A quantity and unit found within a parsed ingredient description. */
 export const DescriptionMeasurementSchema = z.object({
@@ -150,9 +145,12 @@ export const LinkSchema = z.object({
  */
 export const RecipeObjectBaseSchema = z.object({
   // Schema version for migrations
+  // Any version the library can read is accepted, and the output is always
+  // the current one, so stored records keep validating across majors.
   schemaVersion: z
-    .literal(RECIPE_SCHEMA_VERSION)
+    .enum(RECIPE_SCHEMA_VERSIONS)
     .default(RECIPE_SCHEMA_VERSION)
+    .transform(() => RECIPE_SCHEMA_VERSION)
     .describe('Schema version for recipe data migrations'),
 
   // Required fields
@@ -176,12 +174,14 @@ export const RecipeObjectBaseSchema = z.object({
   prepTime: zPositiveInteger('Prep time'),
 
   // Ratings
+  // A rating of 0 means none (what 3.x wrote by default), so it reads as null.
   ratings: z
     .number('Ratings must be a number')
     .min(0, 'Ratings must be at least 0')
     .max(5, 'Ratings must be at most 5')
     .nullable()
-    .default(null),
+    .default(null)
+    .transform((ratings) => (ratings === 0 ? null : ratings)),
 
   ratingsCount: z
     .int('Ratings count must be an integer')
@@ -240,7 +240,8 @@ export const RecipeObjectBaseSchema = z.object({
 export function applyRecipeValidations<T extends z.infer<typeof RecipeObjectBaseSchema>>(
   schema: z.ZodType<T>,
 ) {
-  return schema
+  return z
+    .preprocess(upgradeRecipeObject, schema)
     .transform((data) => {
       // Auto-fix: calculate totalTime if missing but cook and prep times exist
       if (!data.totalTime && !isNull(data.cookTime) && !isNull(data.prepTime)) {
