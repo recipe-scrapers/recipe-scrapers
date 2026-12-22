@@ -174,6 +174,8 @@ export const RecipeObjectBaseSchema = z.object({
   // upgradeRecipeObject before this schema, and so does RecipeObjectSchema.
   // Accepting an older version here would strip its old fields (such as
   // `ratings`) and label what is left as current.
+  // A record without a version is read as current, so an older one loses those
+  // fields here; wrap the schema to upgrade it.
   schemaVersion: z
     .unknown()
     .default(RECIPE_SCHEMA_VERSION)
