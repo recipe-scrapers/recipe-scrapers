@@ -1,15 +1,16 @@
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
 import { ExtractionFailedException } from '@/exceptions'
 import type { Ingredients, RecipeFields } from '@/types/recipe.interface'
-import { isString } from '@/utils'
+import { isBoolean, isString } from '@/utils'
 import { embeddedPayload } from '@/utils/embedded-payload'
 import {
   type GuardType,
   isArrayOf,
-  isBoolean,
+  isNullable,
   isNullish,
   isOptional,
   isShape,
+  isUrl,
 } from '@/utils/guards'
 import {
   createIngredientGroup,
@@ -31,7 +32,7 @@ const isRecipeIngredientItem = isShape({
     qty: isString,
     preText: isString,
     postText: isString,
-    measurement: isNullish(isString),
+    measurement: isNullable(isString),
     pluralIngredient: isBoolean,
     ingredient: isShape({
       contentType: isString,
@@ -60,7 +61,7 @@ const isRecipeData = isShape({
   instructions: isArrayOf(isShape({ fields: isShape({ content: isString }) })),
   metaData: isShape({
     fields: isShape({
-      photo: isShape({ url: isString }),
+      photo: isShape({ url: isUrl }),
     }),
   }),
 })

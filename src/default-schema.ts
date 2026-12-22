@@ -1,21 +1,25 @@
-import type { StandardSchemaV1 } from '@standard-schema/spec'
-
 import { DefaultSchemaUnavailableException } from './exceptions'
-import type { RecipeObject } from './types/recipe.interface'
-
-/** The Recipe Object schema `parse()` and `safeParse()` validate with by default. */
-export type RecipeSchema = StandardSchemaV1<unknown, RecipeObject>
+import type { RecipeValidationSchema } from './types/scraper.interface'
 
 interface DefaultSchemaModule {
-  RecipeObjectSchema: RecipeSchema
+  RecipeObjectSchema: RecipeValidationSchema
 }
 
-/** A module-not-found error for the `zod` package, in Node, Bun or a bundler. */
+/**
+ * Module-not-found messages: Node and Bun ("Cannot find package"), bundlers
+ * ("Cannot find module"), Chrome ("Failed to resolve module specifier"),
+ * Firefox ("was a bare specifier") and Safari ("does not resolve to a valid URL").
+ */
+const MODULE_NOT_FOUND =
+  /cannot find (?:module|package)|failed to resolve module specifier|bare specifier|does not resolve/i
+
+/** "zod" in straight, back or curly quotes, as the messages above quote it. */
+const QUOTED_ZOD = /["'`\u2018\u201c]zod["'`\u2019\u201d]/
+
+/** A module-not-found error for the `zod` package. */
 function isMissingZod(error: unknown): boolean {
   return (
-    error instanceof Error &&
-    /cannot find (?:module|package)/i.test(error.message) &&
-    /["'`]zod["'`]/.test(error.message)
+    error instanceof Error && MODULE_NOT_FOUND.test(error.message) && QUOTED_ZOD.test(error.message)
   )
 }
 
@@ -29,7 +33,7 @@ function isMissingZod(error: unknown): boolean {
  */
 export async function loadDefaultRecipeSchema(
   importSchema: () => Promise<DefaultSchemaModule> = () => import('./schemas/recipe.schema'),
-): Promise<RecipeSchema> {
+): Promise<RecipeValidationSchema> {
   try {
     return (await importSchema()).RecipeObjectSchema
   } catch (error) {

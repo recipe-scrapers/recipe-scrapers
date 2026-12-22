@@ -1,7 +1,7 @@
 import { z } from 'zod'
 
+import { fillTotalTime, RECIPE_RULES } from '@/recipe-rules'
 import { RECIPE_SCHEMA_VERSION } from '@/recipe-schema-version'
-import { isNull } from '@/utils'
 
 import { zHttpUrl, zNonEmptyArray, zPositiveInteger, zString } from './common.schema'
 
@@ -234,35 +234,14 @@ export const RecipeObjectBaseSchema = z.object({
 export function applyRecipeValidations<T extends z.infer<typeof RecipeObjectBaseSchema>>(
   schema: z.ZodType<T>,
 ) {
-  return schema
-    .transform((data) => {
-      // Auto-fix: calculate totalTime if missing but cook and prep times exist
-      if (!data.totalTime && !isNull(data.cookTime) && !isNull(data.prepTime)) {
-        data.totalTime = data.cookTime + data.prepTime
-      }
-      return data
-    })
-    .refine(
-      ({ totalTime, cookTime, prepTime }) => {
-        if (!isNull(totalTime) && !isNull(cookTime) && !isNull(prepTime)) {
-          return totalTime >= cookTime + prepTime
-        }
-        return true
-      },
-      {
-        message: 'Total time should be at least the sum of cook time and prep time',
-        path: ['totalTime'],
-      },
-    )
-    .refine(
-      // A rating published with a count of 0 is a placeholder; a rating with
-      // no published count (null) is kept.
-      ({ ratings, ratingsCount }) => isNull(ratings) || ratingsCount !== 0,
-      {
-        message: 'Ratings must be null when the ratings count is 0',
-        path: ['ratings'],
-      },
-    )
+  return RECIPE_RULES.reduce(
+    (validated, rule) =>
+      validated.refine((data) => rule.isSatisfied(data), {
+        message: rule.message,
+        path: rule.path,
+      }),
+    schema.transform((data) => fillTotalTime(data)),
+  )
 }
 
 /**

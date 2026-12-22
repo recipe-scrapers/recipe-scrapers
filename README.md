@@ -84,6 +84,10 @@ Zod is now an optional peer dependency. Install it if you use `parse()` or
 explains how to install Zod or pass another Standard Schema-compatible schema.
 `toRecipeObject()` needs no validator.
 
+The default schema is loaded with a dynamic `import()`, so if you bundle your
+app without Zod installed, mark `zod` as external in your bundler (for example
+`external: ['zod']`) so the build doesn't fail resolving it.
+
 | Before 4.0                                                                                    | 4.0                                                                                          |
 | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | `import { RecipeObjectSchema } from 'recipe-scrapers'`                                        | `import { RecipeObjectSchema } from 'recipe-scrapers/zod'`                                   |
@@ -268,6 +272,9 @@ import {
 ```
 
 You can also validate with any [Standard Schema](https://github.com/standard-schema/standard-schema) compatible schema (for example Valibot). Zod is not needed then.
+The recipe-level rules apply whichever schema you use: a missing `totalTime` is
+filled from cook plus prep time, total time must be at least cook plus prep
+time, and a rating can't come with a ratings count of 0.
 
 ```typescript
 import { scrapeRecipe } from 'recipe-scrapers'

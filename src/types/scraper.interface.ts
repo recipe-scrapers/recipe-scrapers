@@ -103,6 +103,13 @@ export interface ScraperOptions {
   /**
    * Standard Schema-compatible recipe schema.
    * Use this to validate with libraries such as Zod, Valibot, ArkType, etc.
+   * Without it, `parse()` and `safeParse()` use the default Zod schema.
    */
-  schema?: StandardSchemaV1<unknown, RecipeObject>
+  schema?: RecipeValidationSchema
 }
+
+/**
+ * A Standard Schema-compatible schema that validates a Recipe Object: the
+ * caller's `schema` option, or the default Zod schema.
+ */
+export type RecipeValidationSchema = StandardSchemaV1<unknown, RecipeObject>

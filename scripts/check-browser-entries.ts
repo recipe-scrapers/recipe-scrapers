@@ -13,8 +13,13 @@ import path from 'node:path'
 const DIST_DIR = path.resolve(import.meta.dir, '../dist')
 const RELATIVE_MODULE_PATTERN = /\b(?:import|export)(?:\s+[^'"]*?\s+from)?\s*['"](\.[^'"]+)['"]/g
 const DYNAMIC_IMPORT_PATTERN = /\bimport\s*\(\s*['"](\.[^'"]+)['"]\s*\)/g
-const CHEERIO_IMPORT_PATTERN = /\b(?:from\s*|import\s*(?:\(\s*)?)['"]cheerio(?:\/[^'"]*)?['"]/
-const ZOD_IMPORT_PATTERN = /\b(?:from\s*|import\s*(?:\(\s*)?)['"]zod(?:\/[^'"]*)?['"]/
+/** Matches a static or dynamic import of a package or one of its subpaths. */
+function importPattern(packageName: string): RegExp {
+  return new RegExp(`\\b(?:from\\s*|import\\s*(?:\\(\\s*)?)['"]${packageName}(?:/[^'"]*)?['"]`)
+}
+
+const CHEERIO_IMPORT_PATTERN = importPattern('cheerio')
+const ZOD_IMPORT_PATTERN = importPattern('zod')
 
 /**
  * Resolves a relative specifier from a built file. Declaration files import

@@ -1,15 +1,7 @@
 import { describe, expect, expectTypeOf, it } from 'bun:test'
 
-import { isString } from '..'
-import {
-  type GuardType,
-  isArrayOf,
-  isBoolean,
-  isNullish,
-  isNumber,
-  isOptional,
-  isShape,
-} from '../guards'
+import { isBoolean, isNumber, isString } from '..'
+import { type GuardType, isArrayOf, isNullish, isOptional, isShape, isUrl } from '../guards'
 
 const isIngredient = isShape({
   name: isString,
@@ -38,6 +30,12 @@ describe('guards', () => {
     expect(isIngredients([{ name: 'a' }, { name: 'b', amount: 1 }])).toBe(true)
     expect(isIngredients([{ name: 'a' }, { amount: 1 }])).toBe(false)
     expect(isIngredients({ name: 'a' })).toBe(false)
+  })
+
+  it('accepts only absolute URLs as URLs', () => {
+    expect(isUrl('https://example.com/rice.jpg')).toBe(true)
+    expect(isUrl('/rice.jpg')).toBe(false)
+    expect(isUrl(42)).toBe(false)
   })
 
   it('infers the checked type', () => {

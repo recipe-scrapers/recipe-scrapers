@@ -28,6 +28,10 @@ export function isString(value: unknown): value is string {
   return typeof value === 'string'
 }
 
+export function isBoolean(value: unknown): value is boolean {
+  return typeof value === 'boolean'
+}
+
 /**
  * Extracts the host name from a URL string
  * and removes a leading 'www.' prefix if present.

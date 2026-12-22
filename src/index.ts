@@ -6,6 +6,7 @@ import type { RecipeObject } from './types/recipe.interface'
 import type { ScraperOptions } from './types/scraper.interface'
 import { getHostName } from './utils'
 
+export { DefaultSchemaUnavailableException } from './exceptions'
 export { RECIPE_SCHEMA_VERSION } from './recipe-schema-version'
 export * from '@/types/ingredient-parser.interface'
 export * from '@/types/recipe.interface'

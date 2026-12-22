@@ -2,9 +2,7 @@
  * Composable type guards for checking the shape of untrusted page data, such
  * as a `__NEXT_DATA__` payload, without a validation library.
  ******************************************************************************/
-import { isNumber, isPlainObject } from '.'
-
-export { isNumber }
+import { isPlainObject, isString } from '.'
 
 /** A function that checks a value and narrows it to `T`. */
 export type Guard<T> = (value: unknown) => value is T
@@ -16,9 +14,9 @@ type Shape = Record<string, Guard<unknown>>
 
 type ShapeType<S extends Shape> = { [K in keyof S]: GuardType<S[K]> }
 
-/** Whether a value is a boolean. */
-export function isBoolean(value: unknown): value is boolean {
-  return typeof value === 'boolean'
+/** Whether a value is a string that parses as an absolute URL. */
+export function isUrl(value: unknown): value is string {
+  return isString(value) && URL.canParse(value)
 }
 
 /**
@@ -58,4 +56,13 @@ export function isOptional<T>(guard: Guard<T>): Guard<T | undefined> {
 export function isNullish<T>(guard: Guard<T>): Guard<T | null | undefined> {
   return (value): value is T | null | undefined =>
     value === null || value === undefined || guard(value)
+}
+
+/**
+ * Creates a guard that also accepts `null`.
+ *
+ * @param guard The guard for a present value
+ */
+export function isNullable<T>(guard: Guard<T>): Guard<T | null> {
+  return (value): value is T | null => value === null || guard(value)
 }

@@ -1,9 +1,9 @@
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
 import { ExtractionFailedException, NoIngredientsFoundException } from '@/exceptions'
 import type { IngredientGroup, InstructionGroup, RecipeFields } from '@/types/recipe.interface'
-import { isString } from '@/utils'
+import { isNumber, isString } from '@/utils'
 import { embeddedPayload } from '@/utils/embedded-payload'
-import { type GuardType, isArrayOf, isNullish, isNumber, isShape } from '@/utils/guards'
+import { type GuardType, isArrayOf, isNullish, isShape } from '@/utils/guards'
 import { createIngredientGroup, createIngredientItem } from '@/utils/ingredients'
 import { createInstructionGroup, createInstructionItem } from '@/utils/instructions'
 import { normalizeString } from '@/utils/parsing'
@@ -69,6 +69,10 @@ type Recipe = GuardType<typeof isRecipe>
 type Ingredient = GuardType<typeof isIngredient>
 type Names = GuardType<typeof isNames>
 
+/**
+ * Picks the singular or plural name the way the site does: an explicit
+ * inflection wins, otherwise amounts between 0 and 2 are singular.
+ */
 function inflect(names: Names, inflection: string | null | undefined, amount: number | null) {
   if (inflection === 'singular') return names.name_singular
   if (inflection === 'plural') return names.name_plural

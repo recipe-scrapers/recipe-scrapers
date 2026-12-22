@@ -2,10 +2,11 @@ import { describe, expect, it } from 'bun:test'
 
 import type { StandardSchemaV1 } from '@standard-schema/spec'
 
-import { loadDefaultRecipeSchema, type RecipeSchema } from '../default-schema'
+import { loadDefaultRecipeSchema } from '../default-schema'
 import { DefaultSchemaUnavailableException } from '../exceptions'
 import { GenericScraper } from '../scrapers/generic'
 import type { RecipeObject } from '../types/recipe.interface'
+import type { RecipeValidationSchema } from '../types/scraper.interface'
 
 const HTML = `
   <html><head>
@@ -19,7 +20,7 @@ const HTML = `
   </head></html>
 `
 
-const URL = 'https://example.com/rice'
+const PAGE_URL = 'https://example.com/rice'
 
 /** How Node and Bun report a package that is not installed. */
 const zodNotFound = () =>
@@ -38,7 +39,7 @@ const acceptAll: StandardSchemaV1<unknown, RecipeObject> = {
 class ScraperWithoutZod extends GenericScraper {
   defaultSchemaRequested = false
 
-  protected override getSchema(): Promise<RecipeSchema> {
+  protected override getSchema(): Promise<RecipeValidationSchema> {
     this.defaultSchemaRequested = true
     return loadDefaultRecipeSchema(zodNotFound)
   }
@@ -59,6 +60,25 @@ describe('loadDefaultRecipeSchema', () => {
     expect(String(error)).toContain('`schema` option')
   })
 
+  it.each([
+    [
+      'Chrome',
+      'Failed to resolve module specifier "zod". Relative references must start with "/".',
+    ],
+    [
+      'Firefox',
+      'The specifier \u201czod\u201d was a bare specifier, but was not remapped to anything.',
+    ],
+    ['Safari', "Module name, 'zod' does not resolve to a valid URL."],
+    ['a bundler', "Cannot find module 'zod'"],
+  ])('recognizes a missing zod package in %s', async (_runtime, message) => {
+    const error = await loadDefaultRecipeSchema(() => Promise.reject(new TypeError(message))).catch(
+      (caught: unknown) => caught,
+    )
+
+    expect(error).toBeInstanceOf(DefaultSchemaUnavailableException)
+  })
+
   it('rethrows other import failures unchanged', async () => {
     const failure = new SyntaxError('Unexpected token')
 
@@ -68,7 +88,7 @@ describe('loadDefaultRecipeSchema', () => {
 
 describe('validation without Zod', () => {
   it('validates with a caller schema without loading the default', async () => {
-    const scraper = new ScraperWithoutZod(HTML, URL, { schema: acceptAll })
+    const scraper = new ScraperWithoutZod(HTML, PAGE_URL, { schema: acceptAll })
 
     const recipe = await scraper.parse()
 
@@ -77,19 +97,19 @@ describe('validation without Zod', () => {
   })
 
   it('throws the missing-Zod error from parse() without a caller schema', async () => {
-    const scraper = new ScraperWithoutZod(HTML, URL)
+    const scraper = new ScraperWithoutZod(HTML, PAGE_URL)
 
     await expect(scraper.parse()).rejects.toBeInstanceOf(DefaultSchemaUnavailableException)
   })
 
   it('throws the missing-Zod error from safeParse() instead of reporting a page failure', async () => {
-    const scraper = new ScraperWithoutZod(HTML, URL)
+    const scraper = new ScraperWithoutZod(HTML, PAGE_URL)
 
     await expect(scraper.safeParse()).rejects.toBeInstanceOf(DefaultSchemaUnavailableException)
   })
 
   it('still extracts with toRecipeObject() without any validator', async () => {
-    const recipe = await new ScraperWithoutZod(HTML, URL).toRecipeObject()
+    const recipe = await new ScraperWithoutZod(HTML, PAGE_URL).toRecipeObject()
 
     expect(recipe.title).toBe('Rice')
   })

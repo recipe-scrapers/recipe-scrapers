@@ -37,7 +37,9 @@ checks the built entries' import graphs for these rules.
 - `getScraper(url, options?)`
 - `GenericScraper`
 - `scrapers` (host -> scraper class registry)
-- schemas and types from `src/schemas/*` and `src/types/*`
+- types from `src/types/*`, `RECIPE_SCHEMA_VERSION`, the Standard Schema helpers,
+  and `DefaultSchemaUnavailableException` (the Zod schemas are in
+  `recipe-scrapers/zod`)
 - plugin base classes and logger
 
 ### Typical Usage
@@ -79,7 +81,7 @@ For each RecipeFields key:
   4) Field default value fallback (optional fields only)
   5) Consumer-provided author/description/image/yield fallback (when configured)
   ->
-time and ratings reconciliation (`reconcileRecipeTimes`, `reconcileRecipeRatings`)
+time and ratings reconciliation (`reconcileRecipeTimes`, `fillTotalTime`, `reconcileRecipeRatings`)
   ->
 RecipeData (internal)
   ->
@@ -247,6 +249,15 @@ Validation is built around:
   default, loaded lazily by `getSchema()`
 - Standard Schema-compatible schemas (`schema` option), which take precedence
   and never load Zod
+
+Recipe-level rules that span fields live in `src/recipe-rules.ts`, with no
+validation library: filling a missing `totalTime` from cook plus prep time, total
+time at least cook plus prep time, and no rating alongside a ratings count of 0.
+`applyRecipeValidations` wraps them for the Zod schemas, and `parse()` /
+`safeParse()` apply them around any schema: the fill before validation, the
+checks only after the schema succeeds (so a Zod schema that already enforces
+them never reports an issue twice). `toRecipeObject()` applies the fill, during
+time reconciliation, but not the checks, which need a validator to report to.
 
 The schema is resolved before extraction, so a missing `zod` package or a
 schema that isn't Standard Schema-compatible throws from both `parse()` and
