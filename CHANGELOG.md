@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.0.0-rc.2](https://github.com/recipe-scrapers/recipe-scrapers/compare/4.0.0-rc.1...4.0.0-rc.2) (2026-12-22)
+
+
+### Features
+
+* upgrade stored Recipe Objects from earlier schema versions ([978be89](https://github.com/recipe-scrapers/recipe-scrapers/commit/978be897184014e44eb0fae9cc36cd3749a0fc5f))
+
+
+### Bug Fixes
+
+* handle 3.x ratings stored with a count of 0, and more credit lines ([978be89](https://github.com/recipe-scrapers/recipe-scrapers/commit/978be897184014e44eb0fae9cc36cd3749a0fc5f))
+* **scrapers:** credit first-party publishers and state missing site names ([978be89](https://github.com/recipe-scrapers/recipe-scrapers/commit/978be897184014e44eb0fae9cc36cd3749a0fc5f))
+
+
+### Code Refactoring
+
+* make the Recipe Object types library-owned ([#101](https://github.com/recipe-scrapers/recipe-scrapers/issues/101)) ([3c7dde0](https://github.com/recipe-scrapers/recipe-scrapers/commit/3c7dde07951a3fbfabc29a6d0f84d9b7f150fdc6))
+
 ## [4.0.0-rc.1](https://github.com/recipe-scrapers/recipe-scrapers/compare/3.9.0...4.0.0-rc.1) (2026-12-21)
 
 
