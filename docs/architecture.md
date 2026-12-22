@@ -97,7 +97,10 @@ Important ordering behavior:
 - `fallbackAuthor`, `fallbackDescription`, `fallbackYield` and
   `fallbackLanguage` apply only when the field is `null`; a function author fallback receives the extracted
   `siteName` (which may be `null`), and a function description fallback the
-  extracted `title`. A fallback that gives no text leaves the field `null`.
+  extracted `title`. A function that returns `null` leaves the field
+  `null`; a blank fallback fails with `extractor_not_found`, because
+  `RecipeResult` (`src/types/recipe-result.interface.ts`) types a field with a
+  text fallback as `string`
 - `fallbackImage` is used only when image extraction ends with
   `extractor_not_found` or returns a blank value, and must still pass image URL
   validation; extracted values and runtime errors take precedence
@@ -236,6 +239,8 @@ All site scrapers must be registered in `src/scrapers/_index.ts`.
 Validation is built around:
 
 - `RecipeObjectBaseSchema`
+- `recipeObjectBaseSchemaWith(fields)`, the base schema with the given fields
+  required to be text
 - `applyRecipeValidations(schema)`
 - `RecipeObjectSchema` (base schema + recipe-level refinements/transforms)
 - Standard Schema-compatible schemas (`schema` option)

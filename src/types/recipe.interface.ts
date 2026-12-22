@@ -157,6 +157,23 @@ export interface RecipeObject {
   reviews: Record<string, string>
 }
 
+/**
+ * The Recipe Fields that are `null` when unpublished and that a caller can
+ * fill with text, through a `fallback*` option or before storing the recipe.
+ */
+export type CallerFallbackField = 'author' | 'description' | 'language' | 'yields'
+
+/**
+ * A Recipe Object in which the given fields are always text, never `null`.
+ * `recipeObjectBaseSchemaWith` in `recipe-scrapers/schema` validates it.
+ *
+ * @example
+ * type StoredRecipe = RecipeObjectWith<'author' | 'yields'>
+ */
+export type RecipeObjectWith<Field extends CallerFallbackField> = {
+  [Key in keyof RecipeObject]: Key extends Field ? string : RecipeObject[Key]
+}
+
 export interface RecipeData {
   /**
    * The host name of the website the Scraper class is for.

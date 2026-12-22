@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 
+import { ExtractorNotFoundException } from '../exceptions'
 import { GenericScraper } from '../scrapers/generic'
 
 const RECIPE = {
@@ -72,8 +73,11 @@ describe('language', () => {
     expect(await language(page({}), { fallbackLanguage: 'en' })).toBe('en')
   })
 
-  it('is null when the fallbackLanguage is blank', async () => {
-    expect(await language(page({}), { fallbackLanguage: '  ' })).toBeNull()
+  it('fails when a blank fallbackLanguage is needed', async () => {
+    const blank = { fallbackLanguage: '  ' }
+
+    expect(await language(page({ htmlLang: 'fr' }), blank)).toBe('fr')
+    await expect(language(page({}), blank)).rejects.toThrow(ExtractorNotFoundException)
   })
 
   it('is null when the page declares none', async () => {

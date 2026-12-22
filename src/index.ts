@@ -1,7 +1,8 @@
 import type { SafeParseResult } from './schema-adapter'
-import { scrapers } from './scrapers/_index'
+import { type ScraperClass, scrapers } from './scrapers/_index'
 import { GenericScraper } from './scrapers/generic'
 import type { RecipeEvidence } from './types/recipe-evidence.interface'
+import type { NoUnknownKeys, RecipeResult } from './types/recipe-result.interface'
 import type { RecipeObject } from './types/recipe.interface'
 import type { ScraperOptions } from './types/scraper.interface'
 import { getHostName } from './utils'
@@ -16,6 +17,7 @@ export { upgradeRecipeObject } from './recipe-upgrade'
 export * from '@/types/ingredient-parser.interface'
 export * from '@/types/recipe.interface'
 export * from '@/types/recipe-evidence.interface'
+export type { RecipeResult } from '@/types/recipe-result.interface'
 export * from '@/types/scraper.interface'
 export * from './abstract-extractor-plugin'
 export * from './abstract-postprocessor-plugin'
@@ -67,16 +69,15 @@ export interface InspectRecipeEvidenceOptions extends ScraperOptions {
  * Returns a GenericScraper if the host is not supported and `wildMode` is true.
  * Throws an error if the host is not supported and `wildMode` is false.
  */
-export function getScraper(url: string, { wildMode = false }: GetScraperOptions = {}) {
+export function getScraper(
+  url: string,
+  { wildMode = false }: GetScraperOptions = {},
+): ScraperClass {
   const hostName = getHostName(url)
-  const scraper = scrapers[hostName]
+  const scraper = scrapers[hostName] ?? (wildMode ? GenericScraper : undefined)
 
   if (scraper) {
     return scraper
-  }
-
-  if (wildMode) {
-    return GenericScraper
   }
 
   throw new Error(
@@ -87,12 +88,25 @@ export function getScraper(url: string, { wildMode = false }: GetScraperOptions 
 /**
  * Parse a recipe from HTML and URL in one call.
  * Falls back to generic schema.org extraction by default.
+ *
+ * The result is typed by the options: a field whose fallback always gives text
+ * is a `string`, and a custom `schema` gives its own output type.
  */
+export function scrapeRecipe<Options extends ScrapeRecipeSafeParseOptions>(
+  html: string,
+  url: string,
+  options: Options & NoUnknownKeys<Options, ScrapeRecipeSafeParseOptions>,
+): Promise<SafeParseResult<RecipeResult<Options>>>
 export function scrapeRecipe(
   html: string,
   url: string,
   options: ScrapeRecipeSafeParseOptions,
 ): Promise<SafeParseResult<RecipeObject>>
+export function scrapeRecipe<Options extends ScrapeRecipeOptions>(
+  html: string,
+  url: string,
+  options: Options & NoUnknownKeys<Options, ScrapeRecipeOptions>,
+): Promise<RecipeResult<Options>>
 export function scrapeRecipe(
   html: string,
   url: string,

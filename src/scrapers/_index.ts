@@ -1,4 +1,5 @@
 import { AbstractScraper } from '@/abstract-scraper'
+import type { NoUnknownKeys } from '@/types/recipe-result.interface'
 import type { RecipeFields } from '@/types/recipe.interface'
 import type { ScraperOptions } from '@/types/scraper.interface'
 
@@ -84,9 +85,15 @@ import { WholeFoodsMarket } from './wholefoodsmarket'
 import { WilliamsSonoma } from './williamssonoma'
 
 /**
- * Constructor type for scraper classes.
+ * Constructor type for scraper classes. Instances type `parse()` and
+ * `safeParse()` by the options they are constructed with.
  */
-type ScraperClass = {
+export type ScraperClass = {
+  new <Options extends ScraperOptions>(
+    html: string,
+    url: string,
+    options: Options & NoUnknownKeys<Options, ScraperOptions>,
+  ): AbstractScraper<Options>
   new (html: string, url: string, options?: ScraperOptions): AbstractScraper
   host(): string
   schemaOrgOnly?: boolean

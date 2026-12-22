@@ -343,14 +343,36 @@ describe('AbstractScraper.toRecipeObject', () => {
     expect(result.author).toBe('Site team')
   })
 
-  it('reports no author when the page credits none and the fallback is blank', async () => {
-    const scraper = new MissingAuthorScraper(createMockValues(), {
-      fallbackAuthor: '   ',
+  it.each([
+    ['author', { fallbackAuthor: '   ' }],
+    ['author', { fallbackAuthor: () => '' }],
+    ['description', { fallbackDescription: '' }],
+    ['description', { fallbackDescription: () => '  ' }],
+    ['yields', { fallbackYield: ' ' }],
+  ] as const)('fails when a blank %s fallback is needed', async (field, options) => {
+    const scraper = new TestScraper({ ...createMockValues(), [field]: null }, options)
+
+    const result = await scraper.safeParse()
+
+    expect(result).toMatchObject({
+      success: false,
+      error: { code: 'extractor_not_found', context: { field } },
     })
+  })
 
-    const result = await scraper.toRecipeObject()
+  it('ignores a blank fallback when the page publishes the field', async () => {
+    const scraper = new TestScraper(createMockValues(), { fallbackAuthor: '' })
 
-    expect(result.author).toBeNull()
+    expect((await scraper.toRecipeObject()).author).toBe('auth')
+  })
+
+  it.each([null, '  '])('credits no one when the site name passed through is %p', async (name) => {
+    const scraper = new TestScraper(
+      { ...createMockValues(), author: null, siteName: name },
+      { fallbackAuthor: (siteName) => siteName },
+    )
+
+    expect((await scraper.toRecipeObject()).author).toBeNull()
   })
 
   it('reports no author without a fallback when the page credits none', async () => {

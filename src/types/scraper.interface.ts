@@ -30,7 +30,8 @@ export interface ScraperOptions {
    * `(siteName) => siteName` to credit the site. Extracted author values always
    * take precedence.
    *
-   * When omitted, or when it gives no text, `author` is `null`.
+   * When omitted, or when the function returns `null`, `author` is `null`. A
+   * blank fallback that is needed fails extraction.
    */
   fallbackAuthor?: string | ((siteName: RecipeFields['siteName']) => RecipeFields['author'])
   /**
@@ -38,7 +39,8 @@ export interface ScraperOptions {
    * A function receives the extracted recipe title.
    * Extracted description values always take precedence.
    *
-   * When omitted, or when it gives no text, `description` is `null`.
+   * When omitted, or when the function returns `null`, `description` is
+   * `null`. A blank fallback that is needed fails extraction.
    */
   fallbackDescription?: string | ((title: RecipeFields['title']) => RecipeFields['description'])
   /**
@@ -53,14 +55,16 @@ export interface ScraperOptions {
    * Value to use when the Recipe Page publishes no yield.
    * Extracted yield values always take precedence.
    *
-   * When omitted, or when it is blank, `yields` is `null`.
+   * When omitted, `yields` is `null`. A blank fallback that is needed fails
+   * extraction.
    */
   fallbackYield?: string
   /**
    * Language to use when the Recipe Page declares none, such as `'en'`.
    * A declared language always takes precedence.
    *
-   * When omitted, or when it is blank, `language` is `null`.
+   * When omitted, `language` is `null`. A blank fallback that is needed fails
+   * extraction.
    */
   fallbackLanguage?: string
   /**

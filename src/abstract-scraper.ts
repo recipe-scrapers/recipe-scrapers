@@ -28,7 +28,13 @@ import {
 } from './schema-adapter'
 import type { IngredientParserOptions } from './types/ingredient-parser.interface'
 import type { RecipeEvidence, RecipeEvidenceReason } from './types/recipe-evidence.interface'
-import type { RecipeData, RecipeFields, RecipeObject } from './types/recipe.interface'
+import type { RecipeResult } from './types/recipe-result.interface'
+import type {
+  CallerFallbackField,
+  RecipeData,
+  RecipeFields,
+  RecipeObject,
+} from './types/recipe.interface'
 import type { ScraperOptions } from './types/scraper.interface'
 import { isPlainObject, isString } from './utils'
 import { extractWprmNotes } from './utils/extract-wprm-notes'
@@ -45,13 +51,17 @@ export type ScraperExtractors = {
   [Key in keyof RecipeFields]?: RecipeFieldExtractor<Key>
 }
 
-export abstract class AbstractScraper {
+/**
+ * @typeParam Options - The caller's options, which decide the type `parse()`
+ * and `safeParse()` return. `getScraper` infers it; Scrapers leave it out.
+ */
+export abstract class AbstractScraper<Options extends ScraperOptions = ScraperOptions> {
   protected readonly pluginManager: PluginManager
   protected readonly recipeExtractor: RecipeExtractor
   readonly #schemaOrgPlugin: SchemaOrgPlugin
   readonly #hasExtraExtractors: boolean
   #recipeEvidencePromise: Promise<RecipeEvidence> | null = null
-  private validationSchema: StandardSchemaV1<unknown, RecipeObject> | null = null
+  private validationSchema: StandardSchemaV1<unknown, RecipeResult<Options>> | null = null
 
   public readonly $: cheerio.CheerioAPI
   public recipeData: RecipeData | null = null
@@ -199,6 +209,8 @@ export abstract class AbstractScraper {
    * `content-language` meta tag, or its Structured Data `inLanguage`, in that
    * order, skipping any that isn't shaped like a language tag. When it
    * declares none, the caller's `fallbackLanguage`, or `null`.
+   *
+   * @throws {ExtractorNotFoundException} If a blank `fallbackLanguage` is needed
    */
   language(): RecipeFields['language'] {
     const langAttr = languageTag(this.$('html').attr('lang'))
@@ -223,7 +235,7 @@ export abstract class AbstractScraper {
       if (!(error instanceof ExtractionFailedException)) throw error
     }
 
-    return this.options.fallbackLanguage?.trim() || null
+    return this.fallbackText('language', this.options.fallbackLanguage)
   }
 
   links(): RecipeFields['links'] {
@@ -320,11 +332,6 @@ export abstract class AbstractScraper {
     }
   }
 
-  private async extractYields(): Promise<RecipeFields['yields']> {
-    const yields = await this.extract('yields')
-    return yields ?? (this.options.fallbackYield?.trim() || null)
-  }
-
   /**
    * Extracts the total, cook, and prep times and repairs published values
    * where cook plus prep is longer than the total.
@@ -345,7 +352,7 @@ export abstract class AbstractScraper {
       'fallbackAuthor',
       isString(fallbackAuthor) || fallbackAuthor === undefined
         ? fallbackAuthor
-        : () => fallbackAuthor(siteName),
+        : () => fallbackAuthor(siteName?.trim() ? siteName : null),
     )
   }
 
@@ -364,25 +371,42 @@ export abstract class AbstractScraper {
   /**
    * Extracts a text field that may be an Unpublished Field, using the
    * caller's fallback when the Recipe Page publishes none. The field is
-   * `null` when neither the page nor the fallback provides text.
+   * `null` when the page publishes none and there is no fallback, or the
+   * fallback function returns `null`.
    */
   private async extractWithCallerFallback(
-    field: 'author' | 'description',
+    field: 'author' | 'description' | 'yields',
     source: string,
     fallback: string | (() => string | null) | undefined,
   ): Promise<string | null> {
     const extracted = await this.extract(field)
-    const value = extracted?.trim() ? extracted : null
 
-    if (value !== null || fallback === undefined) {
-      return value
+    if (extracted?.trim()) {
+      return extracted
     }
 
+    let value: string | null | undefined
+
     try {
-      return (isString(fallback) ? fallback : fallback())?.trim() || null
+      value = isString(fallback) ? fallback : fallback?.()
     } catch (error) {
       throw new ExtractionRuntimeException(field, source, error)
     }
+
+    return this.fallbackText(field, value)
+  }
+
+  /**
+   * Trims a Caller Fallback. A blank one fails rather than giving `null`,
+   * because a caller who passes text is promised text (see `RecipeResult`).
+   */
+  private fallbackText(field: CallerFallbackField, value: string | null | undefined) {
+    if (value === null || value === undefined) return null
+
+    const text = value.trim()
+
+    if (!text) throw new ExtractorNotFoundException(field)
+    return text
   }
 
   /**
@@ -458,7 +482,11 @@ export abstract class AbstractScraper {
       siteName,
       title,
       totalTime,
-      yields: await this.extractYields(),
+      yields: await this.extractWithCallerFallback(
+        'yields',
+        'fallbackYield',
+        this.options.fallbackYield,
+      ),
     }
 
     return this.recipeData
@@ -508,14 +536,16 @@ export abstract class AbstractScraper {
    * 1) `options.schema`
    * 2) default schema from `getSchema()`
    */
-  protected getValidationSchema(): StandardSchemaV1<unknown, RecipeObject> {
+  protected getValidationSchema(): StandardSchemaV1<unknown, RecipeResult<Options>> {
     if (this.validationSchema) {
       return this.validationSchema
     }
 
     const schema = this.options.schema ?? this.getSchema()
 
-    if (!isStandardSchemaV1<RecipeObject>(schema)) {
+    // `RecipeResult` describes this schema's output: a caller's schema by its own
+    // type, and the default one by the fallbacks that `scrape()` has applied.
+    if (!isStandardSchemaV1<RecipeResult<Options>>(schema)) {
       throw new Error('Validation schema must be Standard Schema v1 compatible.')
     }
 
@@ -530,7 +560,7 @@ export abstract class AbstractScraper {
    * @returns Validated recipe object
    * @throws {ValidationException} If validation fails
    */
-  async parse(): Promise<RecipeObject> {
+  async parse(): Promise<RecipeResult<Options>> {
     const raw = await this.toRecipeObject()
     const result = await safeParseWithStandardSchema(this.getValidationSchema(), raw)
 
@@ -547,7 +577,7 @@ export abstract class AbstractScraper {
    *
    * @returns Result object with either data or error
    */
-  async safeParse(): Promise<SafeParseResult<RecipeObject>> {
+  async safeParse(): Promise<SafeParseResult<RecipeResult<Options>>> {
     try {
       const raw = await this.toRecipeObject()
       return safeParseWithStandardSchema(this.getValidationSchema(), raw)
