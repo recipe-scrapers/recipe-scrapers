@@ -17,6 +17,7 @@ A TypeScript library that turns a caller-supplied Recipe Page (HTML plus its URL
 - Put tests in a `__tests__/` directory beside the code, named `*.test.ts`, written with `it`. Add tests for new behaviour.
 - A Test Fixture is `test-data/<host>/<name>.testhtml` plus `<name>.json`, the expected Recipe Object. The shared harness discovers every pair and infers `parseIngredients` and `parseNotes` from the JSON. An optional `<name>.options.json` supplies string caller fallbacks such as `fallbackDescription`.
 - `bun run fetch-test-data` downloads the Python library's fixtures into `.temp/<host>/`, and `bun run process-test-data <host>` converts them into `test-data/<host>/`.
+- `bun run test:dist-types` (after `bun run build`) repeats the type tests against the built declarations, because emitting a type can change it. Add a new type test file for the public API to `tsconfig.dist.json`, and import through a path mapped there.
 
 ## Performance
 

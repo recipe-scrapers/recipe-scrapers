@@ -3,6 +3,7 @@ import { describe, expect, it } from 'bun:test'
 import { z } from 'zod'
 
 import { upgradeRecipeObject } from '@/recipe-upgrade'
+import { GenericScraper } from '@/scrapers/generic'
 
 import {
   applyRecipeValidations,
@@ -72,6 +73,22 @@ describe('stored Recipe Objects from earlier schema versions', () => {
 
     expect(recipe.schemaVersion).toBe(RECIPE_SCHEMA_VERSION)
     expect(recipe.rating).toEqual({ value: 4.6, count: 12 })
+  })
+
+  it('are read as current by the base schema when they have no version', async () => {
+    const schema = RecipeObjectBaseSchema.extend({ tags: z.array(z.string()).default([]) })
+    const html = `<script type="application/ld+json">${JSON.stringify({
+      '@type': 'Recipe',
+      name: 'Rice',
+      image: 'https://example.com/rice.jpg',
+      recipeIngredient: ['1 cup rice'],
+      recipeInstructions: ['Simmer the rice.'],
+    })}</script>`
+
+    // What a Scraper validates has no version yet.
+    const recipe = await new GenericScraper(html, 'https://example.com/rice', { schema }).parse()
+
+    expect(recipe.schemaVersion).toBe(RECIPE_SCHEMA_VERSION)
   })
 
   it('accept a 4.0.0 release candidate record, whose count of 0 without a rating is no rating', () => {

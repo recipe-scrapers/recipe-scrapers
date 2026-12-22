@@ -58,6 +58,7 @@
     "build": "tsdown",
     "test": "bun test --parallel --dots --bail",
     "test:browser-exports": "bun scripts/check-browser-entries.ts",
+    "test:dist-types": "tsc -p tsconfig.dist.json",
     "test:coverage": "bun run test --coverage",
     "fetch-test-data": "bun scripts/fetch-test-data.ts",
     "process-test-data": "bun scripts/process-test-data.ts",

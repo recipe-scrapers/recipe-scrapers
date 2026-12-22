@@ -2,9 +2,8 @@ import { describe, expect, expectTypeOf, it } from 'bun:test'
 
 import { z } from 'zod'
 
-import type { RecipeObjectWith } from '@/types/recipe.interface'
-
-import { applyRecipeValidations, recipeObjectBaseSchemaWith } from '../recipe.schema'
+import { applyRecipeValidations, recipeObjectBaseSchemaWith } from '@/schemas/recipe.schema'
+import type { CallerFallbackField, RecipeObject, RecipeObjectWith } from '@/types/recipe.interface'
 
 const RECIPE = {
   host: 'example.com',
@@ -58,13 +57,49 @@ describe('recipeObjectBaseSchemaWith', () => {
     ).toMatchObject({ schemaVersion: 3, rating: { value: 4.6, count: 12 } })
   })
 
+  it('types every combination of fields', () => {
+    const none = recipeObjectBaseSchemaWith([])
+    const one = recipeObjectBaseSchemaWith(['yields'])
+    const all = recipeObjectBaseSchemaWith(['author', 'description', 'language', 'yields'])
+
+    expectTypeOf<z.output<typeof none>>().toEqualTypeOf<RecipeObject>()
+    expectTypeOf<z.output<typeof one>>().toEqualTypeOf<RecipeObjectWith<'yields'>>()
+    expectTypeOf<z.output<typeof all>>().toEqualTypeOf<RecipeObjectWith<CallerFallbackField>>()
+    expect(all.safeParse(RECIPE).error?.issues.map(({ path }) => path[0])).toEqual([
+      'description',
+      'language',
+    ])
+  })
+
+  it('leaves fields nullable when the list might not contain them', () => {
+    const listed: CallerFallbackField[] = ['author']
+    const plainArray = recipeObjectBaseSchemaWith(listed)
+    const constant = recipeObjectBaseSchemaWith(['author', 'yields'] as const)
+    const either = (field: 'author' | 'yields') => recipeObjectBaseSchemaWith([field, 'language'])
+    const eitherList = (fields: ['author'] | ['author', 'yields']) =>
+      recipeObjectBaseSchemaWith(fields)
+
+    expectTypeOf<z.output<typeof plainArray>>().toEqualTypeOf<RecipeObject>()
+    expectTypeOf<z.output<typeof constant>>().toEqualTypeOf<RecipeObjectWith<'author' | 'yields'>>()
+    expectTypeOf<z.output<ReturnType<typeof either>>>().toEqualTypeOf<
+      RecipeObjectWith<'language'>
+    >()
+    expectTypeOf<z.output<ReturnType<typeof eitherList>>>().toEqualTypeOf<
+      RecipeObjectWith<'author'>
+    >()
+    // The listed fields are still required at runtime.
+    expect(plainArray.shape.author.safeParse(null).success).toBe(false)
+    expect(plainArray.shape.yields.safeParse(null).success).toBe(true)
+  })
+
   it('can be extended with custom fields', () => {
     const schema = applyRecipeValidations(
-      recipeObjectBaseSchemaWith(['author']).extend({ tags: z.array(z.string()) }),
+      recipeObjectBaseSchemaWith(['author', 'yields']).extend({ tags: z.array(z.string()) }),
     )
     const recipe = schema.parse({ ...RECIPE, tags: ['easy'] })
 
     expectTypeOf(recipe.author).toEqualTypeOf<string>()
+    expectTypeOf(recipe.yields).toEqualTypeOf<string>()
     expectTypeOf(recipe.tags).toEqualTypeOf<string[]>()
     expect(recipe.tags).toEqual(['easy'])
   })

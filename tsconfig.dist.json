@@ -1,0 +1,17 @@
+{
+  // Runs the type tests against the built declarations instead of the source,
+  // because emitting them can change a type. Needs `bun run build` first.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "paths": {
+      "@/index": ["./dist/index.d.mts"],
+      "@/schemas/recipe.schema": ["./dist/schema.d.mts"],
+      "@/types/recipe.interface": ["./dist/schema.d.mts"]
+    }
+  },
+  "include": [
+    "src/__tests__/recipe-result.test.ts",
+    "src/schemas/__tests__/recipe-types.test.ts",
+    "src/schemas/__tests__/required-fields.test.ts"
+  ]
+}
