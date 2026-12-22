@@ -79,9 +79,7 @@ const pagePropsDataSchema = z.object({
 export class AmericasTestKitchen extends AbstractScraper {
   private readonly getRecipeData = embeddedPayload<RecipeData>(this.$, {
     selector: 'script[type="application/json"]',
-    name: "America's Test Kitchen page data",
     parse: (data) => pagePropsDataSchema.parse(data).props.pageProps.data,
-    logger: this.logger,
   })
 
   static host() {

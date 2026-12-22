@@ -3,7 +3,6 @@ import { describe, expect, it } from 'bun:test'
 import { z } from 'zod'
 
 import { AbstractScraper } from '@/abstract-scraper'
-import { LogLevel } from '@/logger'
 import { scrapers } from '@/scrapers/_index'
 
 import { loadTestFixtureCatalog, type SupportedHostTestFixtures } from './test-fixture-catalog'
@@ -34,10 +33,7 @@ function runTestSuite({
     for (const fixture of fixtures) {
       describe(fixture.name, () => {
         it('should correctly parse and validate the recipe', async () => {
-          const scraper = new Scraper(fixture.html, host, {
-            logLevel: LogLevel.ERROR,
-            ...fixture.options,
-          })
+          const scraper = new Scraper(fixture.html, host, fixture.options)
           const data = await scraper.toRecipeObject()
           expect(data).toEqual(fixture.expected)
 

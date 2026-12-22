@@ -11,7 +11,6 @@ import {
   NotImplementedException,
   ValidationException,
 } from './exceptions'
-import { Logger, LogLevel } from './logger'
 import { PluginManager } from './plugin-manager'
 import { HtmlStripperPlugin } from './plugins/html-stripper.processor'
 import { IngredientParserPlugin } from './plugins/ingredient-parser.processor'
@@ -46,7 +45,6 @@ export type ScraperExtractors = {
 }
 
 export abstract class AbstractScraper {
-  protected readonly logger: Logger
   protected readonly pluginManager: PluginManager
   protected readonly recipeExtractor: RecipeExtractor
   readonly #schemaOrgPlugin: SchemaOrgPlugin
@@ -62,16 +60,10 @@ export abstract class AbstractScraper {
     protected readonly url: string,
     protected readonly options: ScraperOptions = {},
   ) {
-    const {
-      extraExtractors = [],
-      extraPostProcessors = [],
-      logLevel = LogLevel.WARN,
-      parseIngredients = false,
-    } = options
+    const { extraExtractors = [], extraPostProcessors = [], parseIngredients = false } = options
 
-    this.logger = new Logger(this.constructor.name, logLevel)
     this.$ = cheerio.load(html)
-    this.#schemaOrgPlugin = new SchemaOrgPlugin(this.$, logLevel)
+    this.#schemaOrgPlugin = new SchemaOrgPlugin(this.$)
     this.#hasExtraExtractors = extraExtractors.length > 0
 
     const baseExtractors: ExtractorPlugin[] = [
@@ -100,11 +92,7 @@ export abstract class AbstractScraper {
       extraPostProcessors,
     )
 
-    this.recipeExtractor = new RecipeExtractor(
-      this.pluginManager.getExtractors(),
-      this.constructor.name,
-      { logLevel },
-    )
+    this.recipeExtractor = new RecipeExtractor(this.pluginManager.getExtractors())
   }
 
   /**
@@ -220,8 +208,6 @@ export abstract class AbstractScraper {
       return metaLang.split(',')[0]
     }
 
-    this.logger.warn('Could not determine language')
-
     return 'en' // Default to English if not found
   }
 
@@ -329,17 +315,10 @@ export abstract class AbstractScraper {
    * a ratings count of 0.
    */
   private async extractRatings(): Promise<RecipeRatings> {
-    const extracted: RecipeRatings = {
+    return reconcileRecipeRatings({
       ratings: await this.extract('ratings'),
       ratingsCount: await this.extract('ratingsCount'),
-    }
-    const reconciled = reconcileRecipeRatings(extracted)
-
-    if (reconciled !== extracted) {
-      this.logger.warn(`Rating ${extracted.ratings} has a ratings count of 0; ignoring it`)
-    }
-
-    return reconciled
+    })
   }
 
   /**
@@ -347,20 +326,11 @@ export abstract class AbstractScraper {
    * where cook plus prep is longer than the total.
    */
   private async extractTimes(): Promise<RecipeTimes> {
-    const extracted: RecipeTimes = {
+    return reconcileRecipeTimes({
       totalTime: await this.extract('totalTime'),
       cookTime: await this.extract('cookTime'),
       prepTime: await this.extract('prepTime'),
-    }
-    const reconciled = reconcileRecipeTimes(extracted)
-
-    if (reconciled !== extracted) {
-      this.logger.warn(
-        `Cook time (${extracted.cookTime}) plus prep time (${extracted.prepTime}) exceeds total time (${extracted.totalTime}); using cook time ${reconciled.cookTime} and prep time ${reconciled.prepTime}`,
-      )
-    }
-
-    return reconciled
+    })
   }
 
   private extractAuthor(siteName: RecipeFields['siteName']): Promise<RecipeFields['author']> {

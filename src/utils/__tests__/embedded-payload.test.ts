@@ -1,8 +1,6 @@
-import { afterEach, beforeEach, describe, expect, it, spyOn } from 'bun:test'
+import { describe, expect, it } from 'bun:test'
 
 import { load } from 'cheerio'
-
-import { Logger, LogLevel } from '@/logger'
 
 import { embeddedPayload } from '../embedded-payload'
 
@@ -24,25 +22,13 @@ function pageWith(script: string) {
 }
 
 describe('embeddedPayload', () => {
-  const logger = new Logger('test', LogLevel.WARN)
-  let warnSpy: ReturnType<typeof spyOn>
-
-  beforeEach(() => {
-    warnSpy = spyOn(logger, 'warn').mockImplementation(() => {})
-  })
-
-  afterEach(() => {
-    warnSpy.mockRestore()
-  })
-
   it('reads and validates the payload', () => {
     const $ = pageWith(
       '<script id="__NEXT_DATA__" type="application/json">{"recipe":{"title":"Pie"}}</script>',
     )
-    const read = embeddedPayload($, { selector: '#__NEXT_DATA__', parse: parsePayload, logger })
+    const read = embeddedPayload($, { selector: '#__NEXT_DATA__', parse: parsePayload })
 
     expect(read()).toEqual({ recipe: { title: 'Pie' } })
-    expect(warnSpy).not.toHaveBeenCalled()
   })
 
   it('reads the first matching element', () => {
@@ -53,7 +39,6 @@ describe('embeddedPayload', () => {
     const read = embeddedPayload($, {
       selector: 'script[type="application/json"]',
       parse: parsePayload,
-      logger,
     })
 
     expect(read()?.recipe.title).toBe('First')
@@ -61,7 +46,7 @@ describe('embeddedPayload', () => {
 
   it('repairs raw control characters in JSON strings', () => {
     const $ = pageWith('<script id="data">{"recipe":{"title":"Apple\nPie"}}</script>')
-    const read = embeddedPayload($, { selector: '#data', parse: parsePayload, logger })
+    const read = embeddedPayload($, { selector: '#data', parse: parsePayload })
 
     expect(read()?.recipe.title).toBe('Apple\nPie')
   })
@@ -74,84 +59,67 @@ describe('embeddedPayload', () => {
       selector: '#app',
       attribute: 'data-page',
       parse: parsePayload,
-      logger,
     })
 
     expect(read()).toEqual({ recipe: { title: 'Pie & cream' } })
-    expect(warnSpy).not.toHaveBeenCalled()
   })
 
-  it('returns null and warns when the payload attribute is missing', () => {
+  it('returns null when the payload attribute is missing', () => {
     const read = embeddedPayload(pageWith('<div id="app"><p>Rendered</p></div>'), {
       selector: '#app',
       attribute: 'data-page',
       parse: parsePayload,
-      logger,
-      name: 'test data',
     })
 
     expect(read()).toBeNull()
-    expect(warnSpy).toHaveBeenCalledWith('Could not find test data payload')
   })
 
-  it('returns null and warns when the payload is missing', () => {
+  it('returns null when the payload is missing', () => {
     const read = embeddedPayload(pageWith(''), {
       selector: '#__NEXT_DATA__',
       parse: parsePayload,
-      logger,
-      name: 'test data',
     })
 
     expect(read()).toBeNull()
-    expect(warnSpy).toHaveBeenCalledWith('Could not find test data payload')
   })
 
-  it('returns null and warns when the payload element is empty', () => {
+  it('returns null when the payload element is empty', () => {
     const read = embeddedPayload(pageWith('<script id="data">  </script>'), {
       selector: '#data',
       parse: parsePayload,
-      logger,
     })
 
     expect(read()).toBeNull()
-    expect(warnSpy).toHaveBeenCalledWith('Could not find #data payload')
   })
 
-  it('returns null and warns when the JSON is malformed', () => {
+  it('returns null when the JSON is malformed', () => {
     const read = embeddedPayload(pageWith('<script id="data">{"recipe":</script>'), {
       selector: '#data',
       parse: parsePayload,
-      logger,
     })
 
     expect(read()).toBeNull()
-    expect(warnSpy).toHaveBeenCalledTimes(1)
-    expect(warnSpy.mock.calls[0]?.[0]).toBe('Failed to parse #data payload')
   })
 
-  it('returns null and warns when the validator rejects the payload', () => {
+  it('returns null when the validator rejects the payload', () => {
     const read = embeddedPayload(pageWith('<script id="data">{"other":true}</script>'), {
       selector: '#data',
       parse: parsePayload,
-      logger,
     })
 
     expect(read()).toBeNull()
-    expect(warnSpy).toHaveBeenCalledWith('#data payload does not have the expected shape')
   })
 
-  it('returns null and logs the error when the validator throws', () => {
+  it('returns null when the validator throws', () => {
     const error = new Error('invalid payload')
     const read = embeddedPayload(pageWith('<script id="data">{"other":true}</script>'), {
       selector: '#data',
       parse: () => {
         throw error
       },
-      logger,
     })
 
     expect(read()).toBeNull()
-    expect(warnSpy).toHaveBeenCalledWith('Failed to validate #data payload', error)
   })
 
   it('reads the payload once and caches the result', () => {
@@ -164,7 +132,6 @@ describe('embeddedPayload', () => {
           parseCount++
           return parsePayload(data)
         },
-        logger,
       },
     )
 
@@ -172,11 +139,18 @@ describe('embeddedPayload', () => {
     expect(parseCount).toBe(1)
   })
 
-  it('caches a failed read so failures are logged once', () => {
-    const read = embeddedPayload(pageWith(''), { selector: '#data', parse: parsePayload, logger })
+  it('caches a failed read', () => {
+    let parseCount = 0
+    const read = embeddedPayload(pageWith('<script id="data">{"other":true}</script>'), {
+      selector: '#data',
+      parse: (data) => {
+        parseCount++
+        return parsePayload(data)
+      },
+    })
 
     expect(read()).toBeNull()
     expect(read()).toBeNull()
-    expect(warnSpy).toHaveBeenCalledTimes(1)
+    expect(parseCount).toBe(1)
   })
 })

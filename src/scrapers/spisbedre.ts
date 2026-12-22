@@ -127,9 +127,7 @@ export class SpisBedre extends AbstractScraper {
   private readonly pagePayload = embeddedPayload(this.$, {
     selector: '#app',
     attribute: 'data-page',
-    name: 'SpisBedre data-page',
     parse: (data) => pageSchema.parse(data).props.recipe,
-    logger: this.logger,
   })
 
   static host() {

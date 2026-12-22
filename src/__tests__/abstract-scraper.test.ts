@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, spyOn } from 'bun:test'
+import { describe, expect, it } from 'bun:test'
 
 import type { StandardSchemaV1 } from '@standard-schema/spec'
 
@@ -9,7 +9,6 @@ import {
   NotImplementedException,
   ValidationException,
 } from '@/exceptions'
-import { Logger } from '@/logger'
 import type { RecipeFields, RecipeObject } from '@/types/recipe.interface'
 import type { ScraperOptions } from '@/types/scraper.interface'
 import { stringsToIngredients } from '@/utils/ingredients'
@@ -57,20 +56,10 @@ describe('AbstractScraper utility methods', () => {
   })
 
   describe('language()', () => {
-    let warnSpy: ReturnType<typeof spyOn>
-
-    beforeEach(() => {
-      warnSpy = spyOn(Logger.prototype, 'warn').mockImplementation(() => {})
-    })
-    afterEach(() => {
-      warnSpy.mockRestore()
-    })
-
     it('reads html lang attribute', () => {
       const html = '<html lang="fr"><body></body></html>'
       scraper = new DummyScraper(html, 'url', {})
       expect(scraper.language()).toBe('fr')
-      expect(warnSpy).not.toHaveBeenCalled()
     })
 
     it('falls back to meta http-equiv content-language', () => {
@@ -78,13 +67,11 @@ describe('AbstractScraper utility methods', () => {
         '<html><head><meta http-equiv="content-language" content="de, en"/></head></html>'
       scraper = new DummyScraper(html, 'url', {})
       expect(scraper.language()).toBe('de')
-      expect(warnSpy).not.toHaveBeenCalled()
     })
 
-    it('defaults to "en" and logs warning when none found', () => {
+    it('defaults to "en" when none found', () => {
       scraper = new DummyScraper('<html></html>', 'url', {})
       expect(scraper.language()).toBe('en')
-      expect(warnSpy).toHaveBeenCalledWith('Could not determine language')
     })
   })
 

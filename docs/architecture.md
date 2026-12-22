@@ -25,7 +25,7 @@ The public entry point is `src/index.ts`.
 - `GenericScraper`
 - `scrapers` (host -> scraper class registry)
 - schemas and types from `src/schemas/*` and `src/types/*`
-- plugin base classes and logger
+- plugin base classes
 
 ### Typical Usage
 
@@ -126,7 +126,7 @@ Built-in extractors:
 2. if parsing fails, run a repair pass that escapes unescaped control
    characters inside JSON string literals, then parse again
 
-If repair succeeds, extraction continues and a debug log is emitted.
+If repair succeeds, extraction continues.
 If parsing still fails, parse errors are retained by the plugin.
 
 When a required Schema.org field is later requested and no `Recipe` entity was
@@ -217,10 +217,10 @@ export class MySite extends AbstractScraper {
 
 Scrapers that read a JSON payload embedded in the Recipe Page (for example a
 `__NEXT_DATA__` script) create a reader with `embeddedPayload($, { selector,
-parse, logger })` from `src/utils/embedded-payload.ts`. The selector and
-validator stay in the Scraper; the reader handles JSON repair, caches the
-result (including failures), and logs a warning and returns `null` instead of
-throwing, so the Scraper decides the fallback.
+parse })` from `src/utils/embedded-payload.ts`. The selector and validator stay
+in the Scraper; the reader handles JSON repair, caches the result (including
+failures), and returns `null` instead of throwing, so the Scraper decides the
+fallback.
 
 All site scrapers must be registered in `src/scrapers/_index.ts`.
 
@@ -245,7 +245,7 @@ Current validation includes:
 
 Scraped times rarely reach that refinement in a failing state.
 `AbstractScraper.scrape()` repairs published times with
-`reconcileRecipeTimes` (`src/utils/times.ts`) and logs a warning when it does.
+`reconcileRecipeTimes` (`src/utils/times.ts`).
 When cook plus prep is longer than the total, the total is kept and:
 
 - a cook time equal to the total becomes total minus prep

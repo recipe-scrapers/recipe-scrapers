@@ -70,6 +70,12 @@ Handle `null` for those five fields. `fallbackDescription`, `fallbackYield` and
 `fallbackAuthor` still fill a field the page doesn't publish.
 `RECIPE_SCHEMA_VERSION` is `2.0.0`.
 
+### Logging
+
+The library no longer logs. 3.x wrote warnings to `console`, such as a duration
+it couldn't parse or an embedded page payload it couldn't find; 4.0 writes
+nothing. Remove the `logLevel` option and any `LogLevel` import.
+
 ### Authors
 
 The author is whoever the Recipe Page credits. Brand sites whose recipes are all
@@ -346,12 +352,6 @@ interface ScraperOptions {
    * @default false
    */
   linksEnabled?: boolean
-  /**
-   * Logging level for the scraper.
-   * This controls the verbosity of logs produced by the scraper.
-   * @default LogLevel.WARN
-   */
-  logLevel?: LogLevel
   /**
    * Enable ingredient parsing using the parse-ingredient library.
    * When enabled, each ingredient item will include a `parsed` field

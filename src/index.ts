@@ -18,7 +18,6 @@ export * from '@/types/recipe-evidence.interface'
 export * from '@/types/scraper.interface'
 export * from './abstract-extractor-plugin'
 export * from './abstract-postprocessor-plugin'
-export * from './logger'
 export * from './schema-adapter'
 export * from './utils/parse-yields'
 export { GenericScraper, scrapers }

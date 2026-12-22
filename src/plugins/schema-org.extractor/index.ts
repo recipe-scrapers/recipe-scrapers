@@ -3,7 +3,6 @@ import type { AggregateRating } from 'schema-dts'
 
 import { ExtractorPlugin } from '@/abstract-extractor-plugin'
 import { ExtractionFailedException, UnsupportedFieldException } from '@/exceptions'
-import { Logger, type LogLevel } from '@/logger'
 import type { RecipeEvidence, RecipeEvidenceReason } from '@/types/recipe-evidence.interface'
 import type { RecipeFields } from '@/types/recipe.interface'
 import { isFunction, isNumber, isPlainObject, isString, resolveErrorMessage } from '@/utils'
@@ -74,7 +73,6 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
   // High priority - structured data is very reliable
   priority = 90
 
-  private logger: Logger
   private schemaData: SchemaOrgData[] = []
   private recipe: SchemaRecipe = { '@type': 'Recipe' }
   private people: Record<string, Person> = {}
@@ -108,10 +106,9 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     dietaryRestrictions: this.dietaryRestrictions.bind(this),
   }
 
-  constructor($: CheerioAPI, logLevel?: LogLevel) {
+  constructor($: CheerioAPI) {
     super($)
 
-    this.logger = new Logger(SchemaOrgPlugin.name, logLevel)
     this.extractJsonLdData()
     this.extractMicrodataData()
     this.processSchemaData()
@@ -201,13 +198,7 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
         const json = this.$(el).html()?.trim()
 
         if (json) {
-          const { data, repaired } = parseJsonWithRepair(json)
-
-          if (repaired) {
-            this.logger.debug(
-              'Recovered malformed JSON-LD by repairing its syntax (see repairJson)',
-            )
-          }
+          const { data } = parseJsonWithRepair(json)
 
           if (Array.isArray(data)) {
             for (const item of data) {
@@ -220,7 +211,6 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
           }
         }
       } catch (error) {
-        this.logger.warn('Failed to parse JSON-LD', error)
         this.jsonLdParseErrors.push(error)
       }
     })
@@ -391,18 +381,17 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     if (!value) return null
 
     if (isNumber(value)) {
-      this.logger.warn(`Duration field "${key}" is a number: ${value}`)
       return value
     }
 
     if (isString(value)) {
-      return this.parseDurationText(key, value)
+      return this.parseDurationText(value)
     }
 
     // Handle QuantitativeValue objects
     if (isBaseType(value) && 'maxValue' in value) {
       const maxValue = this.getSchemaTextValue(value.maxValue)
-      return this.parseDurationText(key, maxValue)
+      return this.parseDurationText(maxValue)
     }
 
     return null
@@ -412,11 +401,10 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
    * Parses a duration string, treating unparseable values (e.g. a templated
    * `PTnullM`) as missing instead of failing the whole field.
    */
-  private parseDurationText(key: keyof SchemaRecipe, value: string): number | null {
+  private parseDurationText(value: string): number | null {
     try {
       return parseMinutes(value)
     } catch {
-      this.logger.warn(`Duration field "${key}" could not be parsed: ${value}`)
       return null
     }
   }
