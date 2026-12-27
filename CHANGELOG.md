@@ -5,14 +5,41 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [4.0.0](https://github.com/recipe-scrapers/recipe-scrapers/compare/4.0.0-rc.8...4.0.0) (2026-12-27)
+## [4.0.0](https://github.com/recipe-scrapers/recipe-scrapers/compare/3.9.0...4.0.0) (2026-12-27)
+
+These notes cover everything since 3.9.0, including the release candidates. See [Migrating from 3.x](https://github.com/recipe-scrapers/recipe-scrapers/blob/4.0.0/README.md#migrating-from-3x) for how to upgrade.
+
+
+### ⚠ BREAKING CHANGES
+
+* `description`, `yields`, `author` and `language` are `null` when the Recipe Page doesn't publish them. A missing description, yield or author no longer fails extraction, and `language` no longer defaults to `'en'`. Pass `fallbackDescription`, `fallbackYield`, `fallbackAuthor` or the new `fallbackLanguage` to fill them.
+* `ratings` and `ratingsCount` are replaced by `rating: { value, count } | null`. `rating` is `null` instead of `0` when the page has no rating, and `count` is `null` when the page gives a rating without a count.
+* Most sites no longer return their brand as the author when the page credits no one. Pass `fallbackAuthor: (siteName) => siteName` to credit the site.
+* The Zod schemas and `applyRecipeValidations` are no longer exported from `recipe-scrapers`. Import them from `recipe-scrapers/schema`.
+* `schemaVersion` and `RECIPE_SCHEMA_VERSION` are integers (now `3`) instead of strings. `RecipeObjectSchema`, and schemas wrapped with `applyRecipeValidations`, upgrade records saved by 3.x. `RecipeObjectBaseSchema` alone accepts only the current version.
+* The library no longer logs. `Logger`, `LogLevel` and the `logLevel` option are removed.
+* `safeParse()` throws when `schema` isn't a Standard Schema, and the total time rules apply to your own `schema` too: a missing `totalTime` is filled from cook plus prep time, and a shorter total fails validation.
+
+
+### Features
+
+* add `fallbackLanguage`, and read the page's Structured Data language first ([e614b7d](https://github.com/recipe-scrapers/recipe-scrapers/commit/e614b7dff352553bc9de991499302c350d650702))
+* keep a rating the page publishes without a count ([610f356](https://github.com/recipe-scrapers/recipe-scrapers/commit/610f356fc0f7e2052953953620a72c52175fa29b))
+* upgrade stored recipes with `upgradeRecipeObject`, and check their version with `readSchemaVersion` ([978be89](https://github.com/recipe-scrapers/recipe-scrapers/commit/978be897184014e44eb0fae9cc36cd3749a0fc5f), [e614b7d](https://github.com/recipe-scrapers/recipe-scrapers/commit/e614b7dff352553bc9de991499302c350d650702))
+* type a field as `string` when its fallback always gives text, and add `recipeObjectBaseSchemaWith` to require the same fields in a schema ([8ffe19c](https://github.com/recipe-scrapers/recipe-scrapers/commit/8ffe19c959ce1ecd900fb9741c36f60d18da39f4))
+* list the fields filled by fallbacks in `filledByFallback` on a successful `safeParse` result ([b4b4d0b](https://github.com/recipe-scrapers/recipe-scrapers/commit/b4b4d0bf7bfc82e98aae1f48c9abfcb7df9c321e))
 
 
 ### Bug Fixes
 
-* **schema-org:** keep a Recipe's own fields and section steps when types overlap ([26d9479](https://github.com/recipe-scrapers/recipe-scrapers/commit/26d9479aee9942ff5b1afe2eb3653a854c8d1fb0))
-* **schema-org:** read a Recipe behind other types or beside its own [@graph](https://github.com/graph) ([#116](https://github.com/recipe-scrapers/recipe-scrapers/issues/116)) ([d5aca6b](https://github.com/recipe-scrapers/recipe-scrapers/commit/d5aca6b727ec967c97d8d7017a829d04032665dd))
-* **scrapers:** leave Cookomix step numbers out of the instructions ([#115](https://github.com/recipe-scrapers/recipe-scrapers/issues/115)) ([7d21dc1](https://github.com/recipe-scrapers/recipe-scrapers/commit/7d21dc125b4b82e84b68cc6046b3614f5cbbbf76))
+* **schema-org:** read a Recipe that has several types or its own `@graph`, as on Great British Chefs and Ricardo ([#116](https://github.com/recipe-scrapers/recipe-scrapers/issues/116), [#120](https://github.com/recipe-scrapers/recipe-scrapers/issues/120))
+* **scrapers:** leave Cookomix step numbers out of the instructions ([#115](https://github.com/recipe-scrapers/recipe-scrapers/issues/115))
+* **scrapers:** read Williams Sonoma's recipe credit as the author, not as a step ([978be89](https://github.com/recipe-scrapers/recipe-scrapers/commit/978be897184014e44eb0fae9cc36cd3749a0fc5f))
+
+
+### Code Refactoring
+
+* make the Recipe Object types library-owned instead of inferred from Zod ([#101](https://github.com/recipe-scrapers/recipe-scrapers/issues/101))
 
 ## [4.0.0-rc.8](https://github.com/recipe-scrapers/recipe-scrapers/compare/4.0.0-rc.7...4.0.0-rc.8) (2026-12-22)
 
