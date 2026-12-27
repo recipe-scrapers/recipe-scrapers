@@ -324,12 +324,13 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
   private processSchemaData() {
     for (const item of this.schemaData) {
       if (isGraphType(item)) {
-        // a Recipe may carry a `@graph` of its own related nodes
-        if (isRecipe(item)) this.processRecipe(item)
-
         for (const graphItem of item['@graph']) {
           this.processSchemaItem(graphItem)
         }
+
+        // A Recipe may carry a `@graph` of its own related nodes. It is read
+        // last, so its fields win over those of a Recipe in that graph.
+        if (isRecipe(item)) this.processRecipe(item)
       } else {
         this.processSchemaItem(item)
       }
@@ -446,10 +447,12 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     for (const item of instructions) {
       const name = this.getSchemaTextValue(item, ['name'])
       const text = this.getSchemaTextValue(item, ['text'])
+      // An item typed as both a step and a section is a section if it has steps.
+      const hasSectionSteps = isHowToSection(item) && Boolean(item.itemListElement)
 
       if (isString(item)) {
         currentGroup.items.push(normalizeString(item))
-      } else if (isHowToStep(item)) {
+      } else if (isHowToStep(item) && !hasSectionSteps) {
         if (name && text && !isWprmStep(item) && !isRedundantStepName(name, text)) {
           currentGroup.items.push(name)
         }

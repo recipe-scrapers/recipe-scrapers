@@ -552,4 +552,45 @@ describe('SchemaOrgPlugin Recipe detection', () => {
 
     expect(scraped.extract('title')).toBe('Soup')
   })
+
+  it('keeps its own fields when its @graph holds another Recipe', () => {
+    const scraped = plugin({
+      ...context,
+      '@type': 'Recipe',
+      name: 'Soup',
+      '@graph': [{ '@type': 'Recipe', name: 'Related' }],
+    })
+
+    expect(scraped.extract('title')).toBe('Soup')
+  })
+
+  it('reads the steps of a section that is also typed as a step', () => {
+    const scraped = plugin({
+      ...context,
+      '@type': 'Recipe',
+      recipeInstructions: [
+        {
+          '@type': ['HowToSection', 'HowToStep'],
+          name: 'Sauce',
+          itemListElement: [{ '@type': 'HowToStep', text: 'Boil it.' }],
+        },
+      ],
+    })
+
+    expect(scraped.extract('instructions')).toEqual([
+      { name: 'Sauce', items: [{ value: 'Boil it.' }] },
+    ])
+  })
+
+  it('reads the text of a step that is also typed as a section', () => {
+    const scraped = plugin({
+      ...context,
+      '@type': 'Recipe',
+      recipeInstructions: [{ '@type': ['HowToStep', 'HowToSection'], text: 'Boil it.' }],
+    })
+
+    expect(scraped.extract('instructions')).toEqual([
+      { name: null, items: [{ value: 'Boil it.' }] },
+    ])
+  })
 })
