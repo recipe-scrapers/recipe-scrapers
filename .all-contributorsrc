@@ -21,6 +21,17 @@
         "doc",
         "test"
       ]
+    },
+    {
+      "login": "glarivie",
+      "name": "Guillaume",
+      "avatar_url": "https://avatars.githubusercontent.com/u/6996668?v=4",
+      "profile": "https://github.com/glarivie",
+      "contributions": [
+        "code",
+        "test",
+        "infra"
+      ]
     }
   ],
   "commitType": "docs",
