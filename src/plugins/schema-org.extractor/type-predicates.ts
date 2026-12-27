@@ -32,8 +32,8 @@ export function isSchemaOrgData(obj: unknown): obj is Graph | Thing {
 }
 
 /**
- * Whether `obj`'s (first) `@type` is `type`, ignoring case: publishers
- * write types such as `"aggregateRating"` or `"recipe"`.
+ * Whether one of `obj`'s `@type` entries is `type`, ignoring case: publishers
+ * write types such as `"recipe"` or `["Article", "Recipe"]`.
  */
 export function isThingType<T extends Thing>(
   obj: unknown,
@@ -41,9 +41,9 @@ export function isThingType<T extends Thing>(
 ): obj is Exclude<T, 'string'> {
   if (!isBaseType(obj)) return false
 
-  const thingType = Array.isArray(obj['@type']) ? obj['@type'][0] : obj['@type']
+  const thingTypes: unknown[] = Array.isArray(obj['@type']) ? obj['@type'] : [obj['@type']]
 
-  return isString(thingType) && thingType.toLowerCase() === type.toLowerCase()
+  return thingTypes.some((t) => isString(t) && t.toLowerCase() === type.toLowerCase())
 }
 
 export function isAggregateRating(obj: unknown): obj is AggregateRating {

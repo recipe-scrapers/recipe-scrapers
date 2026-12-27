@@ -526,3 +526,30 @@ line2"}}
     })
   })
 })
+
+describe('SchemaOrgPlugin Recipe detection', () => {
+  function plugin(node: object) {
+    return new SchemaOrgPlugin(
+      load(`<script type="application/ld+json">${JSON.stringify(node)}</script>`),
+    )
+  }
+
+  const context = { '@context': 'https://schema.org' }
+
+  it('reads a Recipe whose type is not the first of its types', () => {
+    const scraped = plugin({ ...context, '@type': ['Article', 'Recipe'], name: 'Soup' })
+
+    expect(scraped.extract('title')).toBe('Soup')
+  })
+
+  it('reads a Recipe that carries its own @graph', () => {
+    const scraped = plugin({
+      ...context,
+      '@type': 'Recipe',
+      name: 'Soup',
+      '@graph': [{ '@type': 'Organization', name: 'Publisher' }],
+    })
+
+    expect(scraped.extract('title')).toBe('Soup')
+  })
+})
