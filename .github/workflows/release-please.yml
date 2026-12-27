@@ -16,25 +16,19 @@ permissions:
   pull-requests: write
 
 jobs:
+  # A failure here skips the jobs below, so nothing is tagged or published.
+  ci:
+    if: ${{ github.event_name == 'push' }}
+    uses: ./.github/workflows/ci.yml
+
   release-please:
+    needs: ci
     if: ${{ github.event_name == 'push' }}
     runs-on: ubuntu-latest
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
       tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Install bun
-        uses: oven-sh/setup-bun@v2
-
-      - name: Install dependencies
-        run: bun install --frozen-lockfile
-
-      - name: Verify package
-        run: bun run lint && bun run build
-
       - name: Create release PR or publish release
         id: release
         uses: googleapis/release-please-action@v5
