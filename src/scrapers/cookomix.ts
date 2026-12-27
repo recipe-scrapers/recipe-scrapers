@@ -11,5 +11,7 @@ export class Cookomix extends AbstractScraper {
 
   protected override readonly instructionStructure = {
     item: '.instructions.dsb-select > ol > li',
+    // the step number, drawn on the page and hidden from screen readers
+    exclude: '.cx-fiche__numero',
   }
 }
