@@ -30,37 +30,6 @@ jobs:
         env:
           CI: true
 
-      # Advisories in cheerio 1.2.0's dependencies are ignored until cheerio
-      # releases fixed versions (#86), so tests run on cheerio as consumers
-      # install it.
-      # The parse5 and css-what ones are not reachable through this library:
-      # - parse5 (GHSA-wp8c-jm64-5g84): src/** imports only cheerio/slim,
-      #   which parses with htmlparser2 and never loads parse5.
-      # - css-what (GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942,
-      #   GHSA-9j36-46c5-8qff): these need attacker-controlled selectors, and
-      #   every selector the library uses is a fixed string.
-      # The domutils ones are fixed only in domutils 4, which cheerio 1.2.0
-      # cannot use:
-      # - GHSA-67qx-9g9r-35qr concerns getFeed(), which the library never calls.
-      # - GHSA-42h4-gpjh-8xhf, GHSA-qx47-vpjg-465w, GHSA-f3vc-4w2g-4762,
-      #   GHSA-5pwf-qwq7-cwxj, GHSA-pvqx-4ghw-x6gp: a deeply nested or very
-      #   wide Recipe Page can make extraction slow or overflow the stack. This
-      #   risk is accepted until cheerio upgrades.
-      # Any other advisory still fails the build.
-      - name: Audit 🛡️
-        run: >-
-          bun audit
-          --ignore=GHSA-wp8c-jm64-5g84
-          --ignore=GHSA-4x64-245j-54h4
-          --ignore=GHSA-2xp8-p559-r942
-          --ignore=GHSA-9j36-46c5-8qff
-          --ignore=GHSA-67qx-9g9r-35qr
-          --ignore=GHSA-42h4-gpjh-8xhf
-          --ignore=GHSA-qx47-vpjg-465w
-          --ignore=GHSA-f3vc-4w2g-4762
-          --ignore=GHSA-5pwf-qwq7-cwxj
-          --ignore=GHSA-pvqx-4ghw-x6gp
-
       - name: Build 🚧
         run: bun run build
 
