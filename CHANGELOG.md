@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.0.0](https://github.com/recipe-scrapers/recipe-scrapers/compare/4.0.0-rc.8...4.0.0) (2026-12-27)
+
+
+### Bug Fixes
+
+* **schema-org:** keep a Recipe's own fields and section steps when types overlap ([26d9479](https://github.com/recipe-scrapers/recipe-scrapers/commit/26d9479aee9942ff5b1afe2eb3653a854c8d1fb0))
+* **schema-org:** read a Recipe behind other types or beside its own [@graph](https://github.com/graph) ([#116](https://github.com/recipe-scrapers/recipe-scrapers/issues/116)) ([d5aca6b](https://github.com/recipe-scrapers/recipe-scrapers/commit/d5aca6b727ec967c97d8d7017a829d04032665dd))
+* **scrapers:** leave Cookomix step numbers out of the instructions ([#115](https://github.com/recipe-scrapers/recipe-scrapers/issues/115)) ([7d21dc1](https://github.com/recipe-scrapers/recipe-scrapers/commit/7d21dc125b4b82e84b68cc6046b3614f5cbbbf76))
+
 ## [4.0.0-rc.8](https://github.com/recipe-scrapers/recipe-scrapers/compare/4.0.0-rc.7...4.0.0-rc.8) (2026-12-22)
 
 
