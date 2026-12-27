@@ -82,6 +82,14 @@ describe('type-predicates', () => {
       expect(isRecipe(make('recipe'))).toBe(true)
     })
 
+    it('isThingType matches any of several types', () => {
+      const obj = { '@type': ['WebPage', 'FAQPage'] }
+
+      expect(isThingType(obj, 'WebPage')).toBe(true)
+      expect(isThingType(obj, 'FAQPage')).toBe(true)
+      expect(isThingType(obj, 'WebSite')).toBe(false)
+    })
+
     it('isAggregateRating recognizes type', () => {
       expect(isAggregateRating(make('AggregateRating'))).toBe(true)
       expect(isAggregateRating(make('Recipe'))).toBe(false)
