@@ -324,6 +324,9 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
   private processSchemaData() {
     for (const item of this.schemaData) {
       if (isGraphType(item)) {
+        // a Recipe may carry a `@graph` of its own related nodes
+        if (isRecipe(item)) this.processRecipe(item)
+
         for (const graphItem of item['@graph']) {
           this.processSchemaItem(graphItem)
         }
