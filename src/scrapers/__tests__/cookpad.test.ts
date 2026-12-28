@@ -21,6 +21,16 @@ describe('Cookpad', () => {
     expect(await times('30分鐘', { cookTime: 'PT40M' })).toEqual([40, 40])
   })
 
+  it.each([
+    ['only a prep time', { prepTime: 'PT10M' }, [30, 30]],
+    ['a longer total', { totalTime: 'PT45M' }, [30, 45]],
+  ])(
+    'keeps the total at least as long as the time on the page: %s',
+    async (_, recipe, expected) => {
+      expect(await times('30分鐘', recipe)).toEqual(expected)
+    },
+  )
+
   it.each(['', '看心情'])('is null when the page states no readable time: "%s"', async (time) => {
     expect(await times(time)).toEqual([null, null])
   })

@@ -7,4 +7,7 @@ export const durationWords: DurationWords = {
   seconds: ['秒'],
 }
 
-export const yieldWords: YieldWords = { servings: ['人分', '人前'] }
+export const yieldWords: YieldWords = {
+  servings: ['人分', '人前'],
+  approximations: ['くらい', 'ぐらい', 'ほど'],
+}

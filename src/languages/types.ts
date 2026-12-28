@@ -52,6 +52,8 @@ export interface YieldWords {
   readonly makes?: readonly string[]
   /** Other words that only introduce the number, as in "Yield: about 12 rolls". */
   readonly leadIns?: readonly string[]
+  /** Words for "about" attached to the end of the unit, as in "4人份左右". */
+  readonly approximations?: readonly string[]
   /** Words that mean the number counts items, without a unit to write. */
   readonly items?: readonly string[]
   /** Units of length, whose number is a size and not a yield, as in "12 inch pizza". */

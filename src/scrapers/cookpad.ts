@@ -18,9 +18,12 @@ export class Cookpad extends AbstractScraper {
     return prevValue || this.pageTime()
   }
 
-  /** The only time a page states is also its total, as in the Structured Data. */
+  /**
+   * The only time a page states is also its total. The Structured Data's total
+   * can be just its prep time, so the total is never less than the page's time.
+   */
   protected totalTime(prevValue: RecipeFields['totalTime'] | undefined): RecipeFields['totalTime'] {
-    return prevValue || this.pageTime()
+    return Math.max(prevValue ?? 0, this.pageTime() ?? 0) || null
   }
 
   /**

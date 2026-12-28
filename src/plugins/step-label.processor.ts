@@ -1,9 +1,8 @@
 import { PostProcessorPlugin } from '@/abstract-postprocessor-plugin'
 import {
+  LEADING_UNSPACED_STEP_LABEL,
   STEP_LABEL_SEPARATOR,
   STEP_LABEL_WORD,
-  UNSPACED_STEP_LABEL,
-  UNSPACED_STEP_LABEL_END,
 } from '@/languages/step-label-pattern'
 import { DIGIT } from '@/languages/writing-systems'
 import type { Instructions, RecipeFields } from '@/types/recipe.interface'
@@ -20,7 +19,7 @@ import { isInstructions } from '@/utils/instructions'
  * follow too: "步骤1的面团" is "the dough of step 1".
  */
 const STEP_LABEL = new RegExp(
-  `^(?:${STEP_LABEL_WORD}\\s*${DIGIT}+\\s*(?:${STEP_LABEL_SEPARATOR}\\s*)?|${UNSPACED_STEP_LABEL}${UNSPACED_STEP_LABEL_END})(?=\\S)`,
+  `^(?:${STEP_LABEL_WORD}\\s*${DIGIT}+\\s*(?:${STEP_LABEL_SEPARATOR}\\s*)?|${LEADING_UNSPACED_STEP_LABEL})(?=\\S)`,
   'iu',
 )
 

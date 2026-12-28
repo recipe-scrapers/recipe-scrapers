@@ -451,6 +451,15 @@ describe('yields in another language', () => {
   })
 })
 
+describe('Japanese yields', () => {
+  it.each(['4人分', '4人前', '4人分くらい', '4人分ぐらい', '4人分ほど', '4人分\uff08一皿\uff09'])(
+    'reads "%s" as servings',
+    (text) => {
+      expect(parseYields(text)).toBe('4 servings')
+    },
+  )
+})
+
 describe('Chinese yields', () => {
   it.each([
     ['4人份', '4 servings'],
@@ -466,6 +475,11 @@ describe('Chinese yields', () => {
     ['4个人', '4 servings'],
     ['3\uff0d4人份', '3-4 servings'],
     ['4人份\uff08约500克\uff09', '4 servings'],
+    ['4人份\uff08一家三口\uff09', '4 servings'],
+    ['12个\uff08一盘\uff09', '12 items'],
+    ['4人份左右', '4 servings'],
+    ['15个左右', '15 items'],
+    ['3-4人份上下\uff08一锅\uff09', '3-4 servings'],
     ['6个', '6 items'],
     ['12個', '12 items'],
     ['约12片', '12 items'],
@@ -475,6 +489,8 @@ describe('Chinese yields', () => {
 
   it.each([
     ['6个蛋挞', 6],
+    ['6个左右的蛋挞', 6],
+    ['大人2人\uff08一家\uff09・子供1人', 2],
     ['\uff16个蛋挞', 6],
     ['500克', 500],
     ['大人2人・子供1人', 2],

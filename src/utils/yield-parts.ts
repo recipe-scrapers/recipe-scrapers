@@ -63,9 +63,9 @@ const MEASURE_MEANINGS: ReadonlyMap<string, YieldWord> = new Map(
 
 /**
  * Where a yield's word ends. Stricter than `WORD_END`, because "6个蛋挞" is six
- * egg tarts and not just six items.
+ * egg tarts and not just six items. An "about" may follow: "4人份左右".
  */
-const YIELD_WORD_END = String.raw`(?![\p{L}\p{N}])`
+const YIELD_WORD_END = `(?=${wordPattern(words('approximations'))}?(?![\\p{L}\\p{N}]))`
 
 const YIELD_WORD = `(?<word>${wordPattern(YIELD_WORD_MEANINGS.keys())})${YIELD_WORD_END}`
 
@@ -126,7 +126,7 @@ export const OPTIONAL_PLURAL = /(?<=\p{L})\((?:s|es)\)/giu
 
 const OTHER_AMOUNT = new RegExp(`${DIGIT}|${HAN_NUMERAL}`, 'u')
 
-const NUMBERED_REMARK = new RegExp(PARENTHETICAL, 'gu')
+const REMARK = new RegExp(PARENTHETICAL, 'gu')
 
 const DOZEN = 'dozen'
 
@@ -142,9 +142,10 @@ function findYieldWord(before: string, after: string): { word?: YieldWord; isBar
   const meaning = (name = '') =>
     YIELD_WORD_MEANINGS.get(name.toLowerCase()) ?? MEASURE_MEANINGS.get(name.toLowerCase())
 
-  // "大人2人・子供1人" counts more people than the first number.
+  // "大人2人・子供1人" counts more people than the first number, but the remark
+  // of "4人份（一家三口）" does not.
   if (matchAfter && nameAfter && isUnspaced(nameAfter)) {
-    const others = removeNumberedRemarks(rest.slice(matchAfter[0].length))
+    const others = rest.slice(matchAfter[0].length).replace(REMARK, '')
     if (OTHER_AMOUNT.test(others)) return { isBare: false }
   }
 
@@ -248,7 +249,7 @@ export function nameFor(
 
 /** Removes remarks in parentheses that hold a number, such as "(about 120 crackers)". */
 export const removeNumberedRemarks = (text: string): string =>
-  text.replace(NUMBERED_REMARK, (remark) => (/\d/.test(remark) ? '' : remark))
+  text.replace(REMARK, (remark) => (/\d/.test(remark) ? '' : remark))
 
 /**
  * The words after an amount that say what it counts. `null` when they hold

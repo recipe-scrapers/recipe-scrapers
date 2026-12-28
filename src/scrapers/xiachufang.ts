@@ -6,7 +6,10 @@ import { createIngredientGroup, createIngredientItem } from '@/utils/ingredients
 import { stringsToInstructions } from '@/utils/instructions'
 import { normalizeString } from '@/utils/parsing'
 
-/** A Chinese recipe site, whose pages declare no language. */
+/**
+ * A Chinese recipe site, whose pages declare no language. Its mobile Host,
+ * m.xiachufang.com, is not registered: its markup has not been checked.
+ */
 export class Xiachufang extends AbstractScraper {
   static host() {
     return 'xiachufang.com'
