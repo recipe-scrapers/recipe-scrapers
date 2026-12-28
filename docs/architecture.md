@@ -165,7 +165,8 @@ Built-in post-processors:
 
 - `HtmlStripperPlugin` (priority `100`): strips markup and decodes entities,
   with a second decode pass for double-encoded text such as `&amp;atilde;`
-- `IngredientParserPlugin` (priority `50`, enabled when `parseIngredients` is set)
+- `IngredientParserPlugin` (priority `50`, enabled when `parseIngredients` is
+  set): parses each line that `prepareIngredient` has prepared for its language
 
 ## Optional Notes Extraction
 
@@ -198,11 +199,19 @@ on every page, whatever language it declares; see
 - `<language>.ts` holds one language's words, named by its language code. It
   exports a constant for each word group it has: `durationWords`,
   `rangeWords`, `yieldWords`, `stepLabelWords`, `stepOrdinalWords`,
-  `stepReferenceWords` and `instructionHeadingWords`.
-- `durations.ts`, `ranges.ts`, `yields.ts`, `step-labels.ts` and
-  `instruction-headings.ts` each combine one word group across languages. They import it by name rather
-  than importing whole vocabularies, so the `utils` entry bundles only the
-  yield and range words.
+  `stepReferenceWords`, `instructionHeadingWords`, `ingredientUnitWords`,
+  `declaredIngredientUnitWords`, `undottedIngredientUnitWords` and
+  `ingredientAmountWords`.
+- `durations.ts`, `ranges.ts`, `yields.ts`, `step-labels.ts`,
+  `instruction-headings.ts` and `ingredient-units.ts` each combine word groups
+  across languages. They import them by name rather than importing whole
+  vocabularies, so the `utils` entry bundles only the yield, range and
+  ingredient words.
+- A unit word goes in `declaredIngredientUnitWords` when it is too short to be
+  sure of ("EL"), means something else in another language ("cc"), or is also
+  used in English ("litre"). It is then read only on pages in that language.
+  Abbreviations are also read with a dot; list one in
+  `undottedIngredientUnitWords` when the dot gives it another meaning ("gr.").
 - `wordPattern` turns a combined list into a pattern source.
 - `step-label-pattern.ts` builds the parts of a Step Label pattern, which the
   Step Label processor and `isRedundantStepName` share.

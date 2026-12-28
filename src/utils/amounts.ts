@@ -4,8 +4,10 @@ import { asciiDigits } from '@/languages/writing-systems'
 
 import { parseNumber } from './numbers'
 
-/** Unicode vulgar fractions, `¼ ½ ¾` and `⅐` through `⅞`. */
-const VULGAR_FRACTIONS = /[¼-¾⅐-⅞]/g
+/** Pattern source for a Unicode vulgar fraction, `¼ ½ ¾` or `⅐` through `⅞`. */
+export const VULGAR_FRACTION = String.raw`[\u00bc-\u00be\u2150-\u215e]`
+
+const VULGAR_FRACTIONS = new RegExp(VULGAR_FRACTION, 'gu')
 
 /**
  * Rewrites vulgar fractions, the fraction slash and full-width digits as
@@ -26,7 +28,7 @@ export function asciiAmounts(value: string): string {
 const AMOUNT = String.raw`\d+(?:(?:[.,]\d+)+|(?:\s+|-)\d+/\d+|/\d+)?`
 
 /** Hyphens, dashes and tildes that join the two ends of a range. */
-const RANGE_SIGN = String.raw`[-\u2010-\u2015\u2212\uff0d~\u301c\uff5e]`
+export const RANGE_SIGN = String.raw`[-\u2010-\u2015\u2212\uff0d~\u301c\uff5e]`
 
 /**
  * A pattern source for an amount or a range of two, for use inside a larger

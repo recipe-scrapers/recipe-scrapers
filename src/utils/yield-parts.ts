@@ -10,7 +10,7 @@ import {
 } from '@/languages/writing-systems'
 import { YIELD_WORDS } from '@/languages/yields'
 
-import { AMOUNT_RANGE, asciiAmounts, parseAmount } from './amounts'
+import { AMOUNT_RANGE, asciiAmounts, parseAmount, VULGAR_FRACTION } from './amounts'
 import type { YieldKind, YieldReading } from './parse-yields'
 
 interface YieldWord {
@@ -109,7 +109,7 @@ const SIZE_AFTER = new RegExp(
 
 /** Words that only introduce the number: the "Makes about" of "Makes about 6 burritos". */
 const LEAD_IN = new RegExp(
-  `^(?:${wordPattern([...words('makes'), ...words('leadIns')])}(?!\\p{L})[\\s.:~]*)+(?=${DIGIT}|[\u00bc-\u00be\u2150-\u215e])`,
+  `^(?:${wordPattern([...words('makes'), ...words('leadIns')])}(?!\\p{L})[\\s.:~]*)+(?=${DIGIT}|${VULGAR_FRACTION})`,
   'iu',
 )
 

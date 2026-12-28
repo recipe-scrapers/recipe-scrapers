@@ -5,6 +5,12 @@ import path from 'node:path'
 import { unitsOfMeasure } from 'parse-ingredient'
 
 import { DURATION_WORDS } from '../durations'
+import {
+  DECLARED_INGREDIENT_UNIT_WORDS,
+  INGREDIENT_AMOUNT_WORDS,
+  INGREDIENT_UNIT_WORDS,
+  UNDOTTED_INGREDIENT_UNIT_WORDS,
+} from '../ingredient-units'
 import { INSTRUCTION_HEADING_WORDS } from '../instruction-headings'
 import { RANGE_WORDS } from '../ranges'
 import { STEP_LABEL_WORDS, STEP_ORDINAL_WORDS, STEP_REFERENCE_WORDS } from '../step-labels'
@@ -15,12 +21,16 @@ const LANGUAGES_DIR = path.resolve(import.meta.dir, '..')
 
 /** Each word group a Language Vocabulary can export, and the list that combines it. */
 const COMBINED = {
+  declaredIngredientUnitWords: Object.values(DECLARED_INGREDIENT_UNIT_WORDS),
   durationWords: DURATION_WORDS,
+  ingredientAmountWords: INGREDIENT_AMOUNT_WORDS,
+  ingredientUnitWords: INGREDIENT_UNIT_WORDS,
   instructionHeadingWords: INSTRUCTION_HEADING_WORDS,
   rangeWords: RANGE_WORDS,
   stepLabelWords: STEP_LABEL_WORDS,
   stepOrdinalWords: STEP_ORDINAL_WORDS,
   stepReferenceWords: STEP_REFERENCE_WORDS,
+  undottedIngredientUnitWords: Object.values(UNDOTTED_INGREDIENT_UNIT_WORDS),
   yieldWords: YIELD_WORDS,
 }
 
@@ -83,6 +93,31 @@ describe('Language Vocabularies', () => {
           expect([word, kinds.get(word) ?? kind]).toEqual([word, kind])
           kinds.set(word, kind)
         }
+      }
+    }
+  })
+
+  it('limits declared words to their own language', () => {
+    for (const { language, groups } of vocabularies) {
+      expect(groups.declaredIngredientUnitWords).toBe(DECLARED_INGREDIENT_UNIT_WORDS[language])
+      expect(groups.undottedIngredientUnitWords).toBe(UNDOTTED_INGREDIENT_UNIT_WORDS[language])
+    }
+  })
+
+  // A declared word may override another language's: "cc" is a teaspoon in French.
+  it('gives each ingredient unit word one meaning, and none that the parser already gives', () => {
+    const units = new Map<string, string>()
+
+    for (const [id, { short, plural, alternates = [] }] of Object.entries(unitsOfMeasure)) {
+      for (const word of [id, short, plural, ...alternates]) units.set(word.toLowerCase(), id)
+    }
+
+    for (const [id, words] of INGREDIENT_UNIT_WORDS.flatMap(Object.entries<readonly string[]>)) {
+      expect(Object.keys(unitsOfMeasure)).toContain(id)
+
+      for (const word of words) {
+        expect([word, units.get(word) ?? id]).toEqual([word, id])
+        units.set(word, id)
       }
     }
   })

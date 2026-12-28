@@ -30,10 +30,26 @@
       "name": null,
       "items": [
         {
-          "value": "4 ferske makrelfileter"
+          "value": "4 ferske makrelfileter",
+          "parsed": {
+            "quantity": 4,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "ferske makrelfileter",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "100 g smør"
+          "value": "100 g smør",
+          "parsed": {
+            "quantity": 100,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "g",
+            "description": "smør",
+            "isGroupHeader": false
+          }
         }
       ]
     },
@@ -41,16 +57,48 @@
       "name": "Syltede stikkelsbær",
       "items": [
         {
-          "value": "300 g stikkelsbær"
+          "value": "300 g stikkelsbær",
+          "parsed": {
+            "quantity": 300,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "g",
+            "description": "stikkelsbær",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 dl vand"
+          "value": "1 dl vand",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "deciliter",
+            "unitOfMeasure": "dl",
+            "description": "vand",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 dl eddike"
+          "value": "1 dl eddike",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "deciliter",
+            "unitOfMeasure": "dl",
+            "description": "eddike",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 dl sukker"
+          "value": "1 dl sukker",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "deciliter",
+            "unitOfMeasure": "dl",
+            "description": "sukker",
+            "isGroupHeader": false
+          }
         }
       ]
     },
@@ -58,19 +106,59 @@
       "name": "Tilbehør",
       "items": [
         {
-          "value": "600 g små kartofler"
+          "value": "600 g små kartofler",
+          "parsed": {
+            "quantity": 600,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "g",
+            "description": "små kartofler",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 bundt frisk dild"
+          "value": "1 bundt frisk dild",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "bunch",
+            "unitOfMeasure": "bundt",
+            "description": "frisk dild",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "salt"
+          "value": "salt",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "salt",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "2 hjertesalater"
+          "value": "2 hjertesalater",
+          "parsed": {
+            "quantity": 2,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "hjertesalater",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 spsk. smagsneutral olie til stegning"
+          "value": "1 spsk. smagsneutral olie til stegning",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "spsk.",
+            "description": "smagsneutral olie til stegning",
+            "isGroupHeader": false
+          }
         }
       ]
     }

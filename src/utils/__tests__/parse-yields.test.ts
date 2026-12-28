@@ -452,12 +452,19 @@ describe('yields in another language', () => {
 })
 
 describe('Japanese yields', () => {
-  it.each(['4人分', '4人前', '4人分くらい', '4人分ぐらい', '4人分ほど', '4人分\uff08一皿\uff09'])(
-    'reads "%s" as servings',
-    (text) => {
-      expect(parseYields(text)).toBe('4 servings')
-    },
-  )
+  it.each([
+    '4人分',
+    '4人前',
+    '4人分くらい',
+    '4人分ぐらい',
+    '4人分ほど',
+    '4人分前後',
+    '4人分弱',
+    '4人分強',
+    '4人分\uff08一皿\uff09',
+  ])('reads "%s" as servings', (text) => {
+    expect(parseYields(text)).toBe('4 servings')
+  })
 })
 
 describe('Chinese yields', () => {

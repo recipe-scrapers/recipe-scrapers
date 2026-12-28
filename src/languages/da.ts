@@ -1,4 +1,10 @@
-import type { DurationWords, RangeWords, StepLabelWords, YieldWords } from './types'
+import type {
+  DurationWords,
+  IngredientUnitWords,
+  RangeWords,
+  StepLabelWords,
+  YieldWords,
+} from './types'
 
 export const durationWords: DurationWords = {
   days: ['dage', 'dag'],
@@ -19,3 +25,19 @@ export const yieldWords: YieldWords = {
 }
 
 export const stepLabelWords: StepLabelWords = ['trin']
+
+export const ingredientUnitWords: IngredientUnitWords = {
+  tablespoon: ['spiseske', 'spiseskeer', 'spsk'],
+  teaspoon: ['teske', 'teskeer', 'tsk'],
+  can: ['dåse', 'dåser'],
+  package: ['pakke', 'pakker'],
+  piece: ['stk', 'stykker'],
+  sprig: ['kvist', 'kviste'],
+  drop: ['dråbe', 'dråber'],
+}
+
+export const declaredIngredientUnitWords: IngredientUnitWords = {
+  clove: ['fed'],
+  pinch: ['nip'],
+  bunch: ['bundt'],
+}

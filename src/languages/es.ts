@@ -1,4 +1,10 @@
-import type { DurationWords, RangeWords, StepLabelWords, YieldWords } from './types'
+import type {
+  DurationWords,
+  IngredientUnitWords,
+  RangeWords,
+  StepLabelWords,
+  YieldWords,
+} from './types'
 
 export const durationWords: DurationWords = {
   days: ['días', 'dias', 'día', 'dia'],
@@ -19,3 +25,26 @@ export const yieldWords: YieldWords = {
 }
 
 export const stepLabelWords: StepLabelWords = ['paso']
+
+export const ingredientUnitWords: IngredientUnitWords = {
+  gram: ['gramo', 'gramos'],
+  kilogram: ['kilogramo', 'kilogramos'],
+  liter: ['litro', 'litros'],
+  milliliter: ['mililitro', 'mililitros'],
+  cup: ['taza', 'tazas'],
+  tablespoon: ['cucharada', 'cucharadas', 'cda', 'cdas'],
+  teaspoon: ['cucharadita', 'cucharaditas', 'cdta', 'cdtas', 'cdita', 'cditas'],
+  pinch: ['pizca', 'pizcas'],
+  clove: ['diente', 'dientes'],
+  can: ['lata', 'latas'],
+  bunch: ['manojo', 'manojos'],
+  package: ['paquete', 'paquetes'],
+  piece: ['unidad', 'unidades', 'pieza', 'piezas'],
+  sprig: ['ramita', 'ramitas'],
+  drop: ['gota', 'gotas'],
+}
+
+export const declaredIngredientUnitWords: IngredientUnitWords = {
+  gram: ['gr'],
+  kilogram: ['kilo', 'kilos'],
+}

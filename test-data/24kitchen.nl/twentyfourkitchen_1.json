@@ -25,28 +25,92 @@
       "name": null,
       "items": [
         {
-          "value": "500 gr bloem"
+          "value": "500 gr bloem",
+          "parsed": {
+            "quantity": 500,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "gr",
+            "description": "bloem",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "500 ml plantaardige melk"
+          "value": "500 ml plantaardige melk",
+          "parsed": {
+            "quantity": 500,
+            "quantity2": null,
+            "unitOfMeasureID": "milliliter",
+            "unitOfMeasure": "ml",
+            "description": "plantaardige melk",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "7 gr gedroogde gist"
+          "value": "7 gr gedroogde gist",
+          "parsed": {
+            "quantity": 7,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "gr",
+            "description": "gedroogde gist",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "50 gr plantaardige magarine"
+          "value": "50 gr plantaardige magarine",
+          "parsed": {
+            "quantity": 50,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "gr",
+            "description": "plantaardige magarine",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 el fijne kristalsuiker"
+          "value": "1 el fijne kristalsuiker",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "el",
+            "description": "fijne kristalsuiker",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 tl zout"
+          "value": "1 tl zout",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "teaspoon",
+            "unitOfMeasure": "tl",
+            "description": "zout",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "zonnebloemolie (om in te frituren)"
+          "value": "zonnebloemolie (om in te frituren)",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "zonnebloemolie (om in te frituren)",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "poedersuiker"
+          "value": "poedersuiker",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "poedersuiker",
+            "isGroupHeader": false
+          }
         }
       ]
     }

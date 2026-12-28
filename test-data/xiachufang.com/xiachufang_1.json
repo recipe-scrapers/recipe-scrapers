@@ -36,46 +36,158 @@
       "name": null,
       "items": [
         {
-          "value": "150克 鸡胸肉"
+          "value": "150克 鸡胸肉",
+          "parsed": {
+            "quantity": 150,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "克",
+            "description": "鸡胸肉",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "半根 胡萝卜"
+          "value": "半根 胡萝卜",
+          "parsed": {
+            "quantity": 0.5,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "根",
+            "description": "胡萝卜",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "一个 土豆"
+          "value": "一个 土豆",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "个",
+            "description": "土豆",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "一个半 番茄"
+          "value": "一个半 番茄",
+          "parsed": {
+            "quantity": 1.5,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "个",
+            "description": "番茄",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "半个 青椒"
+          "value": "半个 青椒",
+          "parsed": {
+            "quantity": 0.5,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "个",
+            "description": "青椒",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "半个 红椒"
+          "value": "半个 红椒",
+          "parsed": {
+            "quantity": 0.5,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "个",
+            "description": "红椒",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "适量 黑胡椒粉"
+          "value": "适量 黑胡椒粉",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "适量 黑胡椒粉",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "适量 生粉"
+          "value": "适量 生粉",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "适量 生粉",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "适量 番茄酱"
+          "value": "适量 番茄酱",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "适量 番茄酱",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "盐"
+          "value": "盐",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "盐",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "糖"
+          "value": "糖",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "糖",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "一勺 酱油"
+          "value": "一勺 酱油",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "勺 酱油",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "半个 洋葱"
+          "value": "半个 洋葱",
+          "parsed": {
+            "quantity": 0.5,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "个",
+            "description": "洋葱",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "适量 马苏里拉芝士碎"
+          "value": "适量 马苏里拉芝士碎",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "适量 马苏里拉芝士碎",
+            "isGroupHeader": false
+          }
         }
       ]
     }

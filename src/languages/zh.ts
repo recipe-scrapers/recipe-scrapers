@@ -1,5 +1,7 @@
 import type {
   DurationWords,
+  IngredientAmountWords,
+  IngredientUnitWords,
   InstructionHeadingWords,
   RangeWords,
   StepLabelWords,
@@ -57,3 +59,51 @@ export const instructionHeadingWords: InstructionHeadingWords = [
   '烹饪步骤',
   '烹飪步驟',
 ]
+
+export const ingredientUnitWords: IngredientUnitWords = {
+  gram: ['克', '公克'],
+  kilogram: ['千克', '公斤'],
+  liter: ['升', '公升'],
+  milliliter: ['毫升'],
+  tablespoon: ['大匙', '汤匙', '湯匙'],
+  teaspoon: ['小匙', '茶匙'],
+  clove: ['瓣'],
+  can: ['罐'],
+  box: ['盒'],
+  bag: ['袋'],
+  package: ['包'],
+  bunch: ['束'],
+  pinch: ['撮'],
+  drop: ['滴'],
+  piece: [
+    '个',
+    '個',
+    '只',
+    '隻',
+    '颗',
+    '顆',
+    '粒',
+    '枚',
+    '根',
+    '条',
+    '條',
+    '片',
+    '块',
+    '塊',
+    '张',
+    '張',
+    '朵',
+    '棵',
+  ],
+}
+
+export const declaredIngredientUnitWords: IngredientUnitWords = { milliliter: ['cc'] }
+
+export const ingredientAmountWords: IngredientAmountWords = {
+  counters: ['勺', '匙', '杯', '瓶', '碗', '把', '段', '份', '斤', '株'],
+  sizes: ['大', '小'],
+  halves: ['半'],
+  fractionJoiners: ['又'],
+  numeralPrefixes: ['切', '成', '第', '每', '各', '大', '小', '到', '至', '或', '者'],
+  numeralNames: ['百合', '三杯鸡', '三杯雞'],
+}

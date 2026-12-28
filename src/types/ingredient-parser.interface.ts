@@ -1,5 +1,5 @@
 /** Unit definition accepted by the optional ingredient parser. */
-interface IngredientParserUnitOfMeasure {
+export interface IngredientParserUnitOfMeasure {
   readonly short: string
   readonly plural: string
   readonly alternates?: readonly string[]

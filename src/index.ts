@@ -30,6 +30,7 @@ export * from './abstract-extractor-plugin'
 export * from './abstract-postprocessor-plugin'
 export * from './schema-adapter'
 export * from './utils/parse-yields'
+export * from './utils/prepare-ingredient'
 export { GenericScraper, scrapers }
 
 export interface GetScraperOptions {

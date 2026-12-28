@@ -1,0 +1,557 @@
+import {
+  DECLARED_INGREDIENT_UNIT_WORDS,
+  INGREDIENT_AMOUNT_WORDS,
+  INGREDIENT_UNIT_WORDS,
+  UNDOTTED_INGREDIENT_UNIT_WORDS,
+} from '@/languages/ingredient-units'
+import { RANGE_WORDS } from '@/languages/ranges'
+import type { IngredientAmountWords } from '@/languages/types'
+import { wordPattern } from '@/languages/word-pattern'
+import {
+  asciiDigits,
+  asciiLetters,
+  COLONS,
+  HAN_NUMBER_PART,
+  HAN_NUMERAL,
+  hasUnspacedLetter,
+  isUnspaced,
+  PARENTHETICAL,
+  parseHanNumeral,
+} from '@/languages/writing-systems'
+import { YIELD_WORDS } from '@/languages/yields'
+import type {
+  IngredientParserOptions,
+  IngredientParserUnitOfMeasure,
+} from '@/types/ingredient-parser.interface'
+
+import { asciiAmounts, parseAmount, RANGE_SIGN, VULGAR_FRACTION } from './amounts'
+import { numbersInEnglish, parseNumber } from './numbers'
+
+type UnitDefinitions = Readonly<Record<string, IngredientParserUnitOfMeasure>>
+
+/** What `prepareIngredient` needs besides the line. */
+export interface PrepareIngredientContext {
+  /** The `unitsOfMeasure` export of `parse-ingredient`. */
+  unitsOfMeasure: UnitDefinitions
+  /**
+   * The language the line is written in, such as a Recipe Object's
+   * `language`. It settles short units such as "EL" and numbers such as
+   * `1.234`. Without one they are read as English.
+   */
+  language?: string | null
+  /** Your own `parse-ingredient` options, which win over the ones chosen here. */
+  options?: IngredientParserOptions
+}
+
+/** The arguments to call `parseIngredient` with. */
+export interface PreparedIngredient {
+  /**
+   * The line, or the same line with its amount and unit first where the parser
+   * could not read it otherwise: "500 克 五花肉" for "五花肉500克".
+   */
+  text: string
+  options: IngredientParserOptions
+}
+
+/** The unit words for one language and one set of caller units. */
+interface UnitVocabulary {
+  /** Definitions to pass as `additionalUOMs`. */
+  definitions: Record<string, IngredientParserUnitOfMeasure>
+  /** An amount and a unit of several words, as in "2 c. à soupe". */
+  phrase: RegExp
+  /** An amount in digits with its unit, in a script without spaces. */
+  digits: RegExp
+  /** An amount in Chinese numerals with its unit. */
+  numerals: RegExp
+  /** The upper end of a range that repeats its unit, as in "大さじ1〜大さじ2". */
+  upperEnd: RegExp
+}
+
+const amountWords = (group: keyof IngredientAmountWords) =>
+  INGREDIENT_AMOUNT_WORDS.flatMap((language) => language[group] ?? [])
+
+const yieldWords = (group: 'approximations' | 'leadIns') =>
+  YIELD_WORDS.flatMap((language) => language[group] ?? []).filter(isUnspaced)
+
+/** Metric units, which are written the same in scripts without spaces. */
+const METRIC = '(?:kg|mg|ml|dl|cc|cm|mm|g|l)(?![a-z])'
+
+/** The metric units that say how big a piece is, unless there is no other amount. */
+const LENGTH = /^[cm]m$/i
+
+const LETTER = /^[\p{L}\p{N}]/u
+
+/** What makes an amount only part of the total, as in "大さじ2+大さじ3" or "200g×2". */
+const CALCULATION = /^\s*[+\uff0b\u00d7\u2715*x]/iu
+
+/** Signs that lead to an amount at the end of a line, as in "Sel - 1 c. à café". */
+const BEFORE_LAST_AMOUNT = /[\s:,\u2013-]+$/
+
+function buildPatterns() {
+  // Japanese also joins a whole number to its fraction with a middle dot.
+  const joiner = `(?:${wordPattern(amountWords('fractionJoiners'))}|\\u30fb)`
+  const part = String.raw`(?:\d+[/\u2044]\d+|${VULGAR_FRACTION})`
+  // One amount: `2`, `1.5`, `1/2`, `½`, `1 1/2`, `1½` or `1と1/2`.
+  const number = String.raw`(?:${part}|\d+(?:[.,]\d+)*(?:(?:\s*${joiner}\s*|\s+|-)${part}|\s*${VULGAR_FRACTION})?)`
+  const range = String.raw`\s*(?:${RANGE_SIGN}|${wordPattern(RANGE_WORDS.flat())}(?!\p{L}))\s*`
+  const notMixed = String.raw`(?!\d+-\d+[/\u2044])`
+
+  return {
+    /** Pattern source for an amount or a range of two. */
+    amount: `(?:${notMixed}${number}${range}${number}|${number})`,
+    /** The two ends of a range. */
+    ends: new RegExp(`^${notMixed}(${number})${range}(${number})$`, 'iu'),
+    joiner: new RegExp(joiner, 'u'),
+    number,
+    range,
+    remarks: new RegExp(PARENTHETICAL, 'gu'),
+    /** Words that introduce an amount, and signs that lead to it. */
+    before: new RegExp(
+      `(?:\\s|[${COLONS},\\uff0c\\u3001\\u2026\\u30fb]|${wordPattern(yieldWords('leadIns'))})+$`,
+      'u',
+    ),
+    /** What follows an amount that only describes the food: "6枚切り", "5cm角". */
+    descriptor: new RegExp(`^\\s*${wordPattern(amountWords('descriptors'))}`, 'u'),
+    /** What comes before a numeral that is not, or not all of, the amount. */
+    beforeOtherNumeral: new RegExp(
+      `(?:${HAN_NUMBER_PART}|${wordPattern(amountWords('numeralPrefixes'))}|(?:${HAN_NUMERAL}|\\d)\\s*(?:[\\u3001,\\uff0c]|${RANGE_SIGN}))\\s*$`,
+      'u',
+    ),
+    /** A second amount that the first leads to: "两个或三个", "1个、2个". */
+    otherEnd: new RegExp(
+      `^\\s*(?:\\u3001|${RANGE_SIGN}|${wordPattern(RANGE_WORDS.flat().filter(isUnspaced))})\\s*(?:${HAN_NUMERAL}|\\d)`,
+      'u',
+    ),
+    /** A number in the text before an amount, and not in a name such as "T45". */
+    otherNumber: new RegExp(`(?<![\\p{L}\\d])(?:\\d|${VULGAR_FRACTION})`, 'u'),
+    /** An "about" after an amount, as in "500g前後". */
+    after: new RegExp(`^${wordPattern(yieldWords('approximations'))}(?![\\p{L}\\p{N}])`, 'u'),
+  }
+}
+
+let builtPatterns: ReturnType<typeof buildPatterns> | undefined
+
+/**
+ * The patterns that don't depend on the units. Built on first use, so that a
+ * bundler can leave all of this out of an app that doesn't prepare ingredients.
+ */
+const patterns = () => (builtPatterns ??= buildPatterns())
+
+/**
+ * Removes what a pattern matches at the end of a text. It looks at the last few
+ * characters only, so that a long run of them elsewhere can't slow it down.
+ */
+const trimEnd = (text: string, pattern: RegExp): string =>
+  text.slice(0, -40) + text.slice(-40).replace(pattern, '')
+
+const escaped = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`)
+
+/**
+ * The ways a unit is written: with an optional plural ("Prise(n)"), an
+ * abbreviation with its dot ("Pck."), and a phrase with its dots ("c. à s.", "c.à.s")
+ * or with parentheses ("colher (sopa)"). `names` are all the names of the unit, and
+ * `undotted` the words that mean something else with a dot.
+ */
+function spellings(unit: string, names: readonly string[], undotted: readonly string[]): string[] {
+  if (isUnspaced(unit)) return [unit]
+
+  const [first = '', ...others] = unit.split(' ')
+  const last = others.at(-1)
+  const optionalPlurals = ['s', 'es', 'e', 'n', 'en']
+    .filter((ending) => names.includes([first + ending, ...others].join(' ')))
+    .map((ending) => [`${first}(${ending})`, ...others].join(' '))
+
+  if (!last) {
+    const hasDot = unit.length <= 5 && !undotted.includes(unit)
+    return [unit, ...(hasDot ? [`${unit}.`] : []), ...optionalPlurals]
+  }
+
+  const phrases = [unit, ...optionalPlurals]
+  if (others[0] === 'de') phrases.push(`${first} (${last})`, `${first} (de ${last})`)
+  if (last.length === 1) {
+    const joined = unit.replaceAll(' ', '.')
+    phrases.push(`${unit}.`, joined, `${joined}.`)
+  }
+
+  return first.length <= 5
+    ? phrases.flatMap((phrase) => [phrase, phrase.replace(first, `${first}.`)])
+    : phrases
+}
+
+const namesOf = ({ short, plural, alternates = [] }: IngredientParserUnitOfMeasure) => [
+  short,
+  plural,
+  ...alternates,
+]
+
+/**
+ * Adds our unit words to the caller's units, or to the parser's own. A word
+ * the caller gives a meaning keeps it, and the caller's units come last
+ * because the parser uses the last meaning it is given.
+ */
+function buildVocabulary(
+  unitsOfMeasure: UnitDefinitions,
+  callerUnits: UnitDefinitions,
+  language: string,
+): UnitVocabulary {
+  const callerNames = new Set(
+    Object.entries(callerUnits)
+      .flatMap(([id, unit]) => [id, ...namesOf(unit)])
+      .map((name) => name?.toLowerCase()),
+  )
+  const declared = Object.hasOwn(DECLARED_INGREDIENT_UNIT_WORDS, language)
+    ? DECLARED_INGREDIENT_UNIT_WORDS[language]
+    : undefined
+  const undotted = UNDOTTED_INGREDIENT_UNIT_WORDS[language] ?? []
+  const meanings = new Map<string, string>()
+
+  // The declared language comes last: "cc" is a teaspoon in French.
+  for (const words of [...INGREDIENT_UNIT_WORDS, declared ?? {}]) {
+    for (const [id, names] of Object.entries(words)) {
+      for (const name of names.flatMap((unit) => spellings(unit, names, undotted))) {
+        if (!callerNames.has(name)) meanings.set(name, id)
+      }
+    }
+  }
+
+  const extend = (id: string, unit: IngredientParserUnitOfMeasure) => ({
+    ...unit,
+    alternates: [
+      ...(unit.alternates ?? []),
+      ...[...meanings].flatMap(([name, meaning]) => (meaning === id ? name : [])),
+    ],
+  })
+  const definitions: UnitVocabulary['definitions'] = {}
+
+  for (const id of new Set(meanings.values())) {
+    const unit = unitsOfMeasure[id]
+    if (unit && !Object.hasOwn(callerUnits, id)) definitions[id] = extend(id, unit)
+  }
+
+  for (const [id, unit] of Object.entries(callerUnits)) definitions[id] = extend(id, unit)
+
+  const names = Object.values(definitions).flatMap(namesOf).filter(Boolean)
+  const phrases = names.filter((name) => name.includes(' ') && !isUnspaced(name))
+  const units = names.filter(isUnspaced)
+  const counted = wordPattern([...units, ...amountWords('counters')].map(escaped))
+  const unitAfter = `(?:${counted}|${wordPattern(amountWords('sizes'))}${counted})`
+  const half = `(?<half>${wordPattern(amountWords('halves'))})?`
+  const { amount, number, range } = patterns()
+  const unitBefore = wordPattern(amountWords('unitsBefore'))
+
+  return {
+    definitions,
+    phrase: new RegExp(
+      `(?<![\\p{L}\\d.,/\\u2044])(${amount})\\s*(${wordPattern(phrases.map(escaped))})(?![\\p{L}\\p{N}])`,
+      'iu',
+    ),
+    digits: new RegExp(
+      `(?:(?<before>${unitBefore})\\s*|(?<![a-z\\d.,/\\u2044]))(?<amount>${amount})\\s*(?<after>${unitAfter}|${METRIC})?${half}`,
+      'giu',
+    ),
+    numerals: new RegExp(
+      `(?<!${HAN_NUMERAL}|\\d)(?<amount>${HAN_NUMERAL}+)(?<after>${unitAfter})${half}`,
+      'giu',
+    ),
+    upperEnd: new RegExp(
+      `^${range}(?:(?<before>${unitBefore})\\s*(?<last>${number})|(?<first>${number})\\s*(?<after>${unitAfter}|${METRIC}))`,
+      'iu',
+    ),
+  }
+}
+
+/** Vocabularies by the caller's units, or the parser's own, and then by language. */
+const vocabularies = new WeakMap<UnitDefinitions, Map<string, UnitVocabulary>>()
+
+function vocabularyFor(
+  unitsOfMeasure: UnitDefinitions,
+  callerUnits: UnitDefinitions | undefined,
+  language: string | null | undefined,
+  line: string,
+): UnitVocabulary {
+  const key = callerUnits ?? unitsOfMeasure
+  const code = language?.split(/[-_]/)[0]?.toLowerCase() ?? ''
+  // The script shows the language when the page declares none, or another one.
+  const fromScript = hasUnspacedLetter(line) ? 'zh' : ''
+  const known = Object.hasOwn(DECLARED_INGREDIENT_UNIT_WORDS, code) ? code : fromScript
+  const byLanguage = vocabularies.get(key) ?? new Map<string, UnitVocabulary>()
+  const vocabulary =
+    byLanguage.get(known) ?? buildVocabulary(unitsOfMeasure, callerUnits ?? {}, known)
+
+  // The parser caches by identity too, so each set of units is built once.
+  vocabularies.set(key, byLanguage.set(known, vocabulary))
+
+  return vocabulary
+}
+
+/** Writes an amount or a range in ASCII, as in "1 1/2" or "2-3". */
+function writeAmount(text: string): string {
+  const write = (number: string) =>
+    asciiAmounts(number.replace(patterns().joiner, ' '))
+      .replace(/-(?=\d+\/)/, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+  const [, lower, upper] = patterns().ends.exec(text) ?? []
+
+  return lower && upper ? `${write(lower)}-${write(upper)}` : write(text)
+}
+
+interface UnspacedAmount {
+  amount: string
+  unit: string
+  start: number
+  end: number
+}
+
+/** An amount, `null` when it isn't certain what it is, or `undefined` when there is none. */
+type FoundAmount = UnspacedAmount | null | undefined
+
+/** Adds the half of "一个半". It is uncertain in "一个半熟鸡蛋", one soft-boiled egg. */
+function withHalf(found: UnspacedAmount, text: string, decimal: string): FoundAmount {
+  const value = parseAmount(found.amount)
+
+  return Number.isInteger(value) && !LETTER.test(text.slice(found.end))
+    ? { ...found, amount: String(value + 0.5).replace('.', decimal) }
+    : null
+}
+
+/** Adds the upper end of a range that repeats its unit, as in "200克-250克". */
+function withUpperEnd(
+  found: UnspacedAmount,
+  text: string,
+  { upperEnd }: UnitVocabulary,
+): FoundAmount {
+  const rest = text.slice(found.end)
+  const match = upperEnd.exec(rest)
+  if (!match) return patterns().otherEnd.test(rest) ? null : found
+
+  const { before, last, first, after } = match.groups ?? {}
+  const isSameUnit = (before ?? after)?.toLowerCase() === found.unit.toLowerCase()
+
+  return isSameUnit && !found.amount.includes('-')
+    ? {
+        ...found,
+        amount: `${found.amount}-${writeAmount(last ?? first ?? '')}`,
+        end: found.end + match[0].length,
+      }
+    : null
+}
+
+/**
+ * Finds the first amount in digits that has a unit. One that only describes the
+ * food is skipped ("6枚切り"), and a length is used when it is the only number,
+ * because "1cm角 200g" is 200 grams.
+ */
+function findDigits(
+  text: string,
+  vocabulary: UnitVocabulary,
+  decimal: string,
+): { found: FoundAmount; length?: UnspacedAmount } {
+  let length: UnspacedAmount | undefined
+  let hasOtherNumber = false
+
+  for (const match of text.matchAll(vocabulary.digits)) {
+    const { before, amount = '', after, half } = match.groups ?? {}
+    const { index: start } = match
+    const amountEnd = start + match[0].indexOf(amount, before?.length ?? 0) + amount.length
+    const unit = before ?? after
+
+    if (!unit) {
+      // A unit the parser may know, as in "2 tbsp 酱油", or the fraction "4分の1".
+      if (/^\s*(?:[a-z]|分\s*[之の])/i.test(text.slice(amountEnd, amountEnd + 20))) {
+        return { found: null }
+      }
+      hasOtherNumber = true
+      continue
+    }
+
+    // After "大さじ2" only a counter for spoonfuls belongs to the amount.
+    const isWhole = !before || !after || amountWords('spoonfulCounters').includes(after)
+    const end = isWhole ? start + match[0].length : amountEnd
+    const found = { amount: writeAmount(amount), unit, start, end }
+
+    if (patterns().descriptor.test(text.slice(end))) {
+      hasOtherNumber = true
+    } else if (LENGTH.test(unit)) {
+      length ??= found
+    } else {
+      return {
+        found:
+          half && isWhole ? withHalf(found, text, decimal) : withUpperEnd(found, text, vocabulary),
+      }
+    }
+  }
+
+  return { found: undefined, length: hasOtherNumber ? undefined : length }
+}
+
+/**
+ * Finds an amount in Chinese numerals. Names contain them too, so one that
+ * stands apart is used first ("三只松鼠坚果 一包" is one pack), and otherwise only
+ * one that is alone in the line.
+ */
+function findNumerals(text: string, vocabulary: UnitVocabulary, decimal: string): FoundAmount {
+  const attached: UnspacedAmount[] = []
+
+  for (const match of text.matchAll(vocabulary.numerals)) {
+    const { amount = '', after: unit = '', half } = match.groups ?? {}
+    const { index: start } = match
+    const end = start + match[0].length
+    const value = parseHanNumeral(amount)
+    const rest = text.slice(end)
+    const startsApart = !LETTER.test(text.slice(Math.max(0, start - 1), start))
+    const endsApart = !LETTER.test(rest.replace(patterns().after, ''))
+
+    if (
+      value === null ||
+      !(startsApart || endsApart) ||
+      // "三枚おろし" is a way to cut fish.
+      (!endsApart && /^\p{Script=Hiragana}/u.test(rest)) ||
+      patterns().descriptor.test(rest) ||
+      patterns().beforeOtherNumeral.test(text.slice(Math.max(0, start - 10), start)) ||
+      amountWords('numeralNames').some((name) => text.startsWith(name, start))
+    ) {
+      continue
+    }
+
+    const found = { amount: String(value).replace('.', decimal), unit, start, end }
+    if (half) return withHalf(found, text, decimal)
+    if (patterns().otherEnd.test(rest)) return null
+    if (startsApart && endsApart) return found
+
+    attached.push(found)
+  }
+
+  return attached.length === 1 ? attached[0] : undefined
+}
+
+/**
+ * Finds a line's amount and its unit, in digits or else in Chinese numerals.
+ * Remarks in parentheses are not looked into.
+ */
+function findUnspacedAmount(
+  line: string,
+  vocabulary: UnitVocabulary,
+  decimal: string,
+): FoundAmount {
+  // Each replacement is as long as what it replaces, so positions are the line's.
+  const text = asciiLetters(asciiDigits(line)).replace(patterns().remarks, (remark) =>
+    '\0'.repeat(remark.length),
+  )
+  const { found, length } = findDigits(text, vocabulary, decimal)
+  if (found !== undefined) return found
+
+  const numeral = findNumerals(text, vocabulary, decimal)
+
+  return numeral === undefined ? length : numeral
+}
+
+/**
+ * Writes a line in a script without spaces in the order the parser reads best:
+ * amount, unit, then the rest. Other lines, and those without an amount we are
+ * sure of, are returned as they are.
+ */
+function amountFirst(line: string, vocabulary: UnitVocabulary, decimal: string): string {
+  if (!hasUnspacedLetter(line)) return line
+
+  const found = findUnspacedAmount(line, vocabulary, decimal)
+  if (!found) return line
+
+  const before = trimEnd(line.slice(0, found.start), patterns().before)
+  const after = line.slice(found.end).replace(patterns().after, '')
+  if (CALCULATION.test(after)) return line
+
+  const separator = LETTER.test(after) ? ' ' : ''
+  const description = `${before}${separator}${after}`.trim()
+
+  return /\p{L}/u.test(description) ? `${found.amount} ${found.unit} ${description}` : line
+}
+
+interface PhrasedLine {
+  text: string
+  /** The unit of several words that the line has, if any. */
+  unit?: string
+}
+
+/**
+ * Finds a unit of several words at the start or the end of a line. At the end,
+ * its amount is moved to the start, because the parser only knows how to read
+ * one word there, unless the line already has another amount.
+ */
+function phraseFirst(line: string, { phrase }: UnitVocabulary): PhrasedLine {
+  const match = phrase.exec(line)
+  const [found = '', amount = '', unit = ''] = match ?? []
+  if (!match) return { text: line }
+
+  const before = line.slice(0, match.index)
+  const after = line.slice(match.index + found.length)
+  const isFirst = before.trim() === ''
+  const isLast = after.trim() === ''
+  if (isFirst === isLast || (isLast && patterns().otherNumber.test(before))) return { text: line }
+
+  const rest = isFirst ? after : ` ${trimEnd(before, BEFORE_LAST_AMOUNT)}`
+
+  return { text: `${writeAmount(amount)} ${unit}${rest}`, unit }
+}
+
+/**
+ * The decimal separator that makes the parser read a line's numbers as they
+ * should be. The first one with a point or a comma decides.
+ */
+function decimalSeparatorOf(text: string, language: string | null | undefined): '.' | ',' {
+  const [number] = /(?<!\d)\d+(?:[.,]\d+)+/.exec(text) ?? []
+  if (!number) return '.'
+
+  const value = parseNumber(numbersInEnglish(number, language))
+
+  return Number.isNaN(value) || Number(number.replaceAll(',', '')) === value ? '.' : ','
+}
+
+/**
+ * Prepares an ingredient line for `parseIngredient` from `parse-ingredient`,
+ * so that it reads units and numbers in the line's language. `parseIngredients`
+ * does the same; use this for lines you parse yourself, such as edited ones.
+ *
+ * Keep the original line to show: the text returned is only for parsing.
+ *
+ * @param line One ingredient, as the page wrote it
+ * @param context The parser's units, the line's language, and your own options
+ *
+ * @example
+ * ```ts
+ * import { parseIngredient, unitsOfMeasure } from 'parse-ingredient'
+ *
+ * const { text, options } = prepareIngredient('2 EL Zucker', { unitsOfMeasure, language: 'de' })
+ * parseIngredient(text, options) // 2 tablespoons
+ * ```
+ */
+export function prepareIngredient(
+  line: string,
+  { unitsOfMeasure, language, options = {} }: PrepareIngredientContext,
+): PreparedIngredient {
+  const vocabulary = vocabularyFor(unitsOfMeasure, options.additionalUOMs, language, line)
+  // Moving an amount across a line break would give it to another ingredient.
+  const prepared = /[\r\n]/.test(line.trim())
+    ? ({ text: line } satisfies PhrasedLine)
+    : phraseFirst(amountFirst(line, vocabulary, options.decimalSeparator ?? '.'), vocabulary)
+  const isIgnored = options.ignoreUOMs?.some(
+    (unit) => unit.toLowerCase() === prepared.unit?.toLowerCase(),
+  )
+  const { text, unit: phrase } = isIgnored ? { text: line } : prepared
+
+  return {
+    text,
+    options: {
+      ...options,
+      decimalSeparator: options.decimalSeparator ?? decimalSeparatorOf(text, language),
+      additionalUOMs: vocabulary.definitions,
+      // The parser looks for units of up to two words. This makes it look for
+      // longer ones, after its first word, which can be a unit itself ("c.").
+      ...(phrase &&
+        options.partialUnitMatching !== false && {
+          partialUnitMatching: true,
+          ignoreUOMs: [...(options.ignoreUOMs ?? []), phrase.split(' ')[0] ?? ''],
+        }),
+    },
+  }
+}
