@@ -1,7 +1,8 @@
 import type { StepLabelWords, YieldWords } from './types'
 
 export const yieldWords: YieldWords = {
-  servings: ['annosta', 'annos'],
+  servings: ['annosta'],
+  serving: ['annos'],
   items: ['kappaletta', 'kpl'],
 }
 

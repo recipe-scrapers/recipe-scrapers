@@ -1,9 +1,17 @@
 import { formatAmount } from './amounts'
-import { OPTIONAL_PLURAL, removeLeadIn, splitYield, type YieldParts } from './yield-parts'
+import {
+  ITEM_NAMES,
+  nameFor,
+  OPTIONAL_PLURAL,
+  removeLeadIn,
+  removeNumberedRemarks,
+  splitYield,
+} from './yield-parts'
 
 /**
  * What a yield's number counts: servings, items made (cookies, loaves), or a
- * measure of the result (cups, batches).
+ * measure of the result (cups, batches). Only `servings` is a serving count
+ * that nutrition can be divided by: `items` covers "12 cookies" and "1 cake".
  */
 export type YieldKind = 'servings' | 'items' | 'measure'
 
@@ -15,6 +23,12 @@ export interface YieldReading {
   upperQuantity: number | null
   /** What the quantity counts, or `null` when its unit is not recognized, as in "9 rice balls". */
   kind: YieldKind | null
+  /**
+   * The words for what the quantity counts: "servings", "cookies", or the
+   * text's own words for a unit that is not recognized, such as "rice balls".
+   * `null` when those words hold another number, as in "9 large or 16 small".
+   */
+  unit: string | null
 }
 
 const LINE_BREAK = /\r\n|[\n\r\u2028\u2029]/
@@ -38,28 +52,15 @@ function findParenthetical(text: string): string | null {
   return null
 }
 
-/** Writes an amount with the English word for what it counts. */
-function writeYield(
-  amount: string,
-  { kind, unit }: Pick<YieldParts, 'kind' | 'unit'>,
-  { quantity, upperQuantity }: Pick<YieldReading, 'quantity' | 'upperQuantity'>,
-): string {
-  const [singular, plural] =
-    unit ?? (kind === 'items' ? ['item', 'items'] : ['serving', 'servings'])
-  const isSingular = upperQuantity === null && quantity > 0 && quantity <= 1
-
-  return `${amount} ${isSingular ? singular : plural}`
-}
-
 /**
  * Reads a yield, from a Recipe Object or typed by a person, into its
  * quantity and what the quantity counts. Text with a number and no unit
  * counts servings, as it does in `parseYields`.
  *
  * @example
- * readYield('4-6 servings') // { quantity: 4, upperQuantity: 6, kind: 'servings' }
- * readYield('2 dozen cookies') // { quantity: 24, upperQuantity: null, kind: 'items' }
- * readYield('9 rice balls') // { quantity: 9, upperQuantity: null, kind: null }
+ * readYield('4-6 servings') // { quantity: 4, upperQuantity: 6, kind: 'servings', unit: 'servings' }
+ * readYield('2 dozen cookies') // { quantity: 24, upperQuantity: null, kind: 'items', unit: 'items' }
+ * readYield('9 rice balls') // { quantity: 9, upperQuantity: null, kind: null, unit: 'rice balls' }
  *
  * @param value The yield text
  * @returns The reading, or `null` when the text has no number we can read
@@ -67,7 +68,13 @@ function writeYield(
 export function readYield(value: string): YieldReading | null {
   const parts = splitYield(value)
 
-  return parts && { quantity: parts.quantity, upperQuantity: parts.upperQuantity, kind: parts.kind }
+  if (!parts) {
+    return null
+  }
+
+  const { quantity, upperQuantity, kind, unit } = parts
+
+  return { quantity, upperQuantity, kind, unit }
 }
 
 /**
@@ -76,7 +83,8 @@ export function readYield(value: string): YieldReading | null {
  * pezzi" is "12 items". A range keeps both ends ("4-6 servings"), and a
  * number without a unit counts servings.
  *
- * Text whose unit we don't recognize, such as "9 rice balls", is returned as
+ * Text whose unit we don't recognize ("9 rice balls") or is a measure we have
+ * no English name to write for ("750 g di crema pasticcera") is returned as
  * written, without words that only introduce the number: "Makes 6 burritos"
  * is "6 burritos". Text without a number, such as "Makes a batch", is also
  * returned as written rather than as a "0" yield, which would read as a
@@ -96,20 +104,26 @@ export function parseYields(value: string): string {
 
   const parts = splitYield(value)
 
-  if (!parts?.kind) {
+  if (!parts?.names) {
     return removeLeadIn(writtenText)
   }
 
-  const text = writeYield(parts.amount, parts, parts)
+  const text = `${parts.amount} ${nameFor(parts.names, parts)}`
   // Kept so that "5 cups (about 120 to 160 crackers)" stays intact.
-  const parenthetical = parts.unit && findParenthetical(value.replace(OPTIONAL_PLURAL, ''))
+  const remark = parts.keepsRemark && findParenthetical(value.replace(OPTIONAL_PLURAL, ''))
 
-  return parenthetical ? `${text} ${parenthetical}` : text
+  return remark ? `${text} ${remark}` : text
 }
 
-/** Remarks in parentheses that hold a number, which may or may not scale. */
-const removeNumberedRemarks = (text: string): string =>
-  text.replace(/\([^()]*\)/g, (remark) => (/\d/.test(remark) ? '' : remark))
+/** Options for `scaleYield`. */
+export interface ScaleYieldOptions {
+  /**
+   * Round to whole servings and items, and never below 1, since nobody makes
+   * 33.14 cookies. Measures such as cups keep their fractions.
+   * @default false
+   */
+  wholeNumbers?: boolean
+}
 
 /**
  * Multiplies the quantity in a yield and writes it as `parseYields` would,
@@ -124,21 +138,28 @@ const removeNumberedRemarks = (text: string): string =>
  * scaleYield('1 loaf', 2) // '2 loaves'
  * scaleYield('1 1/2 cups', 2) // '3 cups'
  * scaleYield('9 large or 16 small brownies', 2) // null
+ * scaleYield('28-32 cookies', 29 / 28, { wholeNumbers: true }) // '29-33 cookies'
  *
  * @param value The yield text
  * @param factor What to multiply by, such as `2` or `0.5`
+ * @param options See {@link ScaleYieldOptions}
  * @returns The scaled yield, or `null` when the text has no number we can
  *   read or has others that might need scaling too
  * @throws {RangeError} When the factor is not a positive number
  */
-export function scaleYield(value: string, factor: number): string | null {
+export function scaleYield(
+  value: string,
+  factor: number,
+  { wholeNumbers = false }: ScaleYieldOptions = {},
+): string | null {
   if (!Number.isFinite(factor) || factor <= 0) {
     throw new RangeError(`Scale factor must be a positive number: ${factor}`)
   }
 
   const parts = splitYield(value)
 
-  if (!parts) {
+  // Without unit words there is another number, which might need scaling too.
+  if (!parts?.unit) {
     return null
   }
 
@@ -146,28 +167,28 @@ export function scaleYield(value: string, factor: number): string | null {
     return parseYields(value)
   }
 
-  const scale = (quantity: number) => (quantity * factor) / parts.countedBy
-  const quantity = scale(parts.quantity)
-  const upperQuantity = parts.upperQuantity === null ? null : scale(parts.upperQuantity)
-  const isDecimal = /[.,]/.test(parts.amount)
-  const amount = [quantity, upperQuantity]
+  const isRounded = wholeNumbers && parts.kind !== 'measure'
+  const ends = [parts.quantity, parts.upperQuantity]
     .filter((end) => end !== null)
-    .map((end) => formatAmount(end, isDecimal))
-    .join('-')
+    .map((end) => (isRounded ? Math.max(1, Math.round(end * factor)) : end * factor))
+  // 29 cookies are not a whole number of dozens, so they are written as items.
+  const isRegrouped = isRounded && ends.some((end) => end % parts.countedBy !== 0)
+  const countedBy = isRegrouped ? 1 : parts.countedBy
+  const names = isRegrouped ? ITEM_NAMES : parts.names
 
-  if (parts.kind) {
-    const text = writeYield(amount, parts, { quantity, upperQuantity })
-    const remark = parts.unit && findParenthetical(value.replace(OPTIONAL_PLURAL, ''))
+  const isDecimal = /[.,]/.test(parts.amount)
+  const amounts = new Set(ends.map((end) => formatAmount(end / countedBy, isDecimal)))
+  const amount = [...amounts].join('-')
 
-    return remark && !/\d/.test(remark) ? `${text} ${remark}` : text
+  if (!names) {
+    return removeLeadIn(
+      `${parts.before}${amount}${removeNumberedRemarks(parts.after)}`.replace(/\s+/g, ' ').trim(),
+    )
   }
 
-  const after = removeNumberedRemarks(parts.after)
+  const quantity = (ends[0] ?? 0) / countedBy
+  const text = `${amount} ${nameFor(names, { quantity, upperQuantity: amounts.size > 1 ? quantity : null })}`
+  const remark = parts.keepsRemark && findParenthetical(value.replace(OPTIONAL_PLURAL, ''))
 
-  // Another number, or a unit joined to this one as in "9x13" or "2-layer".
-  if (/\d|^-/.test(after)) {
-    return null
-  }
-
-  return removeLeadIn(`${parts.before}${amount}${after}`.replace(/\s+/g, ' ').trim())
+  return remark && !/\d/.test(remark) ? `${text} ${remark}` : text
 }

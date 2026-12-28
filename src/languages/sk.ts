@@ -1,9 +1,10 @@
 import type { RangeWords, StepLabelWords, YieldWords } from './types'
 
-export const rangeWords: RangeWords = ['až']
+export const rangeWords: RangeWords = ['až', 'alebo']
 
 export const yieldWords: YieldWords = {
-  servings: ['porcie', 'porcií', 'porcia', 'osoby', 'osôb', 'osoba'],
+  servings: ['porcie', 'porcií', 'osoby', 'osôb'],
+  serving: ['porcia', 'osoba'],
   items: ['kusov', 'kusy'],
 }
 

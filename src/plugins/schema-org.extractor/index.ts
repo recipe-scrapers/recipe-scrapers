@@ -42,8 +42,8 @@ import {
 
 type DurationField = 'totalTime' | 'cookTime' | 'prepTime'
 
-/** A duration that was never filled in: blank, a dash, `PT`, `PTnullM`. */
-const EMPTY_DURATION = /^\s*(?:-|PT?(?:null|undefined|NaN|[YMWDTHS])*)?\s*$/i
+/** A number other than zero. */
+const NONZERO_NUMBER = /(?!0)\p{N}/u
 
 /**
  * Whether a HowToStep comes from WP Recipe Maker, whose step URLs end in an
@@ -425,11 +425,11 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
   }
 
   /**
-   * Whether the page states a duration in the field, readable or not. An
-   * empty or templated value such as `PTnullM` states nothing.
+   * Whether the page states a duration in the field, readable or not. A value
+   * without a number, such as `N/A` or a templated `PTnullM`, states nothing.
    */
   private isDurationPublished(key: DurationField): boolean {
-    return !EMPTY_DURATION.test(this.durationText(key))
+    return NONZERO_NUMBER.test(this.durationText(key))
   }
 
   /**

@@ -25,6 +25,7 @@ describe('parseYields', () => {
     expect(parseYields('4 \u2013 6 serving(s)')).toBe('4-6 servings')
     expect(parseYields('2 to 3 servings')).toBe('2-3 servings')
     expect(parseYields('Serves 10 to 12')).toBe('10-12 servings')
+    expect(parseYields('4 or 5 servings')).toBe('4-5 servings')
     expect(parseYields('28-32 cookies')).toBe('28-32 cookies')
     expect(parseYields('ok. 4- 5')).toBe('4-5 servings')
     expect(parseYields('1-2 loaves')).toBe('1-2 loaves')
@@ -55,6 +56,12 @@ describe('parseYields', () => {
     '4 people',
     '4 small servings',
     'Makes: 4 Servings',
+    '4 pers.',
+    '4 generous servings',
+    '4 adult servings',
+    '4 main course servings',
+    '4 3/4-cup servings',
+    '4 1-cup servings',
   ])('reads "%s" as servings', (text) => {
     expect(parseYields(text)).toBe('4 servings')
   })
@@ -70,6 +77,7 @@ describe('parseYields', () => {
     '750 g cake',
     '9 rice balls',
     '10-12 blondies',
+    '4 burgers per person',
     '4 as a main, 8 as a side',
     '9 large or 16 small brownies',
     '1 9-inch cake',
@@ -100,6 +108,7 @@ describe('parseYields', () => {
   it('reads fractions and decimals', () => {
     expect(parseYields('1 1/2 cups')).toBe('1 1/2 cups')
     expect(parseYields('1\u00bd cups')).toBe('1 1/2 cups')
+    expect(parseYields('1 \u00bd cups')).toBe('1 1/2 cups')
     expect(parseYields('1/2 cup')).toBe('1/2 cup')
     expect(parseYields('2.5 liters')).toBe('2.5 liters')
   })
@@ -197,14 +206,39 @@ describe('parseYields', () => {
 
 describe('readYield', () => {
   it('reads the quantity and what it counts', () => {
-    expect(readYield('4 servings')).toEqual({ quantity: 4, upperQuantity: null, kind: 'servings' })
-    expect(readYield('4-6 personen')).toEqual({ quantity: 4, upperQuantity: 6, kind: 'servings' })
-    expect(readYield('24 cookies')).toEqual({ quantity: 24, upperQuantity: null, kind: 'items' })
-    expect(readYield('1 1/2 cups')).toEqual({ quantity: 1.5, upperQuantity: null, kind: 'measure' })
+    expect(readYield('4 servings')).toEqual({
+      quantity: 4,
+      upperQuantity: null,
+      kind: 'servings',
+      unit: 'servings',
+    })
+    expect(readYield('4-6 personen')).toEqual({
+      quantity: 4,
+      upperQuantity: 6,
+      kind: 'servings',
+      unit: 'servings',
+    })
+    expect(readYield('24 cookies')).toEqual({
+      quantity: 24,
+      upperQuantity: null,
+      kind: 'items',
+      unit: 'cookies',
+    })
+    expect(readYield('1 1/2 cups')).toEqual({
+      quantity: 1.5,
+      upperQuantity: null,
+      kind: 'measure',
+      unit: 'cups',
+    })
   })
 
   it('reads a bare number as servings', () => {
-    expect(readYield('4')).toEqual({ quantity: 4, upperQuantity: null, kind: 'servings' })
+    expect(readYield('4')).toEqual({
+      quantity: 4,
+      upperQuantity: null,
+      kind: 'servings',
+      unit: 'servings',
+    })
   })
 
   it('counts a dozen as 12 items', () => {
@@ -212,11 +246,38 @@ describe('readYield', () => {
       quantity: 24,
       upperQuantity: 36,
       kind: 'items',
+      unit: 'items',
     })
   })
 
   it('has no kind when the unit is not recognized', () => {
-    expect(readYield('9 rice balls')).toEqual({ quantity: 9, upperQuantity: null, kind: null })
+    expect(readYield('9 rice balls')).toEqual({
+      quantity: 9,
+      upperQuantity: null,
+      kind: null,
+      unit: 'rice balls',
+    })
+  })
+
+  it('returns the words for what the quantity counts', () => {
+    expect(readYield('1 cookie')?.unit).toBe('cookie')
+    expect(readYield('12 pezzi')?.unit).toBe('items')
+    expect(readYield('Makes 6 burgers')?.unit).toBe('burgers')
+    expect(readYield('14 Pizza (12 servings)')?.unit).toBe('Pizza')
+    expect(readYield('9 large or 16 small brownies')?.unit).toBeNull()
+  })
+
+  it.each(['16 oz', '500 ml', '750 g di crema pasticcera', '1 kg', '2 lbs', '4 tbsp', '2 litres'])(
+    'reads "%s" as a measure, keeping its wording',
+    (text) => {
+      expect(readYield(text)?.kind).toBe('measure')
+      expect(parseYields(text)).toBe(text)
+    },
+  )
+
+  it('does not read a pan size as a quantity', () => {
+    expect(readYield('9x13 pan')).toBeNull()
+    expect(readYield('8 \u00d7 8 inch pan')).toBeNull()
   })
 
   it('returns null without a number it can read', () => {
@@ -246,10 +307,12 @@ describe('mostSpecificYield', () => {
     expect(mostSpecificYield(['28', '28-32 cookies'])).toBe('28-32 cookies')
     expect(mostSpecificYield(['9', '9 rice balls'])).toBe('9 rice balls')
     expect(mostSpecificYield(['4 servings', '4-6 servings'])).toBe('4-6 servings')
+    expect(mostSpecificYield(['4 servings', '4-6'])).toBe('4-6')
   })
 
   it('keeps the first text otherwise', () => {
     expect(mostSpecificYield(['20', '2 pies'])).toBe('20')
+    expect(mostSpecificYield(['8', '8x8 pan'])).toBe('8')
     expect(mostSpecificYield(['4 servings', '4 cups'])).toBe('4 servings')
     expect(mostSpecificYield(['4-6', '4 servings'])).toBe('4-6')
     expect(mostSpecificYield(['Makes a batch', '12'])).toBe('Makes a batch')
@@ -303,6 +366,20 @@ describe('scaleYield', () => {
 
   it('returns what parseYields does for a factor of 1', () => {
     expect(scaleYield('24 cookies (2 dozen)', 1)).toBe('24 cookies (2 dozen)')
+  })
+
+  it.each([
+    ['28-32 cookies', 29 / 28, '29-33 cookies'],
+    ['4-6 servings', 5 / 4, '5-8 servings'],
+    ['9 rice balls', 10 / 9, '10 rice balls'],
+    ['4-5 servings', 1 / 4, '1 serving'],
+    ['1 loaf', 1 / 4, '1 loaf'],
+    ['2 dozen', 29 / 24, '29 items'],
+    ['2 dozen', 1.5, '3 dozen'],
+    ['3 cups', 1.5, '4 1/2 cups'],
+    ['750 g', 0.5, '375 g'],
+  ])('scales "%s" by %d to whole numbers, except measures', (text, factor, expected) => {
+    expect(scaleYield(text, factor, { wholeNumbers: true })).toBe(expected)
   })
 
   it('rejects a factor that is not a positive number', () => {

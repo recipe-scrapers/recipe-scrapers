@@ -1,4 +1,4 @@
-import type { YieldUnit } from '@/languages/types'
+import type { YieldUnit, YieldWords } from '@/languages/types'
 import { wordPattern } from '@/languages/word-pattern'
 import { YIELD_WORDS } from '@/languages/yields'
 
@@ -17,7 +17,10 @@ export interface YieldParts extends YieldReading {
   amount: string
   /** How many the amount counts by: 12 for a dozen, otherwise 1. */
   countedBy: number
-  unit?: YieldUnit
+  /** The English names to write for the unit, or `null` to keep the page's wording. */
+  names: YieldUnit | null
+  /** Whether a remark in parentheses is kept, as in "5 cups (about 120 crackers)". */
+  keepsRemark: boolean
   /** The text before and after the amount. */
   before: string
   after: string
@@ -25,32 +28,53 @@ export interface YieldParts extends YieldReading {
   isBare: boolean
 }
 
-const words = (
-  group: 'servings' | 'serves' | 'makes' | 'leadIns' | 'items' | 'lengths' | 'sizes',
-) => YIELD_WORDS.flatMap((language) => language[group] ?? [])
+const SERVING_NAMES: YieldUnit = ['serving', 'servings']
+export const ITEM_NAMES: YieldUnit = ['item', 'items']
+
+const words = (group: Exclude<keyof YieldWords, 'itemUnits' | 'measureUnits'>) =>
+  YIELD_WORDS.flatMap((language) => language[group] ?? [])
 
 const units = (group: 'itemUnits' | 'measureUnits', kind: YieldKind) =>
   YIELD_WORDS.flatMap((language) => language[group] ?? []).flatMap((unit) =>
     unit.map((name) => [name, { kind, unit }] as const),
   )
 
+const named = (names: readonly string[], kind: YieldKind) =>
+  names.map((name) => [name, { kind }] as const)
+
 const YIELD_WORD_MEANINGS: ReadonlyMap<string, YieldWord> = new Map<string, YieldWord>([
   ...units('itemUnits', 'items'),
   ...units('measureUnits', 'measure'),
-  ...[...words('servings'), ...words('serves')].map(
-    (name) => [name, { kind: 'servings' }] as const,
-  ),
-  ...[...words('items'), ...words('makes')].map((name) => [name, { kind: 'items' }] as const),
+  ...named([...words('servings'), ...words('serving'), ...words('serves')], 'servings'),
+  ...named([...words('items'), ...words('makes')], 'items'),
 ])
 
-const YIELD_WORD = `(?<word>${wordPattern(YIELD_WORD_MEANINGS.keys())})(?![\\p{L}\\p{N}])`
+const MEASURE_MEANINGS: ReadonlyMap<string, YieldWord> = new Map(
+  named(words('measures'), 'measure'),
+)
+
+const WORD_END = String.raw`(?![\p{L}\p{N}])`
+
+const YIELD_WORD = `(?<word>${wordPattern(YIELD_WORD_MEANINGS.keys())})${WORD_END}`
 
 // Unanchored, so it starts at the first digit in the text.
 const YIELD_AMOUNT = new RegExp(AMOUNT_RANGE, 'iu')
 
 /** The word right after the amount, allowing sizes: "large cookies". */
 const WORD_AFTER = new RegExp(
-  `^[\\s.:-]*(?:${wordPattern(words('sizes'))}\\s+)*${YIELD_WORD}`,
+  `^[\\s.:-]*(?:${wordPattern(words('sizes'))}\\s+)*(?<word>${wordPattern([...YIELD_WORD_MEANINGS.keys(), ...MEASURE_MEANINGS.keys()])})${WORD_END}`,
+  'iu',
+)
+
+/** Servings described in up to three words, as in "generous main course servings". */
+const DESCRIBED_SERVINGS = new RegExp(
+  `^\\s*(?:\\p{L}+[\\s-]+){1,3}${wordPattern(words('servings'))}${WORD_END}`,
+  'iu',
+)
+
+/** The size of each serving: the "3/4-cup" of "8 3/4-cup servings". */
+const SERVING_SIZE = new RegExp(
+  `(?<=\\d)\\s+\\d+(?:[.,/]\\d+)?-\\p{L}+(?=\\s+${wordPattern(words('servings'))}${WORD_END})`,
   'iu',
 )
 
@@ -59,9 +83,9 @@ const WORDS_BEFORE = new RegExp(`(?<![\\p{L}\\p{N}])${YIELD_WORD}`, 'giu')
 
 const SERVES_BEFORE = new RegExp(`(?<!\\p{L})${wordPattern(words('serves'))}[\\s:]*$`, 'iu')
 
-/** A unit of length after the amount, as in "12-inch pizza" or `9" pie`. */
-const LENGTH_AFTER = new RegExp(
-  `^[\\s-]*(?:${wordPattern(words('lengths'))}(?!\\p{L})|["\\u201d\\u2033])`,
+/** What follows a size: a unit of length (`12-inch pizza`, `9" pie`) or a second side (`9x13 pan`). */
+const SIZE_AFTER = new RegExp(
+  `^[\\s-]*(?:${wordPattern(words('lengths'))}(?!\\p{L})|["\\u201d\\u2033]|[x\\u00d7]\\s*\\d)`,
   'iu',
 )
 
@@ -92,14 +116,15 @@ const DOZEN = 'dozen'
 function findYieldWord(before: string, after: string): { word?: YieldWord; isBare: boolean } {
   const rest = after.replace(LEADING_PARENTHETICAL, ' ')
   const nameAfter = WORD_AFTER.exec(rest)?.groups?.word
-  const meaning = (name: string | undefined) => YIELD_WORD_MEANINGS.get(name?.toLowerCase() ?? '')
+  const meaning = (name = '') =>
+    YIELD_WORD_MEANINGS.get(name.toLowerCase()) ?? MEASURE_MEANINGS.get(name.toLowerCase())
 
   if (nameAfter) {
     return { word: meaning(nameAfter), isBare: false }
   }
 
   // "Serves 4 as a main" counts servings whatever the rest says.
-  if (SERVES_BEFORE.test(before)) {
+  if (SERVES_BEFORE.test(before) || DESCRIBED_SERVINGS.test(rest)) {
     return { word: { kind: 'servings' }, isBare: false }
   }
 
@@ -122,7 +147,10 @@ function findYieldWord(before: string, after: string): { word?: YieldWord; isBar
  * size, as in "12 inch pizza".
  */
 export function splitYield(value: string): YieldParts | null {
-  const text = asciiFractions(value).replace(OPTIONAL_PLURAL, '')
+  const text = asciiFractions(value)
+    .replace(OPTIONAL_PLURAL, '')
+    .replace(SERVING_SIZE, '')
+    .replace(/\s+/g, ' ')
   const match = YIELD_AMOUNT.exec(text)
 
   if (!match?.groups) {
@@ -141,7 +169,7 @@ export function splitYield(value: string): YieldParts | null {
   const before = text.slice(0, match.index)
   const after = text.slice(match.index + match[0].length)
 
-  if (LENGTH_AFTER.test(after)) {
+  if (SIZE_AFTER.test(after)) {
     return null
   }
 
@@ -153,24 +181,64 @@ export function splitYield(value: string): YieldParts | null {
     return null
   }
 
+  const kind = word?.kind ?? null
   const countedBy = word?.unit?.[0] === DOZEN ? 12 : 1
-
-  return {
-    amount: isRange ? `${lower}-${amount}` : amount,
+  const names = word?.unit ?? genericNames(kind)
+  const reading = {
     quantity: quantity * countedBy,
     upperQuantity: isRange ? upper * countedBy : null,
-    kind: word?.kind ?? null,
+  }
+
+  return {
+    ...reading,
+    kind,
+    // A dozen is read as 12 items.
+    unit: names ? nameFor(countedBy === 1 ? names : ITEM_NAMES, reading) : unitText(after),
+    amount: isRange ? `${lower}-${amount}` : amount,
     countedBy,
-    unit: word?.unit,
+    names,
+    keepsRemark: word?.unit !== undefined,
     before,
     after,
     isBare,
   }
 }
 
-/** How much a yield says beyond its number: a range, and what it counts. */
+/** The names for a kind whose word is not a unit of its own, such as "Personen". */
+function genericNames(kind: YieldKind | null): YieldUnit | null {
+  if (kind === 'servings') return SERVING_NAMES
+  return kind === 'items' ? ITEM_NAMES : null
+}
+
+/** The singular or plural name for a quantity. */
+export function nameFor(
+  [singular, plural]: YieldUnit,
+  { quantity, upperQuantity }: Pick<YieldReading, 'quantity' | 'upperQuantity'>,
+): string {
+  return upperQuantity === null && quantity > 0 && quantity <= 1 ? singular : plural
+}
+
+/** Removes remarks in parentheses that hold a number, such as "(about 120 crackers)". */
+export const removeNumberedRemarks = (text: string): string =>
+  text.replace(/\([^()]*\)/g, (remark) => (/\d/.test(remark) ? '' : remark))
+
+/**
+ * The words after an amount that say what it counts. `null` when they hold
+ * another number, which the amount does not cover ("9 large or 16 small
+ * brownies"), or are joined to it ("2-layer").
+ */
+function unitText(after: string): string | null {
+  const text = removeNumberedRemarks(after).replace(/\s+/g, ' ').trim()
+
+  return /\d|^-/.test(text) ? null : text || null
+}
+
+/**
+ * How much a yield says beyond its number. A range says more than a unit, so
+ * that "4-6" is used over "4 servings".
+ */
 function specificity({ upperQuantity, isBare }: YieldParts): number {
-  return (upperQuantity === null ? 0 : 1) + (isBare ? 0 : 1)
+  return (upperQuantity === null ? 0 : 2) + (isBare ? 0 : 1)
 }
 
 /**

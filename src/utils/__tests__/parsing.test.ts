@@ -149,6 +149,8 @@ describe('parseMinutes', () => {
     expect(() => parseMinutes('1 '.repeat(100_000))).toThrow('invalid duration')
     expect(() => parseMinutes('1-'.repeat(100_000))).toThrow('invalid duration')
     expect(() => parseMinutes('1h'.repeat(100_000))).not.toThrow()
+    expect(parseMinutes(`1h${' plus chilling'.repeat(20_000)}`)).toBe(60)
+    expect(parseMinutes(`${'cooks in '.repeat(20_000)}1h`)).toBe(60)
     expect(() => parseMinutes(`1${' '.repeat(200_000)}x`)).toThrow('invalid duration')
     expect(performance.now() - started).toBeLessThan(1000)
   })
@@ -162,8 +164,9 @@ describe('parseMinutes', () => {
     '1\u5c0f\u665230min',
     '30\u5206\u949f',
     '10 minutes, then 2 more',
-    'Overnight plus 30 min',
-    '30 minutes plus chilling',
+    '45 minutes plus an hour',
+    'half an hour and 10 minutes',
+    '1 hr total, 20 min active',
     '1 hour (60 minutes)',
     '10 20 min',
     '40-30 minutes',
@@ -185,6 +188,21 @@ describe('parseMinutes', () => {
     expect(parseMinutes('1 to 1 1/2 hours')).toBe(90)
     expect(parseMinutes('30 bis 40 Minuten')).toBe(40)
     expect(parseMinutes('1-1/2 hours')).toBe(90)
+  })
+
+  it.each([
+    ['45 minutes, plus chilling', 45],
+    ['1 hour (plus chilling)', 60],
+    ['Overnight plus 30 min', 30],
+    ['15 minutes prep', 15],
+    ['30 minutes active', 30],
+    ['1 hour 15 minutes total', 75],
+    ['up to 1 hour', 60],
+    ['under 30 minutes', 30],
+    ['30 minutes or less', 30],
+    ['30 or 40 minutes', 40],
+  ])('ignores words that hold no time in "%s"', (value, minutes) => {
+    expect(parseMinutes(value)).toBe(minutes)
   })
 
   it('allows labels and words that do not change the amount', () => {

@@ -202,8 +202,9 @@ on every page, whatever language it declares; see
 Words that only one Host's Scraper reads stay in that Scraper.
 
 A value that is only partly understood is not guessed at. `parseMinutes` throws
-when anything but filler words is left around the amounts, and `parseYields`
-returns the page's wording when the word after the number is not a known unit.
+when the text around the amounts holds another number or a unit name, and
+`parseYields` returns the page's wording when the word after the number is not a
+known unit.
 
 ## Registration Model
 

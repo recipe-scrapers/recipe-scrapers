@@ -10,8 +10,8 @@ export interface DurationWords {
   readonly hours?: readonly string[]
   readonly minutes?: readonly string[]
   readonly seconds?: readonly string[]
-  /** Words around the amounts that don't change them, such as "and" or "about". */
-  readonly fillers?: readonly string[]
+  /** Words that add one amount to the next, such as "and". */
+  readonly joiners?: readonly string[]
 }
 
 /** A unit as `[singular, plural]`, the words `parseYields` writes. */
@@ -23,8 +23,15 @@ export interface YieldWords {
   readonly itemUnits?: readonly YieldUnit[]
   /** Amounts that are not a count, such as cups. Only English has them. */
   readonly measureUnits?: readonly YieldUnit[]
-  /** Words that mean the number counts servings, such as "Personen". */
+  /** Measures that keep the page's wording: abbreviations and other spellings. */
+  readonly measures?: readonly string[]
+  /** Plural words that mean the number counts servings, such as "Personen". */
   readonly servings?: readonly string[]
+  /**
+   * The singular of those words, and abbreviations. Kept apart because "4
+   * generous servings" counts servings but "4 burgers per person" does not.
+   */
+  readonly serving?: readonly string[]
   /**
    * Verbs that make the number after them count servings whatever follows
    * it, as in "Serves 4 as a main".
@@ -42,7 +49,7 @@ export interface YieldWords {
   readonly sizes?: readonly string[]
 }
 
-/** Words between the two ends of a range, as in "4 to 6". */
+/** Words between the two ends of a range, as in "4 to 6" or "4 or 5". */
 export type RangeWords = readonly string[]
 
 /** Words for "step" in a Step Label, as in "Step 3:". */

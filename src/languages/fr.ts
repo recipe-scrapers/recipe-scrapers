@@ -5,13 +5,14 @@ export const durationWords: DurationWords = {
   hours: ['heures', 'heure'],
   minutes: ['minutes', 'minute'],
   seconds: ['secondes'],
-  fillers: ['et', 'environ'],
+  joiners: ['et'],
 }
 
-export const rangeWords: RangeWords = ['à']
+export const rangeWords: RangeWords = ['à', 'ou']
 
 export const yieldWords: YieldWords = {
-  servings: ['personnes', 'personne', 'portions', 'portion', 'parts', 'part'],
+  servings: ['personnes', 'portions', 'parts'],
+  serving: ['personne', 'portion', 'part', 'pers'],
   items: ['pièces', 'pièce'],
 }
 

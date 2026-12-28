@@ -137,8 +137,17 @@ describe('SchemaOrgPlugin', () => {
     expect(unreadable.prepTime).toBeNull()
 
     expect(times('30\u5206\u949f', 'PT10M', 'PT20M').totalTime()).toBe(30)
-    // A templated part states nothing, so the other one is the total.
-    expect(times('', 'PTnullM', 'PT20M').totalTime()).toBe(20)
+    expect(times('1 hour (plus chilling)', 'PT10M', 'PT20M').totalTime()).toBe(60)
+    expect(times('PT0M', 'PT10M', 'PT20M').totalTime()).toBe(30)
+
+    // These parts state no time, so the other one is the total.
+    for (const placeholder of ['PTnullM', '0', 'N/A', 'none', '--', '\u2014', 'PT0M']) {
+      expect(times('', placeholder, 'PT20M').totalTime()).toBe(20)
+    }
+
+    const started = performance.now()
+    times('', `${' '.repeat(80_000)}x`, 'PT20M').totalTime()
+    expect(performance.now() - started).toBeLessThan(500)
   })
 
   it('reads the most specific yield when several are published', () => {

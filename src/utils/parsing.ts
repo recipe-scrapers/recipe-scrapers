@@ -91,65 +91,54 @@ const BARE_MINUTES = new RegExp(
   'u',
 )
 
-/** A label on its own line or before a colon, as in "Total time: 30 min". */
-const DURATION_LABEL = /^[^\d:\n]*[:\n]/
-
 /**
- * A unit name before the first number, as in "eine Stunde", so the text there
- * is part of the duration rather than a label. "time" is left out: it is an
- * hour in Danish and Norwegian, but far more often part of an English label.
+ * A number, or a unit name without one as in "an hour", so the text around an
+ * amount holds more time that we can't read. "time" is left out: it is an hour
+ * in Danish and Norwegian, but far more often part of an English label.
  */
-const SPELLED_OUT_DURATION = new RegExp(
-  `(?<!\\p{L})${wordPattern([...UNIT_MINUTES.keys()].filter((name) => name !== 'time'))}(?!\\p{L})`,
-  'iu',
+const UNREAD_TIME = new RegExp(
+  `\\p{N}|(?<!\\p{L})${wordPattern([...UNIT_MINUTES.keys()].filter((name) => name !== 'time'))}(?!\\p{L})`,
+  'u',
 )
 
-/** Words and punctuation that can stand around the amounts of a duration. */
-const DURATION_FILLER = new RegExp(
-  `(?<!\\p{L})${wordPattern(DURATION_WORDS.flatMap(({ fillers = [] }) => fillers))}(?!\\p{L})|[\\s.,+&~]`,
-  'gu',
+/** All that can stand between two amounts that add up, as in "1 hour and 15 minutes". */
+const DURATION_JOINER = new RegExp(
+  `^(?:[\\s.,+&]|${wordPattern(DURATION_WORDS.flatMap(({ joiners = [] }) => joiners))}(?!\\p{L}))*$`,
+  'u',
 )
-
-/** The `P` or `PT` of an ISO 8601 duration that is otherwise malformed, as in "PT30 minutes". */
-const ISO_PREFIX = /^pt?\s*(?=\d)/
 
 /**
- * Reads a written duration. Returns `null` when any part of it is not
- * understood: the sum of the parts we know would be a time the page does not
- * state.
+ * Reads a written duration. Words around it are ignored: "45 minutes, plus
+ * chilling" is 45, the least it takes, because the rest can't be measured.
+ * Returns `null` when the text holds another time that we can't read, since
+ * the part we know would not be the time the page states.
  */
 function parseHumanDurationMinutes(value: string): number | null {
-  const text = asciiFractions(value).trim()
-  const label = DURATION_LABEL.exec(text)?.[0] ?? ''
-  const normalized = normalizeString(
-    SPELLED_OUT_DURATION.test(label) ? text : text.slice(label.length),
-  )
+  const text = normalizeString(asciiFractions(value))
     .toLowerCase()
-    .replace(ISO_PREFIX, '')
     .replace(BARE_MINUTES, '$1 $2 min')
 
-  const matches = Array.from(normalized.matchAll(DURATION_PATTERN))
-  const rest = normalized.replace(DURATION_PATTERN, ' ').replace(DURATION_FILLER, '')
-
-  if (matches.length === 0 || rest) {
-    return null
-  }
-
   let totalMinutes = 0
+  let end = 0
 
-  for (const { groups = {} } of matches) {
+  for (const match of text.matchAll(DURATION_PATTERN)) {
+    const { lower = '0', amount = '', unit = '' } = match.groups ?? {}
+    const textBefore = text.slice(end, match.index)
+    const isUnderstood =
+      end === 0 ? !UNREAD_TIME.test(textBefore) : DURATION_JOINER.test(textBefore)
+
     // A range such as "30-40 minutes" counts as its longer end.
-    const amount = parseAmount(groups.amount ?? '')
-    const lower = groups.lower === undefined ? 0 : parseAmount(groups.lower)
-
-    if (lower > amount) {
+    if (!isUnderstood || parseAmount(lower) > parseAmount(amount)) {
       return null
     }
 
-    totalMinutes += amount * (UNIT_MINUTES.get(groups.unit ?? '') ?? Number.NaN)
+    totalMinutes += parseAmount(amount) * (UNIT_MINUTES.get(unit) ?? Number.NaN)
+    end = match.index + match[0].length
   }
 
-  return Number.isFinite(totalMinutes) ? Math.round(totalMinutes) : null
+  const isRead = end > 0 && Number.isFinite(totalMinutes) && !UNREAD_TIME.test(text.slice(end))
+
+  return isRead ? Math.round(totalMinutes) : null
 }
 
 /**
@@ -167,8 +156,8 @@ const NEGATIVE_ISO_DURATION = /^\s*(?:-P|P[\dT]\S*-)/i
 
 /**
  * Converts an ISO 8601 or human-readable duration to whole minutes. Throws
- * when any part of the value cannot be read, and on negative ISO 8601
- * durations.
+ * when the value holds no time, or one that can only partly be read, and on
+ * negative ISO 8601 durations.
  *
  * @TODO Implement [Temporal.Duration](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/Duration) once it lands.
  */

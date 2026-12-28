@@ -12,25 +12,10 @@ export const durationWords: DurationWords = {
   hours: ['hours', 'hour', 'hrs', 'hr', 'h'],
   minutes: ['minutes', 'minute', 'mins', 'min', 'm'],
   seconds: ['seconds', 'second', 'secs', 'sec', 's'],
-  fillers: [
-    'about',
-    'approximately',
-    'approx',
-    'around',
-    'and',
-    'plus',
-    'cooks',
-    'ready',
-    'in',
-    'total time',
-    'cook time',
-    'cooking time',
-    'prep time',
-    'preparation time',
-  ],
+  joiners: ['and', 'plus'],
 }
 
-export const rangeWords: RangeWords = ['to']
+export const rangeWords: RangeWords = ['to', 'or']
 
 export const yieldWords: YieldWords = {
   itemUnits: [
@@ -71,7 +56,26 @@ export const yieldWords: YieldWords = {
     ['deciliter', 'deciliters'],
     ['liter', 'liters'],
   ],
-  servings: ['servings', 'serving', 'portions', 'portion', 'people', 'persons', 'person'],
+  measures: [
+    'tsp',
+    'tbsp',
+    'fl oz',
+    'oz',
+    'lb',
+    'lbs',
+    'g',
+    'kg',
+    'ml',
+    'cl',
+    'dl',
+    'l',
+    'litre',
+    'litres',
+    'millilitre',
+    'millilitres',
+  ],
+  servings: ['servings', 'portions', 'people', 'persons'],
+  serving: ['serving', 'portion', 'person'],
   serves: ['serves', 'serve'],
   makes: ['makes', 'make'],
   leadIns: ['yields', 'yield', 'about', 'approximately', 'approx', 'around'],
