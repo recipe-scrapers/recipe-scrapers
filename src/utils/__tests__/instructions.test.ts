@@ -13,6 +13,7 @@ import {
   isInstructions,
   isRedundantStepName,
   readPageInstructions,
+  removeInstructionHeading,
   splitInstructions,
   splitNumberedInstructions,
   stringsToInstructions,
@@ -125,6 +126,14 @@ describe('splitInstructions', () => {
     const input = 'Preparation: Step one.\n\nStep two.'
     const output = splitInstructions(input)
     expect(output).toEqual(['Step one.', 'Step two.'])
+  })
+
+  it('removes a heading only as a whole word', () => {
+    expect(removeInstructionHeading('Methodically mix the dough.')).toBe(
+      'Methodically mix the dough.',
+    )
+    expect(removeInstructionHeading('Method: Mix the dough.')).toBe('Mix the dough.')
+    expect(removeInstructionHeading('Directions\nMix the dough.')).toBe('Mix the dough.')
   })
 
   it('leaves string without known heading untouched', () => {
