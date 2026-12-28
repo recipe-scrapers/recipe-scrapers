@@ -1,6 +1,43 @@
 import { describe, expect, it } from 'bun:test'
 
-import { createRating } from '../ratings'
+import { createRating, parseAverage, parseCount } from '../ratings'
+
+describe('parseAverage', () => {
+  it.each([
+    ['4.7', 4.7],
+    ['4,7', 4.7],
+    ['4.667', 4.667],
+    ['4,667', 4.667],
+    ['4.5 out of 5', 4.5],
+    ['4,5/5', 4.5],
+    ['5', 5],
+  ])('reads "%s"', (text, value) => {
+    expect(parseAverage(text)).toBe(value)
+  })
+
+  it('is NaN when the text does not start with a number', () => {
+    expect(parseAverage('')).toBeNaN()
+    expect(parseAverage('none')).toBeNaN()
+  })
+})
+
+describe('parseCount', () => {
+  it.each([
+    ['1234', 1234],
+    ['1,234', 1234],
+    ['1.234', 1234],
+    ['1 234 avis', 1234],
+    ['1.234.567', 1_234_567],
+    ['12.0', 12],
+    ['0', 0],
+  ])('reads "%s"', (text, count) => {
+    expect(parseCount(text)).toBe(count)
+  })
+
+  it('is NaN when the text does not start with a number', () => {
+    expect(parseCount('no votes')).toBeNaN()
+  })
+})
 
 describe('createRating', () => {
   it('keeps an average and its count', () => {

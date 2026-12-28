@@ -21,7 +21,7 @@ import { parseJsonWithRepair } from '@/utils/json'
 import { extractRecipeMicrodata } from '@/utils/microdata'
 import { parseYields } from '@/utils/parse-yields'
 import { languageTag, normalizeString, parseMinutes, splitToList } from '@/utils/parsing'
-import { createRating } from '@/utils/ratings'
+import { createRating, parseAverage, parseCount } from '@/utils/ratings'
 import { mostSpecificYield } from '@/utils/yield-parts'
 
 import type { Person, SchemaOrgData, Recipe as SchemaRecipe, Thing } from './schema-org.interface'
@@ -728,14 +728,13 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
    * scale (`bestRating` above 5) are rescaled.
    */
   private ratingValue(rating: AggregateRating): number | null {
-    const text = this.getSchemaTextValue(rating.ratingValue)
-    let value = Number.parseFloat(text)
+    let value = parseAverage(this.getSchemaTextValue(rating.ratingValue))
 
     if (Number.isNaN(value)) return null
 
     if (value > 5) {
-      const bestRating = Number.parseFloat(this.getSchemaTextValue(rating.bestRating))
-      const worstRating = Number.parseFloat(this.getSchemaTextValue(rating.worstRating))
+      const bestRating = parseAverage(this.getSchemaTextValue(rating.bestRating))
+      const worstRating = parseAverage(this.getSchemaTextValue(rating.worstRating))
 
       if (!Number.isNaN(bestRating) && bestRating > 5) {
         const lowerBound = Number.isNaN(worstRating) ? 0 : worstRating
@@ -760,7 +759,7 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     const countText =
       this.getSchemaTextValue(aggregate.ratingCount) ||
       this.getSchemaTextValue(aggregate.reviewCount)
-    const count = countText ? Math.floor(Number.parseFloat(countText)) : null
+    const count = countText ? parseCount(countText) : null
     const rating = createRating(this.ratingValue(aggregate), Number.isNaN(count) ? null : count)
 
     if (!rating) {

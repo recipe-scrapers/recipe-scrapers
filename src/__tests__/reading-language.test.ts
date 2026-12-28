@@ -95,6 +95,19 @@ describe('reading ambiguous numbers', () => {
     expect(recipe).toMatchObject({ prepTime: 1440, cookTime: 30, totalTime: 1470 })
   })
 
+  it('reads averages and counts the same way in every language', async () => {
+    const aggregateRating = {
+      '@type': 'AggregateRating',
+      ratingValue: '4.667',
+      ratingCount: '1.234',
+    }
+
+    for (const language of ['de', 'en', null]) {
+      const { rating } = await scrapeRecipe(page(language, { aggregateRating }), URL)
+      expect(rating).toEqual({ value: 4.67, count: 1234 })
+    }
+  })
+
   it('does not read a JSON number as text in the Declared Language', async () => {
     expect((await scrapeRecipe(page('de', { recipeYield: 2.667 }), URL)).yields).toBe(
       '2.667 servings',
