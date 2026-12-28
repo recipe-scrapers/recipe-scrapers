@@ -42,3 +42,40 @@ export function parseAmount(text: string): number {
 
   return whole === undefined ? value : Number(whole) + value
 }
+
+/** Fractions cooks use, as `[value, text]`. */
+const COMMON_FRACTIONS: readonly (readonly [number, string])[] = [
+  [1 / 8, '1/8'],
+  [1 / 4, '1/4'],
+  [1 / 3, '1/3'],
+  [3 / 8, '3/8'],
+  [1 / 2, '1/2'],
+  [5 / 8, '5/8'],
+  [2 / 3, '2/3'],
+  [3 / 4, '3/4'],
+  [7 / 8, '7/8'],
+]
+
+/** How far a value can be from a common fraction and still be written as one. */
+const FRACTION_TOLERANCE = 0.005
+
+/**
+ * Writes an amount as text that `parseAmount` reads: a whole number, a common
+ * fraction such as `1 1/2`, or else a decimal with up to two places.
+ *
+ * @param value A positive number
+ * @param isDecimal Write decimals only, to match an amount written as one
+ */
+export function formatAmount(value: number, isDecimal = false): string {
+  const whole = Math.floor(value)
+  const fraction = COMMON_FRACTIONS.find(
+    ([size]) => Math.abs(value - whole - size) < FRACTION_TOLERANCE,
+  )?.[1]
+
+  if (fraction && !isDecimal) {
+    return whole === 0 ? fraction : `${whole} ${fraction}`
+  }
+
+  // Two significant digits where two places would round to 0.
+  return String(Number(value < 0.01 ? value.toPrecision(2) : value.toFixed(2)))
+}

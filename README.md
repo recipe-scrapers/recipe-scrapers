@@ -380,7 +380,38 @@ Browser code that only needs general utilities should use the dedicated
 browser-safe utilities subpath:
 
 ```typescript
-import { parseYields } from 'recipe-scrapers/utils'
+import { parseYields, readYield } from 'recipe-scrapers/utils'
+```
+
+### Reading Yields
+
+`yields` is text: `4-6 servings`, `2 dozen`, or the page's own wording when its
+unit isn't recognized (`9 rice balls`). To scale a recipe, `readYield` turns
+that text, or a yield a person typed, into numbers:
+
+```typescript
+import { readYield } from 'recipe-scrapers/utils'
+
+readYield('4-6 servings') // { quantity: 4, upperQuantity: 6, kind: 'servings' }
+readYield('2 dozen') // { quantity: 24, upperQuantity: null, kind: 'items' }
+readYield('1 1/2 cups') // { quantity: 1.5, upperQuantity: null, kind: 'measure' }
+readYield('9 rice balls') // { quantity: 9, upperQuantity: null, kind: null }
+readYield('Makes a batch') // null
+```
+
+`kind` is `null` when the text has a quantity but its unit isn't recognized. A
+number on its own counts servings.
+
+`scaleYield` writes the yield of a scaled recipe. It returns `null` when it
+can't tell what to scale:
+
+```typescript
+import { scaleYield } from 'recipe-scrapers/utils'
+
+scaleYield('28-32 cookies', 2) // '56-64 cookies'
+scaleYield('1 loaf', 2) // '2 loaves'
+scaleYield('1 1/2 cups', 2) // '3 cups'
+scaleYield('9 large or 16 small brownies', 2) // null
 ```
 
 You can also validate with any [Standard Schema](https://github.com/standard-schema/standard-schema) compatible schema (for example Valibot).

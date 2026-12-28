@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 
-import { parseYields } from '../parse-yields'
+import { parseYields, readYield, scaleYield } from '../parse-yields'
 import { mostSpecificYield } from '../yield-parts'
 
 describe('parseYields', () => {
@@ -195,6 +195,51 @@ describe('parseYields', () => {
   })
 })
 
+describe('readYield', () => {
+  it('reads the quantity and what it counts', () => {
+    expect(readYield('4 servings')).toEqual({ quantity: 4, upperQuantity: null, kind: 'servings' })
+    expect(readYield('4-6 personen')).toEqual({ quantity: 4, upperQuantity: 6, kind: 'servings' })
+    expect(readYield('24 cookies')).toEqual({ quantity: 24, upperQuantity: null, kind: 'items' })
+    expect(readYield('1 1/2 cups')).toEqual({ quantity: 1.5, upperQuantity: null, kind: 'measure' })
+  })
+
+  it('reads a bare number as servings', () => {
+    expect(readYield('4')).toEqual({ quantity: 4, upperQuantity: null, kind: 'servings' })
+  })
+
+  it('counts a dozen as 12 items', () => {
+    expect(readYield('2-3 dozen cookies')).toEqual({
+      quantity: 24,
+      upperQuantity: 36,
+      kind: 'items',
+    })
+  })
+
+  it('has no kind when the unit is not recognized', () => {
+    expect(readYield('9 rice balls')).toEqual({ quantity: 9, upperQuantity: null, kind: null })
+  })
+
+  it('returns null without a number it can read', () => {
+    for (const text of [
+      '',
+      'Makes a batch',
+      '1,000 cookies',
+      '6-4 servings',
+      '1/0 cups',
+      '12-inch pizza',
+    ]) {
+      expect(readYield(text)).toBeNull()
+    }
+  })
+
+  it.each(['4-6 servings', '12 items', '2 dozen', '5 cups (about 120 crackers)', '9 rice balls'])(
+    'reads "%s" the same after parseYields',
+    (text) => {
+      expect(readYield(parseYields(text))).toEqual(readYield(text))
+    },
+  )
+})
+
 describe('mostSpecificYield', () => {
   it('prefers a later text that says more about the same quantity', () => {
     expect(mostSpecificYield(['4', '4-6'])).toBe('4-6')
@@ -209,5 +254,69 @@ describe('mostSpecificYield', () => {
     expect(mostSpecificYield(['4-6', '4 servings'])).toBe('4-6')
     expect(mostSpecificYield(['Makes a batch', '12'])).toBe('Makes a batch')
     expect(mostSpecificYield([])).toBeUndefined()
+  })
+})
+
+describe('scaleYield', () => {
+  it.each([
+    ['4 servings', 2, '8 servings'],
+    ['4-6 servings', 1.5, '6-9 servings'],
+    ['28-32 cookies', 2, '56-64 cookies'],
+    ['1 loaf', 2, '2 loaves'],
+    ['1 recipe', 2, '2 recipes'],
+    ['2 loaves', 0.5, '1 loaf'],
+    ['1 1/2 cups', 2, '3 cups'],
+    ['1/2 cup', 2, '1 cup'],
+    ['1 cup', 0.5, '1/2 cup'],
+    ['1 cup', 1 / 3, '1/3 cup'],
+    ['2.5 liters', 3, '7.5 liters'],
+    ['2 dozen', 2, '4 dozen'],
+    ['4 Portionen', 2, '8 servings'],
+    ['4', 2, '8 servings'],
+  ])('scales "%s" by %d', (text, factor, expected) => {
+    expect(scaleYield(text, factor)).toBe(expected)
+  })
+
+  it('keeps the words of a unit it does not recognize', () => {
+    expect(scaleYield('9 rice balls', 2)).toBe('18 rice balls')
+    expect(scaleYield('Makes 6 burritos', 2)).toBe('12 burritos')
+    expect(scaleYield('Makes enough for 2 pizzas', 2)).toBe('Makes enough for 4 pizzas')
+    expect(scaleYield('750 g di crema pasticcera', 2)).toBe('1500 g di crema pasticcera')
+  })
+
+  it('drops a remark whose number would no longer be true', () => {
+    expect(scaleYield('24 cookies (2 dozen)', 2)).toBe('48 cookies')
+    expect(scaleYield('14 Pizza (12 servings)', 2)).toBe('28 Pizza')
+    expect(scaleYield('4 cups (packed)', 2)).toBe('8 cups (packed)')
+  })
+
+  it.each([
+    'Makes a batch',
+    '1,000 cookies',
+    '9x13 pan',
+    '12-inch pizza',
+    '9 large or 16 small brownies',
+    '4 as a main, 8 as a side',
+  ])('returns null for "%s"', (text) => {
+    expect(scaleYield(text, 2)).toBeNull()
+  })
+
+  it('returns what parseYields does for a factor of 1', () => {
+    expect(scaleYield('24 cookies (2 dozen)', 1)).toBe('24 cookies (2 dozen)')
+  })
+
+  it('rejects a factor that is not a positive number', () => {
+    for (const factor of [0, -1, Number.NaN, Number.POSITIVE_INFINITY]) {
+      expect(() => scaleYield('4 servings', factor)).toThrow(RangeError)
+    }
+  })
+
+  it('scales long input in linear time', () => {
+    const started = performance.now()
+
+    scaleYield(`4 x${'('.repeat(200_000)}`, 2)
+    scaleYield(`4 x${'(1'.repeat(100_000)}`, 2)
+    scaleYield(`4 x${' '.repeat(200_000)}y`, 2)
+    expect(performance.now() - started).toBeLessThan(1000)
   })
 })
