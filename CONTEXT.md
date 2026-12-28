@@ -65,6 +65,21 @@ _Avoid_: Missing field when the page simply has no value; reserve "missing" for 
 A value the caller supplies for a Recipe Field in case the Recipe Page does not publish one.
 _Avoid_: Default, when the library itself would be choosing the value.
 
+**Declared Language**:
+The language a Recipe Page says it is written in. It is a Published Value, and
+it may be absent.
+_Avoid_: Detected language; locale, which also covers regional formatting.
+
+**Supported Language**:
+A language whose recipe wording is recognized and verified by at least one Test
+Fixture from a real Recipe Page.
+_Avoid_: Supported when words are recognized but no Test Fixture covers them.
+
+**Language Vocabulary**:
+The recipe words of one language, such as its names for time units, servings,
+steps and measures.
+_Avoid_: Locale, translations; dictionary when it suggests general words.
+
 **Author**:
 The person or organization the Recipe Page credits with the recipe, or, when the page credits no one and the Host is a First-party Publisher, that publisher.
 _Avoid_: Brand, publisher, or site name for a Host whose recipes are not all made in-house.
