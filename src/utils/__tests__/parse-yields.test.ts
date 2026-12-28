@@ -66,6 +66,19 @@ describe('parseYields', () => {
     expect(parseYields(text)).toBe('4 servings')
   })
 
+  it.each([
+    '1 lasagne for six people',
+    '1 tarte pour six personnes',
+    '1 Kuchen f\u00fcr zw\u00f6lf Personen',
+    '1 g\u00e2teau de six parts',
+    '1 lasagne serves six people',
+    '3 bowls or two servings',
+    '3 bowls and two servings',
+  ])('does not count the servings in "%s" by its number', (text) => {
+    expect(parseYields(text)).toBe(text)
+    expect(readYield(text)?.kind).toBeNull()
+  })
+
   it('reads words for pieces in other languages as items', () => {
     expect(parseYields('12 pezzi')).toBe('12 items')
     expect(parseYields('12 St\u00fcck')).toBe('12 items')

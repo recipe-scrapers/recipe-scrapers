@@ -173,6 +173,9 @@ describe('parseMinutes', () => {
     '1 hour to 90 minutes',
     'eine Stunde\n30 Minuten',
     'PT1H30X',
+    "mezz'ora e 10 minuti",
+    '1 hour and half an hour',
+    '1 hour and a half day',
   ])('rejects "%s", which it only partly understands', (value) => {
     expect(() => parseMinutes(value)).toThrow('invalid duration')
   })
@@ -201,7 +204,25 @@ describe('parseMinutes', () => {
     ['under 30 minutes', 30],
     ['30 minutes or less', 30],
     ['30 or 40 minutes', 40],
+    ["30 minutes d'attente", 30],
+    ['30 minutes d\u2019attente', 30],
+    ["30 minutes (Grandma's way)", 30],
+    ['30 Minuten (s. Tipp)', 30],
+    ['30 minutos, dificultad media', 30],
   ])('ignores words that hold no time in "%s"', (value, minutes) => {
+    expect(parseMinutes(value)).toBe(minutes)
+  })
+
+  it.each([
+    ['1 hour and a half', 90],
+    ['1 heure et demie', 90],
+    ['2 ore e mezza', 150],
+    ['1 hora y media', 90],
+    ['1 hora e meia', 90],
+    ['1 timme och en halv', 90],
+    ['1 hour and a half, plus chilling', 90],
+    ['1 day and a half', 2160],
+  ])('reads the half in "%s"', (value, minutes) => {
     expect(parseMinutes(value)).toBe(minutes)
   })
 

@@ -79,11 +79,19 @@ const UNIT_MINUTES: ReadonlyMap<string, number> = new Map(
 
 const DURATION_UNIT = `(?<unit>${wordPattern(UNIT_MINUTES.keys())})(?!\\p{L})`
 
+const DURATION_JOINERS = wordPattern(DURATION_WORDS.flatMap(({ joiners = [] }) => joiners))
+
+/** A half of the unit before it, as in "1 hour and a half" or "1 heure et demie". */
+const AND_A_HALF = `(?<half> ${DURATION_JOINERS} ${wordPattern(DURATION_WORDS.flatMap(({ halves = [] }) => halves))}(?!\\p{L}))?`
+
 // The lookbehind starts each match at the first digit of a number and never
 // right after a `/`, so a denominator is not read as the amount, and a long
 // run of digits is scanned once rather than once per digit (linear, not
 // quadratic, on untrusted page input).
-const DURATION_PATTERN = new RegExp(`(?<![\\d/])${AMOUNT_RANGE}\\s*${DURATION_UNIT}`, 'gu')
+const DURATION_PATTERN = new RegExp(
+  `(?<![\\d/])${AMOUNT_RANGE}\\s*${DURATION_UNIT}${AND_A_HALF}`,
+  'gu',
+)
 
 /** Minutes written after the hours without a unit: the "30" in "1h30". */
 const BARE_MINUTES = new RegExp(
@@ -94,18 +102,16 @@ const BARE_MINUTES = new RegExp(
 /**
  * A number, or a unit name without one as in "an hour", so the text around an
  * amount holds more time that we can't read. "time" is left out: it is an hour
- * in Danish and Norwegian, but far more often part of an English label.
+ * in Danish and Norwegian, but far more often part of an English label. So are
+ * symbols such as "d", which mean a unit only after a number: "d'attente".
  */
 const UNREAD_TIME = new RegExp(
-  `\\p{N}|(?<!\\p{L})${wordPattern([...UNIT_MINUTES.keys()].filter((name) => name !== 'time'))}(?!\\p{L})`,
+  `\\p{N}|(?<!\\p{L})${wordPattern([...UNIT_MINUTES.keys()].filter((name) => name.length > 1 && name !== 'time'))}(?!\\p{L})`,
   'u',
 )
 
 /** All that can stand between two amounts that add up, as in "1 hour and 15 minutes". */
-const DURATION_JOINER = new RegExp(
-  `^(?:[\\s.,+&]|${wordPattern(DURATION_WORDS.flatMap(({ joiners = [] }) => joiners))}(?!\\p{L}))*$`,
-  'u',
-)
+const DURATION_JOINER = new RegExp(`^(?:[\\s.,+&]|${DURATION_JOINERS}(?!\\p{L}))*$`, 'u')
 
 /**
  * Reads a written duration. Words around it are ignored: "45 minutes, plus
@@ -122,7 +128,7 @@ function parseHumanDurationMinutes(value: string): number | null {
   let end = 0
 
   for (const match of text.matchAll(DURATION_PATTERN)) {
-    const { lower = '0', amount = '', unit = '' } = match.groups ?? {}
+    const { lower = '0', amount = '', unit = '', half } = match.groups ?? {}
     const textBefore = text.slice(end, match.index)
     const isUnderstood =
       end === 0 ? !UNREAD_TIME.test(textBefore) : DURATION_JOINER.test(textBefore)
@@ -132,7 +138,8 @@ function parseHumanDurationMinutes(value: string): number | null {
       return null
     }
 
-    totalMinutes += parseAmount(amount) * (UNIT_MINUTES.get(unit) ?? Number.NaN)
+    totalMinutes +=
+      (parseAmount(amount) + (half ? 0.5 : 0)) * (UNIT_MINUTES.get(unit) ?? Number.NaN)
     end = match.index + match[0].length
   }
 

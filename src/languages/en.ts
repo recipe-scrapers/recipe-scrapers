@@ -13,6 +13,7 @@ export const durationWords: DurationWords = {
   minutes: ['minutes', 'minute', 'mins', 'min', 'm'],
   seconds: ['seconds', 'second', 'secs', 'sec', 's'],
   joiners: ['and', 'plus'],
+  halves: ['half', 'a half'],
 }
 
 export const rangeWords: RangeWords = ['to', 'or']
@@ -76,7 +77,8 @@ export const yieldWords: YieldWords = {
   ],
   servings: ['servings', 'portions', 'people', 'persons'],
   serving: ['serving', 'portion', 'person'],
-  serves: ['serves', 'serve'],
+  connectors: ['for', 'per', 'of', 'with', 'and', 'plus'],
+  serves: ['serves', 'serve', 'feeds', 'feed'],
   makes: ['makes', 'make'],
   leadIns: ['yields', 'yield', 'about', 'approximately', 'approx', 'around'],
   items: ['tacquitos', 'appetizers', 'appetizer'],

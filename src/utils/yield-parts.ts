@@ -1,3 +1,4 @@
+import { RANGE_WORDS } from '@/languages/ranges'
 import type { YieldUnit, YieldWords } from '@/languages/types'
 import { wordPattern } from '@/languages/word-pattern'
 import { YIELD_WORDS } from '@/languages/yields'
@@ -66,9 +67,15 @@ const WORD_AFTER = new RegExp(
   'iu',
 )
 
-/** Servings described in up to three words, as in "generous main course servings". */
+/** Words after which a new amount can start, as in "for six people" or "or two servings". */
+const NEW_AMOUNT = wordPattern([...words('connectors'), ...words('serves'), ...RANGE_WORDS.flat()])
+
+/**
+ * Servings described in up to three words, as in "generous main course
+ * servings". The number of "1 lasagne for six people" counts the lasagne.
+ */
 const DESCRIBED_SERVINGS = new RegExp(
-  `^\\s*(?:\\p{L}+[\\s-]+){1,3}${wordPattern(words('servings'))}${WORD_END}`,
+  `^\\s*(?:(?!${NEW_AMOUNT}(?!\\p{L}))\\p{L}+[\\s-]+){1,3}${wordPattern(words('servings'))}${WORD_END}`,
   'iu',
 )
 

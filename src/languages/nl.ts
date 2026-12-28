@@ -6,6 +6,7 @@ export const durationWords: DurationWords = {
   minutes: ['minuten', 'minuut'],
   seconds: ['seconden'],
   joiners: ['en'],
+  halves: ['half', 'een half'],
 }
 
 export const rangeWords: RangeWords = ['tot', 'of']
@@ -13,6 +14,7 @@ export const rangeWords: RangeWords = ['tot', 'of']
 export const yieldWords: YieldWords = {
   servings: ['personen', 'porties'],
   serving: ['persoon', 'portie', 'pers'],
+  connectors: ['voor', 'per', 'van', 'met', 'en'],
   items: ['stuks', 'stuk'],
 }
 

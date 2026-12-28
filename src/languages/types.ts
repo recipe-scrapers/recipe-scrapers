@@ -12,6 +12,8 @@ export interface DurationWords {
   readonly seconds?: readonly string[]
   /** Words that add one amount to the next, such as "and". */
   readonly joiners?: readonly string[]
+  /** Words for half of the unit before them, as in "1 hour and a half". */
+  readonly halves?: readonly string[]
 }
 
 /** A unit as `[singular, plural]`, the words `parseYields` writes. */
@@ -32,6 +34,11 @@ export interface YieldWords {
    * generous servings" counts servings but "4 burgers per person" does not.
    */
   readonly serving?: readonly string[]
+  /**
+   * Words that a new amount can follow, as in "1 lasagne for six
+   * people", where the 1 does not count the people.
+   */
+  readonly connectors?: readonly string[]
   /**
    * Verbs that make the number after them count servings whatever follows
    * it, as in "Serves 4 as a main".
