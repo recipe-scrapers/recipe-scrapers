@@ -1,6 +1,8 @@
 import { RANGE_WORDS } from '@/languages/ranges'
 import { wordPattern } from '@/languages/word-pattern'
 
+import { groupedIn, parseNumber } from './numbers'
+
 /** Unicode vulgar fractions, `¼ ½ ¾` and `⅐` through `⅞`. */
 const VULGAR_FRACTIONS = /[¼-¾⅐-⅞]/g
 
@@ -16,10 +18,11 @@ export function asciiFractions(value: string): string {
 }
 
 /**
- * An amount: a whole number with an optional decimal part (`1.5`, `1,5`), a
- * mixed fraction (`1 1/2`, `1-1/2`), or a plain fraction (`1/2`).
+ * An amount: a number that can have decimals or groups of thousands (`1.5`,
+ * `1,5`, `1.234,5`), a mixed fraction (`1 1/2`, `1-1/2`), or a plain fraction
+ * (`1/2`).
  */
-const AMOUNT = String.raw`\d+(?:[.,]\d+|(?:\s+|-)\d+/\d+|/\d+)?`
+const AMOUNT = String.raw`\d+(?:(?:[.,]\d+)+|(?:\s+|-)\d+/\d+|/\d+)?`
 
 /** Hyphens, dashes and tildes that join the two ends of a range. */
 const RANGE_SIGN = String.raw`[-\u2010-\u2015\u2212~\u301c\uff5e]`
@@ -32,13 +35,16 @@ const RANGE_SIGN = String.raw`[-\u2010-\u2015\u2212~\u301c\uff5e]`
 export const AMOUNT_RANGE = String.raw`(?:(?!\d+-\d+/\d)(?<lower>${AMOUNT})\s*(?:${RANGE_SIGN}|${wordPattern(RANGE_WORDS.flat())}(?!\p{L}))\s*)?(?<amount>${AMOUNT})`
 
 /**
- * Reads an amount matched by `AMOUNT_RANGE`. A zero denominator gives a
- * number that is not finite.
+ * Reads an amount matched by `AMOUNT_RANGE`. A zero denominator, or a number
+ * such as `1,2,3`, gives a number that is not finite.
+ *
+ * @param text The amount
+ * @param language Settles a number such as `1.234`; see `parseNumber`
  */
-export function parseAmount(text: string): number {
+export function parseAmount(text: string, language?: string | null): number {
   const [last = '', whole] = text.split(/\s+|-/).toReversed()
-  const [numerator = '', denominator] = last.replace(',', '.').split('/')
-  const value = Number(numerator) / Number(denominator ?? 1)
+  const [numerator = '', denominator] = last.split('/')
+  const value = parseNumber(numerator, groupedIn(language)) / Number(denominator ?? 1)
 
   return whole === undefined ? value : Number(whole) + value
 }

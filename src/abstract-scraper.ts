@@ -136,6 +136,7 @@ export abstract class AbstractScraper<Options extends ScraperOptions = ScraperOp
   protected readonly instructionStructure?: InstructionStructure
 
   #siteExtractors: ScraperExtractors | null = null
+  #readingLanguage: string | null | undefined
 
   /**
    * Site-specific extractors, including Ingredient Group recovery and page
@@ -166,16 +167,34 @@ export abstract class AbstractScraper<Options extends ScraperOptions = ScraperOp
   }
 
   /**
+   * The language that settles text with more than one meaning, resolved once
+   * per page. It is the same as `language()`, but `null` when that fails:
+   * `scrape()` reports the failure with the `language` field.
+   */
+  #resolveReadingLanguage(): string | null {
+    if (this.#readingLanguage === undefined) {
+      try {
+        this.#readingLanguage = this.language()
+      } catch {
+        this.#readingLanguage = null
+      }
+    }
+
+    return this.#readingLanguage
+  }
+
+  /**
    * Main extraction method - tries site-specific first, then plugins,
    * then applies post-processing.
    */
   public async extract<Key extends keyof RecipeFields>(field: Key): Promise<RecipeFields[Key]> {
     // 1. Extract the raw value
-    let value = await this.recipeExtractor.extract(field, this.#resolvedExtractors[field])
+    const language = this.#resolveReadingLanguage()
+    let value = await this.recipeExtractor.extract(field, this.#resolvedExtractors[field], language)
 
     // 2. Apply post-processors
     for (const processor of this.pluginManager.getPostProcessors()) {
-      value = await processor.process(field, value)
+      value = await processor.process(field, value, language)
     }
 
     return value
@@ -323,7 +342,11 @@ export abstract class AbstractScraper<Options extends ScraperOptions = ScraperOp
     field: 'ingredients' | 'instructions',
   ): Promise<{ found: boolean; runtimeFailure: boolean }> {
     try {
-      const value = await this.recipeExtractor.extract(field, this.#resolvedExtractors[field])
+      const value = await this.recipeExtractor.extract(
+        field,
+        this.#resolvedExtractors[field],
+        this.#resolveReadingLanguage(),
+      )
       return {
         found: value.some((group) => group.items.length > 0),
         runtimeFailure: false,

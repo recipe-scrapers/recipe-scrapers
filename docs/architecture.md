@@ -117,9 +117,14 @@ Important ordering behavior:
 Extractor plugins extend `ExtractorPlugin` and must implement:
 
 - `supports(field)`
-- `extract(field)`
+- `extract(field, language?)`
 - `name`
 - `priority`
+
+`language` is what `AbstractScraper.language()` returns, resolved once per page:
+the Declared Language, else `fallbackLanguage`, else `null`. Plugins need it only
+for text that means different things in different languages, such as `1.234`
+(`src/utils/numbers.ts`), and can leave the argument out.
 
 Built-in extractors:
 
@@ -152,7 +157,7 @@ failure surfaces as an extraction runtime error instead of silently degrading to
 Post-processors extend `PostProcessorPlugin` and run per-field:
 
 - `shouldProcess(field)`
-- `process(field, value)`
+- `process(field, value, language?)`
 - `name`
 - `priority`
 

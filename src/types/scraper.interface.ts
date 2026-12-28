@@ -61,7 +61,8 @@ export interface ScraperOptions {
   fallbackYield?: string
   /**
    * Language to use when the Recipe Page declares none, such as `'en'`.
-   * A declared language always takes precedence.
+   * A declared language always takes precedence. It also settles how to read
+   * a number such as `1.234`, which is 1234 in German.
    *
    * When omitted, `language` is `null`. A blank fallback that is needed fails
    * extraction.

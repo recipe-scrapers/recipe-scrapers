@@ -16,6 +16,11 @@ interface YieldWord {
 export interface YieldParts extends YieldReading {
   /** The amount or range in ASCII digits, such as "1 1/2" or "4-6". */
   amount: string
+  /**
+   * Amounts to rewrite in the page's wording, as `[written, rewritten]`,
+   * because English would read them as another number.
+   */
+  rewrites: readonly (readonly [string, string])[]
   /** How many the amount counts by: 12 for a dozen, otherwise 1. */
   countedBy: number
   /** The English names to write for the unit, or `null` to keep the page's wording. */
@@ -149,11 +154,23 @@ function findYieldWord(before: string, after: string): { word?: YieldWord; isBar
 }
 
 /**
- * Splits a yield into its amount and unit, or returns `null` when it has no
- * number, one that could be read in two ways, such as "1,000", or one that is a
- * size, as in "12 inch pizza".
+ * Writes an amount so that it reads the same without its language: the
+ * "1.234" of a German page is "1234".
  */
-export function splitYield(value: string): YieldParts | null {
+function withoutLanguage(amount: string, language: string | null | undefined): string {
+  const quantity = parseAmount(amount, language)
+
+  return parseAmount(amount) === quantity ? amount : String(quantity)
+}
+
+/**
+ * Splits a yield into its amount and unit, or returns `null` when it has no
+ * number, or one that is a size, as in "12 inch pizza".
+ *
+ * @param value The yield text
+ * @param language Settles a number such as `1.234`; see `parseNumber`
+ */
+export function splitYield(value: string, language?: string | null): YieldParts | null {
   const text = asciiFractions(value)
     .replace(OPTIONAL_PLURAL, '')
     .replace(SERVING_SIZE, '')
@@ -164,12 +181,11 @@ export function splitYield(value: string): YieldParts | null {
     return null
   }
 
-  const { lower, amount = '' } = match.groups
-  const quantity = parseAmount(lower ?? amount)
-  const upper = parseAmount(amount)
-  const isAmbiguous = [lower, amount].some((part) => part && /[.,]\d{3}/.test(part))
+  const { lower: writtenLower, amount: writtenAmount = '' } = match.groups
+  const quantity = parseAmount(writtenLower ?? writtenAmount, language)
+  const upper = parseAmount(writtenAmount, language)
 
-  if (!Number.isFinite(quantity) || !Number.isFinite(upper) || upper < quantity || isAmbiguous) {
+  if (!Number.isFinite(quantity) || !Number.isFinite(upper) || upper < quantity) {
     return null
   }
 
@@ -180,6 +196,8 @@ export function splitYield(value: string): YieldParts | null {
     return null
   }
 
+  const amount = withoutLanguage(writtenAmount, language)
+  const lower = writtenLower && withoutLanguage(writtenLower, language)
   const isRange = upper > quantity
   const { word, isBare } = findYieldWord(before, after)
 
@@ -202,6 +220,10 @@ export function splitYield(value: string): YieldParts | null {
     // A dozen is read as 12 items.
     unit: names ? nameFor(countedBy === 1 ? names : ITEM_NAMES, reading) : unitText(after),
     amount: isRange ? `${lower}-${amount}` : amount,
+    rewrites: [
+      ...(writtenLower && lower ? [[writtenLower, lower] as const] : []),
+      [writtenAmount, amount],
+    ],
     countedBy,
     names,
     keepsRemark: word?.unit !== undefined,
@@ -253,14 +275,20 @@ function specificity({ upperQuantity, isBare }: YieldParts): number {
  * cards write the number first and the full text second (`["28", "28-32
  * cookies"]`), so a later text replaces the first when it starts from the
  * same quantity and says more.
+ *
+ * @param texts The published yields, in order
+ * @param language Settles a number such as `1.234`; see `parseNumber`
  */
-export function mostSpecificYield(texts: readonly string[]): string | undefined {
+export function mostSpecificYield(
+  texts: readonly string[],
+  language?: string | null,
+): string | undefined {
   const [first, ...others] = texts
   let best = first
-  let bestParts = first === undefined ? null : splitYield(first)
+  let bestParts = first === undefined ? null : splitYield(first, language)
 
   for (const text of others) {
-    const parts = splitYield(text)
+    const parts = splitYield(text, language)
 
     if (
       parts &&

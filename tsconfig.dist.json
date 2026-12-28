@@ -10,6 +10,7 @@
     }
   },
   "include": [
+    "src/__tests__/reading-language.test.ts",
     "src/__tests__/recipe-result.test.ts",
     "src/schemas/__tests__/recipe-types.test.ts",
     "src/schemas/__tests__/required-fields.test.ts"

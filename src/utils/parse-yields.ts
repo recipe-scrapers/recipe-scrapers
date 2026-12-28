@@ -63,10 +63,13 @@ function findParenthetical(text: string): string | null {
  * readYield('9 rice balls') // { quantity: 9, upperQuantity: null, kind: null, unit: 'rice balls' }
  *
  * @param value The yield text
+ * @param language The language it is written in, such as "de", which settles a
+ *   number such as "1.234". Leave it out for a Recipe Object's `yields`, whose
+ *   numbers are already written to be read as English
  * @returns The reading, or `null` when the text has no number we can read
  */
-export function readYield(value: string): YieldReading | null {
-  const parts = splitYield(value)
+export function readYield(value: string, language?: string | null): YieldReading | null {
+  const parts = splitYield(value, language)
 
   if (!parts) {
     return null
@@ -90,10 +93,15 @@ export function readYield(value: string): YieldReading | null {
  * returned as written rather than as a "0" yield, which would read as a
  * recipe that makes nothing. Whitespace is collapsed in both.
  *
+ * A number that English would read differently is rewritten, so the result
+ * can be read without the language: "1.200 Kekse" in German is "1200 Kekse".
+ *
  * @param value The yield text from the recipe
+ * @param language The language it is written in, such as "de", which settles a
+ *   number such as "1.234". Without one it is read as English
  * @returns The number of servings, items, dozen, batches, etc.
  */
-export function parseYields(value: string): string {
+export function parseYields(value: string, language?: string | null): string {
   // Collapsed inline rather than with `normalizeString`: importing
   // `./parsing` would pull the duration parser into the `utils` entry.
   const writtenText = value.replace(/\s+/g, ' ').trim()
@@ -102,10 +110,14 @@ export function parseYields(value: string): string {
     throw new Error('Yield text is required')
   }
 
-  const parts = splitYield(value)
+  const parts = splitYield(value, language)
 
   if (!parts?.names) {
-    return removeLeadIn(writtenText)
+    const rewrites = parts?.rewrites ?? []
+
+    return removeLeadIn(
+      rewrites.reduce((text, [written, amount]) => text.replace(written, amount), writtenText),
+    )
   }
 
   const text = `${parts.amount} ${nameFor(parts.names, parts)}`
@@ -123,6 +135,12 @@ export interface ScaleYieldOptions {
    * @default false
    */
   wholeNumbers?: boolean
+  /**
+   * The language the yield is written in, such as "de", which settles a number
+   * such as "1.234". Leave it out for a Recipe Object's `yields`, whose
+   * numbers are already written to be read as English.
+   */
+  language?: string | null
 }
 
 /**
@@ -150,13 +168,13 @@ export interface ScaleYieldOptions {
 export function scaleYield(
   value: string,
   factor: number,
-  { wholeNumbers = false }: ScaleYieldOptions = {},
+  { wholeNumbers = false, language }: ScaleYieldOptions = {},
 ): string | null {
   if (!Number.isFinite(factor) || factor <= 0) {
     throw new RangeError(`Scale factor must be a positive number: ${factor}`)
   }
 
-  const parts = splitYield(value)
+  const parts = splitYield(value, language)
 
   // Without unit words there is another number, which might need scaling too.
   if (!parts?.unit) {
@@ -164,7 +182,7 @@ export function scaleYield(
   }
 
   if (factor === 1) {
-    return parseYields(value)
+    return parseYields(value, language)
   }
 
   const isRounded = wholeNumbers && parts.kind !== 'measure'

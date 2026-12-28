@@ -402,6 +402,14 @@ readYield('Makes a batch') // null
 A number on its own counts servings. `kind` is `null` when the unit isn't
 recognized, and `unit` then holds the text's own words for it.
 
+Numbers are read as English unless you pass a language, which settles text such
+as `1.200`. Leave it out for a Recipe Object's `yields`: the scraper has already
+used the page's language and rewritten such a number.
+
+```typescript
+readYield('1.200 Kekse', 'de') // { quantity: 1200, upperQuantity: null, kind: null, unit: 'Kekse' }
+```
+
 Only `servings` is a serving count that nutrition can be divided by. `items`
 covers both `12 cookies` and `1 cake`, so whether one of them is a serving is
 for your app to decide.
@@ -591,6 +599,10 @@ A written time is `null` when it holds a number that isn't recognized as time,
 and a yield whose unit isn't recognized keeps the page's wording. Words that
 can't be measured are left out of a time: "45 minutes, plus chilling" is 45, the
 least it takes.
+
+A number's shape settles most of them: `1,5` is always 1.5. For one that could
+be read in two ways, such as `1.234`, the page's declared language decides, then
+`fallbackLanguage`, and otherwise it is read as English.
 
 ## Acquiring HTML Responsibly
 
