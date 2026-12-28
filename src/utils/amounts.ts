@@ -1,5 +1,6 @@
 import { RANGE_WORDS } from '@/languages/ranges'
 import { wordPattern } from '@/languages/word-pattern'
+import { asciiDigits } from '@/languages/writing-systems'
 
 import { parseNumber } from './numbers'
 
@@ -7,12 +8,12 @@ import { parseNumber } from './numbers'
 const VULGAR_FRACTIONS = /[¼-¾⅐-⅞]/g
 
 /**
- * Rewrites vulgar fractions and the fraction slash as ASCII, so `1½` and
- * `1 ½` both become `1 1/2`. Only the fraction characters are decomposed;
+ * Rewrites vulgar fractions, the fraction slash and full-width digits as
+ * ASCII, so `1½` and `1 ½` both become `1 1/2`. Only the fraction characters are decomposed;
  * NFKD on the whole string would split accented words such as "días".
  */
-export function asciiFractions(value: string): string {
-  return value
+export function asciiAmounts(value: string): string {
+  return asciiDigits(value)
     .replace(VULGAR_FRACTIONS, (fraction) => ` ${fraction.normalize('NFKD')}`)
     .replace(/\u2044/g, '/')
 }
@@ -25,7 +26,7 @@ export function asciiFractions(value: string): string {
 const AMOUNT = String.raw`\d+(?:(?:[.,]\d+)+|(?:\s+|-)\d+/\d+|/\d+)?`
 
 /** Hyphens, dashes and tildes that join the two ends of a range. */
-const RANGE_SIGN = String.raw`[-\u2010-\u2015\u2212~\u301c\uff5e]`
+const RANGE_SIGN = String.raw`[-\u2010-\u2015\u2212\uff0d~\u301c\uff5e]`
 
 /**
  * A pattern source for an amount or a range of two, for use inside a larger

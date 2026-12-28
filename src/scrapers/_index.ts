@@ -19,6 +19,7 @@ import { CookiesAndCups } from './cookiesandcups'
 import { CookingCircle } from './cookingcircle'
 import { CookingLight } from './cookinglight'
 import { Cookomix } from './cookomix'
+import { Cookpad } from './cookpad'
 import { CooksCountry } from './cookscountry'
 import { CooksIllustrated } from './cooksillustrated'
 import { CookWell } from './cookwell'
@@ -83,6 +84,7 @@ import { TwentyFourKitchen } from './twentyfourkitchen'
 import { WeightWatchers } from './weightwatchers'
 import { WholeFoodsMarket } from './wholefoodsmarket'
 import { WilliamsSonoma } from './williamssonoma'
+import { Xiachufang } from './xiachufang'
 
 /**
  * Constructor type for scraper classes. Instances type `parse()` and
@@ -120,6 +122,7 @@ const customScraperClasses = [
   CookingCircle,
   CookingLight,
   Cookomix,
+  Cookpad,
   CooksCountry,
   CooksIllustrated,
   CookWell,
@@ -184,6 +187,7 @@ const customScraperClasses = [
   WeightWatchers,
   WholeFoodsMarket,
   WilliamsSonoma,
+  Xiachufang,
 ] as const satisfies readonly ScraperClass[]
 
 /**
@@ -316,7 +320,6 @@ const SCHEMA_ORG_ONLY_HOSTS = [
   'cookingclassy.com',
   'cookinglsl.com',
   'cookingwithjanica.com',
-  'cookpad.com',
   'cookwithdana.com',
   'copykat.com',
   'countryliving.com',

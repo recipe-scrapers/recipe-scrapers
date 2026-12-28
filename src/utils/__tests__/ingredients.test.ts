@@ -219,6 +219,12 @@ describe('findSelectors', () => {
 })
 
 describe('splitAtIngredientHeadings', () => {
+  it('reads a heading that ends in a full-width colon', () => {
+    expect(splitAtIngredientHeadings(['腌料\uff1a', '盐'])).toEqual([
+      { name: '腌料', items: [{ value: '盐' }] },
+    ])
+  })
+
   it('starts an Ingredient Group at each heading written into the list', () => {
     expect(
       splitAtIngredientHeadings([

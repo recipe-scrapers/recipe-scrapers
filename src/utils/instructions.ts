@@ -2,8 +2,13 @@ import type { CheerioAPI } from 'cheerio'
 
 import { ExtractionFailedException } from '@/exceptions'
 import { INSTRUCTION_HEADING_WORDS } from '@/languages/instruction-headings'
-import { STEP_LABEL_WORDS } from '@/languages/step-labels'
+import {
+  STEP_LABEL_SEPARATOR,
+  STEP_LABEL_WORD,
+  UNSPACED_STEP_LABEL,
+} from '@/languages/step-label-pattern'
 import { wordPattern } from '@/languages/word-pattern'
+import { COLONS, DIGIT } from '@/languages/writing-systems'
 import type { InstructionGroup, InstructionItem, Instructions } from '@/types/recipe.interface'
 
 import { textGroups, type TextGroupStructure } from './dom'
@@ -23,9 +28,12 @@ export interface InstructionStructure extends TextGroupStructure {
   fallbackOnly?: boolean
 }
 
-/** A heading at the start of the instructions text, such as "Directions:". */
+/**
+ * A heading at the start of the instructions text, such as "Directions:". A
+ * word such as "步骤" is part of a Step Label when a number follows it.
+ */
 const INSTRUCTION_HEADING_PATTERN = new RegExp(
-  `^\\s*${wordPattern(INSTRUCTION_HEADING_WORDS.flat())}(?![\\p{L}\\p{N}])\\s*:?\\s*`,
+  `^\\s*(?!${UNSPACED_STEP_LABEL})${wordPattern(INSTRUCTION_HEADING_WORDS.flat())}(?![\\p{L}\\p{N}])\\s*[${COLONS}]?\\s*`,
   'iu',
 )
 
@@ -201,12 +209,14 @@ export function splitNumberedInstructions(value: string): string[] {
 
 /**
  * Step labels, optionally localized, followed by a number: "Step 1",
- * "Schritt 2", "Passo 3", "Étape 4", "stap 5", or a bare "1." / "2)".
+ * "Schritt 2", "Passo 3", "Étape 4", "stap 5", "第6步", or a bare "1." / "2)".
  */
 const STEP_LABEL_PATTERN = new RegExp(
-  `^(?:${wordPattern(STEP_LABEL_WORDS.flat())}\\s*)?\\d+(?:\\s*[:.)-])?\\s*`,
-  'i',
+  `^(?:(?:${STEP_LABEL_WORD}\\s*)?${DIGIT}+|${UNSPACED_STEP_LABEL})(?:\\s*${STEP_LABEL_SEPARATOR})?\\s*`,
+  'iu',
 )
+
+const TRAILING_STOP = new RegExp(`[.\\u3002${COLONS}]$`, 'u')
 
 // No leading `\s*`: an unanchored whitespace run before `$` backtracks
 // quadratically. Whitespace before the ellipsis is trimmed separately.
@@ -225,7 +235,7 @@ const TRAILING_ELLIPSIS_PATTERN = /(?:…|\.{3})$/
  */
 export function isRedundantStepName(name: string, text: string): boolean {
   const toPreview = (value: string) =>
-    value.replace(TRAILING_ELLIPSIS_PATTERN, '').trimEnd().replace(/[.:]$/, '').toLowerCase()
+    value.replace(TRAILING_ELLIPSIS_PATTERN, '').trimEnd().replace(TRAILING_STOP, '').toLowerCase()
 
   const fullName = normalizeString(name)
   const unlabeledName = fullName.replace(STEP_LABEL_PATTERN, '')

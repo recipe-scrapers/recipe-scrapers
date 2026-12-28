@@ -5,8 +5,15 @@ import { parse as parseDuration, toSeconds } from 'iso8601-duration'
 
 import { DURATION_WORDS } from '@/languages/durations'
 import { wordPattern } from '@/languages/word-pattern'
+import {
+  asciiPunctuation,
+  HAN_NUMERAL,
+  isUnspaced,
+  WORD_END,
+  WORD_START,
+} from '@/languages/writing-systems'
 
-import { AMOUNT_RANGE, asciiFractions, parseAmount } from './amounts'
+import { AMOUNT_RANGE, asciiAmounts, parseAmount } from './amounts'
 import { numbersInEnglish } from './numbers'
 
 /**
@@ -70,27 +77,35 @@ export function splitToList(value: string, separator: string | RegExp): string[]
 
 /** Every language's duration unit names, e.g. "minuti" or "minuter", with their length in minutes. */
 const UNIT_MINUTES: ReadonlyMap<string, number> = new Map(
-  DURATION_WORDS.flatMap(({ days = [], hours = [], minutes = [], seconds = [] }) => [
+  DURATION_WORDS.flatMap(({ days = [], hours = [], quarters = [], minutes = [], seconds = [] }) => [
     ...days.map((name) => [name, 24 * 60] as const),
     ...hours.map((name) => [name, 60] as const),
+    ...quarters.map((name) => [name, 15] as const),
     ...minutes.map((name) => [name, 1] as const),
     ...seconds.map((name) => [name, 1 / 60] as const),
   ]),
 )
 
-const DURATION_UNIT = `(?<unit>${wordPattern(UNIT_MINUTES.keys())})(?!\\p{L})`
+const DURATION_UNIT = `(?<unit>${wordPattern(UNIT_MINUTES.keys())})${WORD_END}`
 
-const DURATION_JOINERS = wordPattern(DURATION_WORDS.flatMap(({ joiners = [] }) => joiners))
+const JOINERS = DURATION_WORDS.flatMap(({ joiners = [] }) => joiners)
 
-/** A half of the unit before it, as in "1 hour and a half" or "1 heure et demie". */
-const AND_A_HALF = `(?<half> ${DURATION_JOINERS} ${wordPattern(DURATION_WORDS.flatMap(({ halves = [] }) => halves))}(?!\\p{L}))?`
+const DURATION_JOINERS = wordPattern(JOINERS)
+
+const HALVES = DURATION_WORDS.flatMap(({ halves = [] }) => halves)
+
+/** A half of the unit before it, as in "1 hour and a half", "1 heure et demie" or "1小时半". */
+const AND_A_HALF = `(?<half> ${DURATION_JOINERS} ${wordPattern(HALVES)}${WORD_END}| ?${wordPattern(JOINERS.filter(isUnspaced))}?${wordPattern(HALVES.filter(isUnspaced))})?`
+
+/** A half of the unit after it, as in "1个半小时". */
+const HALF_BEFORE = `(?:(?<halfBefore>${wordPattern(DURATION_WORDS.flatMap(({ halvesBefore = [] }) => halvesBefore))})\\s*)?`
 
 // The lookbehind starts each match at the first digit of a number and never
 // right after a `/` or a separator, so a denominator or the end of "1,2,30"
 // is not read as the amount, and a long number is scanned once rather than
 // once per digit (linear, not quadratic, on untrusted page input).
 const DURATION_PATTERN = new RegExp(
-  `(?<![\\d/]|\\d[.,])${AMOUNT_RANGE}\\s*${DURATION_UNIT}${AND_A_HALF}`,
+  `(?<![\\d/]|\\d[.,])${AMOUNT_RANGE}\\s*${HALF_BEFORE}${DURATION_UNIT}${AND_A_HALF}`,
   'gu',
 )
 
@@ -100,48 +115,62 @@ const BARE_MINUTES = new RegExp(
   'u',
 )
 
+/** Names of a unit that also label a time: "time" in English, "時間" in Chinese. */
+const TIME_LABELS: ReadonlySet<string> = new Set(['time', '時間'])
+
 /**
  * A number, or a unit name without one as in "an hour", so the text around an
- * amount holds more time that we can't read. "time" is left out: it is an hour
- * in Danish and Norwegian, but far more often part of an English label. So are
- * symbols such as "d", which mean a unit only after a number: "d'attente".
+ * amount holds more time that we can't read. Left out are names that are more
+ * often a label, and symbols such as "d", which mean a unit only after a
+ * number: "d'attente". Any name in Chinese characters counts after a number
+ * written in them, as in "一天" or "一時間".
  */
 const UNREAD_TIME = new RegExp(
-  `\\p{N}|(?<!\\p{L})${wordPattern([...UNIT_MINUTES.keys()].filter((name) => name.length > 1 && name !== 'time'))}(?!\\p{L})`,
+  [
+    '\\p{N}',
+    `${WORD_START}${wordPattern([...UNIT_MINUTES.keys()].filter((name) => name.length > 1 && !TIME_LABELS.has(name)))}${WORD_END}`,
+    `${HAN_NUMERAL}${wordPattern([...UNIT_MINUTES.keys()].filter(isUnspaced))}`,
+  ].join('|'),
   'u',
 )
 
 /** All that can stand between two amounts that add up, as in "1 hour and 15 minutes". */
-const DURATION_JOINER = new RegExp(`^(?:[\\s.,+&]|${DURATION_JOINERS}(?!\\p{L}))*$`, 'u')
+const DURATION_JOINER = new RegExp(`^(?:[\\s.,+&]|${DURATION_JOINERS}${WORD_END})*$`, 'u')
 
 /**
  * Reads a written duration. Words around it are ignored: "45 minutes, plus
  * chilling" is 45, the least it takes, because the rest can't be measured.
  * Returns `null` when the text holds another time that we can't read, since
- * the part we know would not be the time the page states.
+ * the part we know would not be the time the page states. Amounts add up from
+ * the largest unit down, or in any order with a joiner: "30 minutes 30分钟" is
+ * one time written twice.
  */
 function parseHumanDurationMinutes(value: string, language?: string | null): number | null {
-  const text = normalizeString(asciiFractions(numbersInEnglish(value, language)))
+  const text = normalizeString(asciiPunctuation(asciiAmounts(numbersInEnglish(value, language))))
     .toLowerCase()
     .replace(BARE_MINUTES, '$1 $2 min')
 
   let totalMinutes = 0
   let end = 0
+  let previousUnit = Number.POSITIVE_INFINITY
 
   for (const match of text.matchAll(DURATION_PATTERN)) {
-    const { lower = '0', amount = '', unit = '', half } = match.groups ?? {}
+    const { lower = '0', amount = '', unit = '', half, halfBefore } = match.groups ?? {}
     const textBefore = text.slice(end, match.index)
     const isUnderstood =
       end === 0 ? !UNREAD_TIME.test(textBefore) : DURATION_JOINER.test(textBefore)
 
     const quantity = parseAmount(amount)
+    const unitMinutes = UNIT_MINUTES.get(unit) ?? Number.NaN
+    const isAdded = unitMinutes < previousUnit || /[+&\p{L}]/u.test(textBefore)
 
     // A range such as "30-40 minutes" counts as its longer end.
-    if (!isUnderstood || parseAmount(lower) > quantity) {
+    if (!isUnderstood || !isAdded || parseAmount(lower) > quantity) {
       return null
     }
 
-    totalMinutes += (quantity + (half ? 0.5 : 0)) * (UNIT_MINUTES.get(unit) ?? Number.NaN)
+    totalMinutes += (quantity + (half || halfBefore ? 0.5 : 0)) * unitMinutes
+    previousUnit = unitMinutes
     end = match.index + match[0].length
   }
 

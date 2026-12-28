@@ -1,6 +1,7 @@
 import type { CheerioAPI } from 'cheerio'
 
 import { NoIngredientsFoundException } from '@/exceptions'
+import { COLONS, TRAILING_COLON } from '@/languages/writing-systems'
 import type { IngredientGroup, IngredientItem, Ingredients } from '@/types/recipe.interface'
 
 import { isPlainObject, isString } from './index'
@@ -110,7 +111,7 @@ export function stringsToIngredients(
  * ends in a colon and has no quantity. Short, so a long ingredient line
  * that happens to end in a colon is not taken for one.
  */
-const INGREDIENT_LIST_HEADING = /^[^\d:]+:$/
+const INGREDIENT_LIST_HEADING = new RegExp(`^[^\\d${COLONS}]+[${COLONS}]$`, 'u')
 
 /**
  * Splits an ingredient list into Ingredient Groups at headings written into
@@ -381,7 +382,7 @@ export function groupIngredients(
       const $el = $(el)
       const text = normalizeString($el.text())
 
-      if ($el.is(groupNameSelector)) return [{ heading: text.replace(/:$/, '') || null }]
+      if ($el.is(groupNameSelector)) return [{ heading: text.replace(TRAILING_COLON, '') || null }]
       return text ? [{ text }] : []
     })
 

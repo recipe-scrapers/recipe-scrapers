@@ -7,7 +7,7 @@ import { unitsOfMeasure } from 'parse-ingredient'
 import { DURATION_WORDS } from '../durations'
 import { INSTRUCTION_HEADING_WORDS } from '../instruction-headings'
 import { RANGE_WORDS } from '../ranges'
-import { STEP_LABEL_WORDS } from '../step-labels'
+import { STEP_LABEL_WORDS, STEP_ORDINAL_WORDS, STEP_REFERENCE_WORDS } from '../step-labels'
 import type { DurationWords } from '../types'
 import { YIELD_WORDS } from '../yields'
 
@@ -19,6 +19,8 @@ const COMBINED = {
   instructionHeadingWords: INSTRUCTION_HEADING_WORDS,
   rangeWords: RANGE_WORDS,
   stepLabelWords: STEP_LABEL_WORDS,
+  stepOrdinalWords: STEP_ORDINAL_WORDS,
+  stepReferenceWords: STEP_REFERENCE_WORDS,
   yieldWords: YIELD_WORDS,
 }
 

@@ -150,7 +150,9 @@ describe('parseMinutes', () => {
     expect(() => parseMinutes('1-'.repeat(100_000))).toThrow('invalid duration')
     expect(() => parseMinutes('1,'.repeat(100_000))).toThrow('invalid duration')
     expect(() => parseMinutes('1.234'.repeat(50_000))).toThrow('invalid duration')
-    expect(() => parseMinutes('1h'.repeat(100_000))).not.toThrow()
+    expect(() => parseMinutes('1h'.repeat(100_000))).toThrow('invalid duration')
+    expect(() => parseMinutes('1h+'.repeat(100_000))).not.toThrow()
+    expect(() => parseMinutes('1小时半'.repeat(50_000))).toThrow('invalid duration')
     expect(parseMinutes(`1h${' plus chilling'.repeat(20_000)}`)).toBe(60)
     expect(parseMinutes(`${'cooks in '.repeat(20_000)}1h`)).toBe(60)
     expect(() => parseMinutes(`1${' '.repeat(200_000)}x`)).toThrow('invalid duration')
@@ -163,8 +165,21 @@ describe('parseMinutes', () => {
 
   it.each([
     '1 t 30 min',
-    '1\u5c0f\u665230min',
-    '30\u5206\u949f',
+    '30분',
+    '两小时 30 min',
+    '一天\uff0c30分钟',
+    '数天\uff0c30分钟',
+    '2、3小时',
+    '2\uff0c3小时',
+    '30、40分钟',
+    '一時間30分',
+    '半日、30分',
+    '1小时三刻',
+    '30 minutes 30分钟',
+    '30 min 30 minutes',
+    '半小时',
+    '1个多小时',
+    '1小时到90分钟',
     '10 minutes, then 2 more',
     '45 minutes plus an hour',
     'half an hour and 10 minutes',
@@ -180,6 +195,43 @@ describe('parseMinutes', () => {
     '1 hour and a half day',
   ])('rejects "%s", which it only partly understands', (value) => {
     expect(() => parseMinutes(value)).toThrow('invalid duration')
+  })
+
+  it.each([
+    ['20分钟', 20],
+    ['20分鐘', 20],
+    ['1小时', 60],
+    ['2個小時', 120],
+    ['1个钟头', 60],
+    ['1小时30分钟', 90],
+    ['1小時30分', 90],
+    ['1小时零5分钟', 65],
+    ['1小时30', 90],
+    ['1小时30min', 90],
+    ['1小时\uff0c30分钟', 90],
+    ['1時間30分', 90],
+    ['1時間半', 90],
+    ['烹調時間 20分鐘', 20],
+    ['調理時間\uff1a30分', 30],
+    ['1小时又半', 90],
+    ['1小时 半', 90],
+    ['1小时1刻钟', 75],
+    ['1小时半', 90],
+    ['1个半小时', 90],
+    ['2個半小時', 150],
+    ['2天', 2880],
+    ['90秒', 2],
+    ['10-15分钟', 15],
+    ['10\uff5e15分钟', 15],
+    ['10到15分钟', 15],
+    ['\uff12\uff10分钟', 20],
+    ['1\uff0e5小时', 90],
+    ['约20分钟左右', 20],
+    ['时间\uff1a20分钟\uff08不含腌制\uff09', 20],
+    ['30分钟\uff0c分两次', 30],
+    ['20min左右', 20],
+  ])('reads the Chinese time "%s"', (value, minutes) => {
+    expect(parseMinutes(value)).toBe(minutes)
   })
 
   it('reads an ambiguous number in the given language, or else as English', () => {
@@ -235,6 +287,11 @@ describe('parseMinutes', () => {
     ['1 day and a half', 2160],
   ])('reads the half in "%s"', (value, minutes) => {
     expect(parseMinutes(value)).toBe(minutes)
+  })
+
+  it('adds amounts in any order when a word or sign joins them', () => {
+    expect(parseMinutes('15 minutes plus 1 hour')).toBe(75)
+    expect(parseMinutes('10 min + 10 min')).toBe(20)
   })
 
   it('allows labels and words that do not change the amount', () => {

@@ -3,6 +3,7 @@ import type { AggregateRating } from 'schema-dts'
 
 import { ExtractorPlugin } from '@/abstract-extractor-plugin'
 import { ExtractionFailedException, UnsupportedFieldException } from '@/exceptions'
+import { LIST_COMMA, TRAILING_COLON } from '@/languages/writing-systems'
 import type { RecipeEvidence, RecipeEvidenceReason } from '@/types/recipe-evidence.interface'
 import type { RecipeFields } from '@/types/recipe.interface'
 import { isFunction, isNumber, isPlainObject, isString, resolveErrorMessage } from '@/utils'
@@ -290,7 +291,7 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
         }
       }
     } else if (isString(value)) {
-      list = splitToList(this.getSchemaTextValue(value), ',')
+      list = splitToList(this.getSchemaTextValue(value), LIST_COMMA)
     }
 
     return new Set(list)
@@ -488,7 +489,7 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
         }
 
         // Start new group with section name
-        currentGroup = { name: name.replace(/:$/, '') || null, items: [] }
+        currentGroup = { name: name.replace(TRAILING_COLON, '') || null, items: [] }
 
         if (item.itemListElement) {
           const nestedResult = this.parseInstructions(item.itemListElement)
@@ -798,7 +799,7 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     // Keywords is a comma-separated text, and some sites also join several
     // into one array entry (["icing, frosting, dessert"]).
     return new Set(
-      [...this.schemaValueToList(keywords)].flatMap((keyword) => splitToList(keyword, ',')),
+      [...this.schemaValueToList(keywords)].flatMap((keyword) => splitToList(keyword, LIST_COMMA)),
     )
   }
 

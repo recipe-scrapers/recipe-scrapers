@@ -1,0 +1,105 @@
+{
+  "author": "SUMMER-L",
+  "description": "细腻丝滑～酸甜好吃～",
+  "yields": null,
+  "siteName": "下厨房",
+  "category": ["早餐"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": null,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["早餐", "快手菜", "蛋糕"],
+  "canonicalUrl": "https://www.xiachufang.com/recipe/107508795/",
+  "host": "xiachufang.com",
+  "title": "蓝莓慕斯巴斯克",
+  "ingredients": [
+    {
+      "name": "巴斯克",
+      "items": [
+        {
+          "value": "250克 奶油奶酪"
+        },
+        {
+          "value": "60克 糖粉"
+        },
+        {
+          "value": "2个 鸡蛋"
+        },
+        {
+          "value": "120g 淡奶油"
+        },
+        {
+          "value": "12g 玉米淀粉"
+        }
+      ]
+    },
+    {
+      "name": "蓝莓慕斯",
+      "items": [
+        {
+          "value": "40克 蓝莓酱"
+        },
+        {
+          "value": "40克 奶油奶酪"
+        },
+        {
+          "value": "10克 细砂糖"
+        },
+        {
+          "value": "180克 淡奶油"
+        },
+        {
+          "value": "30克 牛奶"
+        },
+        {
+          "value": "5克 吉利丁片"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "奶油奶酪软化，加入糖粉搅拌均匀，再分次加入鸡蛋液搅拌均匀，再加入淡奶油和玉米淀粉搅拌均匀"
+        },
+        {
+          "value": "六寸模具垫油纸，底部放几颗蓝莓"
+        },
+        {
+          "value": "将调好的巴斯克酱过筛倒入模具中，放入预热好的烤箱210度烤28分钟"
+        },
+        {
+          "value": "自制的蓝莓酱"
+        },
+        {
+          "value": "吉利丁片泡软，倒入30克温牛奶，搅拌融化 奶油奶酪加入糖和淡奶油以及蓝莓酱混合打发至酸奶状"
+        },
+        {
+          "value": "加入牛奶和吉利丁，混合搅拌均匀"
+        },
+        {
+          "value": "出炉的巴斯克"
+        },
+        {
+          "value": "将蓝莓慕斯食材倒在烤好的巴斯克上"
+        },
+        {
+          "value": "冰箱冷藏四小时以上脱模"
+        },
+        {
+          "value": "装饰几颗蓝莓🫐"
+        }
+      ]
+    }
+  ],
+  "image": "https://i2.chuimg.com/59d2ce5ab2fe44d38a4d9f522a2c4f1d_1920w_2560h.jpg?imageView2/2/w/660/interlace/1/q/75",
+  "language": null
+}

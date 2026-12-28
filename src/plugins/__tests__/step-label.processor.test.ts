@@ -19,6 +19,42 @@ describe('StepLabelPlugin', () => {
     expect(plugin.shouldProcess('title')).toBe(false)
   })
 
+  it.each([
+    ['第1步、番茄切丁', '番茄切丁'],
+    ['第一步\uff1a番茄切丁', '番茄切丁'],
+    ['第十二步 番茄切丁', '番茄切丁'],
+    ['第1步骤\uff1a番茄切丁', '番茄切丁'],
+    ['步骤1\uff1a番茄切丁', '番茄切丁'],
+    ['步驟\uff11\uff0e番茄切丁', '番茄切丁'],
+    ['步骤 1 番茄切丁', '番茄切丁'],
+    ['第1步 中火加热', '中火加热'],
+    ['第2步\uff0c200克面粉过筛', '200克面粉过筛'],
+    ['第一步\uff0c2个鸡蛋打散', '2个鸡蛋打散'],
+    ['步骤1\uff1a2个鸡蛋打散', '2个鸡蛋打散'],
+    ['Step 1\uff1aMix', 'Mix'],
+  ])('strips the Chinese Step Label of "%s"', (step, text) => {
+    expect(stripped(step)).toEqual([text])
+  })
+
+  it('keeps Chinese steps that only mention another step', () => {
+    const values = [
+      '步骤1的面团擀平',
+      '第一步的番茄切丁',
+      '第1步',
+      '一步一步搅拌',
+      '步骤1、2的面团混合',
+      '第1步、第2步的材料混合',
+      '第1步、2步重复',
+      '第1步、2、3步重复',
+      '第一步、二步重复',
+      '步骤2-3重复两次',
+      '步骤1 中的面团擀平',
+      '步骤1.5厘米厚',
+    ]
+
+    expect(stripped(...values)).toEqual(values)
+  })
+
   it('strips a leading Step Label in several languages', () => {
     expect(
       stripped(
