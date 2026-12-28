@@ -113,6 +113,7 @@ describe('parseMinutes', () => {
   it('parses human-readable durations in other European languages', () => {
     expect(parseMinutes('35 minuti')).toBe(35)
     expect(parseMinutes('Tillagningstid\n   30 minuter')).toBe(30)
+    expect(parseMinutes('2 heures 120 secondes')).toBe(122)
     expect(parseMinutes('1 Stunde 15 Minuten')).toBe(75)
     expect(parseMinutes('1,5 timer')).toBe(90)
     expect(parseMinutes('2 horas')).toBe(120)

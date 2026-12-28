@@ -1,6 +1,9 @@
 import type { CheerioAPI } from 'cheerio'
 
 import { ExtractionFailedException } from '@/exceptions'
+import { INSTRUCTION_HEADING_WORDS } from '@/languages/instruction-headings'
+import { STEP_LABEL_WORDS } from '@/languages/step-labels'
+import { wordPattern } from '@/languages/word-pattern'
 import type { InstructionGroup, InstructionItem, Instructions } from '@/types/recipe.interface'
 
 import { textGroups, type TextGroupStructure } from './dom'
@@ -20,10 +23,11 @@ export interface InstructionStructure extends TextGroupStructure {
   fallbackOnly?: boolean
 }
 
-/**
- * List of possible headings to remove from instructions.
- */
-const INSTRUCTION_HEADINGS = ['Preparation', 'Directions', 'Instructions', 'Method', 'Steps']
+/** A heading at the start of the instructions text, such as "Directions:". */
+const INSTRUCTION_HEADING_PATTERN = new RegExp(
+  `^\\s*${wordPattern(INSTRUCTION_HEADING_WORDS.flat())}\\s*:?\\s*`,
+  'i',
+)
 
 /**
  * Creates an InstructionItem.
@@ -125,13 +129,7 @@ export function readPageInstructions(
  * Removes any heading from the start of the instructions string.
  */
 export function removeInstructionHeading(value: string) {
-  for (const heading of INSTRUCTION_HEADINGS) {
-    const regex = new RegExp(`^\\s*${heading}\\s*:?\\s*`, 'i')
-    if (regex.test(value)) {
-      return value.replace(regex, '')
-    }
-  }
-  return value
+  return value.replace(INSTRUCTION_HEADING_PATTERN, '')
 }
 
 const NEW_LINE_REGEX = /\n\s*\n+/
@@ -205,8 +203,10 @@ export function splitNumberedInstructions(value: string): string[] {
  * Step labels, optionally localized, followed by a number: "Step 1",
  * "Schritt 2", "Passo 3", "Étape 4", "stap 5", or a bare "1." / "2)".
  */
-const STEP_LABEL_PATTERN =
-  /^(?:(?:step|schritt|passo|paso|etape|étape|stap|steg|trin|krok|fase)\s*)?\d+(?:\s*[:.)-])?\s*/i
+const STEP_LABEL_PATTERN = new RegExp(
+  `^(?:${wordPattern(STEP_LABEL_WORDS.flat())}\\s*)?\\d+(?:\\s*[:.)-])?\\s*`,
+  'i',
+)
 
 // No leading `\s*`: an unanchored whitespace run before `$` backtracks
 // quadratically. Whitespace before the ellipsis is trimmed separately.

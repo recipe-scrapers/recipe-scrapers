@@ -1,0 +1,70 @@
+import { describe, expect, it } from 'bun:test'
+import { readdirSync } from 'node:fs'
+import path from 'node:path'
+
+import { DURATION_WORDS } from '../durations'
+import { INSTRUCTION_HEADING_WORDS } from '../instruction-headings'
+import { STEP_LABEL_WORDS } from '../step-labels'
+import type { DurationWords } from '../types'
+import { YIELD_WORDS } from '../yields'
+
+const LANGUAGES_DIR = path.resolve(import.meta.dir, '..')
+
+/** Each word group a Language Vocabulary can export, and the list that combines it. */
+const COMBINED = {
+  durationWords: DURATION_WORDS,
+  instructionHeadingWords: INSTRUCTION_HEADING_WORDS,
+  stepLabelWords: STEP_LABEL_WORDS,
+  yieldWords: YIELD_WORDS,
+}
+
+const vocabularies = await Promise.all(
+  readdirSync(LANGUAGES_DIR)
+    .filter((file) => /^[a-z]{2,3}\.ts$/.test(file))
+    .map(async (file) => ({
+      language: path.basename(file, '.ts'),
+      groups: (await import(path.join(LANGUAGES_DIR, file))) as Record<string, unknown>,
+    })),
+)
+
+/** Every string in a word group, however it is nested. */
+function wordsIn(group: unknown): string[] {
+  if (typeof group === 'string') return [group]
+  return Object.values(group as object).flatMap(wordsIn)
+}
+
+describe('Language Vocabularies', () => {
+  it('finds the vocabulary files', () => {
+    expect(vocabularies.map(({ language }) => language)).toContain('en')
+  })
+
+  it.each(vocabularies)('combines every word group of $language', ({ groups }) => {
+    expect(Object.keys(groups).length).toBeGreaterThan(0)
+
+    for (const [name, group] of Object.entries(groups)) {
+      expect(Object.keys(COMBINED)).toContain(name)
+      expect(COMBINED[name as keyof typeof COMBINED] as readonly unknown[]).toContain(group)
+    }
+  })
+
+  // Matching lowercases text or ignores case, and words go into patterns unescaped.
+  it.each(vocabularies)('writes $language words in lowercase letters', ({ groups }) => {
+    for (const word of wordsIn(groups)) {
+      expect(word).toMatch(/^[\p{L}\p{M}]+(?: [\p{L}\p{M}]+)*$/u)
+      expect(word).toBe(word.toLowerCase())
+    }
+  })
+
+  it('gives each duration word one meaning across languages', () => {
+    const units = new Map<string, keyof DurationWords>()
+
+    for (const words of DURATION_WORDS) {
+      for (const unit of Object.keys(words) as (keyof DurationWords)[]) {
+        for (const word of words[unit] ?? []) {
+          expect([word, units.get(word) ?? unit]).toEqual([word, unit])
+          units.set(word, unit)
+        }
+      }
+    }
+  })
+})

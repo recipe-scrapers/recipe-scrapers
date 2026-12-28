@@ -1,3 +1,6 @@
+import { wordPattern } from '@/languages/word-pattern'
+import { YIELD_WORDS } from '@/languages/yields'
+
 // The first number in the yield text. No surrounding `\D*`: those never
 // changed the capture but made a digit-free string backtrack quadratically.
 const SERVE_REGEX_NUMBER = /(?<items>\d+(?:\.\d*)?)/
@@ -23,49 +26,19 @@ function findParenthetical(text: string): string | null {
   return null
 }
 
-const SERVE_REGEX_ITEMS =
-  /\bsandwiches\b|\btacquitos\b|\bmakes\b|\bcups\b|\bappetizer\b|\bporzioni\b|\bcookies\b|\b(large |small )?buns\b/i
+/** Words that make a number without a yield type count items, not servings. */
+const ITEM_WORD_PATTERN = new RegExp(
+  `\\b${wordPattern(YIELD_WORDS.flatMap(({ items = [] }) => items))}\\b`,
+  'i',
+)
 
-const RECIPE_YIELD_TYPES: [string, string][] = [
-  ['dozen', 'dozen'],
-  ['batch', 'batches'],
-  ['cake', 'cakes'],
-  ['sandwich', 'sandwiches'],
-  ['bun', 'buns'],
-  ['cookie', 'cookies'],
-  ['muffin', 'muffins'],
-  ['cupcake', 'cupcakes'],
-  ['loaf', 'loaves'],
-  ['pie', 'pies'],
-  ['cup', 'cups'],
-  ['pint', 'pints'],
-  ['gallon', 'gallons'],
-  ['ounce', 'ounces'],
-  ['pound', 'pounds'],
-  ['gram', 'grams'],
-  ['liter', 'liters'],
-  ['piece', 'pieces'],
-  ['layer', 'layers'],
-  ['scoop', 'scoops'],
-  ['bar', 'bars'],
-  ['patty', 'patties'],
-  ['hamburger bun', 'hamburger buns'],
-  ['pancake', 'pancakes'],
-  ['item', 'items'],
-  // ... add more types as needed, in [singular, plural] format ...
-]
+const YIELD_TYPES = YIELD_WORDS.flatMap(({ units = [] }) => units)
 
 /**
  * Every yield type name as a whole word, so "Barbecue" is not a `bar` and
- * "cupcakes" is a `cupcake` rather than a `cup`. Longest names first, so at
- * any one position "hamburger buns" is tried before "buns".
+ * "cupcakes" is a `cupcake` rather than a `cup`.
  */
-const YIELD_TYPE_PATTERN = new RegExp(
-  `\\b(?:${RECIPE_YIELD_TYPES.flat()
-    .sort((a, b) => b.length - a.length)
-    .join('|')})\\b`,
-  'gi',
-)
+const YIELD_TYPE_PATTERN = new RegExp(`\\b${wordPattern(YIELD_TYPES.flat())}\\b`, 'gi')
 
 /**
  * Returns the yield type that names what the number counts: the first one
@@ -77,7 +50,7 @@ function findYieldType(text: string, numberEnd: number): readonly [string, strin
 
   for (const match of text.matchAll(YIELD_TYPE_PATTERN)) {
     const name = match[0].toLowerCase()
-    const type = RECIPE_YIELD_TYPES.find((names) => names.includes(name))
+    const type = YIELD_TYPES.find((names) => names.includes(name))
 
     if (match.index >= numberEnd) {
       return type
@@ -142,7 +115,7 @@ export function parseYields(element: string): string {
   const amount = Number.parseFloat(matched)
   const plural = amount > 1 || amount === 0 ? 's' : ''
 
-  if (SERVE_REGEX_ITEMS.test(serveText)) {
+  if (ITEM_WORD_PATTERN.test(serveText)) {
     return `${matched} item${plural}`
   }
 

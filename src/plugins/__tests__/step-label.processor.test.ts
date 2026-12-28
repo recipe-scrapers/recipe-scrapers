@@ -29,6 +29,7 @@ describe('StepLabelPlugin', () => {
         'Schritt 5 - Teig ruhen lassen.',
         'Paso 6) Servir.',
         'Krok 7: Podávame.',
+        'Fase 8: Meng alles.',
       ),
     ).toEqual([
       'Schil de pompoen.',
@@ -38,6 +39,7 @@ describe('StepLabelPlugin', () => {
       'Teig ruhen lassen.',
       'Servir.',
       'Podávame.',
+      'Meng alles.',
     ])
   })
 

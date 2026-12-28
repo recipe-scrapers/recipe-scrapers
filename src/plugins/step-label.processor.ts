@@ -1,4 +1,6 @@
 import { PostProcessorPlugin } from '@/abstract-postprocessor-plugin'
+import { STEP_LABEL_WORDS } from '@/languages/step-labels'
+import { wordPattern } from '@/languages/word-pattern'
 import type { Instructions, RecipeFields } from '@/types/recipe.interface'
 import { isInstructions } from '@/utils/instructions'
 
@@ -9,8 +11,10 @@ import { isInstructions } from '@/utils/instructions'
  * word is required, so a step that starts with a quantity ("2 eggs") or a
  * plain "1." is left alone, and text must follow so a label-only step is kept.
  */
-const STEP_LABEL =
-  /^(?:step|stap|schritt|étape|etape|passo|paso|krok|steg|trin|trinn|vaihe)\s*\d+\s*(?:[:.)\u2013-]\s*)?(?=\S)/iu
+const STEP_LABEL = new RegExp(
+  `^${wordPattern(STEP_LABEL_WORDS.flat())}\\s*\\d+\\s*(?:[:.)\\u2013-]\\s*)?(?=\\S)`,
+  'iu',
+)
 
 /**
  * Removes Step Labels from the start of each instruction, wherever the steps

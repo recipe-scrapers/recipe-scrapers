@@ -3,6 +3,9 @@
  ******************************************************************************/
 import { parse as parseDuration, toSeconds } from 'iso8601-duration'
 
+import { DURATION_WORDS } from '@/languages/durations'
+import { wordPattern } from '@/languages/word-pattern'
+
 /**
  * Invisible characters that carry no meaning in recipe text: the zero-width
  * space, the byte order mark, and the soft hyphen, a line-break hint that
@@ -62,42 +65,24 @@ export function splitToList(value: string, separator: string | RegExp): string[]
   return items
 }
 
-/**
- * Duration unit names, in minutes, for English and common European
- * languages (German, Dutch, French, Italian, Spanish, Portuguese, and the
- * Scandinavian languages), e.g. "35 minuti" or "30 minuter".
- */
-const DURATION_UNITS: readonly (readonly [string, number])[] = [
-  [
-    'days day tage tag dagen jours jour giorni giorno días dias día dia dagar dager dage dag d',
-    24 * 60,
-  ],
-  [
-    'hours hour hrs hr stunden stunde std uur heures heure ore ora horas hora timmar timme timer time h',
-    60,
-  ],
-  ['minutes minute mins min minuten minuut minuti minuto minutos minuter minutter minutt m', 1],
-  [
-    'seconds second secs sec sekunden sekunde seconden secondes secondi segundos sekunder s',
-    1 / 60,
-  ],
-]
-
-const UNIT_MINUTES = new Map(
-  DURATION_UNITS.flatMap(([names, minutes]) =>
-    names.split(' ').map((name) => [name, minutes] as const),
-  ),
+/** Every language's duration unit names, e.g. "minuti" or "minuter", with their length in minutes. */
+const UNIT_MINUTES: ReadonlyMap<string, number> = new Map(
+  DURATION_WORDS.flatMap(({ days = [], hours = [], minutes = [], seconds = [] }) => [
+    ...days.map((name) => [name, 24 * 60] as const),
+    ...hours.map((name) => [name, 60] as const),
+    ...minutes.map((name) => [name, 1] as const),
+    ...seconds.map((name) => [name, 1 / 60] as const),
+  ]),
 )
 
 // An amount is a whole number with an optional decimal part (`1.5`, `1,5`),
-// mixed fraction (`1 1/2`), or plain fraction (`1/2`). Longest unit names
-// come first, so "minuten" is tried before "min" and "m". The lookbehind
+// mixed fraction (`1 1/2`), or plain fraction (`1/2`). The lookbehind
 // starts each match at the first digit of a number and never right after a
 // `/`, so a denominator is not read as the amount, and a long run of digits
 // is scanned once rather than once per digit (linear, not quadratic, on
 // untrusted page input).
 const DURATION_PATTERN = new RegExp(
-  `(?<![\\d/])(?<whole>\\d+)(?:(?<decimal>[.,]\\d+)|\\s+(?<numerator>\\d+)/(?<mixedDenominator>\\d+)|/(?<denominator>\\d+))?\\s*(?<unit>${[...UNIT_MINUTES.keys()].sort((a, b) => b.length - a.length).join('|')})(?![\\p{L}])`,
+  `(?<![\\d/])(?<whole>\\d+)(?:(?<decimal>[.,]\\d+)|\\s+(?<numerator>\\d+)/(?<mixedDenominator>\\d+)|/(?<denominator>\\d+))?\\s*(?<unit>${wordPattern(UNIT_MINUTES.keys())})(?![\\p{L}])`,
   'gu',
 )
 
