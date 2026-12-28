@@ -23,6 +23,7 @@ export class RecipeExtractor {
     extractor?: (
       prevValue: RecipeFields[Key] | undefined,
     ) => RecipeFields[Key] | Promise<RecipeFields[Key]>,
+    language?: string | null,
   ): Promise<RecipeFields[Key]> {
     let result: RecipeFields[Key] | undefined
 
@@ -34,7 +35,7 @@ export class RecipeExtractor {
       // that returns a value for the field.
       if (plugin.supports(field) && !isDefined(result)) {
         try {
-          result = await plugin.extract(field)
+          result = await plugin.extract(field, language)
         } catch (err) {
           if (!(err instanceof ExtractionFailedException)) {
             throw new ExtractionRuntimeException(field, `plugin "${plugin.name}"`, err)

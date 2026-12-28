@@ -9,5 +9,14 @@ export abstract class PostProcessorPlugin {
 
   abstract shouldProcess(field: keyof RecipeFields): boolean
 
-  abstract process<T>(field: keyof RecipeFields, value: T): T | Promise<T>
+  /**
+   * Changes an extracted value.
+   * @param field The field the value belongs to
+   * @param value The extracted value
+   * @param language The language the page declares, or else the caller's
+   *   `fallbackLanguage`, for text that means different things in different
+   *   languages. `null` when there is neither
+   * @returns The value to use
+   */
+  abstract process<T>(field: keyof RecipeFields, value: T, language?: string | null): T | Promise<T>
 }

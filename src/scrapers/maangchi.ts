@@ -4,7 +4,7 @@ import { texts } from '@/utils/dom'
 import { createIngredientGroup, createIngredientItem } from '@/utils/ingredients'
 import { createInstructionGroup, createInstructionItem } from '@/utils/instructions'
 import { normalizeString } from '@/utils/parsing'
-import { createRating } from '@/utils/ratings'
+import { createRating, parseAverage, parseCount } from '@/utils/ratings'
 
 export class Maangchi extends AbstractScraper {
   static host() {
@@ -43,8 +43,8 @@ export class Maangchi extends AbstractScraper {
    * Either one the widget leaves out comes from the Structured Data.
    */
   protected rating(prevValue: RecipeFields['rating'] | undefined): RecipeFields['rating'] {
-    const value = Number.parseFloat(this.$('.js-rmp-avg-rating').first().text())
-    const count = Number.parseInt(this.$('.js-rmp-vote-count').first().text(), 10)
+    const value = parseAverage(this.$('.js-rmp-avg-rating').first().text())
+    const count = parseCount(this.$('.js-rmp-vote-count').first().text())
 
     if (Number.isNaN(value)) return prevValue ?? null
 

@@ -19,9 +19,10 @@ import {
 } from '@/utils/instructions'
 import { parseJsonWithRepair } from '@/utils/json'
 import { extractRecipeMicrodata } from '@/utils/microdata'
+import { numbersInEnglish } from '@/utils/numbers'
 import { parseYields } from '@/utils/parse-yields'
 import { languageTag, normalizeString, parseMinutes, splitToList } from '@/utils/parsing'
-import { createRating } from '@/utils/ratings'
+import { createRating, parseAverage, parseCount } from '@/utils/ratings'
 import { mostSpecificYield } from '@/utils/yield-parts'
 
 import type { Person, SchemaOrgData, Recipe as SchemaRecipe, Thing } from './schema-org.interface'
@@ -92,7 +93,7 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
   private hasRecipeEntity = false
 
   private extractors: {
-    [K in keyof RecipeFields]?: () => RecipeFields[K]
+    [K in keyof RecipeFields]?: (language?: string | null) => RecipeFields[K]
   } = {
     siteName: this.siteName.bind(this),
     title: this.title.bind(this),
@@ -126,7 +127,7 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     return Object.keys(this.extractors).includes(field)
   }
 
-  extract<Key extends keyof RecipeFields>(field: Key): RecipeFields[Key] {
+  extract<Key extends keyof RecipeFields>(field: Key, language?: string | null): RecipeFields[Key] {
     const extractor = this.extractors[field]
 
     if (!isFunction(extractor)) {
@@ -134,7 +135,7 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     }
 
     try {
-      return extractor()
+      return extractor(language)
     } catch (error) {
       if (error instanceof SchemaOrgException && this.shouldThrowJsonLdParseException(field)) {
         throw new SchemaOrgJsonLdParseException(field, this.jsonLdParseErrors)
@@ -401,7 +402,7 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     }
   }
 
-  private parseDurationField(key: DurationField): number | null {
+  private parseDurationField(key: DurationField, language?: string | null): number | null {
     const value = this.recipe[key]
 
     if (!value) return null
@@ -410,7 +411,7 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
       return value
     }
 
-    return this.parseDurationText(this.durationText(key))
+    return this.parseDurationText(this.durationText(key), language)
   }
 
   /** The text of a duration field, from a string or a QuantitativeValue's `maxValue`. */
@@ -436,9 +437,9 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
    * Parses a duration string, treating unparseable values (e.g. a templated
    * `PTnullM`) as missing instead of failing the whole field.
    */
-  private parseDurationText(value: string): number | null {
+  private parseDurationText(value: string, language?: string | null): number | null {
     try {
-      return parseMinutes(value)
+      return parseMinutes(value, language)
     } catch {
       return null
     }
@@ -650,10 +651,14 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     return this.schemaValueToList(category)
   }
 
-  public yields(): RecipeFields['yields'] {
+  public yields(language?: string | null): RecipeFields['yields'] {
     const value: unknown = this.recipe.recipeYield ?? this.recipe.yield
     const entries: unknown[] = Array.isArray(value) ? value : [value]
-    const yields = mostSpecificYield(entries.map((entry) => this.getSchemaTextValue(entry)))
+    // A JSON number such as 1.234 is written the same way in every language.
+    const texts = entries.map((entry) =>
+      numbersInEnglish(this.getSchemaTextValue(entry), isNumber(entry) ? null : language),
+    )
+    const yields = mostSpecificYield(texts)
 
     if (!yields) {
       throw new SchemaOrgException('yields', yields)
@@ -662,13 +667,13 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     return parseYields(yields)
   }
 
-  public totalTime(): RecipeFields['totalTime'] {
-    const totalTime = this.parseDurationField('totalTime')
+  public totalTime(language?: string | null): RecipeFields['totalTime'] {
+    const totalTime = this.parseDurationField('totalTime', language)
 
     if (totalTime) return totalTime
 
-    const prepTime = this.parseDurationField('prepTime')
-    const cookTime = this.parseDurationField('cookTime')
+    const prepTime = this.parseDurationField('prepTime', language)
+    const cookTime = this.parseDurationField('cookTime', language)
 
     // A sum without a part we could not read would be too short.
     const isPartUnreadable =
@@ -682,12 +687,12 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     throw new SchemaOrgException('totalTime')
   }
 
-  public cookTime(): RecipeFields['cookTime'] {
-    return this.parseDurationField('cookTime')
+  public cookTime(language?: string | null): RecipeFields['cookTime'] {
+    return this.parseDurationField('cookTime', language)
   }
 
-  public prepTime(): RecipeFields['prepTime'] {
-    return this.parseDurationField('prepTime')
+  public prepTime(language?: string | null): RecipeFields['prepTime'] {
+    return this.parseDurationField('prepTime', language)
   }
 
   public cuisine(): RecipeFields['cuisine'] {
@@ -725,14 +730,13 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
    * scale (`bestRating` above 5) are rescaled.
    */
   private ratingValue(rating: AggregateRating): number | null {
-    const text = this.getSchemaTextValue(rating.ratingValue)
-    let value = Number.parseFloat(text)
+    let value = parseAverage(this.getSchemaTextValue(rating.ratingValue))
 
     if (Number.isNaN(value)) return null
 
     if (value > 5) {
-      const bestRating = Number.parseFloat(this.getSchemaTextValue(rating.bestRating))
-      const worstRating = Number.parseFloat(this.getSchemaTextValue(rating.worstRating))
+      const bestRating = parseAverage(this.getSchemaTextValue(rating.bestRating))
+      const worstRating = parseAverage(this.getSchemaTextValue(rating.worstRating))
 
       if (!Number.isNaN(bestRating) && bestRating > 5) {
         const lowerBound = Number.isNaN(worstRating) ? 0 : worstRating
@@ -757,7 +761,7 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     const countText =
       this.getSchemaTextValue(aggregate.ratingCount) ||
       this.getSchemaTextValue(aggregate.reviewCount)
-    const count = countText ? Math.floor(Number.parseFloat(countText)) : null
+    const count = countText ? parseCount(countText) : null
     const rating = createRating(this.ratingValue(aggregate), Number.isNaN(count) ? null : count)
 
     if (!rating) {

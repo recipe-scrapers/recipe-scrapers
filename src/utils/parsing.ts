@@ -7,6 +7,7 @@ import { DURATION_WORDS } from '@/languages/durations'
 import { wordPattern } from '@/languages/word-pattern'
 
 import { AMOUNT_RANGE, asciiFractions, parseAmount } from './amounts'
+import { numbersInEnglish } from './numbers'
 
 /**
  * Invisible characters that carry no meaning in recipe text: the zero-width
@@ -85,11 +86,11 @@ const DURATION_JOINERS = wordPattern(DURATION_WORDS.flatMap(({ joiners = [] }) =
 const AND_A_HALF = `(?<half> ${DURATION_JOINERS} ${wordPattern(DURATION_WORDS.flatMap(({ halves = [] }) => halves))}(?!\\p{L}))?`
 
 // The lookbehind starts each match at the first digit of a number and never
-// right after a `/`, so a denominator is not read as the amount, and a long
-// run of digits is scanned once rather than once per digit (linear, not
-// quadratic, on untrusted page input).
+// right after a `/` or a separator, so a denominator or the end of "1,2,30"
+// is not read as the amount, and a long number is scanned once rather than
+// once per digit (linear, not quadratic, on untrusted page input).
 const DURATION_PATTERN = new RegExp(
-  `(?<![\\d/])${AMOUNT_RANGE}\\s*${DURATION_UNIT}${AND_A_HALF}`,
+  `(?<![\\d/]|\\d[.,])${AMOUNT_RANGE}\\s*${DURATION_UNIT}${AND_A_HALF}`,
   'gu',
 )
 
@@ -119,8 +120,8 @@ const DURATION_JOINER = new RegExp(`^(?:[\\s.,+&]|${DURATION_JOINERS}(?!\\p{L}))
  * Returns `null` when the text holds another time that we can't read, since
  * the part we know would not be the time the page states.
  */
-function parseHumanDurationMinutes(value: string): number | null {
-  const text = normalizeString(asciiFractions(value))
+function parseHumanDurationMinutes(value: string, language?: string | null): number | null {
+  const text = normalizeString(asciiFractions(numbersInEnglish(value, language)))
     .toLowerCase()
     .replace(BARE_MINUTES, '$1 $2 min')
 
@@ -133,13 +134,14 @@ function parseHumanDurationMinutes(value: string): number | null {
     const isUnderstood =
       end === 0 ? !UNREAD_TIME.test(textBefore) : DURATION_JOINER.test(textBefore)
 
+    const quantity = parseAmount(amount)
+
     // A range such as "30-40 minutes" counts as its longer end.
-    if (!isUnderstood || parseAmount(lower) > parseAmount(amount)) {
+    if (!isUnderstood || parseAmount(lower) > quantity) {
       return null
     }
 
-    totalMinutes +=
-      (parseAmount(amount) + (half ? 0.5 : 0)) * (UNIT_MINUTES.get(unit) ?? Number.NaN)
+    totalMinutes += (quantity + (half ? 0.5 : 0)) * (UNIT_MINUTES.get(unit) ?? Number.NaN)
     end = match.index + match[0].length
   }
 
@@ -166,9 +168,13 @@ const NEGATIVE_ISO_DURATION = /^\s*(?:-P|P[\dT]\S*-)/i
  * when the value holds no time, or one that can only partly be read, and on
  * negative ISO 8601 durations.
  *
+ * @param value The duration text
+ * @param language The language it is written in, which settles a number such
+ *   as `1.440`. Without one it is read as English
+ *
  * @TODO Implement [Temporal.Duration](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/Duration) once it lands.
  */
-export function parseMinutes(value: string) {
+export function parseMinutes(value: string, language?: string | null) {
   if (NEGATIVE_ISO_DURATION.test(value)) {
     throw new RangeError(`Negative duration: ${value}`)
   }
@@ -177,7 +183,7 @@ export function parseMinutes(value: string) {
     return Math.round(toSeconds(parseDuration(value)) / 60)
   }
 
-  const minutes = parseHumanDurationMinutes(value)
+  const minutes = parseHumanDurationMinutes(value, language)
 
   if (minutes === null) {
     throw new RangeError(`invalid duration: ${value}`)

@@ -150,8 +150,8 @@ function findYieldWord(before: string, after: string): { word?: YieldWord; isBar
 
 /**
  * Splits a yield into its amount and unit, or returns `null` when it has no
- * number, one that could be read in two ways, such as "1,000", or one that is a
- * size, as in "12 inch pizza".
+ * number, or one that is a size, as in "12 inch pizza". Numbers are read as
+ * English; see `numbersInEnglish`.
  */
 export function splitYield(value: string): YieldParts | null {
   const text = asciiFractions(value)
@@ -167,9 +167,8 @@ export function splitYield(value: string): YieldParts | null {
   const { lower, amount = '' } = match.groups
   const quantity = parseAmount(lower ?? amount)
   const upper = parseAmount(amount)
-  const isAmbiguous = [lower, amount].some((part) => part && /[.,]\d{3}/.test(part))
 
-  if (!Number.isFinite(quantity) || !Number.isFinite(upper) || upper < quantity || isAmbiguous) {
+  if (!Number.isFinite(quantity) || !Number.isFinite(upper) || upper < quantity) {
     return null
   }
 

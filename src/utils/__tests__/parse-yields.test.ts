@@ -297,7 +297,7 @@ describe('readYield', () => {
     for (const text of [
       '',
       'Makes a batch',
-      '1,000 cookies',
+      '1,2,3 cookies',
       '6-4 servings',
       '1/0 cups',
       '12-inch pizza',
@@ -368,7 +368,7 @@ describe('scaleYield', () => {
 
   it.each([
     'Makes a batch',
-    '1,000 cookies',
+    '1,2,3 cookies',
     '9x13 pan',
     '12-inch pizza',
     '9 large or 16 small brownies',
@@ -401,12 +401,52 @@ describe('scaleYield', () => {
     }
   })
 
+  it.each([
+    ['1,000 cookies', 2, '2000 cookies'],
+    ['1,5 cups', 2, '3 cups'],
+  ])('scales "%s" by %d', (text, factor, scaled) => {
+    expect(scaleYield(text, factor)).toBe(scaled)
+  })
+
+  it('reads a number in the given language', () => {
+    expect(scaleYield('1.200 Portionen', 2, { language: 'de' })).toBe('2400 servings')
+    expect(scaleYield('1.200 g Teig', 1, { language: 'de' })).toBe('1200 g Teig')
+  })
+
   it('scales long input in linear time', () => {
     const started = performance.now()
+
+    scaleYield('1,'.repeat(100_000), 2)
+    scaleYield('1.234'.repeat(50_000), 2)
 
     scaleYield(`4 x${'('.repeat(200_000)}`, 2)
     scaleYield(`4 x${'(1'.repeat(100_000)}`, 2)
     scaleYield(`4 x${' '.repeat(200_000)}y`, 2)
     expect(performance.now() - started).toBeLessThan(1000)
+  })
+})
+
+describe('yields in another language', () => {
+  it.each([
+    ['1.234 Portionen', '1234 servings', 1234],
+    ['1,234 Portionen', '1.234 servings', 1.234],
+    ['1.000-1.200 Portionen', '1000-1200 servings', 1000],
+    ['1.200 g Teig', '1200 g Teig', 1200],
+    ['1.000 bis 1.200 g Teig', '1000 bis 1200 g Teig', 1000],
+    ['1,5 l Suppe', '1,5 l Suppe', 1.5],
+    ['1.200 g Teig (ca. 1.500 Stück)', '1200 g Teig (ca. 1500 Stück)', 1200],
+    ['1.200 Kekse oder 2.400 kleine', '1200 Kekse oder 2400 kleine', 1200],
+    ['5 cups (about 1.200 crackers)', '5 cups (about 1200 crackers)', 5],
+    ['ca.1.200 Kekse', 'ca.1200 Kekse', 1200],
+  ])('writes "%s" so that it reads the same without the language', (text, yields, quantity) => {
+    expect(parseYields(text, 'de')).toBe(yields)
+    expect(readYield(text, 'de')?.quantity).toBe(quantity)
+    expect(readYield(yields)?.quantity).toBe(quantity)
+  })
+
+  it('reads a number as English without a language', () => {
+    expect(parseYields('1,200 servings')).toBe('1,200 servings')
+    expect(readYield('1,200 servings')?.quantity).toBe(1200)
+    expect(readYield('1.234 l')?.quantity).toBe(1.234)
   })
 })

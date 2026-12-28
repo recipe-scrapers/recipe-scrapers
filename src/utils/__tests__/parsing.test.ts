@@ -148,6 +148,8 @@ describe('parseMinutes', () => {
     expect(() => parseMinutes('1/'.repeat(100_000))).toThrow('invalid duration')
     expect(() => parseMinutes('1 '.repeat(100_000))).toThrow('invalid duration')
     expect(() => parseMinutes('1-'.repeat(100_000))).toThrow('invalid duration')
+    expect(() => parseMinutes('1,'.repeat(100_000))).toThrow('invalid duration')
+    expect(() => parseMinutes('1.234'.repeat(50_000))).toThrow('invalid duration')
     expect(() => parseMinutes('1h'.repeat(100_000))).not.toThrow()
     expect(parseMinutes(`1h${' plus chilling'.repeat(20_000)}`)).toBe(60)
     expect(parseMinutes(`${'cooks in '.repeat(20_000)}1h`)).toBe(60)
@@ -178,6 +180,15 @@ describe('parseMinutes', () => {
     '1 hour and a half day',
   ])('rejects "%s", which it only partly understands', (value) => {
     expect(() => parseMinutes(value)).toThrow('invalid duration')
+  })
+
+  it('reads an ambiguous number in the given language, or else as English', () => {
+    expect(parseMinutes('1.440 Minuten', 'de')).toBe(1440)
+    expect(parseMinutes('1,440 minutes')).toBe(1440)
+    expect(parseMinutes('1,125 Stunden', 'de')).toBe(68)
+    expect(parseMinutes('1.125 hours')).toBe(68)
+    expect(parseMinutes('PT1.125H', 'de')).toBe(68)
+    expect(() => parseMinutes('1,2,30 min')).toThrow('invalid duration')
   })
 
   it('reads minutes written after the hours without a unit', () => {
