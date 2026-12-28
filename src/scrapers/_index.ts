@@ -19,6 +19,7 @@ import { CookiesAndCups } from './cookiesandcups'
 import { CookingCircle } from './cookingcircle'
 import { CookingLight } from './cookinglight'
 import { Cookomix } from './cookomix'
+import { Cookpad } from './cookpad'
 import { CooksCountry } from './cookscountry'
 import { CooksIllustrated } from './cooksillustrated'
 import { CookWell } from './cookwell'
@@ -121,6 +122,7 @@ const customScraperClasses = [
   CookingCircle,
   CookingLight,
   Cookomix,
+  Cookpad,
   CooksCountry,
   CooksIllustrated,
   CookWell,
@@ -318,7 +320,6 @@ const SCHEMA_ORG_ONLY_HOSTS = [
   'cookingclassy.com',
   'cookinglsl.com',
   'cookingwithjanica.com',
-  'cookpad.com',
   'cookwithdana.com',
   'copykat.com',
   'countryliving.com',

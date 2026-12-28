@@ -1,0 +1,94 @@
+{
+  "host": "cookpad.com",
+  "title": "台式蒜香排骨",
+  "author": "Chara Lo",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "里肌肉片（老鼠肉 6片"
+        },
+        {
+          "value": "地瓜粉 適量"
+        },
+        {
+          "value": "醬油 一大匙半"
+        },
+        {
+          "value": "蠔油（醬油膏） 一大匙半"
+        },
+        {
+          "value": "蒜瓣 3瓣"
+        },
+        {
+          "value": "米酒 一大匙"
+        },
+        {
+          "value": "香油 一匙"
+        },
+        {
+          "value": "五香粉 一小匙"
+        },
+        {
+          "value": "小磨坊蒜香椒鹽 一小匙"
+        },
+        {
+          "value": "糖 一匙"
+        },
+        {
+          "value": "白胡椒粉 一小匙"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "將里肌肉片輕切幾刀，將蒜瓣切成細末，所有醃製材料混合均勻，放入里肌肉片。"
+        },
+        {
+          "value": "料混合均勻，放入里肌肉片。 充分揉捏，讓肉片均勻吸收醃料，放入冰箱密封的冷藏醃製一晚。"
+        },
+        {
+          "value": "隔天取出肉片，均勻裹上薄薄一層地瓜粉， 靜置等待反潮。"
+        },
+        {
+          "value": "起油鍋，放入一大匙油，以中小火將肉片煎至兩面金黃、熟透，灑上蒜香椒鹽即完成。"
+        }
+      ]
+    }
+  ],
+  "canonicalUrl": "https://cookpad.com/tw/%E9%A3%9F%E8%AD%9C/26927220",
+  "image": "https://img-global.cpcdn.com/recipes/0d2626a7e4fbabc4/1200x630cq80/photo.jpg",
+  "totalTime": 30,
+  "cookTime": 30,
+  "prepTime": null,
+  "rating": null,
+  "yields": "4 servings",
+  "description": "便當店好吃的排骨，自己在家就能完成💓 #五步驟家常菜 #蒜香椒鹽",
+  "language": "zh-Hant",
+  "siteName": "Cookpad",
+  "cookingMethod": null,
+  "category": [],
+  "cuisine": ["臺灣"],
+  "keywords": [
+    "里肌肉片（老鼠肉",
+    "地瓜粉",
+    "醬油",
+    "蠔油（醬油膏）",
+    "蒜瓣",
+    "米酒",
+    "香油",
+    "五香粉",
+    "小磨坊蒜香椒鹽",
+    "糖",
+    "白胡椒粉"
+  ],
+  "dietaryRestrictions": [],
+  "equipment": [],
+  "nutrients": {},
+  "reviews": {}
+}

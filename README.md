@@ -586,6 +586,7 @@ checked against at least one real recipe page:
 | Language   | Written times | Yields | Step labels |
 | ---------- | :-----------: | :----: | :---------: |
 | English    |       ✓       |   ✓    |      ✓      |
+| Chinese    |       ✓       |   ✓    |             |
 | Dutch      |       ✓       |   ✓    |      ✓      |
 | French     |       ✓       |   ✓    |      ✓      |
 | German     |       ✓       |   ✓    |      ✓      |
