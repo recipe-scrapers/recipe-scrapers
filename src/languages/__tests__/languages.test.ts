@@ -2,8 +2,11 @@ import { describe, expect, it } from 'bun:test'
 import { readdirSync } from 'node:fs'
 import path from 'node:path'
 
+import { unitsOfMeasure } from 'parse-ingredient'
+
 import { DURATION_WORDS } from '../durations'
 import { INSTRUCTION_HEADING_WORDS } from '../instruction-headings'
+import { RANGE_WORDS } from '../ranges'
 import { STEP_LABEL_WORDS } from '../step-labels'
 import type { DurationWords } from '../types'
 import { YIELD_WORDS } from '../yields'
@@ -14,6 +17,7 @@ const LANGUAGES_DIR = path.resolve(import.meta.dir, '..')
 const COMBINED = {
   durationWords: DURATION_WORDS,
   instructionHeadingWords: INSTRUCTION_HEADING_WORDS,
+  rangeWords: RANGE_WORDS,
   stepLabelWords: STEP_LABEL_WORDS,
   yieldWords: YIELD_WORDS,
 }
@@ -65,6 +69,34 @@ describe('Language Vocabularies', () => {
           units.set(word, unit)
         }
       }
+    }
+  })
+
+  it('gives each yield word one meaning across languages', () => {
+    const kinds = new Map<string, string>()
+
+    for (const words of YIELD_WORDS) {
+      for (const [kind, group] of Object.entries(words)) {
+        for (const word of wordsIn(group)) {
+          expect([word, kinds.get(word) ?? kind]).toEqual([word, kind])
+          kinds.set(word, kind)
+        }
+      }
+    }
+  })
+
+  // Our own list, because parse-ingredient is an optional dependency.
+  it('knows the volume and weight units that parse-ingredient does', () => {
+    const notYields = new Set(['dash', 'drop', 'milligram', 'pinch'])
+    const measures = new Map(YIELD_WORDS.flatMap(({ measureUnits = [] }) => measureUnits))
+    const units = Object.entries(unitsOfMeasure).filter(
+      ([name, { type }]) => (type === 'volume' || type === 'mass') && !notYields.has(name),
+    )
+
+    expect(units.length).toBeGreaterThan(0)
+
+    for (const [name, { plural }] of units) {
+      expect([name, measures.get(name)]).toEqual([name, plural])
     }
   })
 })

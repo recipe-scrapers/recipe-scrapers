@@ -25,8 +25,8 @@ export interface InstructionStructure extends TextGroupStructure {
 
 /** A heading at the start of the instructions text, such as "Directions:". */
 const INSTRUCTION_HEADING_PATTERN = new RegExp(
-  `^\\s*${wordPattern(INSTRUCTION_HEADING_WORDS.flat())}\\s*:?\\s*`,
-  'i',
+  `^\\s*${wordPattern(INSTRUCTION_HEADING_WORDS.flat())}(?![\\p{L}\\p{N}])\\s*:?\\s*`,
+  'iu',
 )
 
 /**

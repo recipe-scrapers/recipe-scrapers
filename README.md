@@ -380,7 +380,50 @@ Browser code that only needs general utilities should use the dedicated
 browser-safe utilities subpath:
 
 ```typescript
-import { parseYields } from 'recipe-scrapers/utils'
+import { parseYields, readYield } from 'recipe-scrapers/utils'
+```
+
+### Reading Yields
+
+`yields` is text: `4-6 servings`, `2 dozen`, or the page's own wording when its
+unit isn't recognized (`9 rice balls`). To scale a recipe, `readYield` turns
+that text, or a yield a person typed, into numbers:
+
+```typescript
+import { readYield } from 'recipe-scrapers/utils'
+
+readYield('4-6 servings') // { quantity: 4, upperQuantity: 6, kind: 'servings', unit: 'servings' }
+readYield('2 dozen') // { quantity: 24, upperQuantity: null, kind: 'items', unit: 'items' }
+readYield('1 1/2 cups') // { quantity: 1.5, upperQuantity: null, kind: 'measure', unit: 'cups' }
+readYield('9 rice balls') // { quantity: 9, upperQuantity: null, kind: null, unit: 'rice balls' }
+readYield('Makes a batch') // null
+```
+
+A number on its own counts servings. `kind` is `null` when the unit isn't
+recognized, and `unit` then holds the text's own words for it.
+
+Only `servings` is a serving count that nutrition can be divided by. `items`
+covers both `12 cookies` and `1 cake`, so whether one of them is a serving is
+for your app to decide.
+
+`scaleYield` writes the yield of a scaled recipe. It returns `null` when it
+can't tell what to scale:
+
+```typescript
+import { scaleYield } from 'recipe-scrapers/utils'
+
+scaleYield('28-32 cookies', 2) // '56-64 cookies'
+scaleYield('1 loaf', 2) // '2 loaves'
+scaleYield('1 1/2 cups', 2) // '3 cups'
+scaleYield('9 large or 16 small brownies', 2) // null
+```
+
+With `wholeNumbers`, servings and items are rounded to whole numbers, for
+changing a yield one at a time. Measures such as cups keep their fractions:
+
+```typescript
+scaleYield('28-32 cookies', 29 / 28) // '29-33.14 cookies'
+scaleYield('28-32 cookies', 29 / 28, { wholeNumbers: true }) // '29-33 cookies'
 ```
 
 You can also validate with any [Standard Schema](https://github.com/standard-schema/standard-schema) compatible schema (for example Valibot).
@@ -521,6 +564,33 @@ It uses the supplied URL to select the appropriate extraction implementation,
 but it does not visit that URL.
 
 Supported hosts are registered in [src/scrapers/_index.ts](./src/scrapers/_index.ts), split between custom scrapers and Schema.org-only hosts.
+
+## Supported Languages
+
+Recipe text is returned as the page wrote it, in any language, and is never
+translated. Times in the standard ISO 8601 format and yields that are only a
+number are read whatever the language.
+
+Some pages write times and yields out in words, or number their steps with
+labels such as "Schritt 1". Those words are recognized in these languages, each
+checked against at least one real recipe page:
+
+| Language   | Written times | Yields | Step labels |
+| ---------- | :-----------: | :----: | :---------: |
+| English    |       ✓       |   ✓    |      ✓      |
+| Dutch      |       ✓       |   ✓    |      ✓      |
+| French     |       ✓       |   ✓    |      ✓      |
+| German     |       ✓       |   ✓    |      ✓      |
+| Italian    |       ✓       |   ✓    |      ✓      |
+| Japanese   |               |   ✓    |             |
+| Portuguese |       ✓       |   ✓    |      ✓      |
+| Slovak     |               |   ✓    |      ✓      |
+| Swedish    |       ✓       |   ✓    |      ✓      |
+
+A written time is `null` when it holds a number that isn't recognized as time,
+and a yield whose unit isn't recognized keeps the page's wording. Words that
+can't be measured are left out of a time: "45 minutes, plus chilling" is 45, the
+least it takes.
 
 ## Acquiring HTML Responsibly
 
