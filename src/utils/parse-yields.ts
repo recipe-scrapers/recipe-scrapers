@@ -1,9 +1,20 @@
-import { wordPattern } from '@/languages/word-pattern'
-import { YIELD_WORDS } from '@/languages/yields'
+import { OPTIONAL_PLURAL, removeLeadIn, splitYield, type YieldParts } from './yield-parts'
 
-// The first number in the yield text. No surrounding `\D*`: those never
-// changed the capture but made a digit-free string backtrack quadratically.
-const SERVE_REGEX_NUMBER = /(?<items>\d+(?:\.\d*)?)/
+/**
+ * What a yield's number counts: servings, items made (cookies, loaves), or a
+ * measure of the result (cups, batches).
+ */
+export type YieldKind = 'servings' | 'items' | 'measure'
+
+/** The quantity in a yield and what it counts. */
+export interface YieldReading {
+  /** The number of servings, items or units; the lower end of a range. A dozen counts as 12. */
+  quantity: number
+  /** The upper end of a range such as "4-6 servings", or `null`. */
+  upperQuantity: number | null
+  /** What the quantity counts, or `null` when its unit is not recognized, as in "9 rice balls". */
+  kind: YieldKind | null
+}
 
 const LINE_BREAK = /\r\n|[\n\r\u2028\u2029]/
 
@@ -26,98 +37,52 @@ function findParenthetical(text: string): string | null {
   return null
 }
 
-/** Words that make a number without a yield type count items, not servings. */
-const ITEM_WORD_PATTERN = new RegExp(
-  `\\b${wordPattern(YIELD_WORDS.flatMap(({ items = [] }) => items))}\\b`,
-  'i',
-)
+/** Writes an amount with the English word for what it counts. */
+function writeYield(
+  amount: string,
+  { kind, unit }: Pick<YieldParts, 'kind' | 'unit'>,
+  { quantity, upperQuantity }: Pick<YieldReading, 'quantity' | 'upperQuantity'>,
+): string {
+  const [singular, plural] =
+    unit ?? (kind === 'items' ? ['item', 'items'] : ['serving', 'servings'])
+  const isSingular = upperQuantity === null && quantity > 0 && quantity <= 1
 
-const YIELD_TYPES = YIELD_WORDS.flatMap(({ units = [] }) => units)
-
-/**
- * Every yield type name as a whole word, so "Barbecue" is not a `bar` and
- * "cupcakes" is a `cupcake` rather than a `cup`.
- */
-const YIELD_TYPE_PATTERN = new RegExp(`\\b${wordPattern(YIELD_TYPES.flat())}\\b`, 'gi')
-
-/**
- * Returns the yield type that names what the number counts: the first one
- * after the number ("4 dozen cookies" is 4 dozen), or else the first one in
- * the text ("Cookies: 24").
- */
-function findYieldType(text: string, numberEnd: number): readonly [string, string] | undefined {
-  let firstType: readonly [string, string] | undefined
-
-  for (const match of text.matchAll(YIELD_TYPE_PATTERN)) {
-    const name = match[0].toLowerCase()
-    const type = YIELD_TYPES.find((names) => names.includes(name))
-
-    if (match.index >= numberEnd) {
-      return type
-    }
-
-    firstType ??= type
-  }
-
-  return firstType
+  return `${amount} ${isSingular ? singular : plural}`
 }
 
 /**
- * Returns a string of servings or items. If the recipe is for a number of
- * items (not servings), it returns "x item(s)" where x is the quantity.
- * This function handles cases where the yield is in dozens,
- * such as "4 dozen cookies", returning "4 dozen" instead of "4 servings".
- * Additionally accommodates yields specified in batches
- * (e.g., "2 batches of brownies"), returning the yield as stated.
+ * Returns a yield as text, with the units we recognize written in English:
+ * "4 Portionen" is "4 servings", "4 dozen cookies" is "4 dozen", and "12
+ * pezzi" is "12 items". A range keeps both ends ("4-6 servings"), and a
+ * number without a unit counts servings.
  *
- * Text without a number, such as "Makes a batch", is returned as written
- * (whitespace collapsed) rather than as a "0" yield, which would read as a
- * recipe that makes nothing.
+ * Text whose unit we don't recognize, such as "9 rice balls", is returned as
+ * written, without words that only introduce the number: "Makes 6 burritos"
+ * is "6 burritos". Text without a number, such as "Makes a batch", is also
+ * returned as written rather than as a "0" yield, which would read as a
+ * recipe that makes nothing. Whitespace is collapsed in both.
  *
- * @param value The yield string from the recipe
- * @returns The number of servings, items, dozen, batches, etc...
+ * @param value The yield text from the recipe
+ * @returns The number of servings, items, dozen, batches, etc.
  */
-export function parseYields(element: string): string {
+export function parseYields(value: string): string {
   // Collapsed inline rather than with `normalizeString`: importing
   // `./parsing` would pull the duration parser into the `utils` entry.
-  const writtenText = element.replace(/\s+/g, ' ').trim()
+  const writtenText = value.replace(/\s+/g, ' ').trim()
 
   if (!writtenText) {
-    throw new Error('Element is required')
+    throw new Error('Yield text is required')
   }
 
-  // Not normalized: the parenthetical lookup below reads line by line.
-  const serveText = element
-  const numberMatch = serveText.match(SERVE_REGEX_NUMBER)
-  const matched = numberMatch?.groups?.items
+  const parts = splitYield(value)
 
-  if (matched === undefined) {
-    return writtenText
+  if (!parts?.kind) {
+    return removeLeadIn(writtenText)
   }
 
-  const yieldType = findYieldType(serveText, (numberMatch?.index ?? 0) + matched.length)
-  let bestMatch = yieldType
-    ? `${matched} ${Number.parseFloat(matched) === 1 ? yieldType[0] : yieldType[1]}`
-    : null
+  const text = writeYield(parts.amount, parts, parts)
+  // Kept so that "5 cups (about 120 to 160 crackers)" stays intact.
+  const parenthetical = parts.unit && findParenthetical(value.replace(OPTIONAL_PLURAL, ''))
 
-  // If we found the best match (e.g. "5 cups"), append any trailing
-  // parentheses text. That way "5 cups (about 120...)" stays intact.
-  if (bestMatch) {
-    const parenthetical = findParenthetical(serveText)
-
-    if (parenthetical) {
-      // e.g. "5 cups (about 120 to 160 crackers)"
-      bestMatch += ` ${parenthetical}`
-    }
-    return bestMatch
-  }
-
-  const amount = Number.parseFloat(matched)
-  const plural = amount > 1 || amount === 0 ? 's' : ''
-
-  if (ITEM_WORD_PATTERN.test(serveText)) {
-    return `${matched} item${plural}`
-  }
-
-  return `${matched} serving${plural}`
+  return parenthetical ? `${text} ${parenthetical}` : text
 }

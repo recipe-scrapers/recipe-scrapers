@@ -6,6 +6,8 @@ import { parse as parseDuration, toSeconds } from 'iso8601-duration'
 import { DURATION_WORDS } from '@/languages/durations'
 import { wordPattern } from '@/languages/word-pattern'
 
+import { AMOUNT_RANGE, asciiFractions, parseAmount } from './amounts'
+
 /**
  * Invisible characters that carry no meaning in recipe text: the zero-width
  * space, the byte order mark, and the soft hyphen, a line-break hint that
@@ -75,91 +77,98 @@ const UNIT_MINUTES: ReadonlyMap<string, number> = new Map(
   ]),
 )
 
-// An amount is a whole number with an optional decimal part (`1.5`, `1,5`),
-// mixed fraction (`1 1/2`), or plain fraction (`1/2`). The lookbehind
-// starts each match at the first digit of a number and never right after a
-// `/`, so a denominator is not read as the amount, and a long run of digits
-// is scanned once rather than once per digit (linear, not quadratic, on
-// untrusted page input).
-const DURATION_PATTERN = new RegExp(
-  `(?<![\\d/])(?<whole>\\d+)(?:(?<decimal>[.,]\\d+)|\\s+(?<numerator>\\d+)/(?<mixedDenominator>\\d+)|/(?<denominator>\\d+))?\\s*(?<unit>${wordPattern(UNIT_MINUTES.keys())})(?![\\p{L}])`,
+const DURATION_UNIT = `(?<unit>${wordPattern(UNIT_MINUTES.keys())})(?!\\p{L})`
+
+// The lookbehind starts each match at the first digit of a number and never
+// right after a `/`, so a denominator is not read as the amount, and a long
+// run of digits is scanned once rather than once per digit (linear, not
+// quadratic, on untrusted page input).
+const DURATION_PATTERN = new RegExp(`(?<![\\d/])${AMOUNT_RANGE}\\s*${DURATION_UNIT}`, 'gu')
+
+/** Minutes written after the hours without a unit: the "30" in "1h30". */
+const BARE_MINUTES = new RegExp(
+  `(\\d\\s*${wordPattern(DURATION_WORDS.flatMap(({ hours = [] }) => hours))})\\s*([0-5]\\d)\\s*$`,
+  'u',
+)
+
+/** A label on its own line or before a colon, as in "Total time: 30 min". */
+const DURATION_LABEL = /^[^\d:\n]*[:\n]/
+
+/**
+ * A unit name before the first number, as in "eine Stunde", so the text there
+ * is part of the duration rather than a label. "time" is left out: it is an
+ * hour in Danish and Norwegian, but far more often part of an English label.
+ */
+const SPELLED_OUT_DURATION = new RegExp(
+  `(?<!\\p{L})${wordPattern([...UNIT_MINUTES.keys()].filter((name) => name !== 'time'))}(?!\\p{L})`,
+  'iu',
+)
+
+/** Words and punctuation that can stand around the amounts of a duration. */
+const DURATION_FILLER = new RegExp(
+  `(?<!\\p{L})${wordPattern(DURATION_WORDS.flatMap(({ fillers = [] }) => fillers))}(?!\\p{L})|[\\s.,+&~]`,
   'gu',
 )
 
-/** Unicode vulgar fractions, `¼ ½ ¾` and `⅐` through `⅞`. */
-const VULGAR_FRACTIONS = /[¼-¾⅐-⅞]/g
+/** The `P` or `PT` of an ISO 8601 duration that is otherwise malformed, as in "PT30 minutes". */
+const ISO_PREFIX = /^pt?\s*(?=\d)/
 
 /**
- * Rewrites vulgar fractions and the fraction slash as ASCII, so `1½` and
- * `1 ½` both become `1 1/2`. Only the fraction characters are decomposed;
- * NFKD on the whole string would split accented unit names such as "días".
+ * Reads a written duration. Returns `null` when any part of it is not
+ * understood: the sum of the parts we know would be a time the page does not
+ * state.
  */
-function asciiFractions(value: string): string {
-  return value
-    .replace(VULGAR_FRACTIONS, (fraction) => ` ${fraction.normalize('NFKD')}`)
-    .replace(/⁄/g, '/')
-}
-
-function parseAmount({
-  whole = '',
-  decimal,
-  numerator,
-  mixedDenominator,
-  denominator,
-}: Partial<Record<string, string>>): number {
-  if (decimal !== undefined) {
-    return Number.parseFloat(`${whole}${decimal.replace(',', '.')}`)
-  }
-
-  if (numerator !== undefined && mixedDenominator !== undefined) {
-    return Number(whole) + Number(numerator) / Number(mixedDenominator)
-  }
-
-  if (denominator !== undefined) {
-    return Number(whole) / Number(denominator)
-  }
-
-  return Number(whole)
-}
-
 function parseHumanDurationMinutes(value: string): number | null {
-  const normalized = normalizeString(asciiFractions(value)).toLowerCase()
-
-  if (!normalized) {
-    return null
-  }
+  const text = asciiFractions(value).trim()
+  const label = DURATION_LABEL.exec(text)?.[0] ?? ''
+  const normalized = normalizeString(
+    SPELLED_OUT_DURATION.test(label) ? text : text.slice(label.length),
+  )
+    .toLowerCase()
+    .replace(ISO_PREFIX, '')
+    .replace(BARE_MINUTES, '$1 $2 min')
 
   const matches = Array.from(normalized.matchAll(DURATION_PATTERN))
+  const rest = normalized.replace(DURATION_PATTERN, ' ').replace(DURATION_FILLER, '')
 
-  if (matches.length === 0) {
+  if (matches.length === 0 || rest) {
     return null
   }
 
   let totalMinutes = 0
 
   for (const { groups = {} } of matches) {
-    const amount = parseAmount(groups)
-    const minutes = UNIT_MINUTES.get(groups.unit ?? '')
+    // A range such as "30-40 minutes" counts as its longer end.
+    const amount = parseAmount(groups.amount ?? '')
+    const lower = groups.lower === undefined ? 0 : parseAmount(groups.lower)
 
-    // Finite rules out NaN and a zero denominator such as "1/0 hours".
-    if (Number.isFinite(amount) && minutes !== undefined) {
-      totalMinutes += amount * minutes
+    if (lower > amount) {
+      return null
     }
+
+    totalMinutes += amount * (UNIT_MINUTES.get(groups.unit ?? '') ?? Number.NaN)
   }
 
-  return totalMinutes > 0 ? Math.round(totalMinutes) : 0
+  return Number.isFinite(totalMinutes) ? Math.round(totalMinutes) : null
 }
+
+/**
+ * Text that is an ISO 8601 duration from start to end. The ISO parser stops
+ * at the first part it can't read, so it would take "PT1H30" as one hour.
+ */
+const ISO_DURATION = /^\s*P(?:[\d.,]+[YMWD])*(?:T(?:[\d.,]+[HMS])*)?\s*$/
 
 /**
  * An ISO 8601 duration with a minus sign, such as WP Recipe Maker's
  * `PT-471406H28M55S`. The ISO parser rejects it, and the human-readable
- * fallback would read its parts while dropping the sign.
+ * fallback could drop the sign.
  */
 const NEGATIVE_ISO_DURATION = /^\s*(?:-P|P[\dT]\S*-)/i
 
 /**
  * Converts an ISO 8601 or human-readable duration to whole minutes. Throws
- * when the value cannot be read, including negative ISO 8601 durations.
+ * when any part of the value cannot be read, and on negative ISO 8601
+ * durations.
  *
  * @TODO Implement [Temporal.Duration](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal/Duration) once it lands.
  */
@@ -168,17 +177,15 @@ export function parseMinutes(value: string) {
     throw new RangeError(`Negative duration: ${value}`)
   }
 
-  try {
-    const duration = parseDuration(value)
-    const totalSeconds = toSeconds(duration)
-    return Math.round(totalSeconds / 60)
-  } catch (error) {
-    const humanDurationMinutes = parseHumanDurationMinutes(value)
-
-    if (humanDurationMinutes !== null) {
-      return humanDurationMinutes
-    }
-
-    throw error
+  if (ISO_DURATION.test(value)) {
+    return Math.round(toSeconds(parseDuration(value)) / 60)
   }
+
+  const minutes = parseHumanDurationMinutes(value)
+
+  if (minutes === null) {
+    throw new RangeError(`invalid duration: ${value}`)
+  }
+
+  return minutes
 }

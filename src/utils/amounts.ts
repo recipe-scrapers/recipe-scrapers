@@ -1,0 +1,44 @@
+import { RANGE_WORDS } from '@/languages/ranges'
+import { wordPattern } from '@/languages/word-pattern'
+
+/** Unicode vulgar fractions, `¼ ½ ¾` and `⅐` through `⅞`. */
+const VULGAR_FRACTIONS = /[¼-¾⅐-⅞]/g
+
+/**
+ * Rewrites vulgar fractions and the fraction slash as ASCII, so `1½` and
+ * `1 ½` both become `1 1/2`. Only the fraction characters are decomposed;
+ * NFKD on the whole string would split accented words such as "días".
+ */
+export function asciiFractions(value: string): string {
+  return value
+    .replace(VULGAR_FRACTIONS, (fraction) => ` ${fraction.normalize('NFKD')}`)
+    .replace(/\u2044/g, '/')
+}
+
+/**
+ * An amount: a whole number with an optional decimal part (`1.5`, `1,5`), a
+ * mixed fraction (`1 1/2`, `1-1/2`), or a plain fraction (`1/2`).
+ */
+const AMOUNT = String.raw`\d+(?:[.,]\d+|(?:\s+|-)\d+/\d+|/\d+)?`
+
+/** Hyphens, dashes and tildes that join the two ends of a range. */
+const RANGE_SIGN = String.raw`[-\u2010-\u2015\u2212~\u301c\uff5e]`
+
+/**
+ * A pattern source for an amount or a range of two, for use inside a larger
+ * pattern with the `u` flag. Its groups are `lower`, which only a range has,
+ * and `amount`. A whole number, hyphen and fraction is one amount (`1-1/2`).
+ */
+export const AMOUNT_RANGE = String.raw`(?:(?!\d+-\d+/\d)(?<lower>${AMOUNT})\s*(?:${RANGE_SIGN}|${wordPattern(RANGE_WORDS.flat())}(?!\p{L}))\s*)?(?<amount>${AMOUNT})`
+
+/**
+ * Reads an amount matched by `AMOUNT_RANGE`. A zero denominator gives a
+ * number that is not finite.
+ */
+export function parseAmount(text: string): number {
+  const [last = '', whole] = text.split(/\s+|-/).toReversed()
+  const [numerator = '', denominator] = last.replace(',', '.').split('/')
+  const value = Number(numerator) / Number(denominator ?? 1)
+
+  return whole === undefined ? value : Number(whole) + value
+}

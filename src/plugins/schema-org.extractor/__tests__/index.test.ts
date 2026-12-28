@@ -117,6 +117,41 @@ describe('SchemaOrgPlugin', () => {
     expect(templatedPlugin.extract('totalTime')).toBe(10)
   })
 
+  it('does not add up a total that leaves out an unreadable part', () => {
+    const times = (total: string, prep: string, cook: string) => {
+      const timesPlugin = new SchemaOrgPlugin(
+        load(
+          minimalJsonLd
+            .replace('"totalTime": "PT10M"', `"totalTime": "${total}"`)
+            .replace('"prepTime": "PT5M"', `"prepTime": "${prep}"`)
+            .replace('"cookTime": "PT5M"', `"cookTime": "${cook}"`),
+        ),
+      )
+      const totalTime = () => timesPlugin.extract('totalTime')
+
+      return { totalTime, prepTime: timesPlugin.extract('prepTime') }
+    }
+
+    const unreadable = times('30\u5206\u949f', '10\u5206\u949f', 'PT20M')
+    expect(unreadable.totalTime).toThrow(SchemaOrgException)
+    expect(unreadable.prepTime).toBeNull()
+
+    expect(times('30\u5206\u949f', 'PT10M', 'PT20M').totalTime()).toBe(30)
+    // A templated part states nothing, so the other one is the total.
+    expect(times('', 'PTnullM', 'PT20M').totalTime()).toBe(20)
+  })
+
+  it('reads the most specific yield when several are published', () => {
+    const yieldOf = (value: string) =>
+      new SchemaOrgPlugin(
+        load(minimalJsonLd.replace('"recipeYield": "4"', `"recipeYield": ${value}`)),
+      ).extract('yields')
+
+    expect(yieldOf('["4", "4-6"]')).toBe('4-6 servings')
+    expect(yieldOf('[28, "28-32 cookies"]')).toBe('28-32 cookies')
+    expect(yieldOf('["20", "2 pies"]')).toBe('20 servings')
+  })
+
   it('extracts ingredient and instruction lists', () => {
     const ingredients = plugin.extract('ingredients')
 

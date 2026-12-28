@@ -137,9 +137,8 @@ describe('parseMinutes', () => {
   })
 
   it('never reads a denominator as the amount', () => {
-    expect(parseMinutes('1/2 cup, then 2/3 hours')).toBe(40)
-    expect(() => parseMinutes('1/0 hours')).not.toThrow()
-    expect(parseMinutes('1/0 hours')).toBe(0)
+    expect(() => parseMinutes('1/2 cup, then 2/3 hours')).toThrow('invalid duration')
+    expect(() => parseMinutes('1/0 hours')).toThrow('invalid duration')
   })
 
   it('parses long unit-less input in linear time', () => {
@@ -148,12 +147,54 @@ describe('parseMinutes', () => {
     expect(() => parseMinutes('1'.repeat(200_000))).toThrow('invalid duration')
     expect(() => parseMinutes('1/'.repeat(100_000))).toThrow('invalid duration')
     expect(() => parseMinutes('1 '.repeat(100_000))).toThrow('invalid duration')
+    expect(() => parseMinutes('1-'.repeat(100_000))).toThrow('invalid duration')
+    expect(() => parseMinutes('1h'.repeat(100_000))).not.toThrow()
+    expect(() => parseMinutes(`1${' '.repeat(200_000)}x`)).toThrow('invalid duration')
     expect(performance.now() - started).toBeLessThan(1000)
   })
 
   it('does not read a unit out of a longer word', () => {
     expect(() => parseMinutes('serves 4 people')).toThrow('invalid duration')
-    expect(parseMinutes('10 minutes, then 2 more')).toBe(10)
+  })
+
+  it.each([
+    '1 t 30 min',
+    '1\u5c0f\u665230min',
+    '30\u5206\u949f',
+    '10 minutes, then 2 more',
+    'Overnight plus 30 min',
+    '30 minutes plus chilling',
+    '1 hour (60 minutes)',
+    '10 20 min',
+    '40-30 minutes',
+    '1 hour to 90 minutes',
+    'eine Stunde\n30 Minuten',
+    'PT1H30X',
+  ])('rejects "%s", which it only partly understands', (value) => {
+    expect(() => parseMinutes(value)).toThrow('invalid duration')
+  })
+
+  it('reads minutes written after the hours without a unit', () => {
+    expect(parseMinutes('1h30')).toBe(90)
+    expect(parseMinutes('1 h 05')).toBe(65)
+    expect(parseMinutes('PT1H30')).toBe(90)
+  })
+
+  it('reads the longer end of a range', () => {
+    expect(parseMinutes('30-40 minutes')).toBe(40)
+    expect(parseMinutes('1 to 1 1/2 hours')).toBe(90)
+    expect(parseMinutes('30 bis 40 Minuten')).toBe(40)
+    expect(parseMinutes('1-1/2 hours')).toBe(90)
+  })
+
+  it('allows labels and words that do not change the amount', () => {
+    expect(parseMinutes('Total time: 1 hour and 15 minutes')).toBe(75)
+    expect(parseMinutes('ca. 1 Stunde und 15 Minuten')).toBe(75)
+    expect(parseMinutes('about 45 mins.')).toBe(45)
+    expect(parseMinutes('Prep Time 10 mins')).toBe(10)
+    expect(parseMinutes('Total Time\n 30 min')).toBe(30)
+    expect(parseMinutes('PT30 minutes')).toBe(30)
+    expect(parseMinutes('1 hour\n15 minutes')).toBe(75)
   })
 
   it('throws on invalid input', () => {

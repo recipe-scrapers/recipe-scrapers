@@ -192,14 +192,18 @@ on every page, whatever language it declares; see
 
 - `<language>.ts` holds one language's words, named by its language code. It
   exports a constant for each word group it has: `durationWords`,
-  `yieldWords`, `stepLabelWords` and `instructionHeadingWords`.
-- `durations.ts`, `yields.ts`, `step-labels.ts` and `instruction-headings.ts`
-  each combine one word group across languages. They import it by name rather
+  `rangeWords`, `yieldWords`, `stepLabelWords` and `instructionHeadingWords`.
+- `durations.ts`, `ranges.ts`, `yields.ts`, `step-labels.ts` and
+  `instruction-headings.ts` each combine one word group across languages. They import it by name rather
   than importing whole vocabularies, so the `utils` entry bundles only the
-  yield words.
+  yield and range words.
 - `wordPattern` turns a combined list into a pattern source.
 
 Words that only one Host's Scraper reads stay in that Scraper.
+
+A value that is only partly understood is not guessed at. `parseMinutes` throws
+when anything but filler words is left around the amounts, and `parseYields`
+returns the page's wording when the word after the number is not a known unit.
 
 ## Registration Model
 
@@ -425,6 +429,7 @@ Fixture format:
    word applies to every page
 4. Add a Test Fixture from a real Recipe Page. Without one the words are
    recognized, but it is not a Supported Language
+5. List a Supported Language in the README's table
 
 ### Add a New Plugin
 

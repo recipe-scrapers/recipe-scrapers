@@ -522,6 +522,31 @@ but it does not visit that URL.
 
 Supported hosts are registered in [src/scrapers/_index.ts](./src/scrapers/_index.ts), split between custom scrapers and Schema.org-only hosts.
 
+## Supported Languages
+
+Recipe text is returned as the page wrote it, in any language, and is never
+translated. Times in the standard ISO 8601 format and yields that are only a
+number are read whatever the language.
+
+Some pages write times and yields out in words, or number their steps with
+labels such as "Schritt 1". Those words are recognized in these languages, each
+checked against at least one real recipe page:
+
+| Language   | Written times | Yields | Step labels |
+| ---------- | :-----------: | :----: | :---------: |
+| English    |       ✓       |   ✓    |      ✓      |
+| Dutch      |       ✓       |   ✓    |      ✓      |
+| French     |       ✓       |   ✓    |      ✓      |
+| German     |       ✓       |   ✓    |      ✓      |
+| Italian    |       ✓       |   ✓    |      ✓      |
+| Japanese   |               |   ✓    |             |
+| Portuguese |       ✓       |   ✓    |      ✓      |
+| Slovak     |               |   ✓    |      ✓      |
+| Swedish    |       ✓       |   ✓    |      ✓      |
+
+A written time with a part that isn't recognized is `null`, and a yield keeps
+the page's wording, so neither is ever a partial reading.
+
 ## Acquiring HTML Responsibly
 
 This library only processes HTML supplied by the caller. If you acquire HTML

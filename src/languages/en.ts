@@ -1,4 +1,10 @@
-import type { DurationWords, InstructionHeadingWords, StepLabelWords, YieldWords } from './types'
+import type {
+  DurationWords,
+  InstructionHeadingWords,
+  RangeWords,
+  StepLabelWords,
+  YieldWords,
+} from './types'
 
 /** Includes the symbols (d, h, min, m, s) that pages in every language use. */
 export const durationWords: DurationWords = {
@@ -6,12 +12,29 @@ export const durationWords: DurationWords = {
   hours: ['hours', 'hour', 'hrs', 'hr', 'h'],
   minutes: ['minutes', 'minute', 'mins', 'min', 'm'],
   seconds: ['seconds', 'second', 'secs', 'sec', 's'],
+  fillers: [
+    'about',
+    'approximately',
+    'approx',
+    'around',
+    'and',
+    'plus',
+    'cooks',
+    'ready',
+    'in',
+    'total time',
+    'cook time',
+    'cooking time',
+    'prep time',
+    'preparation time',
+  ],
 }
 
+export const rangeWords: RangeWords = ['to']
+
 export const yieldWords: YieldWords = {
-  units: [
+  itemUnits: [
     ['dozen', 'dozen'],
-    ['batch', 'batches'],
     ['cake', 'cakes'],
     ['sandwich', 'sandwiches'],
     ['bun', 'buns'],
@@ -20,14 +43,8 @@ export const yieldWords: YieldWords = {
     ['cupcake', 'cupcakes'],
     ['loaf', 'loaves'],
     ['pie', 'pies'],
-    ['cup', 'cups'],
-    ['pint', 'pints'],
-    ['gallon', 'gallons'],
-    ['ounce', 'ounces'],
-    ['pound', 'pounds'],
-    ['gram', 'grams'],
-    ['liter', 'liters'],
     ['piece', 'pieces'],
+    ['slice', 'slices'],
     ['layer', 'layers'],
     ['scoop', 'scoops'],
     ['bar', 'bars'],
@@ -36,7 +53,31 @@ export const yieldWords: YieldWords = {
     ['pancake', 'pancakes'],
     ['item', 'items'],
   ],
-  items: ['tacquitos', 'makes', 'appetizer'],
+  measureUnits: [
+    ['batch', 'batches'],
+    ['recipe', 'recipes'],
+    ['teaspoon', 'teaspoons'],
+    ['tablespoon', 'tablespoons'],
+    ['fluid ounce', 'fluid ounces'],
+    ['cup', 'cups'],
+    ['pint', 'pints'],
+    ['quart', 'quarts'],
+    ['gallon', 'gallons'],
+    ['ounce', 'ounces'],
+    ['pound', 'pounds'],
+    ['gram', 'grams'],
+    ['kilogram', 'kilograms'],
+    ['milliliter', 'milliliters'],
+    ['deciliter', 'deciliters'],
+    ['liter', 'liters'],
+  ],
+  servings: ['servings', 'serving', 'portions', 'portion', 'people', 'persons', 'person'],
+  serves: ['serves', 'serve'],
+  makes: ['makes', 'make'],
+  leadIns: ['yields', 'yield', 'about', 'approximately', 'approx', 'around'],
+  items: ['tacquitos', 'appetizers', 'appetizer'],
+  lengths: ['inches', 'inch', 'cm', 'mm'],
+  sizes: ['small', 'medium', 'large', 'mini'],
 }
 
 export const stepLabelWords: StepLabelWords = ['step']

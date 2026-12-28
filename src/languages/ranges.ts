@@ -1,0 +1,15 @@
+import { rangeWords as da } from './da'
+import { rangeWords as de } from './de'
+import { rangeWords as en } from './en'
+import { rangeWords as es } from './es'
+import { rangeWords as fr } from './fr'
+import { rangeWords as it } from './it'
+import { rangeWords as nl } from './nl'
+import { rangeWords as no } from './no'
+import { rangeWords as pt } from './pt'
+import { rangeWords as sk } from './sk'
+import { rangeWords as sv } from './sv'
+import type { RangeWords } from './types'
+
+/** The range words of every language that has them. */
+export const RANGE_WORDS: readonly RangeWords[] = [en, de, nl, fr, it, es, pt, sv, da, no, sk]

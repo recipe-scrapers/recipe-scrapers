@@ -22,6 +22,7 @@ import { extractRecipeMicrodata } from '@/utils/microdata'
 import { parseYields } from '@/utils/parse-yields'
 import { languageTag, normalizeString, parseMinutes, splitToList } from '@/utils/parsing'
 import { createRating } from '@/utils/ratings'
+import { mostSpecificYield } from '@/utils/yield-parts'
 
 import type { Person, SchemaOrgData, Recipe as SchemaRecipe, Thing } from './schema-org.interface'
 import {
@@ -38,6 +39,11 @@ import {
   isWebPage,
   isWebSite,
 } from './type-predicates'
+
+type DurationField = 'totalTime' | 'cookTime' | 'prepTime'
+
+/** A duration that was never filled in: blank, a dash, `PT`, `PTnullM`. */
+const EMPTY_DURATION = /^\s*(?:-|PT?(?:null|undefined|NaN|[YMWDTHS])*)?\s*$/i
 
 /**
  * Whether a HowToStep comes from WP Recipe Maker, whose step URLs end in an
@@ -395,7 +401,7 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     }
   }
 
-  private parseDurationField(key: keyof SchemaRecipe): number | null {
+  private parseDurationField(key: DurationField): number | null {
     const value = this.recipe[key]
 
     if (!value) return null
@@ -404,17 +410,26 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
       return value
     }
 
+    return this.parseDurationText(this.durationText(key))
+  }
+
+  /** The text of a duration field, from a string or a QuantitativeValue's `maxValue`. */
+  private durationText(key: DurationField): string {
+    const value = this.recipe[key]
+
     if (isString(value)) {
-      return this.parseDurationText(value)
+      return value
     }
 
-    // Handle QuantitativeValue objects
-    if (isBaseType(value) && 'maxValue' in value) {
-      const maxValue = this.getSchemaTextValue(value.maxValue)
-      return this.parseDurationText(maxValue)
-    }
+    return isBaseType(value) && 'maxValue' in value ? this.getSchemaTextValue(value.maxValue) : ''
+  }
 
-    return null
+  /**
+   * Whether the page states a duration in the field, readable or not. An
+   * empty or templated value such as `PTnullM` states nothing.
+   */
+  private isDurationPublished(key: DurationField): boolean {
+    return !EMPTY_DURATION.test(this.durationText(key))
   }
 
   /**
@@ -636,7 +651,9 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
   }
 
   public yields(): RecipeFields['yields'] {
-    const yields = this.getSchemaTextValue(this.recipe.recipeYield ?? this.recipe.yield)
+    const value: unknown = this.recipe.recipeYield ?? this.recipe.yield
+    const entries: unknown[] = Array.isArray(value) ? value : [value]
+    const yields = mostSpecificYield(entries.map((entry) => this.getSchemaTextValue(entry)))
 
     if (!yields) {
       throw new SchemaOrgException('yields', yields)
@@ -650,11 +667,16 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
 
     if (totalTime) return totalTime
 
-    const prepTime = this.parseDurationField('prepTime') ?? 0
-    const cookTime = this.parseDurationField('cookTime') ?? 0
+    const prepTime = this.parseDurationField('prepTime')
+    const cookTime = this.parseDurationField('cookTime')
 
-    if (prepTime || cookTime) {
-      return prepTime + cookTime
+    // A sum without a part we could not read would be too short.
+    const isPartUnreadable =
+      (prepTime === null && this.isDurationPublished('prepTime')) ||
+      (cookTime === null && this.isDurationPublished('cookTime'))
+
+    if ((prepTime || cookTime) && !isPartUnreadable) {
+      return (prepTime ?? 0) + (cookTime ?? 0)
     }
 
     throw new SchemaOrgException('totalTime')
