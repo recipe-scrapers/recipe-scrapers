@@ -1,6 +1,11 @@
 import { PostProcessorPlugin } from '@/abstract-postprocessor-plugin'
-import { STEP_LABEL_WORDS } from '@/languages/step-labels'
-import { wordPattern } from '@/languages/word-pattern'
+import {
+  STEP_LABEL_SEPARATOR,
+  STEP_LABEL_WORD,
+  UNSPACED_STEP_LABEL,
+  UNSPACED_STEP_LABEL_END,
+} from '@/languages/step-label-pattern'
+import { DIGIT } from '@/languages/writing-systems'
 import type { Instructions, RecipeFields } from '@/types/recipe.interface'
 import { isInstructions } from '@/utils/instructions'
 
@@ -10,9 +15,12 @@ import { isInstructions } from '@/utils/instructions'
  * "Étape 2 :", "Passo 3", "Paso 6)", "Krok 7:", "Steg 2", "Trin 3". The
  * word is required, so a step that starts with a quantity ("2 eggs") or a
  * plain "1." is left alone, and text must follow so a label-only step is kept.
+ *
+ * In a script without spaces, "第1步、" and "步骤1:", punctuation or a space must
+ * follow too: "步骤1的面团" is "the dough of step 1".
  */
 const STEP_LABEL = new RegExp(
-  `^${wordPattern(STEP_LABEL_WORDS.flat())}\\s*\\d+\\s*(?:[:.)\\u2013-]\\s*)?(?=\\S)`,
+  `^(?:${STEP_LABEL_WORD}\\s*${DIGIT}+\\s*(?:${STEP_LABEL_SEPARATOR}\\s*)?|${UNSPACED_STEP_LABEL}${UNSPACED_STEP_LABEL_END})(?=\\S)`,
   'iu',
 )
 

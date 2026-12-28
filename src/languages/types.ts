@@ -10,10 +10,14 @@ export interface DurationWords {
   readonly hours?: readonly string[]
   readonly minutes?: readonly string[]
   readonly seconds?: readonly string[]
+  /** Words for a quarter of an hour. */
+  readonly quarters?: readonly string[]
   /** Words that add one amount to the next, such as "and". */
   readonly joiners?: readonly string[]
   /** Words for half of the unit before them, as in "1 hour and a half". */
   readonly halves?: readonly string[]
+  /** Words for an extra half that stand before the unit, as in "1个半小时". */
+  readonly halvesBefore?: readonly string[]
 }
 
 /** A unit as `[singular, plural]`, the words `parseYields` writes. */
@@ -61,6 +65,15 @@ export type RangeWords = readonly string[]
 
 /** Words for "step" in a Step Label, as in "Step 3:". */
 export type StepLabelWords = readonly string[]
+
+/** Words on either side of the number of a Step Label, as in "第3步". */
+export type StepOrdinalWords = readonly (readonly [before: string, after: string])[]
+
+/**
+ * Words after a step's number that make it part of the sentence, as in "步骤1
+ * 中的面团", the dough of step 1.
+ */
+export type StepReferenceWords = readonly string[]
 
 /** Headings a page can put at the start of its instructions text. */
 export type InstructionHeadingWords = readonly string[]

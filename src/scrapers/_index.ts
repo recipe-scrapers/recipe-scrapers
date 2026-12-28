@@ -83,6 +83,7 @@ import { TwentyFourKitchen } from './twentyfourkitchen'
 import { WeightWatchers } from './weightwatchers'
 import { WholeFoodsMarket } from './wholefoodsmarket'
 import { WilliamsSonoma } from './williamssonoma'
+import { Xiachufang } from './xiachufang'
 
 /**
  * Constructor type for scraper classes. Instances type `parse()` and
@@ -184,6 +185,7 @@ const customScraperClasses = [
   WeightWatchers,
   WholeFoodsMarket,
   WilliamsSonoma,
+  Xiachufang,
 ] as const satisfies readonly ScraperClass[]
 
 /**

@@ -132,7 +132,7 @@ describe('SchemaOrgPlugin', () => {
       return { totalTime, prepTime: timesPlugin.extract('prepTime') }
     }
 
-    const unreadable = times('30\u5206\u949f', '10\u5206\u949f', 'PT20M')
+    const unreadable = times('30분', '10분', 'PT20M')
     expect(unreadable.totalTime).toThrow(SchemaOrgException)
     expect(unreadable.prepTime).toBeNull()
 
@@ -239,6 +239,17 @@ describe('SchemaOrgPlugin', () => {
     expect(Array.from(plugin.extract('category'))).toEqual(['Cat'])
     expect(Array.from(plugin.extract('cuisine'))).toEqual(['Cuisine'])
     expect(Array.from(plugin.extract('keywords'))).toEqual(['kw1', 'kw2'])
+  })
+
+  it('splits lists at full-width commas', () => {
+    const chinesePlugin = new SchemaOrgPlugin(
+      load(
+        '<script type="application/ld+json">{"@type": "Recipe", "keywords": "烤箱\uff0c焗饭、烘焙", "recipeCategory": "早餐、蛋糕"}</script>',
+      ),
+    )
+
+    expect([...chinesePlugin.extract('keywords')]).toEqual(['烤箱', '焗饭', '烘焙'])
+    expect([...chinesePlugin.extract('category')]).toEqual(['早餐', '蛋糕'])
   })
 
   it('splits comma-joined entries in a keywords array', () => {

@@ -10,7 +10,12 @@ import { stepLabelWords as no } from './no'
 import { stepLabelWords as pt } from './pt'
 import { stepLabelWords as sk } from './sk'
 import { stepLabelWords as sv } from './sv'
-import type { StepLabelWords } from './types'
+import type { StepLabelWords, StepOrdinalWords, StepReferenceWords } from './types'
+import {
+  stepLabelWords as zh,
+  stepOrdinalWords as zhOrdinals,
+  stepReferenceWords as zhReferences,
+} from './zh'
 
 /** The Step Label words of every language that has them. */
 export const STEP_LABEL_WORDS: readonly StepLabelWords[] = [
@@ -26,4 +31,11 @@ export const STEP_LABEL_WORDS: readonly StepLabelWords[] = [
   no,
   fi,
   sk,
+  zh,
 ]
+
+/** The Step Label words that go around the number, of every language that has them. */
+export const STEP_ORDINAL_WORDS: readonly StepOrdinalWords[] = [zhOrdinals]
+
+/** The words that show a Step Label's number is part of a sentence, of every language that has them. */
+export const STEP_REFERENCE_WORDS: readonly StepReferenceWords[] = [zhReferences]

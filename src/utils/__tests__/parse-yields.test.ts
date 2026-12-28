@@ -450,3 +450,52 @@ describe('yields in another language', () => {
     expect(readYield('1.234 l')?.quantity).toBe(1.234)
   })
 })
+
+describe('Chinese yields', () => {
+  it.each([
+    ['4人份', '4 servings'],
+    ['4人', '4 servings'],
+    ['2份', '2 servings'],
+    ['\uff14人份', '4 servings'],
+    ['3-4人份', '3-4 servings'],
+    ['3\uff5e4人份', '3-4 servings'],
+    ['3到4人份', '3-4 servings'],
+    ['约4人份', '4 servings'],
+    ['份量\uff1a4人份', '4 servings'],
+    ['可供4人食用', '4 servings'],
+    ['4个人', '4 servings'],
+    ['3\uff0d4人份', '3-4 servings'],
+    ['4人份\uff08约500克\uff09', '4 servings'],
+    ['6个', '6 items'],
+    ['12個', '12 items'],
+    ['约12片', '12 items'],
+  ])('reads "%s" as "%s"', (text, yields) => {
+    expect(parseYields(text)).toBe(yields)
+  })
+
+  it.each([
+    ['6个蛋挞', 6],
+    ['\uff16个蛋挞', 6],
+    ['500克', 500],
+    ['大人2人・子供1人', 2],
+    ['成人2人、儿童1人', 2],
+    ['4人~6人', 4],
+    ['2個×4', 2],
+    ['可供3天食用', 3],
+    ['6寸蛋糕1个', undefined],
+    ['一个6寸蛋糕', undefined],
+  ])('keeps the wording of "%s"', (text, quantity) => {
+    expect(parseYields(text)).toBe(text)
+    expect(readYield(text)?.quantity).toBe(quantity)
+  })
+
+  it('scales a yield that keeps its wording, without a remark it makes untrue', () => {
+    expect(scaleYield('6个蛋挞\uff08约500克\uff09', 2)).toBe('12个蛋挞')
+    expect(scaleYield('6个蛋挞\uff0f蛋糕', 2)).toBe('12个蛋挞\uff0f蛋糕')
+  })
+
+  it('does not scale one of two amounts', () => {
+    expect(scaleYield('4人~6人', 2)).toBeNull()
+    expect(scaleYield('大人2人・子供1人', 2)).toBeNull()
+  })
+})

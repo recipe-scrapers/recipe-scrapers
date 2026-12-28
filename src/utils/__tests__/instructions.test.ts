@@ -133,6 +133,11 @@ describe('splitInstructions', () => {
       'Methodically mix the dough.',
     )
     expect(removeInstructionHeading('Method: Mix the dough.')).toBe('Mix the dough.')
+    expect(removeInstructionHeading('做法\uff1a番茄切丁')).toBe('番茄切丁')
+    expect(removeInstructionHeading('製作步驟\n番茄切丁')).toBe('番茄切丁')
+    expect(removeInstructionHeading('做法很简单')).toBe('做法很简单')
+    expect(removeInstructionHeading('步骤 1\uff1a番茄切丁')).toBe('步骤 1\uff1a番茄切丁')
+    expect(removeInstructionHeading('步骤\n1. 番茄切丁')).toBe('1. 番茄切丁')
     expect(removeInstructionHeading('Directions\nMix the dough.')).toBe('Mix the dough.')
   })
 
@@ -278,5 +283,18 @@ describe('readPageInstructions', () => {
     expect(readPageInstructions($, structuredSteps, { item: '.step' })).toEqual(
       stringsToInstructions(['Page step.']),
     )
+  })
+})
+
+describe('isRedundantStepName in Chinese', () => {
+  it.each(['步骤1', '第1步', '第一步\uff1a', '第2步、番茄切丁', '\uff11.'])(
+    'drops "%s"',
+    (name) => {
+      expect(isRedundantStepName(name, '番茄切丁\uff0c洋葱切丝')).toBe(true)
+    },
+  )
+
+  it('keeps a real title', () => {
+    expect(isRedundantStepName('第1步\uff1a准备面团', '番茄切丁')).toBe(false)
   })
 })

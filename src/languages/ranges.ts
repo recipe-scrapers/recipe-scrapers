@@ -10,6 +10,7 @@ import { rangeWords as pt } from './pt'
 import { rangeWords as sk } from './sk'
 import { rangeWords as sv } from './sv'
 import type { RangeWords } from './types'
+import { rangeWords as zh } from './zh'
 
 /** The range words of every language that has them. */
-export const RANGE_WORDS: readonly RangeWords[] = [en, de, nl, fr, it, es, pt, sv, da, no, sk]
+export const RANGE_WORDS: readonly RangeWords[] = [en, de, nl, fr, it, es, pt, sv, da, no, sk, zh]

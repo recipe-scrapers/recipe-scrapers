@@ -1,9 +1,16 @@
 import { RANGE_WORDS } from '@/languages/ranges'
 import type { YieldUnit, YieldWords } from '@/languages/types'
 import { wordPattern } from '@/languages/word-pattern'
+import {
+  DIGIT,
+  HAN_NUMERAL,
+  isUnspaced,
+  PARENTHETICAL,
+  WORD_END,
+} from '@/languages/writing-systems'
 import { YIELD_WORDS } from '@/languages/yields'
 
-import { AMOUNT_RANGE, asciiFractions, parseAmount } from './amounts'
+import { AMOUNT_RANGE, asciiAmounts, parseAmount } from './amounts'
 import type { YieldKind, YieldReading } from './parse-yields'
 
 interface YieldWord {
@@ -54,16 +61,20 @@ const MEASURE_MEANINGS: ReadonlyMap<string, YieldWord> = new Map(
   named(words('measures'), 'measure'),
 )
 
-const WORD_END = String.raw`(?![\p{L}\p{N}])`
+/**
+ * Where a yield's word ends. Stricter than `WORD_END`, because "6个蛋挞" is six
+ * egg tarts and not just six items.
+ */
+const YIELD_WORD_END = String.raw`(?![\p{L}\p{N}])`
 
-const YIELD_WORD = `(?<word>${wordPattern(YIELD_WORD_MEANINGS.keys())})${WORD_END}`
+const YIELD_WORD = `(?<word>${wordPattern(YIELD_WORD_MEANINGS.keys())})${YIELD_WORD_END}`
 
 // Unanchored, so it starts at the first digit in the text.
 const YIELD_AMOUNT = new RegExp(AMOUNT_RANGE, 'iu')
 
 /** The word right after the amount, allowing sizes: "large cookies". */
 const WORD_AFTER = new RegExp(
-  `^[\\s.:-]*(?:${wordPattern(words('sizes'))}\\s+)*(?<word>${wordPattern([...YIELD_WORD_MEANINGS.keys(), ...MEASURE_MEANINGS.keys()])})${WORD_END}`,
+  `^[\\s.:-]*(?:${wordPattern(words('sizes'))}\\s+)*(?<word>${wordPattern([...YIELD_WORD_MEANINGS.keys(), ...MEASURE_MEANINGS.keys()])})${YIELD_WORD_END}`,
   'iu',
 )
 
@@ -75,13 +86,13 @@ const NEW_AMOUNT = wordPattern([...words('connectors'), ...words('serves'), ...R
  * servings". The number of "1 lasagne for six people" counts the lasagne.
  */
 const DESCRIBED_SERVINGS = new RegExp(
-  `^\\s*(?:(?!${NEW_AMOUNT}(?!\\p{L}))\\p{L}+[\\s-]+){1,3}${wordPattern(words('servings'))}${WORD_END}`,
+  `^\\s*(?:(?!${NEW_AMOUNT}(?!\\p{L}))\\p{L}+[\\s-]+){1,3}${wordPattern(words('servings'))}${YIELD_WORD_END}`,
   'iu',
 )
 
 /** The size of each serving: the "3/4-cup" of "8 3/4-cup servings". */
 const SERVING_SIZE = new RegExp(
-  `(?<=\\d)\\s+\\d+(?:[.,/]\\d+)?-\\p{L}+(?=\\s+${wordPattern(words('servings'))}${WORD_END})`,
+  `(?<=\\d)\\s+\\d+(?:[.,/]\\d+)?-\\p{L}+(?=\\s+${wordPattern(words('servings'))}${YIELD_WORD_END})`,
   'iu',
 )
 
@@ -92,13 +103,13 @@ const SERVES_BEFORE = new RegExp(`(?<!\\p{L})${wordPattern(words('serves'))}[\\s
 
 /** What follows a size: a unit of length (`12-inch pizza`, `9" pie`) or a second side (`9x13 pan`). */
 const SIZE_AFTER = new RegExp(
-  `^[\\s-]*(?:${wordPattern(words('lengths'))}(?!\\p{L})|["\\u201d\\u2033]|[x\\u00d7]\\s*\\d)`,
+  `^[\\s-]*(?:${wordPattern(words('lengths'))}${WORD_END}|["\\u201d\\u2033]|[x\\u00d7]\\s*\\d)`,
   'iu',
 )
 
 /** Words that only introduce the number: the "Makes about" of "Makes about 6 burritos". */
 const LEAD_IN = new RegExp(
-  `^(?:${wordPattern([...words('makes'), ...words('leadIns')])}(?!\\p{L})[\\s.:~]*)+(?=[\\d\u00bc-\u00be\u2150-\u215e])`,
+  `^(?:${wordPattern([...words('makes'), ...words('leadIns')])}(?!\\p{L})[\\s.:~]*)+(?=${DIGIT}|[\u00bc-\u00be\u2150-\u215e])`,
   'iu',
 )
 
@@ -108,10 +119,14 @@ export function removeLeadIn(text: string): string {
 }
 
 /** A remark between the amount and its unit, as in "2 (9-inch) cakes". */
-const LEADING_PARENTHETICAL = /^\s*\([^()]*\)/
+const LEADING_PARENTHETICAL = new RegExp(`^\\s*${PARENTHETICAL}`, 'u')
 
 /** The "(s)" of "4 serving(s)". */
 export const OPTIONAL_PLURAL = /(?<=\p{L})\((?:s|es)\)/giu
+
+const OTHER_AMOUNT = new RegExp(`${DIGIT}|${HAN_NUMERAL}`, 'u')
+
+const NUMBERED_REMARK = new RegExp(PARENTHETICAL, 'gu')
 
 const DOZEN = 'dozen'
 
@@ -122,9 +137,16 @@ const DOZEN = 'dozen'
  */
 function findYieldWord(before: string, after: string): { word?: YieldWord; isBare: boolean } {
   const rest = after.replace(LEADING_PARENTHETICAL, ' ')
-  const nameAfter = WORD_AFTER.exec(rest)?.groups?.word
+  const matchAfter = WORD_AFTER.exec(rest)
+  const nameAfter = matchAfter?.groups?.word
   const meaning = (name = '') =>
     YIELD_WORD_MEANINGS.get(name.toLowerCase()) ?? MEASURE_MEANINGS.get(name.toLowerCase())
+
+  // "大人2人・子供1人" counts more people than the first number.
+  if (matchAfter && nameAfter && isUnspaced(nameAfter)) {
+    const others = removeNumberedRemarks(rest.slice(matchAfter[0].length))
+    if (OTHER_AMOUNT.test(others)) return { isBare: false }
+  }
 
   if (nameAfter) {
     return { word: meaning(nameAfter), isBare: false }
@@ -154,7 +176,7 @@ function findYieldWord(before: string, after: string): { word?: YieldWord; isBar
  * English; see `numbersInEnglish`.
  */
 export function splitYield(value: string): YieldParts | null {
-  const text = asciiFractions(value)
+  const text = asciiAmounts(value)
     .replace(OPTIONAL_PLURAL, '')
     .replace(SERVING_SIZE, '')
     .replace(/\s+/g, ' ')
@@ -226,7 +248,7 @@ export function nameFor(
 
 /** Removes remarks in parentheses that hold a number, such as "(about 120 crackers)". */
 export const removeNumberedRemarks = (text: string): string =>
-  text.replace(/\([^()]*\)/g, (remark) => (/\d/.test(remark) ? '' : remark))
+  text.replace(NUMBERED_REMARK, (remark) => (/\d/.test(remark) ? '' : remark))
 
 /**
  * The words after an amount that say what it counts. `null` when they hold

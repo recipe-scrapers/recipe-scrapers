@@ -1,6 +1,8 @@
 import type { Cheerio, CheerioAPI } from 'cheerio'
 import type { AnyNode } from 'domhandler'
 
+import { TRAILING_COLON } from '@/languages/writing-systems'
+
 import { isString } from '.'
 import { normalizeString } from './parsing'
 
@@ -84,7 +86,10 @@ export function textGroups(
 
     if ($element.is(heading)) {
       if (current.items.length > 0) groups.push(current)
-      current = { name: normalizeString($element.text()).replace(/:$/, '') || null, items: [] }
+      current = {
+        name: normalizeString($element.text()).replace(TRAILING_COLON, '') || null,
+        items: [],
+      }
       continue
     }
 

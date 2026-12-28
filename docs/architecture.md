@@ -197,12 +197,18 @@ on every page, whatever language it declares; see
 
 - `<language>.ts` holds one language's words, named by its language code. It
   exports a constant for each word group it has: `durationWords`,
-  `rangeWords`, `yieldWords`, `stepLabelWords` and `instructionHeadingWords`.
+  `rangeWords`, `yieldWords`, `stepLabelWords`, `stepOrdinalWords`,
+  `stepReferenceWords` and `instructionHeadingWords`.
 - `durations.ts`, `ranges.ts`, `yields.ts`, `step-labels.ts` and
   `instruction-headings.ts` each combine one word group across languages. They import it by name rather
   than importing whole vocabularies, so the `utils` entry bundles only the
   yield and range words.
 - `wordPattern` turns a combined list into a pattern source.
+- `step-label-pattern.ts` builds the parts of a Step Label pattern, which the
+  Step Label processor and `isRedundantStepName` share.
+- `writing-systems.ts` holds rules that belong to a script and not a language:
+  full-width digits and punctuation, numerals written in Chinese characters, and
+  where a word ends in a script written without spaces. They are for matching only, never for the text we return.
 
 Words that only one Host's Scraper reads stay in that Scraper.
 

@@ -12,6 +12,7 @@ import { yieldWords as pt } from './pt'
 import { yieldWords as sk } from './sk'
 import { yieldWords as sv } from './sv'
 import type { YieldWords } from './types'
+import { yieldWords as zh } from './zh'
 
 /** The yield words of every language that has them. */
 export const YIELD_WORDS: readonly YieldWords[] = [
@@ -28,4 +29,5 @@ export const YIELD_WORDS: readonly YieldWords[] = [
   fi,
   sk,
   ja,
+  zh,
 ]
