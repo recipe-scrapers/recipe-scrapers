@@ -11,37 +11,125 @@
       "name": null,
       "items": [
         {
-          "value": "350 g d'aubergine"
+          "value": "350 g d'aubergine",
+          "parsed": {
+            "quantity": 350,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "g",
+            "description": "d'aubergine",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "350 g de courgette"
+          "value": "350 g de courgette",
+          "parsed": {
+            "quantity": 350,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "g",
+            "description": "de courgette",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "350 g de poivron de couleur rouge et vert"
+          "value": "350 g de poivron de couleur rouge et vert",
+          "parsed": {
+            "quantity": 350,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "g",
+            "description": "de poivron de couleur rouge et vert",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "350 g d'oignon"
+          "value": "350 g d'oignon",
+          "parsed": {
+            "quantity": 350,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "g",
+            "description": "d'oignon",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "500 g de tomate bien mûres"
+          "value": "500 g de tomate bien mûres",
+          "parsed": {
+            "quantity": 500,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "g",
+            "description": "de tomate bien mûres",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "6 c.à.s d'huile d'olive"
+          "value": "6 c.à.s d'huile d'olive",
+          "parsed": {
+            "quantity": 6,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "c.à.s",
+            "description": "d'huile d'olive",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 brin de thym"
+          "value": "1 brin de thym",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "sprig",
+            "unitOfMeasure": "brin",
+            "description": "de thym",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 feuille de laurier"
+          "value": "1 feuille de laurier",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "feuille de laurier",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "poivre"
+          "value": "poivre",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "poivre",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "sel"
+          "value": "sel",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "sel",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "3 gousses d'ail"
+          "value": "3 gousses d'ail",
+          "parsed": {
+            "quantity": 3,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "gousses d'ail",
+            "isGroupHeader": false
+          }
         }
       ]
     }

@@ -50,37 +50,125 @@
       "name": null,
       "items": [
         {
-          "value": "Latte intero 200 ml"
+          "value": "Latte intero 200 ml",
+          "parsed": {
+            "quantity": 200,
+            "quantity2": null,
+            "unitOfMeasureID": "milliliter",
+            "unitOfMeasure": "ml",
+            "description": "Latte intero",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "Tuorli 3"
+          "value": "Tuorli 3",
+          "parsed": {
+            "quantity": 3,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "Tuorli",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "Zucchero 105 g"
+          "value": "Zucchero 105 g",
+          "parsed": {
+            "quantity": 105,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "g",
+            "description": "Zucchero",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "Baccello di vaniglia ½"
+          "value": "Baccello di vaniglia ½",
+          "parsed": {
+            "quantity": 0.5,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "Baccello di vaniglia",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "Limoni ½"
+          "value": "Limoni ½",
+          "parsed": {
+            "quantity": 0.5,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "Limoni",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "Sale fino 1 pizzico"
+          "value": "Sale fino 1 pizzico",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "pinch",
+            "unitOfMeasure": "pizzico",
+            "description": "Sale fino",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "Fragole 1,1 kg"
+          "value": "Fragole 1,1 kg",
+          "parsed": {
+            "quantity": 1.1,
+            "quantity2": null,
+            "unitOfMeasureID": "kilogram",
+            "unitOfMeasure": "kg",
+            "description": "Fragole",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "Gelatina in fogli 18 g"
+          "value": "Gelatina in fogli 18 g",
+          "parsed": {
+            "quantity": 18,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "g",
+            "description": "Gelatina in fogli",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "Panna fresca liquida 500 ml"
+          "value": "Panna fresca liquida 500 ml",
+          "parsed": {
+            "quantity": 500,
+            "quantity2": null,
+            "unitOfMeasureID": "milliliter",
+            "unitOfMeasure": "ml",
+            "description": "Panna fresca liquida",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "Panna fresca liquida 150 ml"
+          "value": "Panna fresca liquida 150 ml",
+          "parsed": {
+            "quantity": 150,
+            "quantity2": null,
+            "unitOfMeasureID": "milliliter",
+            "unitOfMeasure": "ml",
+            "description": "Panna fresca liquida",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "Zucchero a velo 30 g"
+          "value": "Zucchero a velo 30 g",
+          "parsed": {
+            "quantity": 30,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "g",
+            "description": "Zucchero a velo",
+            "isGroupHeader": false
+          }
         }
       ]
     }

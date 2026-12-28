@@ -11,31 +11,103 @@
       "name": null,
       "items": [
         {
-          "value": "Molho de tomate 200 gramas"
+          "value": "Molho de tomate 200 gramas",
+          "parsed": {
+            "quantity": 200,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "gramas",
+            "description": "Molho de tomate",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "Cebola 1 unidade"
+          "value": "Cebola 1 unidade",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "unidade",
+            "description": "Cebola",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "Alho 2 dentes"
+          "value": "Alho 2 dentes",
+          "parsed": {
+            "quantity": 2,
+            "quantity2": null,
+            "unitOfMeasureID": "clove",
+            "unitOfMeasure": "dentes",
+            "description": "Alho",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "Creme de Leite 1 lata"
+          "value": "Creme de Leite 1 lata",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "can",
+            "unitOfMeasure": "lata",
+            "description": "Creme de Leite",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "Peito de Frango 600 gramas"
+          "value": "Peito de Frango 600 gramas",
+          "parsed": {
+            "quantity": 600,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "gramas",
+            "description": "Peito de Frango",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "Óleo de soja 2 colheres (sopa)"
+          "value": "Óleo de soja 2 colheres (sopa)",
+          "parsed": {
+            "quantity": 2,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "colheres (sopa)",
+            "description": "Óleo de soja",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "Sal a gosto"
+          "value": "Sal a gosto",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "Sal a gosto",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "Pimenta-do-Reino Branca a gosto"
+          "value": "Pimenta-do-Reino Branca a gosto",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "Pimenta-do-Reino Branca a gosto",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "Champignon em conserva 100 gramas"
+          "value": "Champignon em conserva 100 gramas",
+          "parsed": {
+            "quantity": 100,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "gramas",
+            "description": "Champignon em conserva",
+            "isGroupHeader": false
+          }
         }
       ]
     }

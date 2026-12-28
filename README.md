@@ -451,6 +451,48 @@ const result = await scrapeRecipe(html, url, {
 The rules that span fields hold with any schema: a missing `totalTime` is filled
 from cook plus prep time, and a total shorter than their sum fails validation.
 
+### Parsing Ingredients
+
+With `parseIngredients`, each ingredient also has a `parsed` field with its
+quantity, unit and description, read by the optional
+[parse-ingredient](https://github.com/jakeboone02/parse-ingredient). Units and
+numbers are read in the recipe's language:
+
+| Ingredient              | Language | Quantity | Unit ID      | Description |
+| ----------------------- | -------- | -------- | ------------ | ----------- |
+| `1,5 kg Mehl`           | any      | 1.5      | `kilogram`   | `Mehl`      |
+| `2 EL Zucker`           | German   | 2        | `tablespoon` | `Zucker`    |
+| `2 c. à soupe de sucre` | any      | 2        | `tablespoon` | `de sucre`  |
+| `五花肉500克`           | any      | 500      | `gram`       | `五花肉`    |
+| `砂糖大さじ2`           | any      | 2        | `tablespoon` | `砂糖`      |
+| `一个半 番茄`           | any      | 1.5      | `piece`      | `番茄`      |
+| `适量 盐` ("to taste")  | any      | `null`   | `null`       | `适量 盐`   |
+
+Short units such as `EL`, and numbers such as `1.200`, are only read in the
+language the page declares, or in `fallbackLanguage`. A word for a spoon or cup
+of no fixed size, such as `勺`, stays in the description.
+
+Your own `parse-ingredient` options win. If you redefine a unit in
+`additionalUOMs`, both your words for it and the built-in ones are recognized.
+
+To parse a line yourself, such as one a person edited, `prepareIngredient` gives
+you what `parseIngredients` passes to the parser:
+
+```typescript
+import { parseIngredient, unitsOfMeasure } from 'parse-ingredient'
+import { prepareIngredient } from 'recipe-scrapers/utils'
+
+const { text, options } = prepareIngredient('五花肉500克', {
+  unitsOfMeasure,
+  language: recipe.language,
+  options: { normalizeUOM: true }, // your own options, if any
+})
+const [parsed] = parseIngredient(text, options)
+```
+
+`text` is only for parsing (here it is `500 克 五花肉`), so keep the original
+line to show. `recipe-scrapers/utils` never imports `parse-ingredient` itself.
+
 ### Options
 
 ```typescript
@@ -505,7 +547,8 @@ interface ScraperOptions {
   fallbackYield?: string
   /**
    * Language to use when the Recipe Page declares none, such as 'en'.
-   * A declared language always takes precedence.
+   * A declared language always takes precedence. It also settles numbers such
+   * as `1.234` and short ingredient units such as `EL`.
    * When omitted, `language` is `null`.
    * A blank fallback that is needed fails extraction.
    */
@@ -518,7 +561,8 @@ interface ScraperOptions {
   /**
    * Enable ingredient parsing using the parse-ingredient library.
    * When enabled, each ingredient item will include a `parsed` field
-   * containing structured data (quantity, unit, description, etc.).
+   * containing structured data (quantity, unit, description, etc.),
+   * read in the recipe's language.
    * Can be `true` for defaults or an options object.
    * Set `descriptionMeasurements: true` to include quantity/unit pairs
    * embedded in ingredient descriptions.
@@ -580,21 +624,26 @@ translated. Times in the standard ISO 8601 format and yields that are only a
 number are read whatever the language.
 
 Some pages write times and yields out in words, or number their steps with
-labels such as "Schritt 1". Those words are recognized in these languages, each
-checked against at least one real recipe page:
+labels such as "Schritt 1", and [parsed ingredients](#parsing-ingredients) need
+the words for units. Those words are recognized in these languages, each checked
+against at least one real recipe page:
 
-| Language   | Written times | Yields | Step labels |
-| ---------- | :-----------: | :----: | :---------: |
-| English    |       ✓       |   ✓    |      ✓      |
-| Chinese    |       ✓       |   ✓    |             |
-| Dutch      |       ✓       |   ✓    |      ✓      |
-| French     |       ✓       |   ✓    |      ✓      |
-| German     |       ✓       |   ✓    |      ✓      |
-| Italian    |       ✓       |   ✓    |      ✓      |
-| Japanese   |               |   ✓    |             |
-| Portuguese |       ✓       |   ✓    |      ✓      |
-| Slovak     |               |   ✓    |      ✓      |
-| Swedish    |       ✓       |   ✓    |      ✓      |
+| Language   | Written times | Yields | Step labels | Ingredient units |
+| ---------- | :-----------: | :----: | :---------: | :--------------: |
+| English    |       ✓       |   ✓    |      ✓      |        ✓         |
+| Chinese    |       ✓       |   ✓    |             |        ✓         |
+| Danish     |               |        |             |        ✓         |
+| Dutch      |       ✓       |   ✓    |      ✓      |        ✓         |
+| French     |       ✓       |   ✓    |      ✓      |        ✓         |
+| German     |       ✓       |   ✓    |      ✓      |        ✓         |
+| Italian    |       ✓       |   ✓    |      ✓      |        ✓         |
+| Japanese   |               |   ✓    |             |        ✓         |
+| Portuguese |       ✓       |   ✓    |      ✓      |        ✓         |
+| Slovak     |               |   ✓    |      ✓      |        ✓         |
+| Swedish    |       ✓       |   ✓    |      ✓      |        ✓         |
+
+Finnish, Norwegian and Spanish ingredient units are recognized too, but haven't
+been checked against a real page yet.
 
 A written time is `null` when it holds a number that isn't recognized as time,
 and a yield whose unit isn't recognized keeps the page's wording. Words that

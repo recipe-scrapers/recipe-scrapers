@@ -22,43 +22,147 @@
       "name": null,
       "items": [
         {
-          "value": "♥鶏モモ肉 500g前後"
+          "value": "♥鶏モモ肉 500g前後",
+          "parsed": {
+            "quantity": 500,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "g",
+            "description": "♥鶏モモ肉",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "♥玉ねぎ 2個"
+          "value": "♥玉ねぎ 2個",
+          "parsed": {
+            "quantity": 2,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "個",
+            "description": "♥玉ねぎ",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "♥にんにくチューブ 5cm"
+          "value": "♥にんにくチューブ 5cm",
+          "parsed": {
+            "quantity": 5,
+            "quantity2": null,
+            "unitOfMeasureID": "centimeter",
+            "unitOfMeasure": "cm",
+            "description": "♥にんにくチューブ",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "♥生姜チューブ 5cm(なくても♡)"
+          "value": "♥生姜チューブ 5cm(なくても♡)",
+          "parsed": {
+            "quantity": 5,
+            "quantity2": null,
+            "unitOfMeasureID": "centimeter",
+            "unitOfMeasure": "cm",
+            "description": "♥生姜チューブ(なくても♡)",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "♥カレー粉 大さじ1と1/2"
+          "value": "♥カレー粉 大さじ1と1/2",
+          "parsed": {
+            "quantity": 1.5,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "大さじ",
+            "description": "♥カレー粉",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "♥バター 大さじ2+大さじ3(60g)"
+          "value": "♥バター 大さじ2+大さじ3(60g)",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "♥バター 大さじ2+大さじ3(60g)",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "＊トマト缶 1缶"
+          "value": "＊トマト缶 1缶",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "can",
+            "unitOfMeasure": "缶",
+            "description": "＊トマト缶",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "＊コンソメ 小さじ1"
+          "value": "＊コンソメ 小さじ1",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "teaspoon",
+            "unitOfMeasure": "小さじ",
+            "description": "＊コンソメ",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "＊塩 小さじ(1〜)2弱"
+          "value": "＊塩 小さじ(1〜)2弱",
+          "parsed": {
+            "quantity": 2,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "＊塩 小さじ(1〜)",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "＊砂糖 小さじ2"
+          "value": "＊砂糖 小さじ2",
+          "parsed": {
+            "quantity": 2,
+            "quantity2": null,
+            "unitOfMeasureID": "teaspoon",
+            "unitOfMeasure": "小さじ",
+            "description": "＊砂糖",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "＊水 100ml"
+          "value": "＊水 100ml",
+          "parsed": {
+            "quantity": 100,
+            "quantity2": null,
+            "unitOfMeasureID": "milliliter",
+            "unitOfMeasure": "ml",
+            "description": "＊水",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "＊ケチャップ 大さじ1"
+          "value": "＊ケチャップ 大さじ1",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "大さじ",
+            "description": "＊ケチャップ",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "♥生クリーム 100ml"
+          "value": "♥生クリーム 100ml",
+          "parsed": {
+            "quantity": 100,
+            "quantity2": null,
+            "unitOfMeasureID": "milliliter",
+            "unitOfMeasure": "ml",
+            "description": "♥生クリーム",
+            "isGroupHeader": false
+          }
         }
       ]
     }

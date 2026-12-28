@@ -7,37 +7,125 @@
       "name": null,
       "items": [
         {
-          "value": "里肌肉片（老鼠肉 6片"
+          "value": "里肌肉片（老鼠肉 6片",
+          "parsed": {
+            "quantity": 6,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "片",
+            "description": "里肌肉片（老鼠肉",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "地瓜粉 適量"
+          "value": "地瓜粉 適量",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "地瓜粉 適量",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "醬油 一大匙半"
+          "value": "醬油 一大匙半",
+          "parsed": {
+            "quantity": 1.5,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "大匙",
+            "description": "醬油",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "蠔油（醬油膏） 一大匙半"
+          "value": "蠔油（醬油膏） 一大匙半",
+          "parsed": {
+            "quantity": 1.5,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "大匙",
+            "description": "蠔油（醬油膏）",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "蒜瓣 3瓣"
+          "value": "蒜瓣 3瓣",
+          "parsed": {
+            "quantity": 3,
+            "quantity2": null,
+            "unitOfMeasureID": "clove",
+            "unitOfMeasure": "瓣",
+            "description": "蒜瓣",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "米酒 一大匙"
+          "value": "米酒 一大匙",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "大匙",
+            "description": "米酒",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "香油 一匙"
+          "value": "香油 一匙",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "匙 香油",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "五香粉 一小匙"
+          "value": "五香粉 一小匙",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "teaspoon",
+            "unitOfMeasure": "小匙",
+            "description": "五香粉",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "小磨坊蒜香椒鹽 一小匙"
+          "value": "小磨坊蒜香椒鹽 一小匙",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "teaspoon",
+            "unitOfMeasure": "小匙",
+            "description": "小磨坊蒜香椒鹽",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "糖 一匙"
+          "value": "糖 一匙",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "匙 糖",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "白胡椒粉 一小匙"
+          "value": "白胡椒粉 一小匙",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "teaspoon",
+            "unitOfMeasure": "小匙",
+            "description": "白胡椒粉",
+            "isGroupHeader": false
+          }
         }
       ]
     }

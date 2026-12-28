@@ -41,49 +41,169 @@
       "name": null,
       "items": [
         {
-          "value": "1 ½ Semmel(n), altbacken"
+          "value": "1 ½ Semmel(n), altbacken",
+          "parsed": {
+            "quantity": 1.5,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "Semmel(n), altbacken",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "2 Gewürzgurke(n)"
+          "value": "2 Gewürzgurke(n)",
+          "parsed": {
+            "quantity": 2,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "Gewürzgurke(n)",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "2 kleine Zwiebel(n)"
+          "value": "2 kleine Zwiebel(n)",
+          "parsed": {
+            "quantity": 2,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "kleine Zwiebel(n)",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 kl. Bund Petersilie"
+          "value": "1 kl. Bund Petersilie",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "kl. Bund Petersilie",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "2 EL Zitronensaft"
+          "value": "2 EL Zitronensaft",
+          "parsed": {
+            "quantity": 2,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "EL",
+            "description": "Zitronensaft",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "50 g Butter"
+          "value": "50 g Butter",
+          "parsed": {
+            "quantity": 50,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "g",
+            "description": "Butter",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "600 g Hackfleisch, gemischtes"
+          "value": "600 g Hackfleisch, gemischtes",
+          "parsed": {
+            "quantity": 600,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "g",
+            "description": "Hackfleisch, gemischtes",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "2 kleine Ei(er)"
+          "value": "2 kleine Ei(er)",
+          "parsed": {
+            "quantity": 2,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "kleine Ei(er)",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "125 ml Fleischbrühe"
+          "value": "125 ml Fleischbrühe",
+          "parsed": {
+            "quantity": 125,
+            "quantity2": null,
+            "unitOfMeasureID": "milliliter",
+            "unitOfMeasure": "ml",
+            "description": "Fleischbrühe",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "125 ml Sahne"
+          "value": "125 ml Sahne",
+          "parsed": {
+            "quantity": 125,
+            "quantity2": null,
+            "unitOfMeasureID": "milliliter",
+            "unitOfMeasure": "ml",
+            "description": "Sahne",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 EL Crème fraîche"
+          "value": "1 EL Crème fraîche",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "EL",
+            "description": "Crème fraîche",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 TL Paprikapulver, edelsüßes"
+          "value": "1 TL Paprikapulver, edelsüßes",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "teaspoon",
+            "unitOfMeasure": "TL",
+            "description": "Paprikapulver, edelsüßes",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "Salz und Pfeffer, schwarzer"
+          "value": "Salz und Pfeffer, schwarzer",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "Salz und Pfeffer, schwarzer",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "Cayennepfeffer"
+          "value": "Cayennepfeffer",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "Cayennepfeffer",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "Fett für die Form"
+          "value": "Fett für die Form",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "Fett für die Form",
+            "isGroupHeader": false
+          }
         }
       ]
     }

@@ -31,22 +31,70 @@
       "name": null,
       "items": [
         {
-          "value": "400 g pastrami, kokt oxbringa eller skivad grillad rostbiff"
+          "value": "400 g pastrami, kokt oxbringa eller skivad grillad rostbiff",
+          "parsed": {
+            "quantity": 400,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "g",
+            "description": "pastrami, kokt oxbringa eller skivad grillad rostbiff",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 dl surkål"
+          "value": "1 dl surkål",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "deciliter",
+            "unitOfMeasure": "dl",
+            "description": "surkål",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 dl riven Arla Ko Präst® Ost 31%"
+          "value": "1 dl riven Arla Ko Präst® Ost 31%",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "deciliter",
+            "unitOfMeasure": "dl",
+            "description": "riven Arla Ko Präst® Ost 31%",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "8 skivor surdegsbröd"
+          "value": "8 skivor surdegsbröd",
+          "parsed": {
+            "quantity": 8,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "skivor surdegsbröd",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "50 g Svenskt Smör från Arla®, smält"
+          "value": "50 g Svenskt Smör från Arla®, smält",
+          "parsed": {
+            "quantity": 50,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "g",
+            "description": "Svenskt Smör från Arla®, smält",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "4 saltgurkor"
+          "value": "4 saltgurkor",
+          "parsed": {
+            "quantity": 4,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "saltgurkor",
+            "isGroupHeader": false
+          }
         }
       ]
     },
@@ -54,25 +102,81 @@
       "name": "Dressing",
       "items": [
         {
-          "value": "1 schalottenlök"
+          "value": "1 schalottenlök",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "schalottenlök",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "½ grön paprika"
+          "value": "½ grön paprika",
+          "parsed": {
+            "quantity": 0.5,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "grön paprika",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 dl majonnäs"
+          "value": "1 dl majonnäs",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "deciliter",
+            "unitOfMeasure": "dl",
+            "description": "majonnäs",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 msk chilisås"
+          "value": "1 msk chilisås",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "msk",
+            "description": "chilisås",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 tsk paprikapulver"
+          "value": "1 tsk paprikapulver",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "teaspoon",
+            "unitOfMeasure": "tsk",
+            "description": "paprikapulver",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 tsk dijonsenap"
+          "value": "1 tsk dijonsenap",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "teaspoon",
+            "unitOfMeasure": "tsk",
+            "description": "dijonsenap",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "½ krm tabasco"
+          "value": "½ krm tabasco",
+          "parsed": {
+            "quantity": 0.5,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "krm tabasco",
+            "isGroupHeader": false
+          }
         }
       ]
     }

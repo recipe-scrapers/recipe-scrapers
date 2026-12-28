@@ -25,16 +25,48 @@
       "name": "Knedličky",
       "items": [
         {
-          "value": "250 g hrudkovitý tvaroh"
+          "value": "250 g hrudkovitý tvaroh",
+          "parsed": {
+            "quantity": 250,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "g",
+            "description": "hrudkovitý tvaroh",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 ks vajce"
+          "value": "1 ks vajce",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "ks",
+            "description": "vajce",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "100 g polohrubá múka"
+          "value": "100 g polohrubá múka",
+          "parsed": {
+            "quantity": 100,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "g",
+            "description": "polohrubá múka",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 štipka soľ"
+          "value": "1 štipka soľ",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "pinch",
+            "unitOfMeasure": "štipka",
+            "description": "soľ",
+            "isGroupHeader": false
+          }
         }
       ]
     },
@@ -42,13 +74,37 @@
       "name": "Omáčka",
       "items": [
         {
-          "value": "200 ml smotana na šľahanie"
+          "value": "200 ml smotana na šľahanie",
+          "parsed": {
+            "quantity": 200,
+            "quantity2": null,
+            "unitOfMeasureID": "milliliter",
+            "unitOfMeasure": "ml",
+            "description": "smotana na šľahanie",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "2 PL bazalkové pesto"
+          "value": "2 PL bazalkové pesto",
+          "parsed": {
+            "quantity": 2,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "PL",
+            "description": "bazalkové pesto",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "50 g parmezán"
+          "value": "50 g parmezán",
+          "parsed": {
+            "quantity": 50,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "g",
+            "description": "parmezán",
+            "isGroupHeader": false
+          }
         }
       ]
     }

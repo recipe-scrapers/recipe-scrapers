@@ -19,6 +19,11 @@ const STARTS_UNSPACED = new RegExp(`^${UNSPACED_LETTER}`, 'u')
 /** Whether a vocabulary word is in a script written without spaces. */
 export const isUnspaced = (word: string): boolean => STARTS_UNSPACED.test(word)
 
+const HAS_UNSPACED = new RegExp(UNSPACED_LETTER, 'u')
+
+/** Whether a text has any letter of a script written without spaces. */
+export const hasUnspacedLetter = (text: string): boolean => HAS_UNSPACED.test(text)
+
 /** Pattern source for a digit, ASCII or full-width. */
 export const DIGIT = String.raw`[\d\uff10-\uff19]`
 
@@ -27,6 +32,36 @@ export const DIGIT = String.raw`[\d\uff10-\uff19]`
  * exact or not: "三", "半" (half) or "几" (a few).
  */
 export const HAN_NUMERAL = '[零一二三四五六七八九十百两兩半几幾数數]'
+
+/**
+ * Pattern source for a character that can come before `HAN_NUMERAL` as part of
+ * the same number: "一千五百", "一点五", or the "四分之" of a quarter.
+ */
+export const HAN_NUMBER_PART = '[千万萬億亿点點之の]'
+
+const HAN_DIGITS = '零一二三四五六七八九'
+const HAN_NUMBER =
+  /^(?:([一二三四五六七八九])?(百)(?=$|零|.?十))?零?(?:([一二三四五六七八九])?(十))?([一二三四五六七八九])?$/u
+
+/**
+ * Reads a numeral that `HAN_NUMERAL` matches, up to 999. Returns `null` for one
+ * that is not exact, such as "几" (a few) or "两三" (two or three).
+ */
+export function parseHanNumeral(text: string): number | null {
+  if (text === '半') return 0.5
+
+  const match = HAN_NUMBER.exec(text.replace(/[两兩]/g, '二'))
+  if (!match) return null
+
+  const [, hundreds, hundred, tens, ten, ones] = match
+  const digit = (character: string | undefined) => (character ? HAN_DIGITS.indexOf(character) : 1)
+
+  return (
+    (hundred ? digit(hundreds) * 100 : 0) +
+      (ten ? digit(tens) * 10 : 0) +
+      (ones ? digit(ones) : 0) || null
+  )
+}
 
 /** The comma of a list, including the full-width and the Chinese enumeration comma. */
 export const LIST_COMMA = /[,\uff0c\u3001]/

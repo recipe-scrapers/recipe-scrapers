@@ -62,7 +62,8 @@ export interface ScraperOptions {
   /**
    * Language to use when the Recipe Page declares none, such as `'en'`.
    * A declared language always takes precedence. It also settles how to read
-   * a number such as `1.234`, which is 1234 in German.
+   * a number such as `1.234`, which is 1234 in German, and a short ingredient
+   * unit such as `EL`, a German tablespoon.
    *
    * When omitted, `language` is `null`. A blank fallback that is needed fails
    * extraction.
@@ -76,7 +77,8 @@ export interface ScraperOptions {
   /**
    * Enable ingredient parsing using the parse-ingredient library.
    * When enabled, each ingredient item will include a `parsed` field
-   * containing structured data (quantity, unit, description, etc.).
+   * containing structured data (quantity, unit, description, etc.), read in
+   * the recipe's language.
    *
    * Can be set to `true` to enable with default options, or pass
    * an options object to customize parsing behavior.

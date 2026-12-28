@@ -89,6 +89,24 @@ loads the optional `parse-ingredient` peer dependency, post-processes ingredient
 items, and adds `item.parsed`. The dependency is not loaded when ingredient
 parsing is disabled.
 
+`parse-ingredient` reads English, so `prepareIngredient`
+(`src/utils/prepare-ingredient.ts`) first adapts each line and its options:
+
+1. adds the unit words of every Language Vocabulary, and the short ones of the
+   Declared Language, to the parser's own definitions, or to the caller's
+2. in a script without spaces, moves the amount and unit to the start
+   ("五花肉500克" becomes "500 克 五花肉") and reads Chinese numerals that a
+   known unit or counter follows
+3. turns on `partialUnitMatching` only for a unit of several words, such as
+   "c. à soupe", because it looks for units anywhere in the text
+4. chooses `decimalSeparator` from the line's first number that has a point or
+   a comma
+
+`item.value` always keeps the page's line. When it isn't certain what an amount
+is, as in "大さじ2+大さじ3" or "100 g de sucre + 1 c. à soupe", the line is passed on
+as it is. An amount that only describes the food is skipped: "食パン 6枚切り 2枚"
+(bread cut into six, two slices) is 2.
+
 Post-processor order:
 
 1. `HtmlStripperPlugin` (priority 100)

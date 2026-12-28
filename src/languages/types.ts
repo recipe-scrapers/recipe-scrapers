@@ -52,7 +52,7 @@ export interface YieldWords {
   readonly makes?: readonly string[]
   /** Other words that only introduce the number, as in "Yield: about 12 rolls". */
   readonly leadIns?: readonly string[]
-  /** Words for "about" attached to the end of the unit, as in "4人份左右". */
+  /** Words for "about", "just under" or "just over" attached to the end of the unit, as in "4人份左右". */
   readonly approximations?: readonly string[]
   /** Words that mean the number counts items, without a unit to write. */
   readonly items?: readonly string[]
@@ -79,3 +79,60 @@ export type StepReferenceWords = readonly string[]
 
 /** Headings a page can put at the start of its instructions text. */
 export type InstructionHeadingWords = readonly string[]
+
+/** The `parse-ingredient` units that languages have words for, by ID. */
+export type IngredientUnit =
+  | 'bag'
+  | 'box'
+  | 'bunch'
+  | 'can'
+  | 'clove'
+  | 'cup'
+  | 'deciliter'
+  | 'drop'
+  | 'gram'
+  | 'kilogram'
+  | 'liter'
+  | 'milliliter'
+  | 'pack'
+  | 'package'
+  | 'piece'
+  | 'pinch'
+  | 'sprig'
+  | 'tablespoon'
+  | 'teaspoon'
+
+/**
+ * Words for the units of ingredients. A word whose size differs from the
+ * unit's, such as the 200 ml "カップ", is left out. A phrase is written in full,
+ * as in "colher de sopa"; abbreviating dots and parentheses are added to it.
+ */
+export type IngredientUnitWords = Readonly<Partial<Record<IngredientUnit, readonly string[]>>>
+
+/** Words around an ingredient's amount in a script without spaces. */
+export interface IngredientAmountWords {
+  /** Units that stand before the number, as in "大さじ2". */
+  readonly unitsBefore?: readonly string[]
+  /** Counters that can follow such a unit's number, as in "大さじ2杯". */
+  readonly spoonfulCounters?: readonly string[]
+  /**
+   * Words that a number counts by but that are no unit we can name: "勺" is a
+   * spoon of any size. They stay in the description.
+   */
+  readonly counters?: readonly string[]
+  /** Sizes that can stand before the unit, as in "一小把". */
+  readonly sizes?: readonly string[]
+  /** Words for an extra half after the unit, as in "一个半". */
+  readonly halves?: readonly string[]
+  /** Words between a whole number and its fraction, as in "1と1/2". */
+  readonly fractionJoiners?: readonly string[]
+  /** Words after an amount that make it describe the food, as in "6枚切り" (cut into six). */
+  readonly descriptors?: readonly string[]
+  /**
+   * Words before a numeral that make it something other than the amount:
+   * "切成四块" (cut into four), "第一个" (the first), "大半碗" (over half a bowl).
+   */
+  readonly numeralPrefixes?: readonly string[]
+  /** Foods that start with a numeral and a counter but state no amount, as in "三杯鸡". */
+  readonly numeralNames?: readonly string[]
+}

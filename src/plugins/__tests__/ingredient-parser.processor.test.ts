@@ -192,4 +192,47 @@ describe('IngredientParserPlugin', () => {
       })
     })
   })
+
+  describe('language', () => {
+    const parse = async (value: string, language?: string | null, options = {}) => {
+      const [group] = await new IngredientParserPlugin(options).process(
+        'ingredients',
+        [{ name: null, items: [{ value }] }] as Ingredients,
+        language,
+      )
+
+      return group.items[0]
+    }
+
+    it('reads units and numbers in the language it is given', async () => {
+      expect((await parse('1,5 EL Zucker', 'de')).parsed).toMatchObject({
+        quantity: 1.5,
+        unitOfMeasureID: 'tablespoon',
+        description: 'Zucker',
+      })
+      expect((await parse('2 EL Zucker')).parsed).toMatchObject({ unitOfMeasureID: null })
+    })
+
+    it("keeps the page's line, whatever the parser was given", async () => {
+      const item = await parse('五花肉500克（切成 2 cm 块）', 'zh', {
+        includeMeta: true,
+        descriptionMeasurements: true,
+      })
+
+      expect(item.value).toBe('五花肉500克（切成 2 cm 块）')
+      expect(item.parsed).toMatchObject({
+        quantity: 500,
+        meta: { sourceText: item.value },
+        descriptionMeasurements: [{ text: '2 cm', sourceStartIndex: null, sourceEndIndex: null }],
+      })
+    })
+
+    it('keeps the positions in a line it does not rewrite', async () => {
+      const { parsed } = await parse('1 lb beef, cut into 2 inch cubes', 'en', {
+        descriptionMeasurements: true,
+      })
+
+      expect(parsed?.descriptionMeasurements?.[0]?.sourceStartIndex).toBe(20)
+    })
+  })
 })

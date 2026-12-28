@@ -161,3 +161,30 @@ describe('the language plugins are given', () => {
     expect(evidence.status).toBe('detected')
   })
 })
+
+describe('parsed ingredients', () => {
+  const parsed = async (htmlLang: string | null, line: string, fallbackLanguage?: string) => {
+    const recipe = await scrapeRecipe(page(htmlLang, { recipeIngredient: [line] }), URL, {
+      parseIngredients: true,
+      fallbackLanguage,
+    })
+
+    return recipe.ingredients[0]?.items[0]
+  }
+
+  it.each([
+    ['de', undefined, 'tablespoon'],
+    [null, 'de', 'tablespoon'],
+    ['en', 'de', null],
+    [null, undefined, null],
+  ])('read "EL" when the page declares %s and the fallback is %s', async (lang, fallback, unit) => {
+    expect((await parsed(lang, '2 EL Zucker', fallback))?.parsed?.unitOfMeasureID).toBe(unit)
+  })
+
+  it("keep the page's wording in the ingredient itself", async () => {
+    const item = await parsed(null, '五花肉500克')
+
+    expect(item?.value).toBe('五花肉500克')
+    expect(item?.parsed).toMatchObject({ quantity: 500, description: '五花肉' })
+  })
+})
