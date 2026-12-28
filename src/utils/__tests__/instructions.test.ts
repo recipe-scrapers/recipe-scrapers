@@ -192,6 +192,8 @@ describe('isRedundantStepName', () => {
       'Passo 2',
       'Étape 3',
       'stap 4',
+      'Vaihe 1',
+      'Trinn 1',
     ]) {
       expect(isRedundantStepName(name, 'Preheat the oven.')).toBe(true)
     }

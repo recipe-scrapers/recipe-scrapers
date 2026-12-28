@@ -183,6 +183,24 @@ Current behavior:
 - returns a single unnamed note group
 - omits `notes` entirely when no supported note block exists
 
+## Language Vocabularies
+
+Shared code recognizes recipe words such as "minuti" or "Schritt" from the
+Language Vocabularies in `src/languages/`. Every language's words are matched
+on every page, whatever language it declares; see
+`docs/adr/0002-recognize-every-language-on-every-page.md`.
+
+- `<language>.ts` holds one language's words, named by its language code. It
+  exports a constant for each word group it has: `durationWords`,
+  `yieldWords`, `stepLabelWords` and `instructionHeadingWords`.
+- `durations.ts`, `yields.ts`, `step-labels.ts` and `instruction-headings.ts`
+  each combine one word group across languages. They import it by name rather
+  than importing whole vocabularies, so the `utils` entry bundles only the
+  yield words.
+- `wordPattern` turns a combined list into a pattern source.
+
+Words that only one Host's Scraper reads stay in that Scraper.
+
 ## Registration Model
 
 Plugins are assembled by `AbstractScraper` through `PluginManager` constructor
@@ -352,6 +370,7 @@ recipe-scrapers/
 |  |- abstract-scraper.ts
 |  |- recipe-extractor.ts
 |  |- plugin-manager.ts
+|  |- languages/
 |  |- plugins/
 |  |- scrapers/
 |  |- schemas/
@@ -395,6 +414,17 @@ Fixture format:
    `test-data/<primary-host>/`; aliases reuse the primary Host's fixtures
 6. Run `bun test src/scrapers/__tests__/scrapers.test.ts`; the fixture catalog
    verifies registration, aliases, fixture pairing, and fixture-driven options
+
+### Add a Language
+
+1. Create `src/languages/<language>.ts` with the word groups you can verify,
+   in lowercase
+2. Add each group to the file that combines it; a test in
+   `src/languages/__tests__/` fails if one is missing
+3. Check for words that mean something else in another language, since every
+   word applies to every page
+4. Add a Test Fixture from a real Recipe Page. Without one the words are
+   recognized, but it is not a Supported Language
 
 ### Add a New Plugin
 

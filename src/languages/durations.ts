@@ -1,0 +1,14 @@
+import { durationWords as da } from './da'
+import { durationWords as de } from './de'
+import { durationWords as en } from './en'
+import { durationWords as es } from './es'
+import { durationWords as fr } from './fr'
+import { durationWords as it } from './it'
+import { durationWords as nl } from './nl'
+import { durationWords as no } from './no'
+import { durationWords as pt } from './pt'
+import { durationWords as sv } from './sv'
+import type { DurationWords } from './types'
+
+/** The duration words of every language that has them. */
+export const DURATION_WORDS: readonly DurationWords[] = [en, de, nl, fr, it, es, pt, sv, da, no]
