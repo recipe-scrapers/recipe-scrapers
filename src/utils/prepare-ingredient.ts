@@ -2,12 +2,14 @@ import {
   DECLARED_INGREDIENT_UNIT_WORDS,
   INGREDIENT_AMOUNT_WORDS,
   INGREDIENT_UNIT_WORDS,
+  UNDOTTED_INGREDIENT_UNIT_WORDS,
 } from '@/languages/ingredient-units'
 import { RANGE_WORDS } from '@/languages/ranges'
 import type { IngredientAmountWords } from '@/languages/types'
 import { wordPattern } from '@/languages/word-pattern'
 import {
   asciiDigits,
+  asciiLetters,
   COLONS,
   HAN_NUMBER_PART,
   HAN_NUMERAL,
@@ -86,7 +88,8 @@ const CALCULATION = /^\s*[+\uff0b\u00d7\u2715*x]/iu
 const BEFORE_LAST_AMOUNT = /[\s:,\u2013-]+$/
 
 function buildPatterns() {
-  const joiner = wordPattern(amountWords('fractionJoiners'))
+  // Japanese also joins a whole number to its fraction with a middle dot.
+  const joiner = `(?:${wordPattern(amountWords('fractionJoiners'))}|\\u30fb)`
   const part = String.raw`(?:\d+[/\u2044]\d+|${VULGAR_FRACTION})`
   // One amount: `2`, `1.5`, `1/2`, `½`, `1 1/2`, `1½` or `1と1/2`.
   const number = String.raw`(?:${part}|\d+(?:[.,]\d+)*(?:(?:\s*${joiner}\s*|\s+|-)${part}|\s*${VULGAR_FRACTION})?)`
@@ -146,9 +149,10 @@ const escaped = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, String.raw
 /**
  * The ways a unit is written: with an optional plural ("Prise(n)"), an
  * abbreviation with its dot ("Pck."), and a phrase with its dots ("c. à s.", "c.à.s")
- * or with parentheses ("colher (sopa)"). `names` are all the names of the unit.
+ * or with parentheses ("colher (sopa)"). `names` are all the names of the unit, and
+ * `undotted` the words that mean something else with a dot.
  */
-function spellings(unit: string, names: readonly string[]): string[] {
+function spellings(unit: string, names: readonly string[], undotted: readonly string[]): string[] {
   if (isUnspaced(unit)) return [unit]
 
   const [first = '', ...others] = unit.split(' ')
@@ -157,7 +161,10 @@ function spellings(unit: string, names: readonly string[]): string[] {
     .filter((ending) => names.includes([first + ending, ...others].join(' ')))
     .map((ending) => [`${first}(${ending})`, ...others].join(' '))
 
-  if (!last) return [unit, ...(unit.length <= 5 ? [`${unit}.`] : []), ...optionalPlurals]
+  if (!last) {
+    const hasDot = unit.length <= 5 && !undotted.includes(unit)
+    return [unit, ...(hasDot ? [`${unit}.`] : []), ...optionalPlurals]
+  }
 
   const phrases = [unit, ...optionalPlurals]
   if (others[0] === 'de') phrases.push(`${first} (${last})`, `${first} (de ${last})`)
@@ -195,12 +202,13 @@ function buildVocabulary(
   const declared = Object.hasOwn(DECLARED_INGREDIENT_UNIT_WORDS, language)
     ? DECLARED_INGREDIENT_UNIT_WORDS[language]
     : undefined
+  const undotted = UNDOTTED_INGREDIENT_UNIT_WORDS[language] ?? []
   const meanings = new Map<string, string>()
 
   // The declared language comes last: "cc" is a teaspoon in French.
   for (const words of [...INGREDIENT_UNIT_WORDS, declared ?? {}]) {
     for (const [id, names] of Object.entries(words)) {
-      for (const name of names.flatMap((unit) => spellings(unit, names))) {
+      for (const name of names.flatMap((unit) => spellings(unit, names, undotted))) {
         if (!callerNames.has(name)) meanings.set(name, id)
       }
     }
@@ -427,7 +435,9 @@ function findUnspacedAmount(
   decimal: string,
 ): FoundAmount {
   // Each replacement is as long as what it replaces, so positions are the line's.
-  const text = asciiDigits(line).replace(patterns().remarks, (remark) => '\0'.repeat(remark.length))
+  const text = asciiLetters(asciiDigits(line)).replace(patterns().remarks, (remark) =>
+    '\0'.repeat(remark.length),
+  )
   const { found, length } = findDigits(text, vocabulary, decimal)
   if (found !== undefined) return found
 

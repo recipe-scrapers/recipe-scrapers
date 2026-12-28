@@ -48,3 +48,6 @@ export const declaredIngredientUnitWords: IngredientUnitWords = {
   can: ['dose', 'dosen'],
   bunch: ['bd'],
 }
+
+/** "gr." is also short for "groß" (large). */
+export const undottedIngredientUnitWords: readonly string[] = ['gr']

@@ -9,6 +9,7 @@ import {
   DECLARED_INGREDIENT_UNIT_WORDS,
   INGREDIENT_AMOUNT_WORDS,
   INGREDIENT_UNIT_WORDS,
+  UNDOTTED_INGREDIENT_UNIT_WORDS,
 } from '../ingredient-units'
 import { INSTRUCTION_HEADING_WORDS } from '../instruction-headings'
 import { RANGE_WORDS } from '../ranges'
@@ -29,6 +30,7 @@ const COMBINED = {
   stepLabelWords: STEP_LABEL_WORDS,
   stepOrdinalWords: STEP_ORDINAL_WORDS,
   stepReferenceWords: STEP_REFERENCE_WORDS,
+  undottedIngredientUnitWords: Object.values(UNDOTTED_INGREDIENT_UNIT_WORDS),
   yieldWords: YIELD_WORDS,
 }
 
@@ -98,6 +100,7 @@ describe('Language Vocabularies', () => {
   it('limits declared words to their own language', () => {
     for (const { language, groups } of vocabularies) {
       expect(groups.declaredIngredientUnitWords).toBe(DECLARED_INGREDIENT_UNIT_WORDS[language])
+      expect(groups.undottedIngredientUnitWords).toBe(UNDOTTED_INGREDIENT_UNIT_WORDS[language])
     }
   })
 

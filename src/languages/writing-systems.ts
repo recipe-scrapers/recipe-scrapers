@@ -82,6 +82,10 @@ const toAscii = (character: string): string =>
 export const asciiDigits = (text: string): string =>
   text.replace(/[\uff10-\uff19]/g, toAscii).replace(/(?<=\d)[\uff0e\uff0f](?=\d)/g, toAscii)
 
+/** Rewrites full-width Latin letters as ASCII, such as the unit of "100\uff47". */
+export const asciiLetters = (text: string): string =>
+  text.replace(/[\uff21-\uff3a\uff41-\uff5a]/g, toAscii)
+
 /**
  * Rewrites full-width characters and Chinese punctuation as ASCII. A comma
  * gets a space after it, because it never divides the digits of a number:

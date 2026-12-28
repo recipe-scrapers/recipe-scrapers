@@ -111,6 +111,20 @@ describe('prepareIngredient', () => {
       ])
     })
 
+    it.each([
+      ['1 gr. Zwiebel', 'de'],
+      ['2 Gr. Zwiebeln', 'de'],
+      ['1 gr. ui', 'nl'],
+    ])('does not take the "large" of "%s" for grams', (line, language) => {
+      expect(parse(line, language)).toEqual(parseIngredient(line)[0])
+    })
+
+    it('still reads "gr" as grams, and "gr." where it only means that', () => {
+      expect(parse('500 gr Mehl', 'de').unitOfMeasureID).toBe('gram')
+      expect(parse('500 gr bloem', 'nl').unitOfMeasureID).toBe('gram')
+      expect(parse('500 gr. farina', 'it').unitOfMeasureID).toBe('gram')
+    })
+
     it('reads "cc" as milliliters only where it cannot be a teaspoon', () => {
       expect(parse('1 cc de sel').unitOfMeasureID).toBeNull()
       expect(parse('1 cc de sel', 'fr').unitOfMeasureID).toBe('teaspoon')
@@ -153,6 +167,17 @@ describe('prepareIngredient', () => {
       ['00粉 100g', 100, 'gram', '00粉'],
       ['水 200cc', 200, 'milliliter', '水'],
       ['昆布 5cm角 1枚', 1, 'piece', '昆布 5cm角'],
+      ['しょうゆ 大さじ1・1/2', 1.5, 'tablespoon', 'しょうゆ'],
+      ['水 1・1/2カップ', 1.5, null, 'カップ 水'],
+      ['砂糖 大さじ1・1/2〜2・1/2', [1.5, 2.5], 'tablespoon', '砂糖'],
+      ['大さじ1・小さじ1/2 砂糖', 1, 'tablespoon', '・小さじ1/2 砂糖'],
+      ['薄力粉 100\uff47', 100, 'gram', '薄力粉'],
+      ['牛乳 \uff12\uff10\uff10\uff4d\uff4c', 200, 'milliliter', '牛乳'],
+      ['じゃがいも 1\uff43\uff4d角 200\uff47', 200, 'gram', 'じゃがいも 1\uff43\uff4d角'],
+      ['薄力粉 100グラム', 100, 'gram', '薄力粉'],
+      ['水 1.5リットル', 1.5, 'liter', '水'],
+      ['レモン汁 1/2個分', 0.5, 'piece', 'レモン汁'],
+      ['卵黄 2個分', 2, 'piece', '卵黄'],
       ['じゃがいも 1cm角 200g', 200, 'gram', 'じゃがいも 1cm角'],
       ['スパゲッティ 1.6mm 200g', 200, 'gram', 'スパゲッティ 1.6mm'],
       ['五花肉切2cm块500克', 500, 'gram', '五花肉切2cm块'],

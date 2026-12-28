@@ -200,7 +200,8 @@ on every page, whatever language it declares; see
   exports a constant for each word group it has: `durationWords`,
   `rangeWords`, `yieldWords`, `stepLabelWords`, `stepOrdinalWords`,
   `stepReferenceWords`, `instructionHeadingWords`, `ingredientUnitWords`,
-  `declaredIngredientUnitWords` and `ingredientAmountWords`.
+  `declaredIngredientUnitWords`, `undottedIngredientUnitWords` and
+  `ingredientAmountWords`.
 - `durations.ts`, `ranges.ts`, `yields.ts`, `step-labels.ts`,
   `instruction-headings.ts` and `ingredient-units.ts` each combine word groups
   across languages. They import them by name rather than importing whole
@@ -209,6 +210,8 @@ on every page, whatever language it declares; see
 - A unit word goes in `declaredIngredientUnitWords` when it is too short to be
   sure of ("EL"), means something else in another language ("cc"), or is also
   used in English ("litre"). It is then read only on pages in that language.
+  Abbreviations are also read with a dot; list one in
+  `undottedIngredientUnitWords` when the dot gives it another meaning ("gr.").
 - `wordPattern` turns a combined list into a pattern source.
 - `step-label-pattern.ts` builds the parts of a Step Label pattern, which the
   Step Label processor and `isRedundantStepName` share.

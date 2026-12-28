@@ -13,13 +13,17 @@ export const yieldWords: YieldWords = {
 }
 
 export const ingredientUnitWords: IngredientUnitWords = {
+  gram: ['グラム'],
+  kilogram: ['キログラム'],
+  liter: ['リットル'],
+  milliliter: ['ミリリットル'],
   tablespoon: ['大さじ'],
   teaspoon: ['小さじ'],
   can: ['缶'],
   bag: ['袋'],
   pack: ['パック'],
   bunch: ['束'],
-  piece: ['個', '枚', '本', '片'],
+  piece: ['個', '枚', '本', '片', '個分', '枚分', '本分', '片分'],
 }
 
 export const declaredIngredientUnitWords: IngredientUnitWords = { milliliter: ['cc'] }

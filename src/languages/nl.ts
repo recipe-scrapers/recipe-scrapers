@@ -46,3 +46,6 @@ export const declaredIngredientUnitWords: IngredientUnitWords = {
   kilogram: ['kilo'],
   clove: ['teen', 'tenen'],
 }
+
+/** "gr." is also short for "grote" (large). */
+export const undottedIngredientUnitWords: readonly string[] = ['gr']
