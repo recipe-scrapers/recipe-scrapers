@@ -19,6 +19,7 @@ import {
 } from '@/utils/instructions'
 import { parseJsonWithRepair } from '@/utils/json'
 import { extractRecipeMicrodata } from '@/utils/microdata'
+import { numbersInEnglish } from '@/utils/numbers'
 import { parseYields } from '@/utils/parse-yields'
 import { languageTag, normalizeString, parseMinutes, splitToList } from '@/utils/parsing'
 import { createRating, parseAverage, parseCount } from '@/utils/ratings'
@@ -654,15 +655,16 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     const value: unknown = this.recipe.recipeYield ?? this.recipe.yield
     const entries: unknown[] = Array.isArray(value) ? value : [value]
     // A JSON number such as 1.234 is written the same way in every language.
-    const writtenIn = entries.every(isNumber) ? null : language
-    const texts = entries.map((entry) => this.getSchemaTextValue(entry))
-    const yields = mostSpecificYield(texts, writtenIn)
+    const texts = entries.map((entry) =>
+      numbersInEnglish(this.getSchemaTextValue(entry), isNumber(entry) ? null : language),
+    )
+    const yields = mostSpecificYield(texts)
 
     if (!yields) {
       throw new SchemaOrgException('yields', yields)
     }
 
-    return parseYields(yields, writtenIn)
+    return parseYields(yields)
   }
 
   public totalTime(language?: string | null): RecipeFields['totalTime'] {

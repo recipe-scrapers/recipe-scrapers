@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'bun:test'
 
-import { groupedIn, parseNumber } from '../numbers'
+import { numbersInEnglish, parseNumber } from '../numbers'
+
+const read = (text: string, language: string | null) =>
+  parseNumber(numbersInEnglish(text, language))
 
 describe('parseNumber', () => {
   it.each([
@@ -17,12 +20,9 @@ describe('parseNumber', () => {
     ['1,234,567', 1_234_567],
     ['1.234,5', 1234.5],
     ['1,234.5', 1234.5],
-    ['1 234', 1234],
-    ["1'234", 1234],
-    ['1\u2019234\u2019567', 1_234_567],
   ])('reads "%s" by its shape in every language', (text, value) => {
     for (const language of ['de', 'en', null]) {
-      expect(parseNumber(text, groupedIn(language))).toBe(value)
+      expect(read(text, language)).toBe(value)
     }
   })
 
@@ -40,10 +40,33 @@ describe('parseNumber', () => {
     ['xx', '1,234', 1234],
     ['not a language', '1,234', 1234],
   ])('settles an ambiguous number by the language: %s "%s"', (language, text, value) => {
-    expect(parseNumber(text, groupedIn(language))).toBe(value)
+    expect(read(text, language)).toBe(value)
   })
 
   it.each(['1,2,3', '1.23.456', '1,234.567.890', '4 5', 'four'])('does not read "%s"', (text) => {
-    expect(parseNumber(text, groupedIn('en'))).toBeNaN()
+    expect(parseNumber(text)).toBeNaN()
+  })
+})
+
+describe('numbersInEnglish', () => {
+  it.each([
+    ['1.200 g (ca. 1.500 St\u00fcck)', '1200 g (ca. 1500 St\u00fcck)'],
+    ['1.000-1,200 kg', '1000-1.200 kg'],
+    ['1,5 l, 1.234.567 und 1.234,5', '1,5 l, 1.234.567 und 1.234,5'],
+    ['24.12.2026, 0.125, 1234.567', '24.12.2026, 0.125, 1234.567'],
+    ['etwa 1.200.', 'etwa 1200.'],
+  ])('rewrites only what English would misread in "%s"', (text, english) => {
+    expect(numbersInEnglish(text, 'de')).toBe(english)
+    expect(numbersInEnglish(text, 'en')).toBe(text)
+    expect(numbersInEnglish(text, null)).toBe(text)
+  })
+
+  it('rewrites long text in linear time', () => {
+    const started = performance.now()
+
+    numbersInEnglish('1.234 m '.repeat(100_000), 'de')
+    numbersInEnglish('1.234'.repeat(100_000), 'de')
+    numbersInEnglish('1'.repeat(500_000), 'de')
+    expect(performance.now() - started).toBeLessThan(1000)
   })
 })

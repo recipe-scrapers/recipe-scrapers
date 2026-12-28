@@ -1,7 +1,7 @@
 import { RANGE_WORDS } from '@/languages/ranges'
 import { wordPattern } from '@/languages/word-pattern'
 
-import { groupedIn, parseNumber } from './numbers'
+import { parseNumber } from './numbers'
 
 /** Unicode vulgar fractions, `¼ ½ ¾` and `⅐` through `⅞`. */
 const VULGAR_FRACTIONS = /[¼-¾⅐-⅞]/g
@@ -37,14 +37,11 @@ export const AMOUNT_RANGE = String.raw`(?:(?!\d+-\d+/\d)(?<lower>${AMOUNT})\s*(?
 /**
  * Reads an amount matched by `AMOUNT_RANGE`. A zero denominator, or a number
  * such as `1,2,3`, gives a number that is not finite.
- *
- * @param text The amount
- * @param language Settles a number such as `1.234`; see `parseNumber`
  */
-export function parseAmount(text: string, language?: string | null): number {
+export function parseAmount(text: string): number {
   const [last = '', whole] = text.split(/\s+|-/).toReversed()
   const [numerator = '', denominator] = last.split('/')
-  const value = parseNumber(numerator, groupedIn(language)) / Number(denominator ?? 1)
+  const value = parseNumber(numerator) / Number(denominator ?? 1)
 
   return whole === undefined ? value : Number(whole) + value
 }

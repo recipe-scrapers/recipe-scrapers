@@ -1,16 +1,11 @@
-/**
- * Digits in groups of three, as in `1.234`, `1,234,567` or `1.234,5`. The
- * groups can also be split by a space or an apostrophe (`1 234`, `1'234`).
- */
-const GROUPED_NUMBER = /^[1-9]\d{0,2}(?:([.,'\u2019\s])\d{3})(?:\1\d{3})*(?:(?!\1)[.,]\d+)?$/
+/** Digits in groups of three, as in `1,234`, `1.234.567` or `1.234,5`. */
+const GROUPED_NUMBER = /^[1-9]\d{0,2}([.,])\d{3}(?:\1\d{3})*(?:(?!\1)[.,]\d+)?$/
 
-/** A number that is either grouped by thousands or has three decimals. */
-const AMBIGUOUS_NUMBER = /^[1-9]\d{0,2}([.,])\d{3}$/
+/** A number in a longer text that has either a group of thousands or three decimals. */
+const AMBIGUOUS_NUMBER = /(?<!\d|\d[.,/])[1-9]\d{0,2}[.,]\d{3}(?!\d|[.,/]\d)/g
 
-/** Whether a language writes one and a half as `1,5`. Without one, English is assumed. */
-function hasDecimalComma(language: string | null | undefined): boolean {
-  if (!language) return false
-
+/** Whether a language writes one and a half as `1,5`. */
+function hasDecimalComma(language: string): boolean {
   try {
     // English is what a language the runtime doesn't know falls back to,
     // rather than the locale of the machine.
@@ -23,29 +18,37 @@ function hasDecimalComma(language: string | null | undefined): boolean {
   }
 }
 
-/** Whether the separator in a number such as `1.234` groups thousands. */
-type GroupingRule = (separator: string) => boolean
+/**
+ * Rewrites the numbers in a text that English would misread: the `1.200` of a
+ * German text is `1200`, and its `1,234` is `1.234`. All other numbers are
+ * kept, because their shape says how to read them (see `parseNumber`).
+ *
+ * @param text Any text
+ * @param language The language it is written in. Without one it is kept as is
+ */
+export function numbersInEnglish(text: string, language: string | null | undefined): string {
+  if (!language || text.search(AMBIGUOUS_NUMBER) === -1 || !hasDecimalComma(language)) {
+    return text
+  }
 
-/** Reads `1.234` the way the language writes it: 1234 in German and 1.234 in English. */
-export const groupedIn =
-  (language: string | null | undefined): GroupingRule =>
-  (separator) =>
-    (separator === ',') !== hasDecimalComma(language)
+  return text.replace(AMBIGUOUS_NUMBER, (number) =>
+    number.includes('.') ? number.replace('.', '') : number.replace(',', '.'),
+  )
+}
 
 /**
  * Reads a number written with either separator. Its shape settles most of
- * them: `1,5` is 1.5 and `1.234.567` is 1234567 in any language. Only one
- * separator with three digits after it, as in `1.234`, needs the rule.
+ * them: `1,5` is 1.5 and `1.234.567` is 1234567 in any language. One separator
+ * with three digits after it is read as English: `1,234` is 1234 and `1.234`
+ * is 1.234. Use `numbersInEnglish` first on text in another language.
  *
  * @param text A number and nothing else
- * @param isGrouped Settles a number that could be read in two ways
  * @returns The number, or `NaN` when it has another shape, such as `1,2,3`
  */
-export function parseNumber(text: string, isGrouped: GroupingRule): number {
-  const ambiguousSeparator = AMBIGUOUS_NUMBER.exec(text)?.[1]
-  const separator = GROUPED_NUMBER.exec(text)?.[1]
-  const hasGroups = ambiguousSeparator ? isGrouped(ambiguousSeparator) : separator !== undefined
-  const digits = hasGroups && separator ? text.replaceAll(separator, '') : text
+export function parseNumber(text: string): number {
+  const isDecimal = /^\d+\.\d+$/.test(text)
+  const separator = isDecimal ? undefined : GROUPED_NUMBER.exec(text)?.[1]
+  const digits = separator ? text.replaceAll(separator, '') : text
 
   return Number(digits.replace(',', '.'))
 }

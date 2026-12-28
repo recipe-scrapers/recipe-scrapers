@@ -434,6 +434,10 @@ describe('yields in another language', () => {
     ['1.200 g Teig', '1200 g Teig', 1200],
     ['1.000 bis 1.200 g Teig', '1000 bis 1200 g Teig', 1000],
     ['1,5 l Suppe', '1,5 l Suppe', 1.5],
+    ['1.200 g Teig (ca. 1.500 Stück)', '1200 g Teig (ca. 1500 Stück)', 1200],
+    ['1.200 Kekse oder 2.400 kleine', '1200 Kekse oder 2400 kleine', 1200],
+    ['5 cups (about 1.200 crackers)', '5 cups (about 1200 crackers)', 5],
+    ['ca.1.200 Kekse', 'ca.1200 Kekse', 1200],
   ])('writes "%s" so that it reads the same without the language', (text, yields, quantity) => {
     expect(parseYields(text, 'de')).toBe(yields)
     expect(readYield(text, 'de')?.quantity).toBe(quantity)

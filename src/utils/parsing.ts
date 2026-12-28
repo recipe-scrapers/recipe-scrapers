@@ -7,6 +7,7 @@ import { DURATION_WORDS } from '@/languages/durations'
 import { wordPattern } from '@/languages/word-pattern'
 
 import { AMOUNT_RANGE, asciiFractions, parseAmount } from './amounts'
+import { numbersInEnglish } from './numbers'
 
 /**
  * Invisible characters that carry no meaning in recipe text: the zero-width
@@ -120,7 +121,7 @@ const DURATION_JOINER = new RegExp(`^(?:[\\s.,+&]|${DURATION_JOINERS}(?!\\p{L}))
  * the part we know would not be the time the page states.
  */
 function parseHumanDurationMinutes(value: string, language?: string | null): number | null {
-  const text = normalizeString(asciiFractions(value))
+  const text = normalizeString(asciiFractions(numbersInEnglish(value, language)))
     .toLowerCase()
     .replace(BARE_MINUTES, '$1 $2 min')
 
@@ -133,10 +134,10 @@ function parseHumanDurationMinutes(value: string, language?: string | null): num
     const isUnderstood =
       end === 0 ? !UNREAD_TIME.test(textBefore) : DURATION_JOINER.test(textBefore)
 
-    const quantity = parseAmount(amount, language)
+    const quantity = parseAmount(amount)
 
     // A range such as "30-40 minutes" counts as its longer end.
-    if (!isUnderstood || parseAmount(lower, language) > quantity) {
+    if (!isUnderstood || parseAmount(lower) > quantity) {
       return null
     }
 

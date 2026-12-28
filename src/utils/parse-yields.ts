@@ -1,4 +1,5 @@
 import { formatAmount } from './amounts'
+import { numbersInEnglish } from './numbers'
 import {
   ITEM_NAMES,
   nameFor,
@@ -69,7 +70,7 @@ function findParenthetical(text: string): string | null {
  * @returns The reading, or `null` when the text has no number we can read
  */
 export function readYield(value: string, language?: string | null): YieldReading | null {
-  const parts = splitYield(value, language)
+  const parts = splitYield(numbersInEnglish(value, language))
 
   if (!parts) {
     return null
@@ -102,27 +103,24 @@ export function readYield(value: string, language?: string | null): YieldReading
  * @returns The number of servings, items, dozen, batches, etc.
  */
 export function parseYields(value: string, language?: string | null): string {
+  const englishValue = numbersInEnglish(value, language)
   // Collapsed inline rather than with `normalizeString`: importing
   // `./parsing` would pull the duration parser into the `utils` entry.
-  const writtenText = value.replace(/\s+/g, ' ').trim()
+  const writtenText = englishValue.replace(/\s+/g, ' ').trim()
 
   if (!writtenText) {
     throw new Error('Yield text is required')
   }
 
-  const parts = splitYield(value, language)
+  const parts = splitYield(englishValue)
 
   if (!parts?.names) {
-    const rewrites = parts?.rewrites ?? []
-
-    return removeLeadIn(
-      rewrites.reduce((text, [written, amount]) => text.replace(written, amount), writtenText),
-    )
+    return removeLeadIn(writtenText)
   }
 
   const text = `${parts.amount} ${nameFor(parts.names, parts)}`
   // Kept so that "5 cups (about 120 to 160 crackers)" stays intact.
-  const remark = parts.keepsRemark && findParenthetical(value.replace(OPTIONAL_PLURAL, ''))
+  const remark = parts.keepsRemark && findParenthetical(englishValue.replace(OPTIONAL_PLURAL, ''))
 
   return remark ? `${text} ${remark}` : text
 }
@@ -174,7 +172,7 @@ export function scaleYield(
     throw new RangeError(`Scale factor must be a positive number: ${factor}`)
   }
 
-  const parts = splitYield(value, language)
+  const parts = splitYield(numbersInEnglish(value, language))
 
   // Without unit words there is another number, which might need scaling too.
   if (!parts?.unit) {
