@@ -55,6 +55,13 @@ export interface YieldWords {
    */
   readonly partial?: readonly string[]
   /**
+   * Words for children after a number. A yield that counts them apart, as in
+   * "2 personnes et 2 enfants", has no single number of servings.
+   */
+  readonly children?: readonly string[]
+  /** One child without a digit, as in "2 personnes et un enfant". */
+  readonly oneChild?: readonly string[]
+  /**
    * Words that a new amount can follow, as in "1 lasagne for six
    * people", where the 1 does not count the people.
    */

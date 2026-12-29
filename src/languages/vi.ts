@@ -39,6 +39,8 @@ export const yieldWords: YieldWords = {
   partial: ['người lớn'],
   connectors: ['cho', 'và', 'với'],
   leadIns: ['khoảng', 'dành cho'],
+  children: ['trẻ em', 'trẻ nhỏ', 'trẻ', 'em bé', 'em nhỏ', 'bé'],
+  oneChild: ['một trẻ em', 'một em bé', 'một bé'],
 }
 
 export const stepLabelWords: StepLabelWords = ['bước']

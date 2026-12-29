@@ -7,6 +7,8 @@ export const yieldWords: YieldWords = {
   serving: ['porcia', 'osoba'],
   connectors: ['pre', 'na', 's', 'a'],
   items: ['kusov', 'kusy'],
+  children: ['deti', 'detí', 'dieťa'],
+  oneChild: ['jedno dieťa'],
 }
 
 export const stepLabelWords: StepLabelWords = ['krok']

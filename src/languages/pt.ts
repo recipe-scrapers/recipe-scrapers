@@ -23,6 +23,8 @@ export const yieldWords: YieldWords = {
   serving: ['porção', 'pessoa'],
   connectors: ['para', 'por', 'de', 'com', 'e'],
   items: ['unidades', 'unidade'],
+  children: ['crianças', 'criança'],
+  oneChild: ['uma criança'],
 }
 
 export const stepLabelWords: StepLabelWords = ['passo']
