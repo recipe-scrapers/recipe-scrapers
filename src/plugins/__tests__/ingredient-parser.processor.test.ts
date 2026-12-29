@@ -227,6 +227,28 @@ describe('IngredientParserPlugin', () => {
       })
     })
 
+    it.each([
+      ['1 (12- to 14-pound) turkey', '(12- to 14-pound) turkey', '12- to 14-pound', 12, 14],
+      ['1 (10-1/2 ounce) can soup', '(10-1/2 ounce) soup', '10-1/2 ounce', 10.5, null],
+      ['2-1/2 lb beef, in 1-1/2-inch cubes', 'beef, in 1-1/2-inch cubes', '1-1/2-inch', 1.5, null],
+    ])(
+      'measures "%s" in the words of the page',
+      async (line, description, text, quantity, quantity2) => {
+        const { parsed } = await parse(line, 'en', {
+          includeMeta: true,
+          descriptionMeasurements: true,
+        })
+        const [measurement] = parsed?.descriptionMeasurements ?? []
+
+        expect(parsed).toMatchObject({ description, meta: { sourceText: line } })
+        expect(measurement).toMatchObject({ text, quantity, quantity2 })
+        expect(
+          line.slice(measurement?.sourceStartIndex ?? 0, measurement?.sourceEndIndex ?? 0),
+        ).toBe(text)
+        expect(description.slice(measurement?.startIndex, measurement?.endIndex)).toBe(text)
+      },
+    )
+
     it('keeps the positions in a line it does not rewrite', async () => {
       const { parsed } = await parse('1 lb beef, cut into 2 inch cubes', 'en', {
         descriptionMeasurements: true,

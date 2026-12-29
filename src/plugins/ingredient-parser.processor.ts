@@ -3,11 +3,9 @@ import type { IngredientParserOptions } from '@/types/ingredient-parser.interfac
 import type { IngredientItem, Ingredients, RecipeFields } from '@/types/recipe.interface'
 import { isIngredients } from '@/utils/ingredients'
 import { prepareIngredient } from '@/utils/prepare-ingredient'
+import { restoreIngredient } from '@/utils/restore-ingredient'
 
 type Parser = Pick<typeof import('parse-ingredient'), 'parseIngredient' | 'unitsOfMeasure'>
-
-/** A parsed line, with the metadata that `includeMeta` adds. */
-type Parsed = ReturnType<Parser['parseIngredient']>[number]
 
 let parserPromise: Promise<Parser> | null = null
 
@@ -20,25 +18,6 @@ async function loadParser(): Promise<Parser> {
   })
 
   return parserPromise
-}
-
-/**
- * Makes the optional metadata of a line that was rewritten for the parser
- * describe the page's line. Positions in the rewritten text say nothing about
- * it, so they are `null`, as when the parser can't trace one itself.
- */
-function describeSource(parsed: Parsed, source: string): Parsed {
-  return {
-    ...parsed,
-    ...(parsed.meta && { meta: { ...parsed.meta, sourceText: source.trim() } }),
-    ...(parsed.descriptionMeasurements && {
-      descriptionMeasurements: parsed.descriptionMeasurements.map((measurement) => ({
-        ...measurement,
-        sourceStartIndex: null,
-        sourceEndIndex: null,
-      })),
-    }),
-  }
 }
 
 /**
@@ -104,9 +83,7 @@ export class IngredientParserPlugin extends PostProcessorPlugin {
     return {
       value: item.value,
       parsed:
-        parsedIngredient && text !== item.value
-          ? describeSource(parsedIngredient, item.value)
-          : parsedIngredient,
+        parsedIngredient && restoreIngredient(parsedIngredient, { ingredient: item.value, text }),
     }
   }
 }

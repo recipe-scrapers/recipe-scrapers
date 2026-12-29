@@ -99,12 +99,16 @@ parsing is disabled.
    known unit or counter follows
 3. in other scripts, writes ranges and halves in words as digits ("450 à 500 g"
    becomes "450-500 g", "1 càc et demie" becomes "1 1/2 càc")
-4. turns on `partialUnitMatching` only for a unit of several words, such as
+4. writes a hyphen inside an amount, or between it and its unit, as a space
+   ("2-1/2 cups", "3-pound"), and moves a word for how full the unit is to the
+   end ("1 scant cup flour" becomes "1 cup flour (scant)")
+5. turns on `partialUnitMatching` only for a unit of several words, such as
    "c. à soupe", because it looks for units anywhere in the text
-5. chooses `decimalSeparator` from the line's first number that has a point or
+6. chooses `decimalSeparator` from the line's first number that has a point or
    a comma
 
-`item.value` always keeps the page's line. When it isn't certain what an amount
+`item.value` always keeps the page's line, and `restoreIngredient`
+(`src/utils/restore-ingredient.ts`) makes the parsed metadata describe it. When it isn't certain what an amount
 is, as in "大さじ2+大さじ3" or "100 g de sucre + 1 c. à soupe", the line is passed on
 as it is. An amount that only describes the food is skipped: "食パン 6枚切り 2枚"
 (bread cut into six, two slices) is 2.

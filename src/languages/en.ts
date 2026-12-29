@@ -1,5 +1,6 @@
 import type {
   DurationWords,
+  IngredientFillWords,
   IngredientHalfWords,
   IngredientUnitWords,
   InstructionHeadingWords,
@@ -100,7 +101,7 @@ export const instructionHeadingWords: InstructionHeadingWords = [
   'steps',
 ]
 
-/** The British spellings, which `parse-ingredient` doesn't know. */
+/** British spellings and plural abbreviations, which `parse-ingredient` doesn't know. */
 export const ingredientUnitWords: IngredientUnitWords = {
   gram: ['gramme', 'grammes'],
   kilogram: ['kilogramme', 'kilogrammes', 'kilo', 'kilos'],
@@ -108,6 +109,8 @@ export const ingredientUnitWords: IngredientUnitWords = {
   deciliter: ['decilitre', 'decilitres'],
   centiliter: ['centilitre', 'centilitres'],
   milliliter: ['millilitre', 'millilitres'],
+  tablespoon: ['tbsps'],
+  teaspoon: ['tsps'],
 }
 
 export const ingredientHalfWords: IngredientHalfWords = {
@@ -115,3 +118,12 @@ export const ingredientHalfWords: IngredientHalfWords = {
   halves: ['half', 'a half', 'one half'],
   partitives: ['of'],
 }
+
+export const ingredientFillWords: IngredientFillWords = [
+  'scant',
+  'heaping',
+  'heaped',
+  'rounded',
+  'level',
+  'generous',
+]
