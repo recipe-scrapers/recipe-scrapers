@@ -119,19 +119,32 @@ const BARE_MINUTES = new RegExp(
 const TIME_LABELS: ReadonlySet<string> = new Set(['time', '時間'])
 
 /**
+ * A unit name. Left out are names that are more often a label, and symbols such
+ * as "d", which mean a unit only after a number: "d'attente".
+ */
+const UNIT_NAME = `${WORD_START}${wordPattern([...UNIT_MINUTES.keys()].filter((name) => name.length > 1 && !TIME_LABELS.has(name)))}${WORD_END}`
+
+/**
  * A number, or a unit name without one as in "an hour", so the text around an
- * amount holds more time that we can't read. Left out are names that are more
- * often a label, and symbols such as "d", which mean a unit only after a
- * number: "d'attente". Any name in Chinese characters counts after a number
- * written in them, as in "一天" or "一時間".
+ * amount holds more time that we can't read. Any name in Chinese characters
+ * counts after a number written in them, as in "一天" or "一時間".
  */
 const UNREAD_TIME = new RegExp(
   [
     '\\p{N}',
-    `${WORD_START}${wordPattern([...UNIT_MINUTES.keys()].filter((name) => name.length > 1 && !TIME_LABELS.has(name)))}${WORD_END}`,
+    UNIT_NAME,
     `${HAN_NUMERAL}${wordPattern([...UNIT_MINUTES.keys()].filter(isUnspaced))}`,
   ].join('|'),
   'u',
+)
+
+/**
+ * What a template without an amount leaves: unit names, the words that join
+ * them, and values such as "N/A" or "null".
+ */
+const EMPTY_TIME_WORDS = new RegExp(
+  `${UNIT_NAME}|${WORD_START}(?:${DURATION_JOINERS}|n/?a|nan|null|undefined|none)${WORD_END}`,
+  'gu',
 )
 
 /** All that can stand between two amounts that add up, as in "1 hour and 15 minutes". */
@@ -177,6 +190,19 @@ function parseHumanDurationMinutes(value: string, language?: string | null): num
   const isRead = end > 0 && Number.isFinite(totalMinutes) && !UNREAD_TIME.test(text.slice(end))
 
   return isRead ? Math.round(totalMinutes) : null
+}
+
+/**
+ * Whether a text states a time, even one that `parseMinutes` can't read: it has
+ * a number other than zero, or names a unit as in "an hour". A placeholder such
+ * as "N/A", "0 minutes" or "null minutes" states none.
+ */
+export function statesTime(value: string): boolean {
+  if (/\p{N}/u.test(value)) return /(?!0)\p{N}/u.test(value)
+
+  const text = normalizeString(value).toLowerCase()
+
+  return UNREAD_TIME.test(text) && /\p{L}/u.test(text.replace(EMPTY_TIME_WORDS, ''))
 }
 
 /**

@@ -140,9 +140,31 @@ describe('SchemaOrgPlugin', () => {
     expect(times('1 hour (plus chilling)', 'PT10M', 'PT20M').totalTime()).toBe(60)
     expect(times('PT0M', 'PT10M', 'PT20M').totalTime()).toBe(30)
 
+    for (const unread of ['an hour', 'half an hour', 'eine Stunde', '一小时']) {
+      expect(times('', unread, 'PT30M').totalTime).toThrow(SchemaOrgException)
+      expect(times('', 'PT30M', unread).totalTime).toThrow(SchemaOrgException)
+      expect(times('PT90M', unread, 'PT30M').totalTime()).toBe(90)
+    }
+
     // These parts state no time, so the other one is the total.
-    for (const placeholder of ['PTnullM', '0', 'N/A', 'none', '--', '\u2014', 'PT0M']) {
+    for (const placeholder of [
+      'PTnullM',
+      '0',
+      'N/A',
+      'none',
+      '--',
+      '\u2014',
+      'PT0M',
+      '0 minutes',
+      '0 hours and 0 minutes',
+      'minutes',
+      'N/A minutes',
+      'null hours null minutes',
+      'Prep Time (approx.)',
+      'Overnight',
+    ]) {
       expect(times('', placeholder, 'PT20M').totalTime()).toBe(20)
+      expect(times('', 'PT20M', placeholder).totalTime()).toBe(20)
     }
 
     const started = performance.now()

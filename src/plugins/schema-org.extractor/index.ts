@@ -22,7 +22,13 @@ import { parseJsonWithRepair } from '@/utils/json'
 import { extractRecipeMicrodata } from '@/utils/microdata'
 import { numbersInEnglish } from '@/utils/numbers'
 import { parseYields } from '@/utils/parse-yields'
-import { languageTag, normalizeString, parseMinutes, splitToList } from '@/utils/parsing'
+import {
+  languageTag,
+  normalizeString,
+  parseMinutes,
+  splitToList,
+  statesTime,
+} from '@/utils/parsing'
 import { createRating, parseAverage, parseCount } from '@/utils/ratings'
 import { mostSpecificYield } from '@/utils/yield-parts'
 
@@ -43,9 +49,6 @@ import {
 } from './type-predicates'
 
 type DurationField = 'totalTime' | 'cookTime' | 'prepTime'
-
-/** A number other than zero. */
-const NONZERO_NUMBER = /(?!0)\p{N}/u
 
 /**
  * Whether a HowToStep comes from WP Recipe Maker, whose step URLs end in an
@@ -427,11 +430,11 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
   }
 
   /**
-   * Whether the page states a duration in the field, readable or not. A value
-   * without a number, such as `N/A` or a templated `PTnullM`, states nothing.
+   * Whether the page states a duration in the field, readable or not. A
+   * placeholder such as `N/A` or a templated `PTnullM` states nothing.
    */
   private isDurationPublished(key: DurationField): boolean {
-    return NONZERO_NUMBER.test(this.durationText(key))
+    return statesTime(this.durationText(key))
   }
 
   /**
