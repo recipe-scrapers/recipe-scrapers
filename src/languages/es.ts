@@ -47,6 +47,8 @@ export const ingredientUnitWords: IngredientUnitWords = {
 }
 
 export const declaredIngredientUnitWords: IngredientUnitWords = {
+  centiliter: ['cl'],
+
   gram: ['gr'],
 }
 

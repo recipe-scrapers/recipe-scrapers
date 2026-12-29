@@ -44,7 +44,10 @@ export const ingredientUnitWords: IngredientUnitWords = {
   drop: ['gota', 'gotas'],
 }
 
-export const declaredIngredientUnitWords: IngredientUnitWords = { gram: ['gr'] }
+export const declaredIngredientUnitWords: IngredientUnitWords = {
+  centiliter: ['cl'],
+  gram: ['gr'],
+}
 
 export const ingredientHalfWords: IngredientHalfWords = {
   joiners: ['e'],

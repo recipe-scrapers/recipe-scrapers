@@ -97,7 +97,10 @@ export const ingredientUnitWords: IngredientUnitWords = {
   ],
 }
 
-export const declaredIngredientUnitWords: IngredientUnitWords = { milliliter: ['cc'] }
+export const declaredIngredientUnitWords: IngredientUnitWords = {
+  centiliter: ['cl'],
+  milliliter: ['cc'],
+}
 
 export const ingredientAmountWords: IngredientAmountWords = {
   counters: ['勺', '匙', '杯', '瓶', '碗', '把', '段', '份', '斤', '株'],

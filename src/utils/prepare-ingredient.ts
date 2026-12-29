@@ -60,7 +60,10 @@ interface UnitVocabulary {
   definitions: Record<string, IngredientParserUnitOfMeasure>
   /** An amount and a unit of several words, as in "2 c. à soupe". */
   phrase: RegExp
-  /** A whole number and its fraction: "1 e 1/2", "1 et demie", "1 càc et demie". */
+  /**
+   * A whole number and its fraction: "1 e 1/2", "1 et demie", "1 càc et demie".
+   * It can be the upper end of a range, as in "1 to 1 and 1/2".
+   */
   mixed: RegExp
   /** What follows a half that belongs to the unit before it: "de cannelle", or nothing. */
   afterUnitHalf: RegExp
@@ -78,9 +81,12 @@ interface UnitVocabulary {
   upperEnd: RegExp
 }
 
-/** The unit of ours that `parse-ingredient` doesn't have. */
+/**
+ * The unit of ours that `parse-ingredient` doesn't have. Its symbol is not in
+ * `short`, which is read on every page: "2 cl garlic" is two cloves in English.
+ */
 const OWN_UNITS: UnitDefinitions = {
-  centiliter: { short: 'cl', plural: 'centiliters', type: 'volume', conversionFactor: 10 },
+  centiliter: { short: 'centiliter', plural: 'centiliters', type: 'volume', conversionFactor: 10 },
 }
 
 /**
@@ -282,7 +288,7 @@ function buildVocabulary(
   return {
     definitions,
     mixed: new RegExp(
-      `^(?<head>${noNumber})(?<![\\p{L}.,/])(?<whole>\\d+)(?<unit>\\s*${spacedUnit})?(?:\\s+${joiner}\\s+|\\s*&\\s*)(?:(?<part>${part})|${anyHalf}(?![\\p{L}-]))`,
+      `^(?<head>${noNumber})(?<![\\p{L}.,/])(?<from>${number}${range})?(?<whole>\\d+)(?<unit>\\s*${spacedUnit})?(?:\\s+${joiner}\\s+|\\s*&\\s*)(?:(?<part>${part})|${anyHalf}(?![\\p{L}-]))`,
       'iu',
     ),
     half:
@@ -296,7 +302,7 @@ function buildVocabulary(
       'iu',
     ),
     afterUnitHalf: new RegExp(`^\\s*(?:$|${partitive}(?!\\p{L}))`, 'iu'),
-    lastUnit: new RegExp(`^\\s*${spacedUnit}?\\s*$`, 'iu'),
+    lastUnit: new RegExp(`^${spacedUnit}?$`, 'iu'),
     phrase: new RegExp(
       `(?<![\\p{L}\\d.,/\\u2044])(${amount})\\s*(${wordPattern(phrases.map(escaped))})(?![\\p{L}\\p{N}])`,
       'iu',
@@ -527,45 +533,51 @@ function amountFirst(line: string, vocabulary: UnitVocabulary, decimal: string):
  * Writes an amount that is partly in words as the parser reads it: "1 et demie"
  * as "1 1/2", "meia xícara" as "1/2 xícara" and "2 à 3" as "2-3".
  */
-function amountInDigits(line: string, vocabulary: UnitVocabulary): string {
+function amountInDigits(
+  line: string,
+  vocabulary: UnitVocabulary,
+  language: string | null | undefined,
+): string {
   if (hasUnspacedLetter(line)) return line
 
   /** Whether the amount is the line's: at its start, or at its end. */
   const isAmount = (head: string, rest: string) =>
-    !/\p{L}/u.test(head) || vocabulary.lastUnit.test(rest)
+    !/\p{L}/u.test(head) || vocabulary.lastUnit.test(rest.trim())
+  const valueOf = (amount: string) => parseAmount(numbersInEnglish(amount, language))
 
-  const mixed = vocabulary.mixed.exec(line)
-  if (mixed) {
-    const { head = '', whole = '', part = '1/2', unit = '' } = mixed.groups ?? {}
-    const rest = line.slice(mixed[0].length)
+  const withMixed = (text: string): string => {
+    const mixed = vocabulary.mixed.exec(text)
+    if (!mixed) return text
 
+    const { head = '', from = '', whole = '', part = '1/2', unit = '' } = mixed.groups ?? {}
+    const rest = text.slice(mixed[0].length)
     // "1 càc et 1/2 citron" is a teaspoon and half a lemon.
-    if (isAmount(head, rest) && (!unit || vocabulary.afterUnitHalf.test(rest))) {
-      return `${head}${writeAmount(`${whole} ${part}`)}${unit}${rest}`
-    }
-  }
+    const isOne = isAmount(head, rest) && (!unit || vocabulary.afterUnitHalf.test(rest))
 
-  const half = vocabulary.half?.exec(line)
+    return isOne ? `${head}${from}${writeAmount(`${whole} ${part}`)}${unit}${rest}` : text
+  }
+  // Once for each end of a range.
+  const text = withMixed(withMixed(line))
+
+  const half = vocabulary.half?.exec(text)
   if (half) {
-    const rest = line.slice(half[0].length)
+    const rest = text.slice(half[0].length)
     const stated = rest.replace(patterns().remarks, '')
 
     // A line with another number is about that: "Halve citroenen 2".
     if (!patterns().otherNumber.test(stated)) return `1/2 ${rest}`
   }
 
-  const range = vocabulary.wordRange.exec(line)
+  const range = vocabulary.wordRange.exec(text)
   if (range) {
     const { head = '', lower = '', upper = '' } = range.groups ?? {}
-    const rest = line.slice(range[0].length)
+    const rest = text.slice(range[0].length)
     const [from, to] = [writeAmount(lower), writeAmount(upper)]
 
-    if (isAmount(head, rest) && parseAmount(from) < parseAmount(to)) {
-      return `${head}${from}-${to}${rest}`
-    }
+    if (isAmount(head, rest) && valueOf(from) < valueOf(to)) return `${head}${from}-${to}${rest}`
   }
 
-  return line
+  return text
 }
 
 interface PhrasedLine {
@@ -633,7 +645,7 @@ export function prepareIngredient(
   const vocabulary = vocabularyFor(unitsOfMeasure, options.additionalUOMs, language, line)
   // Moving an amount across a line break would give it to another ingredient.
   const isOneLine = !/[\r\n]/.test(line.trim())
-  const written = isOneLine ? amountInDigits(line, vocabulary) : line
+  const written = isOneLine ? amountInDigits(line, vocabulary, language) : line
   const prepared: PhrasedLine = isOneLine
     ? phraseFirst(amountFirst(written, vocabulary, options.decimalSeparator ?? '.'), vocabulary)
     : { text: line }

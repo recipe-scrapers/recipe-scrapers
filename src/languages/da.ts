@@ -38,6 +38,8 @@ export const ingredientUnitWords: IngredientUnitWords = {
 }
 
 export const declaredIngredientUnitWords: IngredientUnitWords = {
+  centiliter: ['cl'],
+
   clove: ['fed'],
   pinch: ['nip'],
   bunch: ['bundt'],
@@ -45,5 +47,5 @@ export const declaredIngredientUnitWords: IngredientUnitWords = {
 
 export const ingredientHalfWords: IngredientHalfWords = {
   joiners: ['og'],
-  halves: ['halv', 'halve', 'halvt', 'en halv', 'et halvt'],
+  halves: ['halv', 'halvt', 'en halv', 'et halvt'],
 }

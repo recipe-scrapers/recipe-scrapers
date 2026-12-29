@@ -61,6 +61,8 @@ export const ingredientUnitWords: IngredientUnitWords = {
 }
 
 export const declaredIngredientUnitWords: IngredientUnitWords = {
+  centiliter: ['cl'],
+
   gram: ['gr'],
   tablespoon: ['cs', 'c s'],
   teaspoon: ['cc', 'c c'],
@@ -69,7 +71,7 @@ export const declaredIngredientUnitWords: IngredientUnitWords = {
 
 export const ingredientHalfWords: IngredientHalfWords = {
   joiners: ['et'],
-  halves: ['demi', 'demie', 'un demi', 'une demie'],
+  halves: ['demi', 'demie', 'un demi', 'une demi', 'une demie'],
   names: ['demi glace', 'demi sel'],
   partitives: ['de', 'du', 'd'],
 }

@@ -471,13 +471,13 @@ numbers are read in the recipe's language:
 | `一个半 番茄`           | any        | 1.5      | `piece`      | `番茄`      |
 | `适量 盐` ("to taste")  | any        | `null`   | `null`       | `适量 盐`   |
 
-Short units such as `EL`, a half on its own such as `meia`, and numbers such as
-`1.200` are only read in the language the page declares, or in
+Short units such as `EL` and `cl`, a half on its own such as `meia`, and numbers
+such as `1.200` are only read in the language the page declares, or in
 `fallbackLanguage`. A word for a spoon or cup of no fixed size, such as `勺`,
 stays in the description.
 
-`cl` gets the unit ID `centiliter`, which `parse-ingredient` doesn't have. To
-convert it with `convertUnit`, pass on the `additionalUOMs` that
+Centiliters get the unit ID `centiliter`, which `parse-ingredient` doesn't have.
+To convert it with `convertUnit`, pass on the `additionalUOMs` that
 `prepareIngredient` returns.
 
 Your own `parse-ingredient` options win. If you redefine a unit in
