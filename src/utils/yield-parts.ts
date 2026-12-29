@@ -91,6 +91,12 @@ const DESCRIBED_SERVINGS = new RegExp(
   'iu',
 )
 
+/** Children counted apart from the first amount: the "2 kids" of "4 people and 2 kids". */
+const CHILDREN = new RegExp(
+  `(?:\\d\\s*(?:(?!${NEW_AMOUNT}(?!\\p{L}))\\p{L}+\\s+){0,2}${wordPattern(words('children'))}|(?<!\\p{L})${wordPattern(words('oneChild'))})(?!\\p{L})`,
+  'iu',
+)
+
 /** The size of each serving: the "3/4-cup" of "8 3/4-cup servings". */
 const SERVING_SIZE = new RegExp(
   `(?<=\\d)\\s+\\d+(?:[.,/]\\d+)?-\\p{L}+(?=\\s+${wordPattern(words('servings'))}${YIELD_WORD_END})`,
@@ -101,6 +107,11 @@ const SERVING_SIZE = new RegExp(
 const WORDS_BEFORE = new RegExp(`(?<![\\p{L}\\p{N}])${YIELD_WORD}`, 'giu')
 
 const SERVES_BEFORE = new RegExp(`(?<!\\p{L})${wordPattern(words('serves'))}[\\s:]*$`, 'iu')
+
+const REMARK = new RegExp(PARENTHETICAL, 'gu')
+
+/** Whether the text after an amount counts children too, other than in a remark. */
+const countsChildren = (after: string): boolean => CHILDREN.test(after.replace(REMARK, ''))
 
 /** What follows a size: a unit of length (`12-inch pizza`, `9" pie`) or a second side (`9x13 pan`). */
 const SIZE_AFTER = new RegExp(
@@ -127,8 +138,6 @@ export const OPTIONAL_PLURAL = /(?<=\p{L})\((?:s|es)\)/giu
 
 const OTHER_AMOUNT = new RegExp(`${DIGIT}|${HAN_NUMERAL}`, 'u')
 
-const REMARK = new RegExp(PARENTHETICAL, 'gu')
-
 const DOZEN = 'dozen'
 
 /**
@@ -150,8 +159,15 @@ function findYieldWord(before: string, after: string): { word?: YieldWord; isBar
     if (OTHER_AMOUNT.test(others)) return { isBare: false }
   }
 
+  const word = meaning(nameAfter)
+
+  // A child's portion is not a full serving, so the two can't be added up.
+  if ((!word || word.kind === 'servings') && countsChildren(rest)) {
+    return { isBare: false }
+  }
+
   if (nameAfter) {
-    return { word: meaning(nameAfter), isBare: false }
+    return { word, isBare: false }
   }
 
   // "Serves 4 as a main" counts servings whatever the rest says.
@@ -255,12 +271,12 @@ export const removeNumberedRemarks = (text: string): string =>
 /**
  * The words after an amount that say what it counts. `null` when they hold
  * another number, which the amount does not cover ("9 large or 16 small
- * brownies"), or are joined to it ("2-layer").
+ * brownies", "2 adults and a child"), or are joined to it ("2-layer").
  */
 function unitText(after: string): string | null {
   const text = removeNumberedRemarks(after).replace(/\s+/g, ' ').trim()
 
-  return /\d|^-/.test(text) ? null : text || null
+  return /\d|^-/.test(text) || CHILDREN.test(text) ? null : text || null
 }
 
 /**

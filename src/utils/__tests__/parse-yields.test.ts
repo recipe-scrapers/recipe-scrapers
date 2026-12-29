@@ -451,6 +451,50 @@ describe('yields in another language', () => {
   })
 })
 
+describe('yields that count children apart', () => {
+  it.each([
+    '4 people and 2 kids',
+    '4 people and 2 small children',
+    'Serves 2 adults and 2 children',
+    'Serves 4 adults or 8 kids',
+    '2 adult portions and 2 child portions',
+    '2 adults and a child',
+    '2 Personen und 1 Kind',
+    '2 Personen und ein Kind',
+    '2 personen en 2 kinderen',
+    '2 personnes et 2 enfants',
+    '2 personnes et un enfant',
+    '2 persone e 2 bambini',
+    '2 personas y 2 niños',
+    '2 pessoas e 2 crianças',
+    '4 personer och 2 barn',
+    '2 personer og 2 børn',
+    '4 annosta ja 2 lasta',
+    '2 osoby a 2 deti',
+    '2 người, 2 trẻ em',
+    '2 người và một em bé',
+  ])('keeps the wording of "%s" and does not scale it', (value) => {
+    expect(parseYields(value)).toBe(value)
+    expect(readYield(value)).toMatchObject({ kind: null, unit: null })
+    expect(scaleYield(value, 2)).toBeNull()
+  })
+
+  it.each([
+    ['4 servings, 2 cups each', '4 servings'],
+    ['4 servings, 1 cup for kids', '4 servings'],
+    ['4 servings, 2 kidney beans each', '4 servings'],
+    ['4 servings for kids', '4 servings'],
+    ['Serves 4 children', '4 servings'],
+    ['4 portions enfant', '4 servings'],
+    // Both numbers are about the same dish.
+    ['Serves 4 (or 6 kids)', '4 servings'],
+    ['4 Personen (davon 2 Kinder)', '4 servings'],
+    ['24 cookies for 12 kids', '24 cookies'],
+  ])('still reads "%s"', (value, expected) => {
+    expect(parseYields(value)).toBe(expected)
+  })
+})
+
 describe('Japanese yields', () => {
   it.each([
     '4人分',

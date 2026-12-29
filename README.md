@@ -660,8 +660,9 @@ Korean times, yields and step labels and Vietnamese step labels, but they
 haven't been checked against a real page yet.
 
 A written time is `null` when it holds a number that isn't recognized as time,
-and a yield whose unit isn't recognized keeps the page's wording. Words that
-can't be measured are left out of a time: "45 minutes, plus chilling" is 45, the
+and a yield whose unit isn't recognized keeps the page's wording. So does one
+that counts children apart, such as "2 adults and 2 children". Words that can't
+be measured are left out of a time: "45 minutes, plus chilling" is 45, the
 least it takes.
 
 A number's shape settles most of them: `1,5` is always 1.5. For one that could

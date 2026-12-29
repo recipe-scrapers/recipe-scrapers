@@ -4,6 +4,8 @@ export const yieldWords: YieldWords = {
   servings: ['annosta'],
   serving: ['annos'],
   items: ['kappaletta', 'kpl'],
+  children: ['lasta', 'lapsi'],
+  oneChild: ['yksi lapsi'],
 }
 
 export const stepLabelWords: StepLabelWords = ['vaihe']

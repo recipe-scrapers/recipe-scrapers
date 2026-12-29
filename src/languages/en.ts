@@ -86,6 +86,8 @@ export const yieldWords: YieldWords = {
   items: ['tacquitos', 'appetizers', 'appetizer'],
   lengths: ['inches', 'inch', 'cm', 'mm'],
   sizes: ['small', 'medium', 'large', 'mini'],
+  children: ['children', 'child', 'kids', 'kid'],
+  oneChild: ['a child', 'one child', 'a kid', 'one kid'],
 }
 
 export const stepLabelWords: StepLabelWords = ['step']
