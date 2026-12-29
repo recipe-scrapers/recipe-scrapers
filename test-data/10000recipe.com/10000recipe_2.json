@@ -1,0 +1,239 @@
+{
+  "author": "몽마망momㆍmaman",
+  "canonicalUrl": "https://www.10000recipe.com/recipe/7012851",
+  "cookTime": null,
+  "cookingMethod": null,
+  "description": "부들부들한 육질과 짭조름한 국물이 어우러지는 맛있는 갈비찜 황금 레시피에요. 간이 맛있게 베인 무를 따뜻한 밥과 함께 국물에 비벼 먹으면 밥 한 공기 뚝딱이에요. 명절이나 손님 초대, 식구들 만찬일 때 소갈비찜 만들기 황금 레시피로 맛있는 식탁을 만드세요.",
+  "host": "10000recipe.com",
+  "image": "https://recipe1.ezmember.co.kr/cache/recipe/2023/11/05/698c830140cf6d1649f70c59be139c3c1_f.jpg",
+  "ingredients": [
+    {
+      "name": "재료",
+      "items": [
+        {
+          "value": "소갈비 3Kg",
+          "parsed": {
+            "quantity": 3,
+            "quantity2": null,
+            "unitOfMeasureID": "kilogram",
+            "unitOfMeasure": "Kg",
+            "description": "소갈비",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "무 1/2개",
+          "parsed": {
+            "quantity": 0.5,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "개",
+            "description": "무",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "밤 15개",
+          "parsed": {
+            "quantity": 15,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "개",
+            "description": "밤",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "당근 1/2개",
+          "parsed": {
+            "quantity": 0.5,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "개",
+            "description": "당근",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "표고버섯 6개",
+          "parsed": {
+            "quantity": 6,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "개",
+            "description": "표고버섯",
+            "isGroupHeader": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "소갈비 양념장",
+      "items": [
+        {
+          "value": "간장 2컵",
+          "parsed": {
+            "quantity": 2,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "컵 간장",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "설탕 1컵",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "컵 설탕",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "참기름 50ml",
+          "parsed": {
+            "quantity": 50,
+            "quantity2": null,
+            "unitOfMeasureID": "milliliter",
+            "unitOfMeasure": "ml",
+            "description": "참기름",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "후추 약간",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "후추 약간",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "양파 1/2개",
+          "parsed": {
+            "quantity": 0.5,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "개",
+            "description": "양파",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "배 1/2개",
+          "parsed": {
+            "quantity": 0.5,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "개",
+            "description": "배",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "마늘 10톨",
+          "parsed": {
+            "quantity": 10,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "톨",
+            "description": "마늘",
+            "isGroupHeader": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "소갈비 삶기",
+      "items": [
+        {
+          "value": "월계수잎 3장",
+          "parsed": {
+            "quantity": 3,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "장",
+            "description": "월계수잎",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "통후추 10개",
+          "parsed": {
+            "quantity": 10,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "개",
+            "description": "통후추",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "정향 4개",
+          "parsed": {
+            "quantity": 4,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "개",
+            "description": "정향",
+            "isGroupHeader": false
+          }
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "갈비는 차가운 물에 3시간 이상 담궈서 핏물을 빼주세요. 저는 전날 밤에 담궈놓고 아침에 요리를 했어요. 핏물을 잘 빼주셔야 고기의 잡내가 나지 않아요."
+        },
+        {
+          "value": "월계수 잎, 통후추, 정향을 넣고 물을 끓여주세요."
+        },
+        {
+          "value": "끓는 물에 갈비를 한번 데쳐줄 거예요. 갈비를 데치면서 기름과 잡내가 빠지게 되는 과정이에요. 물이 끓으면 갈비를 넣고 갈빗대에서 피가 나오지 않을 때까지 익혀주세요."
+        },
+        {
+          "value": "마늘, 양파, 배를 갈아주세요. 마늘은 냄새를, 양파와 배는 단맛과 고기의 연육 작용을 해주죠."
+        },
+        {
+          "value": "소갈비를 재워줄 양념을 만들 거예요. 마늘, 배, 양파를 간 것에 간장: 설탕: 참기름:물(1:0.5:0.25:2)를 넣고 후추는 조금 뿌려 주세요. 배와 양파를 갈아 넣어서 설탕의 양을 절반으로 줄였어요."
+        },
+        {
+          "value": "데쳐놓은 갈비에 양념장을 넣고 1시간 정도 재워놓아 주세요. 양념의 간이 고기에 베게 할 시간을 주는 거예요."
+        },
+        {
+          "value": "무, 당근, 밤, 표고버섯을 함께 넣어줄 거예요. 무는 큼직하게 썰어주세요. 당근은 돌려 깎기를 하여서 밤과 같은 모양으로 만들어 주세요. 당근을 돌려 깎기를 하면 깨지지가 않아요. 표고버섯은 4등분 해주고, 모양을 내는 용도는 표면을 별 모양으로 모양내주세요."
+        },
+        {
+          "value": "갈비를 한소끔 끓인 다음 무를 넣고 끓여주세요. 당근, 표고, 밤 순서로 넣어주세요. 밤은 가장 마지막에 넣고 익혀주셔야 부서지지 않아요."
+        }
+      ]
+    }
+  ],
+  "language": "ko",
+  "prepTime": null,
+  "rating": {
+    "value": 5,
+    "count": 1
+  },
+  "siteName": "10000recipe",
+  "title": "소갈비찜 만들기 갈비찜 황금 레시피",
+  "totalTime": 120,
+  "yields": "6 servings",
+  "category": [],
+  "cuisine": [],
+  "dietaryRestrictions": [],
+  "equipment": [],
+  "keywords": [],
+  "nutrients": {},
+  "reviews": {}
+}

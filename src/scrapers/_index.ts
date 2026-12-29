@@ -73,6 +73,7 @@ import { Sunset } from './sunset'
 import { TasteAU } from './tasteau'
 import { TasteOfHome } from './tasteofhome'
 import { TastingHistory } from './tastinghistory'
+import { TenThousandRecipe } from './tenthousandrecipe'
 import { TheCleverCarrot } from './theclevercarrot'
 import { TheKitchenMagpie } from './thekitchenmagpie'
 import { TheKitchn } from './thekitchn'
@@ -176,6 +177,7 @@ const customScraperClasses = [
   TasteAU,
   TasteOfHome,
   TastingHistory,
+  TenThousandRecipe,
   TheCleverCarrot,
   TheKitchenMagpie,
   TheKitchn,
