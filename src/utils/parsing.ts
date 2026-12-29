@@ -18,11 +18,12 @@ import { numbersInEnglish } from './numbers'
 
 /**
  * Invisible characters that carry no meaning in recipe text: the zero-width
- * space, the byte order mark, and the soft hyphen, a line-break hint that
- * German sites put inside long words ("Berg\u00adkäse"). Joiners (U+200C,
+ * space, the byte order mark, the soft hyphen, a line-break hint that German
+ * sites put inside long words ("Berg\u00adkäse"), and the invisible separator
+ * (U+2063) that some blogs leave after pasted text. Joiners (U+200C,
  * U+200D) are kept because they matter in emoji sequences and some scripts.
  */
-const INVISIBLE_CHARACTERS = /[\u00ad\u200b\ufeff]/g
+const INVISIBLE_CHARACTERS = /[\u00ad\u200b\u2063\ufeff]/g
 
 export function normalizeString(str: string | null | undefined): string {
   return (
