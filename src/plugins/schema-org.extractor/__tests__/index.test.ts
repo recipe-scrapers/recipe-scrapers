@@ -183,6 +183,21 @@ describe('SchemaOrgPlugin', () => {
     expect(yieldOf('["20", "2 pies"]')).toBe('20 servings')
   })
 
+  it('reads thousands split by a no-break space, but not by an ordinary one', () => {
+    const extract = (key: 'yields' | 'prepTime', from: string, to: string) =>
+      new SchemaOrgPlugin(load(minimalJsonLd.replace(from, to))).extract(key)
+    const yieldOf = (value: string) =>
+      extract('yields', '"recipeYield": "4"', `"recipeYield": ${value}`)
+
+    expect(yieldOf('"1\u00a0200 portions"')).toBe('1200 servings')
+    expect(yieldOf('"1\u202f200\u00a0portions"')).toBe('1200 servings')
+    expect(yieldOf('["1\u00a0200", "1\u00a0200 portions"]')).toBe('1200 servings')
+    expect(yieldOf('{ "name": "1\u00a0200 portions" }')).toBe('1200 servings')
+    expect(yieldOf('"4 250 g steaks"')).toBe('4 250 g steaks')
+    expect(yieldOf('"4\u00a0250\u00a0g steaks"')).toBe('4 250 g steaks')
+    expect(extract('prepTime', '"prepTime": "PT5M"', '"prepTime": "1\u00a0440 minutes"')).toBe(1440)
+  })
+
   it('extracts ingredient and instruction lists', () => {
     const ingredients = plugin.extract('ingredients')
 

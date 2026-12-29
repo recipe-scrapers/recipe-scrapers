@@ -43,6 +43,41 @@ describe('parseNumber', () => {
     expect(read(text, language)).toBe(value)
   })
 
+  it.each([
+    ['1\u00a0200', 1200],
+    ['1\u202f200', 1200],
+    ['1\u00a0234\u00a0567', 1_234_567],
+    ['1\u00a0200,5', 1200.5],
+  ])('reads "%s", split by a no-break space, in every language', (text, value) => {
+    for (const language of ['fr', 'en', null]) {
+      expect(read(text, language)).toBe(value)
+    }
+  })
+
+  it.each([
+    '4 250 g steaks',
+    // Four steaks, on a page that puts a no-break space between any two words.
+    '4\u00a0250\u00a0g steaks',
+    '4\u00a0250\u00a0ml\u00a0jars',
+    '1\u00a020 minutes',
+    '1\u00a02000',
+    '2020\u00a0250',
+    '0\u00a0250',
+    '1\u00a0200/4',
+    '1.5\u00a0200',
+  ])('keeps the numbers of "%s" apart', (text) => {
+    expect(numbersInEnglish(text, 'fr')).toBe(text)
+  })
+
+  it('reads long runs of digits and no-break spaces in linear time', () => {
+    const started = performance.now()
+
+    numbersInEnglish(`${'1\u00a0200'.repeat(40_000)}x`, 'fr')
+    numbersInEnglish(`1${'\u00a0200'.repeat(50_000)}/`, 'fr')
+    numbersInEnglish(`1\u00a0200${'\u00a0'.repeat(200_000)}x`, 'fr')
+    expect(performance.now() - started).toBeLessThan(500)
+  })
+
   it.each(['1,2,3', '1.23.456', '1,234.567.890', '4 5', 'four'])('does not read "%s"', (text) => {
     expect(parseNumber(text)).toBeNaN()
   })

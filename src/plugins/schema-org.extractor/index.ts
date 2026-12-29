@@ -263,23 +263,20 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     return languageTag(this.getSchemaTextValue(value, ['alternateName', 'name']))
   }
 
-  private getSchemaTextValue(
+  private getSchemaTextValue(value: unknown, props?: string[]): string {
+    return normalizeString(this.getWrittenText(value, props))
+  }
+
+  /** The text of a value with its whitespace as the page wrote it. */
+  private getWrittenText(
     value: unknown,
     props: string[] = ['textValue', 'name', 'title', '@id'],
-  ): string {
-    let text: string | undefined
+  ): string | undefined {
+    if (isString(value)) return value
+    if (isNumber(value)) return value.toString()
+    if (Array.isArray(value)) return this.getWrittenText(value[0], props)
 
-    if (isString(value)) {
-      text = value
-    } else if (isNumber(value)) {
-      text = value.toString()
-    } else if (Array.isArray(value)) {
-      text = this.getSchemaTextValue(value[0], props)
-    } else {
-      text = this.pickFromObject(value, props)
-    }
-
-    return normalizeString(text)
+    return this.pickFromObject(value, props)
   }
 
   private schemaValueToList(value: unknown) {
@@ -660,7 +657,10 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     const entries: unknown[] = Array.isArray(value) ? value : [value]
     // A JSON number such as 1.234 is written the same way in every language.
     const texts = entries.map((entry) =>
-      numbersInEnglish(this.getSchemaTextValue(entry), isNumber(entry) ? null : language),
+      normalizeString(
+        // Before whitespace is collapsed, because a no-break space can split thousands.
+        numbersInEnglish(this.getWrittenText(entry) ?? '', isNumber(entry) ? null : language),
+      ),
     )
     const yields = mostSpecificYield(texts)
 

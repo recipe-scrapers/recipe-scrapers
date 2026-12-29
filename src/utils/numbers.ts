@@ -4,6 +4,14 @@ const GROUPED_NUMBER = /^[1-9]\d{0,2}([.,])\d{3}(?:\1\d{3})*(?:(?!\1)[.,]\d+)?$/
 /** A number in a longer text that has either a group of thousands or three decimals. */
 const AMBIGUOUS_NUMBER = /(?<!\d|\d[.,/])[1-9]\d{0,2}[.,]\d{3}(?!\d|[.,/]\d)/g
 
+/**
+ * Thousands split by a no-break space, as French and Swedish write them. Left
+ * alone when a size and what has that size follow: on a page with a no-break
+ * space between any two words, "4 250 g steaks" is four steaks.
+ */
+const NO_BREAK_THOUSANDS =
+  /(?<!\d|\d[.,/\s])[1-9]\d{0,2}(?:[\u00a0\u202f]\d{3})+(?![\d/]|[\u00a0\u202f]\d)(?!\s?(?:[km]?g|gr|[cdm]?l|oz|lbs?)\s\p{L})/gu
+
 /** Whether a language writes one and a half as `1,5`. */
 function hasDecimalComma(language: string): boolean {
   try {
@@ -21,17 +29,20 @@ function hasDecimalComma(language: string): boolean {
 /**
  * Rewrites the numbers in a text that English would misread: the `1.200` of a
  * German text is `1200`, and its `1,234` is `1.234`. All other numbers are
- * kept, because their shape says how to read them (see `parseNumber`).
+ * kept, because their shape says how to read them (see `parseNumber`), except
+ * that thousands split by a no-break space are joined in every language.
  *
  * @param text Any text
- * @param language The language it is written in. Without one it is kept as is
+ * @param language The language it is written in. Without one it is read as English
  */
 export function numbersInEnglish(text: string, language: string | null | undefined): string {
-  if (!language || text.search(AMBIGUOUS_NUMBER) === -1 || !hasDecimalComma(language)) {
-    return text
+  const joined = text.replace(NO_BREAK_THOUSANDS, (number) => number.replace(/\s/g, ''))
+
+  if (!language || joined.search(AMBIGUOUS_NUMBER) === -1 || !hasDecimalComma(language)) {
+    return joined
   }
 
-  return text.replace(AMBIGUOUS_NUMBER, (number) =>
+  return joined.replace(AMBIGUOUS_NUMBER, (number) =>
     number.includes('.') ? number.replace('.', '') : number.replace(',', '.'),
   )
 }
