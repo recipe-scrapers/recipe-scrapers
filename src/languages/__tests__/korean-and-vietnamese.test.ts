@@ -59,6 +59,12 @@ describe.each(ENCODINGS)('Korean and Vietnamese %s', (_, encode) => {
     ['1시간반정도', 90],
     ['2시간 이상', 120],
     ['조리시간 30분', 30],
+    // Heating, preheating and needed time.
+    ['가열시간 30분', 30],
+    ['가열 시간 30분', 30],
+    ['예열 시간: 10분', 10],
+    ['필요한 시간 30분', 30],
+    ['30분이하', 30],
     ['조리 시간: 1시간 30분', 90],
     ['3일', 3 * 24 * 60],
     ['1시간, 반죽 만들기', 60],
@@ -81,6 +87,9 @@ describe.each(ENCODINGS)('Korean and Vietnamese %s', (_, encode) => {
     '한 시간 30분',
     '한시간 30분',
     '1시간 삼십분',
+    '1시간삼십분',
+    '약한시간 30분',
+    '가열 시간 한 시간 30분',
     '몇 시간 30분',
     // Half an hour, and a day and 3 hours.
     '반시간',
@@ -98,9 +107,12 @@ describe.each(ENCODINGS)('Korean and Vietnamese %s', (_, encode) => {
     expect(statesTime(encode(value))).toBe(true)
   })
 
-  it.each(['조리 시간', '시간', '분', 'phút'])('knows that "%s" states no time', (value) => {
-    expect(statesTime(encode(value))).toBe(false)
-  })
+  it.each(['조리 시간', '가열 시간', '시간', '분', 'phút'])(
+    'knows that "%s" states no time',
+    (value) => {
+      expect(statesTime(encode(value))).toBe(false)
+    },
+  )
 
   it.each([
     ['4인분', '4 servings'],
@@ -111,6 +123,7 @@ describe.each(ENCODINGS)('Korean and Vietnamese %s', (_, encode) => {
     ['4인분 정도', '4 servings'],
     ['4인분정도', '4 servings'],
     ['6인분 이상', '6 servings'],
+    ['4인분이하', '4 servings'],
     ['4인용', '4 servings'],
     ['3명', '3 servings'],
     ['20개', '20 items'],
@@ -127,9 +140,10 @@ describe.each(ENCODINGS)('Korean and Vietnamese %s', (_, encode) => {
   })
 
   it.each([
-    // A family of four, 2 adults and 1 child, 500 grams, and 10 dumplings.
+    // A family of four, 2 adults and 1 child (twice), 500 grams, and 10 dumplings.
     '4인가족',
     '어른 2인, 아이 1인',
+    '2 người lớn, 1 trẻ em',
     '500그램',
     '10 cái bánh bao',
     '2 lít',
@@ -179,6 +193,10 @@ describe.each(ENCODINGS)('Korean and Vietnamese %s', (_, encode) => {
     ['소갈비 3Kg', 3, 'kilogram', '소갈비'],
     ['양파 1/2개', 0.5, 'piece', '양파'],
     ['양파 1개 반', 1.5, 'piece', '양파'],
+    ['설탕 1과1/2큰술', 1.5, 'tablespoon', '설탕'],
+    ['물 2와 1/2컵', 2.5, null, '컵 물'],
+    ['간장 1+1/2큰술', 1.5, 'tablespoon', '간장'],
+    ['사과 1/2개', 0.5, 'piece', '사과'],
     ['대추 4-5알', [4, 5], 'piece', '대추'],
     ['청양고추 1~2개', [1, 2], 'piece', '청양고추'],
     ['청양고추 1개~2개', [1, 2], 'piece', '청양고추'],
@@ -213,6 +231,12 @@ describe.each(ENCODINGS)('Korean and Vietnamese %s', (_, encode) => {
     ['nửa thìa cà phê muối', 0.5, 'teaspoon', 'muối'],
     ['nửa củ hành', 0.5, 'piece', 'hành'],
     ['1 và 1/2 muỗng canh đường', 1.5, 'tablespoon', 'đường'],
+    ['1 lít rưỡi nước', 1.5, 'liter', 'nước'],
+    ['1 ký rưỡi thịt', 1.5, 'kilogram', 'thịt'],
+    ['1 muỗng canh rưỡi đường', 1.5, 'tablespoon', 'đường'],
+    ['1 chén rưỡi gạo', 1.5, null, 'chén gạo'],
+    ['1 đến 2 lít rưỡi nước', [1, 2.5], 'liter', 'nước'],
+    ['2 muỗng cafe muối', 2, 'teaspoon', 'muối'],
     ['2 đến 3 quả cà chua', [2, 3], 'piece', 'cà chua'],
     ['1,5 lít nước', 1.5, 'liter', 'nước'],
     ['1.200 g bột', 1200, 'gram', 'bột'],

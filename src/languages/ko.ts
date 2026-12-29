@@ -14,7 +14,7 @@ export const durationWords: DurationWords = {
   minutes: ['분'],
   seconds: ['초'],
   halvesAfter: ['반'],
-  endings: ['이내', '정도', '가량', '쯤', '간', '동안', '이상', '내외'],
+  endings: ['이내', '정도', '가량', '쯤', '간', '동안', '이상', '이하', '미만', '내외'],
   numerals: [
     // Native numerals, which go with hours: "한 시간".
     '한',
@@ -43,6 +43,8 @@ export const durationWords: DurationWords = {
     '반',
     '몇',
     '여러',
+    // An "about" that can be attached to the numeral: "약한시간".
+    '약',
   ],
   // One, two and three days, and half a day.
   spans: ['하루', '이틀', '사흘', '반나절', '한나절'],
@@ -54,7 +56,7 @@ export const yieldWords: YieldWords = {
   measures: ['그램', '킬로그램', '리터', '밀리리터', '컵'],
   servings: ['인분', '인', '인용', '명', '명분'],
   leadIns: ['약', '대략', '총'],
-  approximations: ['정도', '가량', '쯤', '이상', '내외', '기준'],
+  approximations: ['정도', '가량', '쯤', '이상', '이하', '미만', '내외', '기준'],
   items: ['개', '조각', '장', '줄', '알'],
   // A "호" is a size of cake tin, as in "케이크 1호".
   lengths: ['호', '인치', '센티', '센티미터'],
@@ -124,5 +126,6 @@ export const ingredientAmountWords: IngredientAmountWords = {
     '주먹',
   ],
   halves: ['반'],
+  fractionJoiners: ['과', '와'],
   numberWords: ['한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열'],
 }

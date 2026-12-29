@@ -50,6 +50,11 @@ export interface YieldWords {
    */
   readonly serving?: readonly string[]
   /**
+   * Phrases that start with one of those words but count only a part of the
+   * servings, as in "2 người lớn, 2 trẻ em" (2 adults, 2 children).
+   */
+  readonly partial?: readonly string[]
+  /**
    * Words that a new amount can follow, as in "1 lasagne for six
    * people", where the 1 does not count the people.
    */
@@ -133,6 +138,8 @@ export interface IngredientHalfWords {
   /** Words between a whole number and its fraction, as in "1 e 1/2" and "1 et demie". */
   readonly joiners: readonly string[]
   readonly halves: readonly string[]
+  /** Words for an extra half that follow the unit without a joiner, as in "1 lít rưỡi". */
+  readonly halvesAfter?: readonly string[]
   /**
    * Words for "of", which show that a half after a unit belongs to it: "1 càc
    * et demie de cannelle", but not "1 msk och en halv citron" (half a lemon).

@@ -2,7 +2,7 @@ import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
 import type { RecipeFields } from '@/types/recipe.interface'
 import { recoverIngredientGroups } from '@/utils/ingredients'
 
-/** 만개의레시피, a Korean recipe site. */
+/** 만개의레시피, a Korean recipe site. Its mobile Host has other markup. */
 export class TenThousandRecipe extends AbstractScraper {
   static host() {
     return '10000recipe.com'
@@ -19,9 +19,10 @@ export class TenThousandRecipe extends AbstractScraper {
   protected ingredients(
     prevValue: RecipeFields['ingredients'] | undefined,
   ): RecipeFields['ingredients'] {
+    // The mobile page's cooking tools have the same markup, but no group name.
     const groups = recoverIngredientGroups(this.$, prevValue, {
-      heading: '#divConfirmedMaterialArea .ready_ingre3_tt',
-      item: '#divConfirmedMaterialArea li',
+      heading: '#divConfirmedMaterialArea .ready_ingre3_tt, .view3_ingre dt > span',
+      item: '#divConfirmedMaterialArea li, .view3_ingre:has(dt) .ingre_list li',
     })
 
     return groups.map(({ name, items }) => ({

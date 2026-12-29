@@ -133,10 +133,16 @@ const DANISH_HOUR = `${WORD_START}(?:en|\u00e9n|halv) time${WORD_END}`
  */
 const UNIT_NAME = `${WORD_START}${wordPattern([...UNIT_MINUTES.keys()].filter((name) => name.length > 1 && !TIME_LABELS.has(name)))}${WORD_END}`
 
-/** An hour or minute after a numeral of its language, as in "한 시간" or "삼십분". */
-const NUMERAL_TIMES = DURATION_WORDS.flatMap(({ numerals, hours = [], minutes = [] }) =>
-  numerals ? `${wordPattern(numerals)} ?${wordPattern([...hours, ...minutes])}` : [],
-)
+/**
+ * An hour or minute after a numeral of its language, as in "한 시간" or
+ * "삼십분". The numeral starts a word or follows another unit: the "열" (ten) of
+ * "가열시간" (heating time) is not one.
+ */
+const NUMERAL_TIMES = DURATION_WORDS.flatMap(({ numerals, hours = [], minutes = [] }) => {
+  const units = wordPattern([...hours, ...minutes])
+
+  return numerals ? `(?:(?<!\\p{L})|(?<=${units}))${wordPattern(numerals)}+ ?${units}` : []
+})
 
 /**
  * A number, or a unit name without one as in "an hour", so the text around an

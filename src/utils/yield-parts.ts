@@ -75,7 +75,7 @@ const YIELD_AMOUNT = new RegExp(AMOUNT_RANGE, 'iu')
 
 /** The word right after the amount, allowing sizes: "large cookies". */
 const WORD_AFTER = new RegExp(
-  `^[\\s.:-]*(?:${wordPattern(words('sizes'))}\\s+)*(?<word>${wordPattern([...YIELD_WORD_MEANINGS.keys(), ...MEASURE_MEANINGS.keys()])})${YIELD_WORD_END}`,
+  `^[\\s.:-]*(?:${wordPattern(words('sizes'))}\\s+)*(?<word>${wordPattern([...YIELD_WORD_MEANINGS.keys(), ...MEASURE_MEANINGS.keys(), ...words('partial')])})${YIELD_WORD_END}`,
   'iu',
 )
 

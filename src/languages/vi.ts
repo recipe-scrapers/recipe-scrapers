@@ -35,6 +35,8 @@ export const yieldWords: YieldWords = {
     'suất',
     'suất ăn',
   ],
+  // Adults, whom a page can count apart from children.
+  partial: ['người lớn'],
   connectors: ['cho', 'và', 'với'],
   leadIns: ['khoảng', 'dành cho'],
 }
@@ -58,7 +60,7 @@ export const ingredientUnitWords: IngredientUnitWords = {
   liter: ['lít'],
   // A spoon without its kind, such as "muỗng", can be of any size.
   tablespoon: ['muỗng canh', 'thìa canh', 'muỗng súp', 'thìa súp'],
-  teaspoon: ['muỗng cà phê', 'thìa cà phê'],
+  teaspoon: ['muỗng cà phê', 'thìa cà phê', 'muỗng cafe', 'thìa cafe'],
   clove: ['tép'],
   can: ['lon'],
   box: ['hộp'],
@@ -81,4 +83,5 @@ export const declaredIngredientUnitWords: IngredientUnitWords = {
 export const ingredientHalfWords: IngredientHalfWords = {
   joiners: ['và'],
   halves: ['nửa', 'một nửa'],
+  halvesAfter: ['rưỡi'],
 }

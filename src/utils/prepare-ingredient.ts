@@ -63,7 +63,7 @@ interface UnitVocabulary {
   /** An amount and a unit of several words, as in "2 c. à soupe". */
   phrase: RegExp
   /**
-   * A whole number and its fraction: "1 e 1/2", "1 et demie", "1 càc et demie".
+   * A whole number and its fraction: "1 e 1/2", "1 et demie", "1 càc et demie", "1 lít rưỡi".
    * It can be the upper end of a range, as in "1 to 1 and 1/2".
    */
   mixed: RegExp
@@ -131,8 +131,8 @@ const CALCULATION = /^\s*[+\uff0b\u00d7\u2715*x]/iu
 const BEFORE_LAST_AMOUNT = /[\s:,\u2013-]+$/
 
 function buildPatterns() {
-  // Japanese also joins a whole number to its fraction with a middle dot.
-  const joiner = `(?:${wordPattern(amountWords('fractionJoiners'))}|\\u30fb)`
+  // A plus sign also joins a whole number to its fraction, and in Japanese a middle dot.
+  const joiner = `(?:${wordPattern(amountWords('fractionJoiners'))}|\\u30fb|\\+)`
   const part = String.raw`(?:\d+[/\u2044]\d+|${VULGAR_FRACTION})`
   // One amount: `2`, `1.5`, `1/2`, `½`, `1 1/2`, `1½` or `1と1/2`.
   const number = String.raw`(?:${part}|\d+(?:[.,]\d+)*(?:(?:\s*${joiner}\s*|\s+|-)${part}|\s*${VULGAR_FRACTION})?)`
@@ -302,6 +302,8 @@ function buildVocabulary(
   const allHalves = Object.values(INGREDIENT_HALF_WORDS)
   const joiner = wordPattern(allHalves.flatMap(({ joiners }) => joiners))
   const anyHalf = wordPattern(allHalves.flatMap(({ halves }) => halves))
+  // It halves the word before it, also one that is no unit we can name: "1 chén rưỡi".
+  const halfAfter = wordPattern(allHalves.flatMap(({ halvesAfter = [] }) => halvesAfter))
   const partitive = wordPattern(allHalves.flatMap(({ partitives = [] }) => partitives))
   // English is not one of the languages with declared words, so it has none.
   const ownHalves = INGREDIENT_HALF_WORDS[language]
@@ -314,7 +316,7 @@ function buildVocabulary(
   return {
     definitions,
     mixed: new RegExp(
-      `^(?<head>${noNumber})(?<![\\p{L}.,/])(?<from>${number}${range})?(?<whole>\\d+)(?<unit>\\s*${spacedUnit})?(?:\\s+${joiner}\\s+|\\s*&\\s*)(?:(?<part>${part})|${anyHalf}(?![\\p{L}-]))`,
+      `^(?<head>${noNumber})(?<![\\p{L}.,/])(?<from>${number}${range})?(?<whole>\\d+)(?:(?<unit>\\s*${spacedUnit})?(?:\\s+${joiner}\\s+|\\s*&\\s*)(?:(?<part>${part})|${anyHalf}(?![\\p{L}-]))|(?<halved>\\s*${spacedUnit}|\\s+\\p{L}+)?\\s+${halfAfter}(?![\\p{L}-]))`,
       'iu',
     ),
     half:
@@ -603,12 +605,13 @@ function amountInDigits(
     const mixed = vocabulary.mixed.exec(text)
     if (!mixed) return text
 
-    const { head = '', from = '', whole = '', part = '1/2', unit = '' } = mixed.groups ?? {}
+    const { head = '', from = '', whole = '', part = '1/2' } = mixed.groups ?? {}
+    const { unit = '', halved = '' } = mixed.groups ?? {}
     const rest = text.slice(mixed[0].length)
     // "1 càc et 1/2 citron" is a teaspoon and half a lemon.
     const isOne = isAmount(head, rest) && (!unit || vocabulary.afterUnitHalf.test(rest))
 
-    return isOne ? `${head}${from}${writeAmount(`${whole} ${part}`)}${unit}${rest}` : text
+    return isOne ? `${head}${from}${writeAmount(`${whole} ${part}`)}${unit}${halved}${rest}` : text
   }
   // Once for each end of a range.
   const text = withMixed(withMixed(line))
