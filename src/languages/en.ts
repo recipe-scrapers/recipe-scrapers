@@ -1,5 +1,6 @@
 import type {
   DurationWords,
+  IngredientUnitWords,
   InstructionHeadingWords,
   RangeWords,
   StepLabelWords,
@@ -95,3 +96,13 @@ export const instructionHeadingWords: InstructionHeadingWords = [
   'method',
   'steps',
 ]
+
+/** The British spellings, which `parse-ingredient` doesn't know. */
+export const ingredientUnitWords: IngredientUnitWords = {
+  gram: ['gramme', 'grammes'],
+  kilogram: ['kilogramme', 'kilogrammes', 'kilo', 'kilos'],
+  liter: ['litre', 'litres'],
+  deciliter: ['decilitre', 'decilitres'],
+  centiliter: ['centilitre', 'centilitres'],
+  milliliter: ['millilitre', 'millilitres'],
+}

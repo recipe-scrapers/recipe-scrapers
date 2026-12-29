@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test'
 
-import { parseIngredient, unitsOfMeasure } from 'parse-ingredient'
+import { convertUnit, parseIngredient, unitsOfMeasure } from 'parse-ingredient'
 
 import type { IngredientParserOptions } from '@/types/ingredient-parser.interface'
 
@@ -123,6 +123,90 @@ describe('prepareIngredient', () => {
       expect(parse('500 gr Mehl', 'de').unitOfMeasureID).toBe('gram')
       expect(parse('500 gr bloem', 'nl').unitOfMeasureID).toBe('gram')
       expect(parse('500 gr. farina', 'it').unitOfMeasureID).toBe('gram')
+    })
+
+    it.each([
+      ['25cl de crème liquide', 'fr', 25, 'centiliter', 'de crème liquide'],
+      ['20 cl de vin blanc sec', null, 20, 'centiliter', 'de vin blanc sec'],
+      ['Lait 1/2 écrémé : 25 cl', 'fr', 25, 'centiliter', 'Lait 1/2 écrémé'],
+      ['水 20cl', 'zh', 20, 'centiliter', '水'],
+      ['2 krm strösocker', 'sv', 2, 'milliliter', 'strösocker'],
+      ['1 litre milk', 'en', 1, 'liter', 'milk'],
+      ['1 1/2 kilo chicken', 'en', 1.5, 'kilogram', 'chicken'],
+      ['200 millilitres water', 'en', 200, 'milliliter', 'water'],
+    ])('reads the unit of "%s"', (line, language, quantity, unit, description) => {
+      const parsed = parse(line, language)
+
+      expect([parsed.quantity, parsed.unitOfMeasureID, parsed.description]).toEqual([
+        quantity,
+        unit,
+        description,
+      ])
+    })
+
+    it('defines centiliters so that they can be converted', () => {
+      const { options } = prepareIngredient('25 cl', { unitsOfMeasure })
+      const { additionalUOMs } = options
+
+      expect(convertUnit(25, 'centiliter', 'milliliter', { additionalUOMs })).toBe(250)
+    })
+
+    it.each([
+      ['1 e 1/2 xícara (chá) de açúcar', 'pt', 1.5, null, 'cup', 'de açúcar'],
+      ['1 e 1/2 xícara (chá) de açúcar', null, 1.5, null, 'cup', 'de açúcar'],
+      ['0 e 1/2 colher (sopa) de colorau', 'pt', 0.5, null, 'tablespoon', 'de colorau'],
+      ['1 e meia colher (sopa) Azeite', 'pt', 1.5, null, 'tablespoon', 'Azeite'],
+      ['1 càc et demie de cannelle', 'fr', 1.5, null, 'teaspoon', 'de cannelle'],
+      ['2 cuillères à soupe et demie de lait', 'fr', 2.5, null, 'tablespoon', 'de lait'],
+      ['2 tazas y media de harina', 'es', 2.5, null, 'cup', 'de harina'],
+      ['1 xícara e 1/2 de leite', 'pt', 1.5, null, 'cup', 'de leite'],
+      ['Sucre 1 càc et demie', 'fr', 1.5, null, 'teaspoon', 'Sucre'],
+      ['1 en een halve ui', 'nl', 1.5, null, null, 'ui'],
+      ['1 och en halv lök', 'sv', 1.5, null, null, 'lök'],
+      ['Farina 1 e 1/2 kg', 'it', 1.5, null, 'kilogram', 'Farina'],
+      ['meia xícara (chá) de leite (100 ml)', 'pt', 0.5, null, 'cup', 'de leite (100 ml)'],
+      ['halve tl komijnpoeder', 'nl', 0.5, null, 'teaspoon', 'komijnpoeder'],
+      ['1 demie càc poudre de vanille', 'fr', 0.5, null, 'teaspoon', 'poudre de vanille'],
+      ['demi-cuillère à café de sel', 'fr', 0.5, null, 'teaspoon', 'de sel'],
+      ['mezza cipolla', 'it', 0.5, null, null, 'cipolla'],
+      ['Eine halbe Zitrone', 'de', 0.5, null, null, 'Zitrone'],
+      ["450 à 500 g d'épaule", 'fr', 450, 500, 'gram', "d'épaule"],
+      ['2 à 3 blokjes tofu', 'nl', 2, 3, null, 'blokjes tofu'],
+      ['1,5 bis 2 kg Mehl', 'de', 1.5, 2, 'kilogram', 'Mehl'],
+      ['1/2 ou 1 c. à soupe de lait', 'fr', 0.5, 1, 'tablespoon', 'de lait'],
+      ['2 of 3 uien', 'nl', 2, 3, null, 'uien'],
+      ['Leche 2 a 3 dl', 'es', 2, 3, 'deciliter', 'Leche'],
+    ])('reads the words in the amount of "%s" (%s)', (line, language, from, to, unit, food) => {
+      const parsed = parse(line, language)
+
+      expect([
+        parsed.quantity,
+        parsed.quantity2,
+        parsed.unitOfMeasureID,
+        parsed.description,
+      ]).toEqual([from, to, unit, food])
+    })
+
+    it.each([
+      ['Halve cherry tomatoes', 'en'],
+      ['half and half', 'en'],
+      ['halve tl komijnpoeder', 'en'],
+      ['1/2 of 1 lemon', 'en'],
+      ['1 msk och en halv citron', 'sv'],
+      ['1 EL und eine halbe Zitrone', 'de'],
+      ['1 xícara e 1/2 cebola', 'pt'],
+      ['1 et 2 oignons', 'fr'],
+      ['Halva med pistage', 'sv'],
+      ['media crema', 'es'],
+      ['demi glace', 'fr'],
+      ['demi-glace', 'fr'],
+      ['half om half gehakt', 'nl'],
+      ['Riz, cuit 8 à 10 minutes', 'fr'],
+      ['Farine T45 à 50', 'fr'],
+      ['3 à 2 citrons', 'fr'],
+      ['200 g de riz, cuit 8 à 10 minutes', 'fr'],
+    ])('leaves the words of "%s" alone', (line, language) => {
+      expect(prepareIngredient(line, { unitsOfMeasure, language }).text).toBe(line)
     })
 
     it('reads "cc" as milliliters only where it cannot be a teaspoon', () => {

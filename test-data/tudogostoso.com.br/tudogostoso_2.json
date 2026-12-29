@@ -11,28 +11,92 @@
       "name": "Massa",
       "items": [
         {
-          "value": "3 ovos"
+          "value": "3 ovos",
+          "parsed": {
+            "quantity": 3,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "ovos",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 e 1/2 xícara (chá) de açúcar"
+          "value": "1 e 1/2 xícara (chá) de açúcar",
+          "parsed": {
+            "quantity": 1.5,
+            "quantity2": null,
+            "unitOfMeasureID": "cup",
+            "unitOfMeasure": "xícara (chá)",
+            "description": "de açúcar",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "2 xícaras (chá) de farinha de trigo"
+          "value": "2 xícaras (chá) de farinha de trigo",
+          "parsed": {
+            "quantity": 2,
+            "quantity2": null,
+            "unitOfMeasureID": "cup",
+            "unitOfMeasure": "xícaras (chá)",
+            "description": "de farinha de trigo",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 xícara (chá) de chocolate em pó ou achocolatado"
+          "value": "1 xícara (chá) de chocolate em pó ou achocolatado",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "cup",
+            "unitOfMeasure": "xícara (chá)",
+            "description": "de chocolate em pó ou achocolatado",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1/2 xícara (chá) de óleo"
+          "value": "1/2 xícara (chá) de óleo",
+          "parsed": {
+            "quantity": 0.5,
+            "quantity2": null,
+            "unitOfMeasureID": "cup",
+            "unitOfMeasure": "xícara (chá)",
+            "description": "de óleo",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 colher (sopa) de fermento em pó"
+          "value": "1 colher (sopa) de fermento em pó",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "colher (sopa)",
+            "description": "de fermento em pó",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 pitada de sal"
+          "value": "1 pitada de sal",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "pinch",
+            "unitOfMeasure": "pitada",
+            "description": "de sal",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 xícara (chá) de água quente"
+          "value": "1 xícara (chá) de água quente",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "cup",
+            "unitOfMeasure": "xícara (chá)",
+            "description": "de água quente",
+            "isGroupHeader": false
+          }
         }
       ]
     },
@@ -40,16 +104,48 @@
       "name": "Cobertura",
       "items": [
         {
-          "value": "4 colheres (sopa) de leite"
+          "value": "4 colheres (sopa) de leite",
+          "parsed": {
+            "quantity": 4,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "colheres (sopa)",
+            "description": "de leite",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1/2 xícara (chá) de chocolate em pó"
+          "value": "1/2 xícara (chá) de chocolate em pó",
+          "parsed": {
+            "quantity": 0.5,
+            "quantity2": null,
+            "unitOfMeasureID": "cup",
+            "unitOfMeasure": "xícara (chá)",
+            "description": "de chocolate em pó",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 colher (sopa) de manteiga"
+          "value": "1 colher (sopa) de manteiga",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "colher (sopa)",
+            "description": "de manteiga",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 xícara (chá) de açúcar"
+          "value": "1 xícara (chá) de açúcar",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "cup",
+            "unitOfMeasure": "xícara (chá)",
+            "description": "de açúcar",
+            "isGroupHeader": false
+          }
         }
       ]
     }

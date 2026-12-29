@@ -1,5 +1,6 @@
 import type {
   DurationWords,
+  IngredientHalfWords,
   IngredientUnitWords,
   RangeWords,
   StepLabelWords,
@@ -43,9 +44,14 @@ export const declaredIngredientUnitWords: IngredientUnitWords = {
   gram: ['gr'],
   tablespoon: ['el'],
   teaspoon: ['tl'],
-  kilogram: ['kilo'],
   clove: ['teen', 'tenen'],
 }
 
 /** "gr." is also short for "grote" (large). */
 export const undottedIngredientUnitWords: readonly string[] = ['gr']
+
+export const ingredientHalfWords: IngredientHalfWords = {
+  joiners: ['en'],
+  halves: ['half', 'halve', 'een half', 'een halve'],
+  names: ['half om half'],
+}

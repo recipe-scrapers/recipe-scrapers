@@ -200,8 +200,8 @@ on every page, whatever language it declares; see
   exports a constant for each word group it has: `durationWords`,
   `rangeWords`, `yieldWords`, `stepLabelWords`, `stepOrdinalWords`,
   `stepReferenceWords`, `instructionHeadingWords`, `ingredientUnitWords`,
-  `declaredIngredientUnitWords`, `undottedIngredientUnitWords` and
-  `ingredientAmountWords`.
+  `declaredIngredientUnitWords`, `undottedIngredientUnitWords`,
+  `ingredientHalfWords` and `ingredientAmountWords`.
 - `durations.ts`, `ranges.ts`, `yields.ts`, `step-labels.ts`,
   `instruction-headings.ts` and `ingredient-units.ts` each combine word groups
   across languages. They import them by name rather than importing whole

@@ -1,5 +1,6 @@
 import type {
   DurationWords,
+  IngredientHalfWords,
   IngredientUnitWords,
   RangeWords,
   StepLabelWords,
@@ -27,6 +28,7 @@ export const yieldWords: YieldWords = {
 export const stepLabelWords: StepLabelWords = ['étape', 'etape']
 
 export const ingredientUnitWords: IngredientUnitWords = {
+  deciliter: ['décilitre', 'décilitres'],
   tablespoon: [
     'cuillère à soupe',
     'cuillères à soupe',
@@ -59,12 +61,15 @@ export const ingredientUnitWords: IngredientUnitWords = {
 }
 
 export const declaredIngredientUnitWords: IngredientUnitWords = {
-  gram: ['gramme', 'grammes', 'gr'],
-  kilogram: ['kilogramme', 'kilogrammes', 'kilo', 'kilos'],
-  liter: ['litre', 'litres'],
-  deciliter: ['décilitre', 'décilitres'],
-  milliliter: ['millilitre', 'millilitres'],
+  gram: ['gr'],
   tablespoon: ['cs', 'c s'],
   teaspoon: ['cc', 'c c'],
   package: ['sachet', 'sachets'],
+}
+
+export const ingredientHalfWords: IngredientHalfWords = {
+  joiners: ['et'],
+  halves: ['demi', 'demie', 'un demi', 'une demie'],
+  names: ['demi glace', 'demi sel'],
+  partitives: ['de', 'du', 'd'],
 }

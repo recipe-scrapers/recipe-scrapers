@@ -1,5 +1,6 @@
 import type {
   DurationWords,
+  IngredientHalfWords,
   IngredientUnitWords,
   RangeWords,
   StepLabelWords,
@@ -27,6 +28,8 @@ export const yieldWords: YieldWords = {
 export const stepLabelWords: StepLabelWords = ['steg']
 
 export const ingredientUnitWords: IngredientUnitWords = {
+  // A kryddmått is a measuring spoon of exactly one milliliter.
+  milliliter: ['kryddmått', 'krm'],
   tablespoon: ['matsked', 'matskedar', 'msk'],
   teaspoon: ['tesked', 'teskedar', 'tsk'],
   pinch: ['nypa', 'nypor'],
@@ -40,4 +43,9 @@ export const ingredientUnitWords: IngredientUnitWords = {
 
 export const declaredIngredientUnitWords: IngredientUnitWords = {
   piece: ['st'],
+}
+
+export const ingredientHalfWords: IngredientHalfWords = {
+  joiners: ['och'],
+  halves: ['halv', 'halvt', 'en halv', 'ett halvt'],
 }
