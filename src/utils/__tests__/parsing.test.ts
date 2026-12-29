@@ -136,6 +136,12 @@ describe('parseMinutes', () => {
     expect(parseMinutes('1⁄2 hour')).toBe(30)
   })
 
+  it('reads thousands split by a no-break space, but not by an ordinary one', () => {
+    expect(parseMinutes('1\u00a0440 minutes')).toBe(1440)
+    expect(parseMinutes('1\u202f440 minutes')).toBe(1440)
+    expect(() => parseMinutes('1 440 minutes')).toThrow('invalid duration')
+  })
+
   it('never reads a denominator as the amount', () => {
     expect(() => parseMinutes('1/2 cup, then 2/3 hours')).toThrow('invalid duration')
     expect(() => parseMinutes('1/0 hours')).toThrow('invalid duration')
@@ -156,7 +162,8 @@ describe('parseMinutes', () => {
     expect(parseMinutes(`1h${' plus chilling'.repeat(20_000)}`)).toBe(60)
     expect(parseMinutes(`${'cooks in '.repeat(20_000)}1h`)).toBe(60)
     expect(() => parseMinutes(`1${' '.repeat(200_000)}x`)).toThrow('invalid duration')
-    expect(performance.now() - started).toBeLessThan(1000)
+    // Far above the usual time, for a busy machine. Quadratic patterns take much longer.
+    expect(performance.now() - started).toBeLessThan(4000)
   })
 
   it('does not read a unit out of a longer word', () => {

@@ -140,9 +140,43 @@ describe('SchemaOrgPlugin', () => {
     expect(times('1 hour (plus chilling)', 'PT10M', 'PT20M').totalTime()).toBe(60)
     expect(times('PT0M', 'PT10M', 'PT20M').totalTime()).toBe(30)
 
+    for (const unread of [
+      'an hour',
+      'half an hour',
+      'eine Stunde',
+      'en timme',
+      'en time',
+      'halv time',
+      '一小时',
+    ]) {
+      expect(times('', unread, 'PT30M').totalTime).toThrow(SchemaOrgException)
+      expect(times('', 'PT30M', unread).totalTime).toThrow(SchemaOrgException)
+      expect(times('PT90M', unread, 'PT30M').totalTime()).toBe(90)
+    }
+
     // These parts state no time, so the other one is the total.
-    for (const placeholder of ['PTnullM', '0', 'N/A', 'none', '--', '\u2014', 'PT0M']) {
+    for (const placeholder of [
+      'PTnullM',
+      '0',
+      'N/A',
+      'none',
+      '--',
+      '\u2014',
+      'PT0M',
+      '0 minutes',
+      '0 hours and 0 minutes',
+      'minutes',
+      'N/A minutes',
+      'null hours null minutes',
+      'heures et minutes',
+      'N/A uur en N/A minuten',
+      'hour(s) minute(s)',
+      'Stunde(n)',
+      'Prep Time (approx.)',
+      'Overnight',
+    ]) {
       expect(times('', placeholder, 'PT20M').totalTime()).toBe(20)
+      expect(times('', 'PT20M', placeholder).totalTime()).toBe(20)
     }
 
     const started = performance.now()
@@ -159,6 +193,35 @@ describe('SchemaOrgPlugin', () => {
     expect(yieldOf('["4", "4-6"]')).toBe('4-6 servings')
     expect(yieldOf('[28, "28-32 cookies"]')).toBe('28-32 cookies')
     expect(yieldOf('["20", "2 pies"]')).toBe('20 servings')
+  })
+
+  it('reads thousands split by a no-break space, but not by an ordinary one', () => {
+    const extract = (key: 'yields' | 'prepTime', from: string, to: string) =>
+      new SchemaOrgPlugin(load(minimalJsonLd.replace(from, to))).extract(key)
+    const yieldOf = (value: string) =>
+      extract('yields', '"recipeYield": "4"', `"recipeYield": ${value}`)
+
+    expect(yieldOf('"1\u00a0200 portions"')).toBe('1200 servings')
+    expect(yieldOf('"1\u202f200\u00a0portions"')).toBe('1200 servings')
+    expect(yieldOf('["1\u00a0200", "1\u00a0200 portions"]')).toBe('1200 servings')
+    expect(yieldOf('{ "name": "1\u00a0200 portions" }')).toBe('1200 servings')
+    expect(yieldOf('"4 250 g steaks"')).toBe('4 250 g steaks')
+    expect(yieldOf('"4\u00a0250\u00a0g steaks"')).toBe('4 250 g steaks')
+    expect(extract('prepTime', '"prepTime": "PT5M"', '"prepTime": "1\u00a0440 minutes"')).toBe(1440)
+  })
+
+  it('decodes entities in yields and times', () => {
+    const extract = (key: 'yields' | 'prepTime', from: string, to: string) =>
+      new SchemaOrgPlugin(load(minimalJsonLd.replace(from, to))).extract(key)
+    const yieldOf = (value: string) =>
+      extract('yields', '"recipeYield": "4"', `"recipeYield": ${value}`)
+
+    expect(yieldOf('"4&nbsp;portions"')).toBe('4 servings')
+    expect(yieldOf('"1&nbsp;200 portions"')).toBe('1200 servings')
+    expect(yieldOf('"1&#8239;200 portions"')).toBe('1200 servings')
+    expect(yieldOf('"9 fish &amp; chips"')).toBe('9 fish & chips')
+    expect(yieldOf('"9 rice balls <6 cm"')).toBe('9 rice balls <6 cm')
+    expect(extract('prepTime', '"prepTime": "PT5M"', '"prepTime": "30&nbsp;minutes"')).toBe(30)
   })
 
   it('extracts ingredient and instruction lists', () => {

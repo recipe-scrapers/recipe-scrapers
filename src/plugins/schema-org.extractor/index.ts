@@ -7,6 +7,7 @@ import { LIST_COMMA, TRAILING_COLON } from '@/languages/writing-systems'
 import type { RecipeEvidence, RecipeEvidenceReason } from '@/types/recipe-evidence.interface'
 import type { RecipeFields } from '@/types/recipe.interface'
 import { isFunction, isNumber, isPlainObject, isString, resolveErrorMessage } from '@/utils'
+import { decodeEntities } from '@/utils/entities'
 import {
   groupIngredients,
   splitAtIngredientHeadings,
@@ -22,7 +23,13 @@ import { parseJsonWithRepair } from '@/utils/json'
 import { extractRecipeMicrodata } from '@/utils/microdata'
 import { numbersInEnglish } from '@/utils/numbers'
 import { parseYields } from '@/utils/parse-yields'
-import { languageTag, normalizeString, parseMinutes, splitToList } from '@/utils/parsing'
+import {
+  languageTag,
+  normalizeString,
+  parseMinutes,
+  splitToList,
+  statesTime,
+} from '@/utils/parsing'
 import { createRating, parseAverage, parseCount } from '@/utils/ratings'
 import { mostSpecificYield } from '@/utils/yield-parts'
 
@@ -43,9 +50,6 @@ import {
 } from './type-predicates'
 
 type DurationField = 'totalTime' | 'cookTime' | 'prepTime'
-
-/** A number other than zero. */
-const NONZERO_NUMBER = /(?!0)\p{N}/u
 
 /**
  * Whether a HowToStep comes from WP Recipe Maker, whose step URLs end in an
@@ -260,23 +264,20 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     return languageTag(this.getSchemaTextValue(value, ['alternateName', 'name']))
   }
 
-  private getSchemaTextValue(
+  private getSchemaTextValue(value: unknown, props?: string[]): string {
+    return normalizeString(this.getWrittenText(value, props))
+  }
+
+  /** The text of a value with its whitespace as the page wrote it. */
+  private getWrittenText(
     value: unknown,
     props: string[] = ['textValue', 'name', 'title', '@id'],
-  ): string {
-    let text: string | undefined
+  ): string | undefined {
+    if (isString(value)) return value
+    if (isNumber(value)) return value.toString()
+    if (Array.isArray(value)) return this.getWrittenText(value[0], props)
 
-    if (isString(value)) {
-      text = value
-    } else if (isNumber(value)) {
-      text = value.toString()
-    } else if (Array.isArray(value)) {
-      text = this.getSchemaTextValue(value[0], props)
-    } else {
-      text = this.pickFromObject(value, props)
-    }
-
-    return normalizeString(text)
+    return this.pickFromObject(value, props)
   }
 
   private schemaValueToList(value: unknown) {
@@ -420,18 +421,18 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     const value = this.recipe[key]
 
     if (isString(value)) {
-      return value
+      return decodeEntities(value)
     }
 
     return isBaseType(value) && 'maxValue' in value ? this.getSchemaTextValue(value.maxValue) : ''
   }
 
   /**
-   * Whether the page states a duration in the field, readable or not. A value
-   * without a number, such as `N/A` or a templated `PTnullM`, states nothing.
+   * Whether the page states a duration in the field, readable or not. A
+   * placeholder such as `N/A` or a templated `PTnullM` states nothing.
    */
   private isDurationPublished(key: DurationField): boolean {
-    return NONZERO_NUMBER.test(this.durationText(key))
+    return statesTime(this.durationText(key))
   }
 
   /**
@@ -657,7 +658,13 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     const entries: unknown[] = Array.isArray(value) ? value : [value]
     // A JSON number such as 1.234 is written the same way in every language.
     const texts = entries.map((entry) =>
-      numbersInEnglish(this.getSchemaTextValue(entry), isNumber(entry) ? null : language),
+      normalizeString(
+        // Before whitespace is collapsed, because a no-break space can split thousands.
+        numbersInEnglish(
+          decodeEntities(this.getWrittenText(entry) ?? ''),
+          isNumber(entry) ? null : language,
+        ),
+      ),
     )
     const yields = mostSpecificYield(texts)
 

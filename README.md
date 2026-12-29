@@ -660,7 +660,10 @@ least it takes.
 
 A number's shape settles most of them: `1,5` is always 1.5. For one that could
 be read in two ways, such as `1.234`, the page's declared language decides, then
-`fallbackLanguage`, and otherwise it is read as English.
+`fallbackLanguage`, and otherwise it is read as English. In a yield or time,
+thousands can also be split by a no-break space, as in `1 200 portions`. An
+ordinary space there keeps the numbers apart, because `4 250 g steaks` is four
+steaks.
 
 ## Acquiring HTML Responsibly
 

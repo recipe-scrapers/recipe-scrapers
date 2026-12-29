@@ -522,3 +522,12 @@ describe('Chinese yields', () => {
     expect(scaleYield('大人2人・子供1人', 2)).toBeNull()
   })
 })
+
+it.each(['1\u00a0200 portions', '1\u202f200 portions'])(
+  'reads the thousands of "%s", split by a no-break space',
+  (text) => {
+    expect(readYield(text)?.quantity).toBe(1200)
+    expect(scaleYield(text, 2)).toBe('2400 servings')
+    expect(parseYields(text)).toBe('1200 servings')
+  },
+)
