@@ -4,13 +4,18 @@ const GROUPED_NUMBER = /^[1-9]\d{0,2}([.,])\d{3}(?:\1\d{3})*(?:(?!\1)[.,]\d+)?$/
 /** A number in a longer text that has either a group of thousands or three decimals. */
 const AMBIGUOUS_NUMBER = /(?<!\d|\d[.,/])[1-9]\d{0,2}[.,]\d{3}(?!\d|[.,/]\d)/g
 
+/** Units that say how big something is, with the ways languages spell gram and liter. */
+const SIZE_UNIT = String.raw`(?:[km]?g|gr|[cdm]?l|(?:fl\s)?oz|lbs?|(?:kilo|milli)?gram\p{L}{0,3}|(?:milli|centi|deci)?lit(?:er|re|ro)s?|ounces?|pounds?)`
+
 /**
  * Thousands split by a no-break space, as French and Swedish write them. Left
  * alone when a size and what has that size follow: on a page with a no-break
  * space between any two words, "4 250 g steaks" is four steaks.
  */
-const NO_BREAK_THOUSANDS =
-  /(?<!\d|\d[.,/\s])[1-9]\d{0,2}(?:[\u00a0\u202f]\d{3})+(?![\d/]|[\u00a0\u202f]\d)(?!\s?(?:[km]?g|gr|[cdm]?l|oz|lbs?)\s\p{L})/gu
+const NO_BREAK_THOUSANDS = new RegExp(
+  `(?<!\\d|\\d[.,/\\s])[1-9]\\d{0,2}(?:[\\u00a0\\u202f]\\d{3})+(?![\\d/]|[\\u00a0\\u202f]\\d|[\\s-]?${SIZE_UNIT}[\\s-]\\p{L})`,
+  'giu',
+)
 
 /** Whether a language writes one and a half as `1,5`. */
 function hasDecimalComma(language: string): boolean {

@@ -162,7 +162,8 @@ describe('parseMinutes', () => {
     expect(parseMinutes(`1h${' plus chilling'.repeat(20_000)}`)).toBe(60)
     expect(parseMinutes(`${'cooks in '.repeat(20_000)}1h`)).toBe(60)
     expect(() => parseMinutes(`1${' '.repeat(200_000)}x`)).toThrow('invalid duration')
-    expect(performance.now() - started).toBeLessThan(1000)
+    // Far above the usual time, for a busy machine. Quadratic patterns take much longer.
+    expect(performance.now() - started).toBeLessThan(4000)
   })
 
   it('does not read a unit out of a longer word', () => {

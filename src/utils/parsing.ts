@@ -118,6 +118,9 @@ const BARE_MINUTES = new RegExp(
 /** Names of a unit that also label a time: "time" in English, "時間" in Chinese. */
 const TIME_LABELS: ReadonlySet<string> = new Set(['time', '時間'])
 
+/** The Danish and Norwegian "time" after a word that makes it an hour: "en time". */
+const DANISH_HOUR = `${WORD_START}(?:en|\u00e9n|halv) time${WORD_END}`
+
 /**
  * A unit name. Left out are names that are more often a label, and symbols such
  * as "d", which mean a unit only after a number: "d'attente".
@@ -133,6 +136,7 @@ const UNREAD_TIME = new RegExp(
   [
     '\\p{N}',
     UNIT_NAME,
+    DANISH_HOUR,
     `${HAN_NUMERAL}${wordPattern([...UNIT_MINUTES.keys()].filter(isUnspaced))}`,
   ].join('|'),
   'u',
@@ -140,10 +144,11 @@ const UNREAD_TIME = new RegExp(
 
 /**
  * What a template without an amount leaves: unit names, the words that join
- * them, and values such as "N/A" or "null".
+ * them, and values such as "N/A" or "null". A joiner is never the first word:
+ * the Dutch "en" (and) is "one" in the Swedish "en timme".
  */
 const EMPTY_TIME_WORDS = new RegExp(
-  `${UNIT_NAME}|${WORD_START}(?:${DURATION_JOINERS}|n/?a|nan|null|undefined|none)${WORD_END}`,
+  `${UNIT_NAME}|${WORD_START}(?:(?<=\\S\\s)${DURATION_JOINERS}|n/?a|nan|null|undefined|none)${WORD_END}`,
   'gu',
 )
 
@@ -200,7 +205,10 @@ function parseHumanDurationMinutes(value: string, language?: string | null): num
 export function statesTime(value: string): boolean {
   if (/\p{N}/u.test(value)) return /(?!0)\p{N}/u.test(value)
 
-  const text = normalizeString(value).toLowerCase()
+  const text = normalizeString(value)
+    .toLowerCase()
+    // An optional plural, as in "hour(s)".
+    .replace(/(?<=\p{L})\(\p{L}{1,2}\)/gu, '')
 
   return UNREAD_TIME.test(text) && /\p{L}/u.test(text.replace(EMPTY_TIME_WORDS, ''))
 }

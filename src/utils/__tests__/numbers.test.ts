@@ -54,11 +54,24 @@ describe('parseNumber', () => {
     }
   })
 
+  it('joins them before a size with nothing after it, and before other words', () => {
+    expect(numbersInEnglish('1\u00a0200 g', 'fr')).toBe('1200 g')
+    expect(numbersInEnglish('1\u00a0200 gros biscuits', 'fr')).toBe('1200 gros biscuits')
+    expect(numbersInEnglish('1\u00a0200-1\u00a0500 portions', 'fr')).toBe('1200-1500 portions')
+  })
+
   it.each([
     '4 250 g steaks',
     // Four steaks, on a page that puts a no-break space between any two words.
     '4\u00a0250\u00a0g steaks',
     '4\u00a0250\u00a0ml\u00a0jars',
+    '2\u00a0100-g portions',
+    '4\u00a0250-gram steaks',
+    '4\u00a0250\u00a0Gram steaks',
+    '4\u00a0250\u00a0grammes de steak',
+    '2\u00a0400\u00a0ounce cans',
+    '4\u00a0500\u00a0ML jars',
+    '4\u00a0500\u00a0milliliter jars',
     '1\u00a020 minutes',
     '1\u00a02000',
     '2020\u00a0250',

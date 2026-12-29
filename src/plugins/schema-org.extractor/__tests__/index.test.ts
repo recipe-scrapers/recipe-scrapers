@@ -140,7 +140,15 @@ describe('SchemaOrgPlugin', () => {
     expect(times('1 hour (plus chilling)', 'PT10M', 'PT20M').totalTime()).toBe(60)
     expect(times('PT0M', 'PT10M', 'PT20M').totalTime()).toBe(30)
 
-    for (const unread of ['an hour', 'half an hour', 'eine Stunde', '一小时']) {
+    for (const unread of [
+      'an hour',
+      'half an hour',
+      'eine Stunde',
+      'en timme',
+      'en time',
+      'halv time',
+      '一小时',
+    ]) {
       expect(times('', unread, 'PT30M').totalTime).toThrow(SchemaOrgException)
       expect(times('', 'PT30M', unread).totalTime).toThrow(SchemaOrgException)
       expect(times('PT90M', unread, 'PT30M').totalTime()).toBe(90)
@@ -160,6 +168,10 @@ describe('SchemaOrgPlugin', () => {
       'minutes',
       'N/A minutes',
       'null hours null minutes',
+      'heures et minutes',
+      'N/A uur en N/A minuten',
+      'hour(s) minute(s)',
+      'Stunde(n)',
       'Prep Time (approx.)',
       'Overnight',
     ]) {
