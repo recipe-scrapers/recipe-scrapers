@@ -22,12 +22,42 @@ async function loadParser(): Promise<Parser> {
   return parserPromise
 }
 
+/** Whether two lines differ only in hyphens that became spaces, so positions mean the same. */
+function hasSamePositions(text: string, source: string): boolean {
+  const withoutHyphens = (line: string) => line.replace(/[-\u2010-\u2013\u2212]/g, ' ')
+
+  return withoutHyphens(text) === withoutHyphens(source)
+}
+
+/** Puts the page's own characters back into the measurements of a description. */
+function restoreMeasurements(parsed: Parsed, source: string): Parsed {
+  let { description } = parsed
+  const descriptionMeasurements = parsed.descriptionMeasurements?.map((measurement) => {
+    const { startIndex, endIndex, sourceStartIndex, sourceEndIndex } = measurement
+    if (sourceStartIndex === null || sourceEndIndex === null) return measurement
+
+    const text = source.slice(sourceStartIndex, sourceEndIndex)
+    description = description.slice(0, startIndex) + text + description.slice(endIndex)
+
+    return { ...measurement, text }
+  })
+
+  return { ...parsed, description, ...(descriptionMeasurements && { descriptionMeasurements }) }
+}
+
 /**
  * Makes the optional metadata of a line that was rewritten for the parser
- * describe the page's line. Positions in the rewritten text say nothing about
- * it, so they are `null`, as when the parser can't trace one itself.
+ * describe the page's line. Positions in a line whose words were moved say
+ * nothing about it, so they are `null`, as when the parser can't trace one itself.
  */
-function describeSource(parsed: Parsed, source: string): Parsed {
+function describeSource(parsed: Parsed, text: string, source: string): Parsed {
+  if (hasSamePositions(text, source)) {
+    return restoreMeasurements(
+      { ...parsed, ...(parsed.meta && { meta: { ...parsed.meta, sourceText: source.trim() } }) },
+      source.trim(),
+    )
+  }
+
   return {
     ...parsed,
     ...(parsed.meta && { meta: { ...parsed.meta, sourceText: source.trim() } }),
@@ -105,7 +135,7 @@ export class IngredientParserPlugin extends PostProcessorPlugin {
       value: item.value,
       parsed:
         parsedIngredient && text !== item.value
-          ? describeSource(parsedIngredient, item.value)
+          ? describeSource(parsedIngredient, text, item.value)
           : parsedIngredient,
     }
   }

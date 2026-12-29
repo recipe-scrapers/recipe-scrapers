@@ -1,6 +1,7 @@
 import {
   DECLARED_INGREDIENT_UNIT_WORDS,
   INGREDIENT_AMOUNT_WORDS,
+  INGREDIENT_FILL_WORDS,
   INGREDIENT_HALF_WORDS,
   INGREDIENT_UNIT_WORDS,
   UNDOTTED_INGREDIENT_UNIT_WORDS,
@@ -67,6 +68,19 @@ interface UnitVocabulary {
    * It can be the upper end of a range, as in "1 to 1 and 1/2".
    */
   mixed: RegExp
+  /** A hyphen in one amount: the first of "2-1/2 cups", and both of "2- to 3-pound". */
+  hyphens: RegExp
+  /** What must follow such an amount for the parser to measure it in a description. */
+  measured: RegExp
+  /**
+   * An amount at the start of a line that a hyphen joins to its unit, as in
+   * "3-pound" and "2 to 3-pound", and the unit to a word: "400-g-Dose".
+   */
+  joinedUnit: RegExp
+  /** A count and a size, or one amount: "4 1/4-pound burgers", "1 1/2-pound steak". */
+  countOrMixed: RegExp
+  /** An amount with a word for how full its unit is: "1 scant cup", "scant 1/2 cup". */
+  filled: RegExp
   /** What follows a half that belongs to the unit before it: "de cannelle", or nothing. */
   afterUnitHalf: RegExp
   /** A half on its own, as in "meia xícara". Only for a language that has them. */
@@ -116,6 +130,9 @@ const hangulEnd = () => `${hangulAbout()}?(?![\\p{L}\\p{N}])`
 /** The half of "1컵 반". */
 const hangulHalf = () => `\\s?${wordPattern(amountWords('halves').filter(isHangul))}`
 
+/** Hyphens and the dashes used for them. */
+const HYPHEN = String.raw`[-\u2010-\u2013\u2212]`
+
 /** Metric units, which are written the same in scripts without spaces. */
 const METRIC = '(?:kg|mg|ml|cl|dl|cc|cm|mm|g|l)(?![a-z])'
 
@@ -142,6 +159,8 @@ function buildPatterns() {
   return {
     /** Pattern source for an amount or a range of two. */
     amount: `(?:${notMixed}${number}${range}${number}|${number})`,
+    /** What can come before the last number of an amount at the start of a line. */
+    rangeStart: new RegExp(`^\\s*(?:${number}${range})?$`, 'iu'),
     /** The two ends of a range. */
     ends: new RegExp(`^${notMixed}(${number})${range}(${number})$`, 'iu'),
     joiner: new RegExp(joiner, 'u'),
@@ -305,6 +324,7 @@ function buildVocabulary(
   // It halves the word before it, also one that is no unit we can name: "1 chén rưỡi".
   const halfAfter = wordPattern(allHalves.flatMap(({ halvesAfter = [] }) => halvesAfter))
   const partitive = wordPattern(allHalves.flatMap(({ partitives = [] }) => partitives))
+  const fill = wordPattern(INGREDIENT_FILL_WORDS.flat())
   // English is not one of the languages with declared words, so it has none.
   const ownHalves = INGREDIENT_HALF_WORDS[language]
   const notName = ownHalves?.names ? `(?!${wordPattern(ownHalves.names)}(?!\\p{L}))` : ''
@@ -317,6 +337,21 @@ function buildVocabulary(
     definitions,
     mixed: new RegExp(
       `^(?<head>${noNumber})(?<![\\p{L}.,/])(?<from>${number}${range})?(?<whole>\\d+)(?:(?<unit>\\s*${spacedUnit})?(?:\\s+${joiner}\\s+|\\s*&\\s*)(?:(?<part>${part})|${anyHalf}(?![\\p{L}-]))|(?<halved>\\s*${spacedUnit}|\\s+\\p{L}+)?\\s+${halfAfter}(?![\\p{L}-]))`,
+      'iu',
+    ),
+    hyphens: new RegExp(
+      `(?<![\\p{L}\\d.,/\\u2044]|\\d\\s)(?:[1-9]\\d*${HYPHEN}(?=(?<part>${part})(?![\\d/]))|${number}${HYPHEN}(?=(?<otherEnd>\\s+${wordPattern(RANGE_WORDS.flat())}\\s+${number})))`,
+      'giu',
+    ),
+    measured: new RegExp(`^(?:${range}${number})?[\\s-]?${spacedUnit}(?!\\p{L})`, 'iu'),
+    // "2-in-1" has no inches.
+    joinedUnit: new RegExp(
+      `^(?<amount>\\s*(?:${number}${range})?${number})${HYPHEN}(?!in${HYPHEN})(?<unit>${spacedUnit})(?:(?<joined>${HYPHEN})(?=\\p{L})|(?!\\p{L}|${HYPHEN}))`,
+      'iu',
+    ),
+    countOrMixed: new RegExp(`^\\s*\\d+\\s+${part}${HYPHEN}(?=\\p{L})`, 'u'),
+    filled: new RegExp(
+      `^\\s*(?:(?<amount>${amount})\\s+(?!${spacedUnit}(?!\\p{L}))(?<fill>${fill})|(?<fillBefore>${fill})\\s+(?<amountAfter>${amount}))\\s+(?=(?<unit>${spacedUnit})(?!\\p{L}))`,
       'iu',
     ),
     half:
@@ -637,6 +672,62 @@ function amountInDigits(
   return text
 }
 
+/**
+ * Rewrites a hyphen that would make the parser read one amount as two, as in
+ * "2-1/2 cups" and "2- to 3-pound", or miss the unit, as in "3-pound", as a
+ * space. The line keeps its length, so
+ * positions in it stay true. Amounts in the description are left alone unless
+ * the parser is asked to measure them.
+ */
+function withoutHyphens(line: string, vocabulary: UnitVocabulary, isMeasured: boolean): string {
+  const pieces: string[] = []
+  let end = 0
+
+  for (const match of line.matchAll(vocabulary.hyphens)) {
+    const { part, otherEnd } = match.groups ?? {}
+    const hyphen = match.index + match[0].length - 1
+    // "1-3/2" can only be a range.
+    if (part && parseAmount(asciiAmounts(part).trim()) >= 1) continue
+
+    const restStart = hyphen + 1 + (part ?? otherEnd ?? '').length
+    const isFirst = match.index <= 40 && patterns().rangeStart.test(line.slice(0, match.index))
+    const isLast =
+      line.length - restStart <= 40 && vocabulary.lastUnit.test(line.slice(restStart).trim())
+    const isInDescription =
+      isMeasured && vocabulary.measured.test(line.slice(restStart, restStart + 40))
+
+    if (isFirst || isLast || isInDescription) {
+      pieces.push(line.slice(end, hyphen))
+      end = hyphen + 1
+    }
+  }
+
+  const text = [...pieces, line.slice(end)].join(' ')
+  const { amount, unit, joined } = vocabulary.joinedUnit.exec(text)?.groups ?? {}
+  if (!amount || !unit || vocabulary.countOrMixed.test(line)) return text
+
+  const start = `${amount} ${unit}${joined ? ' ' : ''}`
+  return start + text.slice(start.length)
+}
+
+/**
+ * Moves a word for how full the unit is to the end, where the parser keeps it
+ * in the description: "1 cup flour (scant)" for "1 scant cup flour".
+ */
+function fillLast(
+  line: string,
+  { filled }: UnitVocabulary,
+  ignoredUnits: readonly string[] = [],
+): string {
+  const match = filled.exec(line)
+  if (!match) return line
+
+  const { amount, amountAfter, fill, fillBefore, unit = '' } = match.groups ?? {}
+  if (ignoredUnits.some((ignored) => ignored.toLowerCase() === unit.toLowerCase())) return line
+
+  return `${amount ?? amountAfter} ${line.slice(match[0].length).trimEnd()} (${fill ?? fillBefore})`
+}
+
 interface PhrasedLine {
   text: string
   /** The unit of several words that the line has, if any. */
@@ -704,7 +795,14 @@ export function prepareIngredient(
   const vocabulary = vocabularyFor(unitsOfMeasure, options.additionalUOMs, language, line)
   // Moving an amount across a line break would give it to another ingredient.
   const isOneLine = !/[\r\n]/.test(line.trim())
-  const written = isOneLine ? amountInDigits(line, vocabulary, language) : line
+  const isMeasured = options.descriptionMeasurements ?? false
+  const written = isOneLine
+    ? fillLast(
+        amountInDigits(withoutHyphens(line, vocabulary, isMeasured), vocabulary, language),
+        vocabulary,
+        options.ignoreUOMs,
+      )
+    : line
   const prepared: PhrasedLine = isOneLine
     ? phraseFirst(amountFirst(written, vocabulary, options.decimalSeparator ?? '.'), vocabulary)
     : { text: line }

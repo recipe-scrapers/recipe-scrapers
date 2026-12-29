@@ -202,7 +202,7 @@ on every page, whatever language it declares; see
   `stepCounterWords`, `stepReferenceWords`, `instructionHeadingWords`,
   `instructionPhraseWords`, `ingredientUnitWords`,
   `declaredIngredientUnitWords`, `undottedIngredientUnitWords`,
-  `ingredientHalfWords` and `ingredientAmountWords`.
+  `ingredientHalfWords`, `ingredientFillWords` and `ingredientAmountWords`.
 - `durations.ts`, `ranges.ts`, `yields.ts`, `step-labels.ts`,
   `instruction-headings.ts` and `ingredient-units.ts` each combine word groups
   across languages. They import them by name rather than importing whole

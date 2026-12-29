@@ -9,7 +9,11 @@ import {
   ingredientUnitWords as de,
   undottedIngredientUnitWords as deUndotted,
 } from './de'
-import { ingredientHalfWords as enHalf, ingredientUnitWords as en } from './en'
+import {
+  ingredientFillWords as enFill,
+  ingredientHalfWords as enHalf,
+  ingredientUnitWords as en,
+} from './en'
 import {
   declaredIngredientUnitWords as esDeclared,
   ingredientHalfWords as esHalf,
@@ -58,7 +62,12 @@ import {
   ingredientHalfWords as svHalf,
   ingredientUnitWords as sv,
 } from './sv'
-import type { IngredientAmountWords, IngredientHalfWords, IngredientUnitWords } from './types'
+import type {
+  IngredientAmountWords,
+  IngredientFillWords,
+  IngredientHalfWords,
+  IngredientUnitWords,
+} from './types'
 import {
   declaredIngredientUnitWords as viDeclared,
   ingredientHalfWords as viHalf,
@@ -152,3 +161,6 @@ export const INGREDIENT_AMOUNT_WORDS: readonly IngredientAmountWords[] = [
   jaAmounts,
   koAmounts,
 ]
+
+/** The words for how full a spoon or cup is, of every language that has them. */
+export const INGREDIENT_FILL_WORDS: readonly IngredientFillWords[] = [enFill]

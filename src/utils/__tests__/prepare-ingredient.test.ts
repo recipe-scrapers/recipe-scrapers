@@ -261,6 +261,110 @@ describe('prepareIngredient', () => {
     expect(parse(line, language).quantity).toBe(quantity)
   })
 
+  describe('hyphens in an amount', () => {
+    it.each<[string, ...Expected]>([
+      ['2-1/2 cups flour', 2.5, 'cup', 'flour'],
+      ['1-1/2 tsps baking soda', 1.5, 'teaspoon', 'baking soda'],
+      ['1-½ cups graham cracker crumbs', 1.5, 'cup', 'graham cracker crumbs'],
+      ['1\u20131/2 cups flour', 1.5, 'cup', 'flour'],
+      ['1 to 1-1/2 cups milk', [1, 1.5], 'cup', 'milk'],
+      ['1-1/2 to 2-1/2 cups milk', [1.5, 2.5], 'cup', 'milk'],
+      ['1-1/2-2 cups milk', [1.5, 2], 'cup', 'milk'],
+      ['Flour 2-1/2 cups', 2.5, 'cup', 'Flour'],
+      ['2-1/2 heaping cups flour', 2.5, 'cup', 'flour (heaping)'],
+      ['2- to 3-pound chicken', [2, 3], 'pound', 'chicken'],
+      ['2 to 3-pound chicken', [2, 3], 'pound', 'chicken'],
+      ['2-3-pound chicken', [2, 3], 'pound', 'chicken'],
+      ['2-1/2- to 3-pound chicken', [2.5, 3], 'pound', 'chicken'],
+      ['3-pound chicken', 3, 'pound', 'chicken'],
+      ['1½-lb. pork loin', 1.5, 'pound', 'pork loin'],
+      ['1-1/2-pound flank steak', 1.5, 'pound', 'flank steak'],
+      ['400-gram tin crushed tomatoes', 400, 'gram', 'tin crushed tomatoes'],
+      ['1-inch piece ginger', 1, 'inch', 'piece ginger'],
+      ['1-inch-thick steak', 1, 'inch', 'thick steak'],
+    ])('reads "%s" as one amount', (line, quantity, unit, description) => {
+      expect(read(line, 'en')).toEqual([quantity, unit, description])
+    })
+
+    it.each<[string, ...Expected]>([
+      ['1/2-3/4 cup sugar', [0.5, 0.75], 'cup', 'sugar'],
+      ['1-2 cups flour', [1, 2], 'cup', 'flour'],
+      ['1-3/2 cups flour', [1, 1.5], 'cup', 'flour'],
+      ['1 (10-1/2 ounce) can soup', 1, 'can', '(10-1/2 ounce) soup'],
+      ['1 (12- to 14-pound) turkey', 1, null, '(12- to 14-pound) turkey'],
+      ['1 3- to 4-pound chicken', 1, null, '3- to 4-pound chicken'],
+      ['8 6-inch skewers', 8, null, '6-inch skewers'],
+      ['4 1/4-pound burgers', 4.25, null, '-pound burgers'],
+      ['9 3/4-inch thick pork chops', 9.75, null, '-inch thick pork chops'],
+      ['2-in-1 sauce', 2, null, '-in-1 sauce'],
+      ['3-in-one sauce', 3, null, '-in-one sauce'],
+      ['5-spice powder', 5, null, '-spice powder'],
+    ])('leaves "%s" as it is', (line, quantity, unit, description) => {
+      expect(prepareIngredient(line, { unitsOfMeasure, language: 'en' }).text).toBe(line)
+      expect(read(line, 'en')).toEqual([quantity, unit, description])
+    })
+
+    it('reads a unit between two hyphens in German', () => {
+      expect(read('400-g-Dose Tomaten', 'de')).toEqual([400, 'gram', 'Dose Tomaten'])
+    })
+
+    it.each([
+      ['1 (12- to 14-pound) turkey', 12, 14, 'pound'],
+      ['1 (10-1/2 ounce) can soup', 10.5, null, 'ounce'],
+      ['Pork, cut into 1-1/2-inch cubes', 1.5, null, 'inch'],
+      ['1 cup flour (about 2-1/2 to 3-1/2 ounces)', 2.5, 3.5, 'ounce'],
+    ])('measures "%s" and keeps its length', (line, quantity, quantity2, unitOfMeasureID) => {
+      const options = { descriptionMeasurements: true }
+      const { text } = prepareIngredient(line, { unitsOfMeasure, options })
+
+      expect(text).toHaveLength(line.length)
+      expect(parse(line, 'en', options).descriptionMeasurements).toMatchObject([
+        { quantity, quantity2, unitOfMeasureID },
+      ])
+    })
+  })
+
+  describe('words for how full a unit is', () => {
+    it.each<[string, ...Expected]>([
+      ['1 scant cup flour', 1, 'cup', 'flour (scant)'],
+      ['2 heaping tablespoons cocoa', 2, 'tablespoon', 'cocoa (heaping)'],
+      ['1/3 heaping cup honey', 0.333, 'cup', 'honey (heaping)'],
+      ['1 heaped tsp red miso', 1, 'teaspoon', 'red miso (heaped)'],
+      ['1 level tbsp. flour', 1, 'tablespoon', 'flour (level)'],
+      ['1 Rounded T sugar', 1, 'tablespoon', 'sugar (Rounded)'],
+      ['1 to 2 generous cups rice', [1, 2], 'cup', 'rice (generous)'],
+      ['1 heaping cup (60 grams) tofu', 1, 'cup', '(60 grams) tofu (heaping)'],
+      ['1 scant cup', 1, 'cup', '(scant)'],
+      ['scant 1/2 teaspoon salt', 0.5, 'teaspoon', 'salt (scant)'],
+    ])('reads the unit of "%s"', (line, quantity, unit, description) => {
+      expect(read(line, 'en')).toEqual([quantity, unit, description])
+    })
+
+    it.each<[string, ...Expected]>([
+      ['2 rounded eggs', 2, null, 'rounded eggs'],
+      ['1 generous handful basil', 1, null, 'generous handful basil'],
+      ['1 cup heaping berries', 1, 'cup', 'heaping berries'],
+    ])('leaves "%s" as it is', (line, quantity, unit, description) => {
+      expect(prepareIngredient(line, { unitsOfMeasure, language: 'en' }).text).toBe(line)
+      expect(read(line, 'en')).toEqual([quantity, unit, description])
+    })
+
+    it("leaves a unit of the caller's that starts with such a word, or that they ignore", () => {
+      const heapingCup = { short: 'heaping cup', plural: 'heaping cups' }
+
+      expect(read('1 heaping cup flour', 'en', { additionalUOMs: { heapingCup } })).toEqual([
+        1,
+        'heapingCup',
+        'flour',
+      ])
+      expect(read('1 scant cup flour', 'en', { ignoreUOMs: ['cup'] })).toEqual([
+        1,
+        null,
+        'scant cup flour',
+      ])
+    })
+  })
+
   describe('scripts without spaces', () => {
     it.each<[string, ...Expected]>([
       ['五花肉500克', 500, 'gram', '五花肉'],
