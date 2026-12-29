@@ -276,6 +276,11 @@ describe('prepareIngredient', () => {
       ['2 to 3-pound chicken', [2, 3], 'pound', 'chicken'],
       ['2-3-pound chicken', [2, 3], 'pound', 'chicken'],
       ['2-1/2- to 3-pound chicken', [2.5, 3], 'pound', 'chicken'],
+      ['2- to 2-1/2-pound chicken', [2, 2.5], 'pound', 'chicken'],
+      ['scant 1-1/2 teaspoons salt', 1.5, 'teaspoon', 'salt (scant)'],
+      ['Juice of 1-1/2 lemons', 1.5, null, 'Juice of lemons'],
+      ['Juice of 1-1/2 to 2 lemons', [1.5, 2], null, 'Juice of lemons'],
+      ['Flour 2-1/2 to 3 cups', [2.5, 3], 'cup', 'Flour'],
       ['3-pound chicken', 3, 'pound', 'chicken'],
       ['1½-lb. pork loin', 1.5, 'pound', 'pork loin'],
       ['1-1/2-pound flank steak', 1.5, 'pound', 'flank steak'],
@@ -299,6 +304,9 @@ describe('prepareIngredient', () => {
       ['2-in-1 sauce', 2, null, '-in-1 sauce'],
       ['3-in-one sauce', 3, null, '-in-one sauce'],
       ['5-spice powder', 5, null, '-spice powder'],
+      ['6-pack beer', 6, null, '-pack beer'],
+      ['8-piece chicken, cut up', 8, null, '-piece chicken, cut up'],
+      ['1 can of 2-1/2 inch mushrooms', 1, 'can', '2-1/2 inch mushrooms'],
     ])('leaves "%s" as it is', (line, quantity, unit, description) => {
       expect(prepareIngredient(line, { unitsOfMeasure, language: 'en' }).text).toBe(line)
       expect(read(line, 'en')).toEqual([quantity, unit, description])
@@ -313,6 +321,11 @@ describe('prepareIngredient', () => {
       ['1 (10-1/2 ounce) can soup', 10.5, null, 'ounce'],
       ['Pork, cut into 1-1/2-inch cubes', 1.5, null, 'inch'],
       ['1 cup flour (about 2-1/2 to 3-1/2 ounces)', 2.5, 3.5, 'ounce'],
+      ['beef cut into 1-1/2- to 2-inch cubes', 1.5, 2, 'inch'],
+      ['1 (1-1/2- to 2-pound) steak', 1.5, 2, 'pound'],
+      ['1 3- to 4-pound chicken', 3, 4, 'pound'],
+      ['2 3-1/2-pound chickens', 3.5, null, 'pound'],
+      ['2 1- to 1-1/2-pound steaks', 1, 1.5, 'pound'],
     ])('measures "%s" and keeps its length', (line, quantity, quantity2, unitOfMeasureID) => {
       const options = { descriptionMeasurements: true }
       const { text } = prepareIngredient(line, { unitsOfMeasure, options })

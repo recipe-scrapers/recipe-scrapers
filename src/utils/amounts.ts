@@ -27,6 +27,9 @@ export function asciiAmounts(value: string): string {
  */
 const AMOUNT = String.raw`\d+(?:(?:[.,]\d+)+|(?:\s+|-)\d+/\d+|/\d+)?`
 
+/** Hyphens and the dashes used for them. */
+export const HYPHENS = String.raw`[-\u2010-\u2013\u2212]`
+
 /** Hyphens, dashes and tildes that join the two ends of a range. */
 export const RANGE_SIGN = String.raw`[-\u2010-\u2015\u2212\uff0d~\u301c\uff5e]`
 
