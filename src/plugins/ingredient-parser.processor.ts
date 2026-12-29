@@ -3,11 +3,9 @@ import type { IngredientParserOptions } from '@/types/ingredient-parser.interfac
 import type { IngredientItem, Ingredients, RecipeFields } from '@/types/recipe.interface'
 import { isIngredients } from '@/utils/ingredients'
 import { prepareIngredient } from '@/utils/prepare-ingredient'
+import { restoreIngredient } from '@/utils/restore-ingredient'
 
 type Parser = Pick<typeof import('parse-ingredient'), 'parseIngredient' | 'unitsOfMeasure'>
-
-/** A parsed line, with the metadata that `includeMeta` adds. */
-type Parsed = ReturnType<Parser['parseIngredient']>[number]
 
 let parserPromise: Promise<Parser> | null = null
 
@@ -20,55 +18,6 @@ async function loadParser(): Promise<Parser> {
   })
 
   return parserPromise
-}
-
-/** Whether two lines differ only in hyphens that became spaces, so positions mean the same. */
-function hasSamePositions(text: string, source: string): boolean {
-  const withoutHyphens = (line: string) => line.replace(/[-\u2010-\u2013\u2212]/g, ' ')
-
-  return withoutHyphens(text) === withoutHyphens(source)
-}
-
-/** Puts the page's own characters back into the measurements of a description. */
-function restoreMeasurements(parsed: Parsed, source: string): Parsed {
-  let { description } = parsed
-  const descriptionMeasurements = parsed.descriptionMeasurements?.map((measurement) => {
-    const { startIndex, endIndex, sourceStartIndex, sourceEndIndex } = measurement
-    if (sourceStartIndex === null || sourceEndIndex === null) return measurement
-
-    const text = source.slice(sourceStartIndex, sourceEndIndex)
-    description = description.slice(0, startIndex) + text + description.slice(endIndex)
-
-    return { ...measurement, text }
-  })
-
-  return { ...parsed, description, ...(descriptionMeasurements && { descriptionMeasurements }) }
-}
-
-/**
- * Makes the optional metadata of a line that was rewritten for the parser
- * describe the page's line. Positions in a line whose words were moved say
- * nothing about it, so they are `null`, as when the parser can't trace one itself.
- */
-function describeSource(parsed: Parsed, text: string, source: string): Parsed {
-  if (hasSamePositions(text, source)) {
-    return restoreMeasurements(
-      { ...parsed, ...(parsed.meta && { meta: { ...parsed.meta, sourceText: source.trim() } }) },
-      source.trim(),
-    )
-  }
-
-  return {
-    ...parsed,
-    ...(parsed.meta && { meta: { ...parsed.meta, sourceText: source.trim() } }),
-    ...(parsed.descriptionMeasurements && {
-      descriptionMeasurements: parsed.descriptionMeasurements.map((measurement) => ({
-        ...measurement,
-        sourceStartIndex: null,
-        sourceEndIndex: null,
-      })),
-    }),
-  }
 }
 
 /**
@@ -134,9 +83,7 @@ export class IngredientParserPlugin extends PostProcessorPlugin {
     return {
       value: item.value,
       parsed:
-        parsedIngredient && text !== item.value
-          ? describeSource(parsedIngredient, text, item.value)
-          : parsedIngredient,
+        parsedIngredient && restoreIngredient(parsedIngredient, { ingredient: item.value, text }),
     }
   }
 }

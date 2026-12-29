@@ -509,7 +509,9 @@ const [parsed] = parseIngredient(text, options)
 ```
 
 `text` is only for parsing (here it is `500 克 五花肉`), so keep the original
-line to show. `recipe-scrapers/utils` never imports `parse-ingredient` itself.
+line to show. If you use `includeMeta` or `descriptionMeasurements`,
+`restoreIngredient(parsed, { ingredient, text })` makes the result describe that
+original line again, as `parseIngredients` does. `recipe-scrapers/utils` never imports `parse-ingredient` itself.
 
 ### Options
 
