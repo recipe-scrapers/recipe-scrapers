@@ -7,6 +7,7 @@ import { LIST_COMMA, TRAILING_COLON } from '@/languages/writing-systems'
 import type { RecipeEvidence, RecipeEvidenceReason } from '@/types/recipe-evidence.interface'
 import type { RecipeFields } from '@/types/recipe.interface'
 import { isFunction, isNumber, isPlainObject, isString, resolveErrorMessage } from '@/utils'
+import { decodeEntities } from '@/utils/entities'
 import {
   groupIngredients,
   splitAtIngredientHeadings,
@@ -420,7 +421,7 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     const value = this.recipe[key]
 
     if (isString(value)) {
-      return value
+      return decodeEntities(value)
     }
 
     return isBaseType(value) && 'maxValue' in value ? this.getSchemaTextValue(value.maxValue) : ''
@@ -659,7 +660,10 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     const texts = entries.map((entry) =>
       normalizeString(
         // Before whitespace is collapsed, because a no-break space can split thousands.
-        numbersInEnglish(this.getWrittenText(entry) ?? '', isNumber(entry) ? null : language),
+        numbersInEnglish(
+          decodeEntities(this.getWrittenText(entry) ?? ''),
+          isNumber(entry) ? null : language,
+        ),
       ),
     )
     const yields = mostSpecificYield(texts)

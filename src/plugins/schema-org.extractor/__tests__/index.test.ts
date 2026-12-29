@@ -210,6 +210,20 @@ describe('SchemaOrgPlugin', () => {
     expect(extract('prepTime', '"prepTime": "PT5M"', '"prepTime": "1\u00a0440 minutes"')).toBe(1440)
   })
 
+  it('decodes entities in yields and times', () => {
+    const extract = (key: 'yields' | 'prepTime', from: string, to: string) =>
+      new SchemaOrgPlugin(load(minimalJsonLd.replace(from, to))).extract(key)
+    const yieldOf = (value: string) =>
+      extract('yields', '"recipeYield": "4"', `"recipeYield": ${value}`)
+
+    expect(yieldOf('"4&nbsp;portions"')).toBe('4 servings')
+    expect(yieldOf('"1&nbsp;200 portions"')).toBe('1200 servings')
+    expect(yieldOf('"1&#8239;200 portions"')).toBe('1200 servings')
+    expect(yieldOf('"9 fish &amp; chips"')).toBe('9 fish & chips')
+    expect(yieldOf('"9 rice balls <6 cm"')).toBe('9 rice balls <6 cm')
+    expect(extract('prepTime', '"prepTime": "PT5M"', '"prepTime": "30&nbsp;minutes"')).toBe(30)
+  })
+
   it('extracts ingredient and instruction lists', () => {
     const ingredients = plugin.extract('ingredients')
 
