@@ -5,6 +5,45 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.1.0](https://github.com/recipe-scrapers/recipe-scrapers/compare/4.0.0...4.1.0) (2026-12-29)
+
+
+### Features
+
+* read ambiguous numbers in the page's language and pass it to plugins ([a1f2295](https://github.com/recipe-scrapers/recipe-scrapers/commit/a1f229503c5c68b7f873cb6eb03f11e1dbe6f0f1))
+* read centiliters, and ranges and halves in words, in ingredients ([289be31](https://github.com/recipe-scrapers/recipe-scrapers/commit/289be31b33b6f0faadcd535f68ea9e1ca5fc515c))
+* read Chinese recipes and add xiachufang.com ([b4e7ee4](https://github.com/recipe-scrapers/recipe-scrapers/commit/b4e7ee4c23c06d09ae6a1d27359729dd4b36758f))
+* read ingredient units and numbers in the recipe's language ([6258281](https://github.com/recipe-scrapers/recipe-scrapers/commit/62582814aff47255c2866944e6615d90339a823b))
+* read Korean and Vietnamese recipes ([9d0ba6b](https://github.com/recipe-scrapers/recipe-scrapers/commit/9d0ba6b6f25dc9f4e9326dc1cda637277bc923d5))
+* **scrapers:** add 10000recipe.com ([9d0ba6b](https://github.com/recipe-scrapers/recipe-scrapers/commit/9d0ba6b6f25dc9f4e9326dc1cda637277bc923d5))
+* **scrapers:** read Cookpad's cooking time from the page ([b4e7ee4](https://github.com/recipe-scrapers/recipe-scrapers/commit/b4e7ee4c23c06d09ae6a1d27359729dd4b36758f))
+* **utils:** add readYield and scaleYield ([43675e7](https://github.com/recipe-scrapers/recipe-scrapers/commit/43675e74650f5d7d7846cbc714f0d0e45e33d5b2))
+
+
+### Bug Fixes
+
+* **instructions:** remove a heading only when it is a whole word ([43675e7](https://github.com/recipe-scrapers/recipe-scrapers/commit/43675e74650f5d7d7846cbc714f0d0e45e33d5b2))
+* read "1 and 1/2 cups" and "1 and a half cups" as one and a half ([289be31](https://github.com/recipe-scrapers/recipe-scrapers/commit/289be31b33b6f0faadcd535f68ea9e1ca5fc515c))
+* read "en timme" as a time and keep "2 100-g portions" as two portions ([d61099f](https://github.com/recipe-scrapers/recipe-scrapers/commit/d61099f7eda04bf42b32715f78e696f17e3cb546))
+* read more Chinese and Japanese yields, step labels and Cookpad times ([b4e7ee4](https://github.com/recipe-scrapers/recipe-scrapers/commit/b4e7ee4c23c06d09ae6a1d27359729dd4b36758f))
+* read more Japanese amounts and don't take "gr." for grams in German ([6258281](https://github.com/recipe-scrapers/recipe-scrapers/commit/62582814aff47255c2866944e6615d90339a823b))
+* read more Korean and Vietnamese times, halves and yields ([9d0ba6b](https://github.com/recipe-scrapers/recipe-scrapers/commit/9d0ba6b6f25dc9f4e9326dc1cda637277bc923d5))
+* read more ranges and halves in ingredients, and "cl" only where declared ([289be31](https://github.com/recipe-scrapers/recipe-scrapers/commit/289be31b33b6f0faadcd535f68ea9e1ca5fc515c))
+* read thousands split by a no-break space in yields and times ([d61099f](https://github.com/recipe-scrapers/recipe-scrapers/commit/d61099f7eda04bf42b32715f78e696f17e3cb546))
+* **schema-org:** decode HTML entities in yields and times ([d61099f](https://github.com/recipe-scrapers/recipe-scrapers/commit/d61099f7eda04bf42b32715f78e696f17e3cb546))
+* **schema-org:** keep yield ranges and stop guessing at partly understood yields and times ([43675e7](https://github.com/recipe-scrapers/recipe-scrapers/commit/43675e74650f5d7d7846cbc714f0d0e45e33d5b2))
+* **schema-org:** leave the total time out when a part of it can't be read ([d61099f](https://github.com/recipe-scrapers/recipe-scrapers/commit/d61099f7eda04bf42b32715f78e696f17e3cb546))
+* **schema-org:** read decimal commas and thousands separators in ratings ([a1f2295](https://github.com/recipe-scrapers/recipe-scrapers/commit/a1f229503c5c68b7f873cb6eb03f11e1dbe6f0f1))
+* **scrapers:** support m.10000recipe.com ([9d0ba6b](https://github.com/recipe-scrapers/recipe-scrapers/commit/9d0ba6b6f25dc9f4e9326dc1cda637277bc923d5))
+* **utils:** read described servings, measure abbreviations and pan sizes in yields ([43675e7](https://github.com/recipe-scrapers/recipe-scrapers/commit/43675e74650f5d7d7846cbc714f0d0e45e33d5b2))
+* **utils:** read written half hours and count only the dishes in "1 lasagne for six people" ([43675e7](https://github.com/recipe-scrapers/recipe-scrapers/commit/43675e74650f5d7d7846cbc714f0d0e45e33d5b2))
+* **utils:** rewrite every ambiguous number in a yield, not only the first ([a1f2295](https://github.com/recipe-scrapers/recipe-scrapers/commit/a1f229503c5c68b7f873cb6eb03f11e1dbe6f0f1))
+
+
+### Code Refactoring
+
+* **languages:** move recipe words into one vocabulary per language ([#129](https://github.com/recipe-scrapers/recipe-scrapers/issues/129)) ([956b566](https://github.com/recipe-scrapers/recipe-scrapers/commit/956b566be0f133ad40c7357c99a5551b2b0f15a7))
+
 ## [4.0.0](https://github.com/recipe-scrapers/recipe-scrapers/compare/3.9.0...4.0.0) (2026-12-27)
 
 These notes cover everything since 3.9.0, including the release candidates. See [Migrating from 3.x](https://github.com/recipe-scrapers/recipe-scrapers/blob/4.0.0/README.md#migrating-from-3x) for how to upgrade.
