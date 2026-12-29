@@ -73,6 +73,7 @@ import { Sunset } from './sunset'
 import { TasteAU } from './tasteau'
 import { TasteOfHome } from './tasteofhome'
 import { TastingHistory } from './tastinghistory'
+import { TenThousandRecipe } from './tenthousandrecipe'
 import { TheCleverCarrot } from './theclevercarrot'
 import { TheKitchenMagpie } from './thekitchenmagpie'
 import { TheKitchn } from './thekitchn'
@@ -176,6 +177,7 @@ const customScraperClasses = [
   TasteAU,
   TasteOfHome,
   TastingHistory,
+  TenThousandRecipe,
   TheCleverCarrot,
   TheKitchenMagpie,
   TheKitchn,
@@ -569,6 +571,7 @@ const schemaOrgOnlyScraperClasses = SCHEMA_ORG_ONLY_HOSTS.map((host) =>
  */
 const scraperAliases: Readonly<Record<string, ScraperClass>> = {
   'bbc.co.uk': BBCFood,
+  'm.10000recipe.com': TenThousandRecipe,
   'wholefoodsmarket.co.uk': WholeFoodsMarket,
   ...Object.fromEntries(HELLOFRESH_COUNTRY_HOSTS.map((host) => [host, HelloFresh])),
 }

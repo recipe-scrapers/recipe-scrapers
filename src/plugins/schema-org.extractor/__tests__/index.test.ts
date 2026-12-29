@@ -132,7 +132,7 @@ describe('SchemaOrgPlugin', () => {
       return { totalTime, prepTime: timesPlugin.extract('prepTime') }
     }
 
-    const unreadable = times('30분', '10분', 'PT20M')
+    const unreadable = times('30 นาที', '10 นาที', 'PT20M')
     expect(unreadable.totalTime).toThrow(SchemaOrgException)
     expect(unreadable.prepTime).toBeNull()
 

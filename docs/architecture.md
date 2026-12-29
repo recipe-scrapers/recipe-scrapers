@@ -199,7 +199,8 @@ on every page, whatever language it declares; see
 - `<language>.ts` holds one language's words, named by its language code. It
   exports a constant for each word group it has: `durationWords`,
   `rangeWords`, `yieldWords`, `stepLabelWords`, `stepOrdinalWords`,
-  `stepReferenceWords`, `instructionHeadingWords`, `ingredientUnitWords`,
+  `stepCounterWords`, `stepReferenceWords`, `instructionHeadingWords`,
+  `instructionPhraseWords`, `ingredientUnitWords`,
   `declaredIngredientUnitWords`, `undottedIngredientUnitWords`,
   `ingredientHalfWords` and `ingredientAmountWords`.
 - `durations.ts`, `ranges.ts`, `yields.ts`, `step-labels.ts`,
@@ -218,6 +219,10 @@ on every page, whatever language it declares; see
 - `writing-systems.ts` holds rules that belong to a script and not a language:
   full-width digits and punctuation, numerals written in Chinese characters, and
   where a word ends in a script written without spaces. They are for matching only, never for the text we return.
+- An accent can be part of its letter or a character of its own, which look the
+  same. Text is normalized to NFC before it is matched, except where we return
+  the rest of it, as after a Step Label: there `anyEncoding` makes the pattern
+  match every form.
 
 Words that only one Host's Scraper reads stay in that Scraper.
 

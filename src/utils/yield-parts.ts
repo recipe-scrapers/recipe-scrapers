@@ -4,6 +4,7 @@ import { wordPattern } from '@/languages/word-pattern'
 import {
   DIGIT,
   HAN_NUMERAL,
+  isHangul,
   isUnspaced,
   PARENTHETICAL,
   WORD_END,
@@ -74,7 +75,7 @@ const YIELD_AMOUNT = new RegExp(AMOUNT_RANGE, 'iu')
 
 /** The word right after the amount, allowing sizes: "large cookies". */
 const WORD_AFTER = new RegExp(
-  `^[\\s.:-]*(?:${wordPattern(words('sizes'))}\\s+)*(?<word>${wordPattern([...YIELD_WORD_MEANINGS.keys(), ...MEASURE_MEANINGS.keys()])})${YIELD_WORD_END}`,
+  `^[\\s.:-]*(?:${wordPattern(words('sizes'))}\\s+)*(?<word>${wordPattern([...YIELD_WORD_MEANINGS.keys(), ...MEASURE_MEANINGS.keys(), ...words('partial')])})${YIELD_WORD_END}`,
   'iu',
 )
 
@@ -144,7 +145,7 @@ function findYieldWord(before: string, after: string): { word?: YieldWord; isBar
 
   // "大人2人・子供1人" counts more people than the first number, but the remark
   // of "4人份（一家三口）" does not.
-  if (matchAfter && nameAfter && isUnspaced(nameAfter)) {
+  if (matchAfter && nameAfter && (isUnspaced(nameAfter) || isHangul(nameAfter))) {
     const others = rest.slice(matchAfter[0].length).replace(REMARK, '')
     if (OTHER_AMOUNT.test(others)) return { isBare: false }
   }
@@ -177,7 +178,7 @@ function findYieldWord(before: string, after: string): { word?: YieldWord; isBar
  * English; see `numbersInEnglish`.
  */
 export function splitYield(value: string): YieldParts | null {
-  const text = asciiAmounts(value)
+  const text = asciiAmounts(value.normalize('NFC'))
     .replace(OPTIONAL_PLURAL, '')
     .replace(SERVING_SIZE, '')
     .replace(/\s+/g, ' ')

@@ -24,6 +24,33 @@ const HAS_UNSPACED = new RegExp(UNSPACED_LETTER, 'u')
 /** Whether a text has any letter of a script written without spaces. */
 export const hasUnspacedLetter = (text: string): boolean => HAS_UNSPACED.test(text)
 
+/** A letter of Korean, whose words have spaces between them but take endings without one. */
+const HANGUL = String.raw`\p{Script=Hangul}`
+
+const STARTS_HANGUL = new RegExp(`^${HANGUL}`, 'u')
+
+/** Whether a vocabulary word is Korean. */
+export const isHangul = (word: string): boolean => STARTS_HANGUL.test(word)
+
+const HAS_HANGUL = new RegExp(HANGUL, 'u')
+
+/** Whether a text has any Korean letter. */
+export const hasHangul = (text: string): boolean => HAS_HANGUL.test(text)
+
+/**
+ * Pattern source for a word whose accents can be part of a letter or separate
+ * characters after it, which look the same: "bước" has three encodings. For
+ * text we return part of. Other text is normalized to NFC before matching.
+ */
+export const anyEncoding = (word: string): string =>
+  Array.from(word, (letter) => {
+    const parts = Array.from(letter.normalize('NFD'))
+    const last = parts.pop() ?? ''
+    const forms = new Set([letter, parts.join('').normalize('NFC') + last, parts.join('') + last])
+
+    return forms.size > 1 ? `(?:${[...forms].join('|')})` : letter
+  }).join('')
+
 /** Pattern source for a digit, ASCII or full-width. */
 export const DIGIT = String.raw`[\d\uff10-\uff19]`
 

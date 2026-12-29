@@ -12,9 +12,14 @@ import {
   INGREDIENT_UNIT_WORDS,
   UNDOTTED_INGREDIENT_UNIT_WORDS,
 } from '../ingredient-units'
-import { INSTRUCTION_HEADING_WORDS } from '../instruction-headings'
+import { INSTRUCTION_HEADING_WORDS, INSTRUCTION_PHRASE_WORDS } from '../instruction-headings'
 import { RANGE_WORDS } from '../ranges'
-import { STEP_LABEL_WORDS, STEP_ORDINAL_WORDS, STEP_REFERENCE_WORDS } from '../step-labels'
+import {
+  STEP_COUNTER_WORDS,
+  STEP_LABEL_WORDS,
+  STEP_ORDINAL_WORDS,
+  STEP_REFERENCE_WORDS,
+} from '../step-labels'
 import type { DurationWords } from '../types'
 import { YIELD_WORDS } from '../yields'
 
@@ -28,7 +33,9 @@ const COMBINED = {
   ingredientHalfWords: Object.values(INGREDIENT_HALF_WORDS),
   ingredientUnitWords: INGREDIENT_UNIT_WORDS,
   instructionHeadingWords: INSTRUCTION_HEADING_WORDS,
+  instructionPhraseWords: INSTRUCTION_PHRASE_WORDS,
   rangeWords: RANGE_WORDS,
+  stepCounterWords: STEP_COUNTER_WORDS,
   stepLabelWords: STEP_LABEL_WORDS,
   stepOrdinalWords: STEP_ORDINAL_WORDS,
   stepReferenceWords: STEP_REFERENCE_WORDS,
@@ -74,10 +81,12 @@ describe('Language Vocabularies', () => {
   })
 
   it('gives each duration word one meaning across languages', () => {
-    const units = new Map<string, keyof DurationWords>()
+    type Unit = Exclude<keyof DurationWords, 'numerals'>
+    const units = new Map<string, Unit>()
 
-    for (const words of DURATION_WORDS) {
-      for (const unit of Object.keys(words) as (keyof DurationWords)[]) {
+    // Numerals stand before a unit: "일" is a day after a number and "one" before a minute.
+    for (const { numerals: _, ...words } of DURATION_WORDS) {
+      for (const unit of Object.keys(words) as Unit[]) {
         for (const word of words[unit] ?? []) {
           expect([word, units.get(word) ?? unit]).toEqual([word, unit])
           units.set(word, unit)

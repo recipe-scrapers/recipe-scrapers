@@ -172,7 +172,7 @@ describe('parseMinutes', () => {
 
   it.each([
     '1 t 30 min',
-    '30분',
+    '30 นาที',
     '两小时 30 min',
     '一天\uff0c30分钟',
     '数天\uff0c30分钟',

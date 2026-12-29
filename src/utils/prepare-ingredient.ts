@@ -14,7 +14,9 @@ import {
   COLONS,
   HAN_NUMBER_PART,
   HAN_NUMERAL,
+  hasHangul,
   hasUnspacedLetter,
+  isHangul,
   isUnspaced,
   PARENTHETICAL,
   parseHanNumeral,
@@ -61,7 +63,7 @@ interface UnitVocabulary {
   /** An amount and a unit of several words, as in "2 c. à soupe". */
   phrase: RegExp
   /**
-   * A whole number and its fraction: "1 e 1/2", "1 et demie", "1 càc et demie".
+   * A whole number and its fraction: "1 e 1/2", "1 et demie", "1 càc et demie", "1 lít rưỡi".
    * It can be the upper end of a range, as in "1 to 1 and 1/2".
    */
   mixed: RegExp
@@ -73,10 +75,12 @@ interface UnitVocabulary {
   wordRange: RegExp
   /** What can follow an amount at the end of a line: a unit, or nothing. */
   lastUnit: RegExp
-  /** An amount in digits with its unit, in a script without spaces. */
+  /** An amount in digits with its unit, in Chinese, Japanese or Korean. */
   digits: RegExp
   /** An amount in Chinese numerals with its unit. */
   numerals: RegExp
+  /** An amount in Korean words with its unit, as in "두 개". */
+  numberWords: RegExp
   /** The upper end of a range that repeats its unit, as in "大さじ1〜大さじ2". */
   upperEnd: RegExp
 }
@@ -98,8 +102,19 @@ const ENGLISH_RANGE_WORDS = ['to', 'or', 'of']
 const amountWords = (group: keyof IngredientAmountWords) =>
   INGREDIENT_AMOUNT_WORDS.flatMap((language) => language[group] ?? [])
 
-const yieldWords = (group: 'approximations' | 'leadIns') =>
-  YIELD_WORDS.flatMap((language) => language[group] ?? []).filter(isUnspaced)
+const yieldWords = (
+  group: 'approximations' | 'leadIns',
+  isScript: (word: string) => boolean = isUnspaced,
+) => YIELD_WORDS.flatMap((language) => language[group] ?? []).filter(isScript)
+
+/** The "about" that Korean attaches to a unit, as in "3개정도". */
+const hangulAbout = () => wordPattern(yieldWords('approximations', isHangul))
+
+/** Where a Korean unit ends. Unlike a Chinese one, it can be the start of a longer word: "3개월". */
+const hangulEnd = () => `${hangulAbout()}?(?![\\p{L}\\p{N}])`
+
+/** The half of "1컵 반". */
+const hangulHalf = () => `\\s?${wordPattern(amountWords('halves').filter(isHangul))}`
 
 /** Metric units, which are written the same in scripts without spaces. */
 const METRIC = '(?:kg|mg|ml|cl|dl|cc|cm|mm|g|l)(?![a-z])'
@@ -116,8 +131,8 @@ const CALCULATION = /^\s*[+\uff0b\u00d7\u2715*x]/iu
 const BEFORE_LAST_AMOUNT = /[\s:,\u2013-]+$/
 
 function buildPatterns() {
-  // Japanese also joins a whole number to its fraction with a middle dot.
-  const joiner = `(?:${wordPattern(amountWords('fractionJoiners'))}|\\u30fb)`
+  // A plus sign also joins a whole number to its fraction, and in Japanese a middle dot.
+  const joiner = `(?:${wordPattern(amountWords('fractionJoiners'))}|\\u30fb|\\+)`
   const part = String.raw`(?:\d+[/\u2044]\d+|${VULGAR_FRACTION})`
   // One amount: `2`, `1.5`, `1/2`, `½`, `1 1/2`, `1½` or `1と1/2`.
   const number = String.raw`(?:${part}|\d+(?:[.,]\d+)*(?:(?:\s*${joiner}\s*|\s+|-)${part}|\s*${VULGAR_FRACTION})?)`
@@ -137,7 +152,7 @@ function buildPatterns() {
     remarks: new RegExp(PARENTHETICAL, 'gu'),
     /** Words that introduce an amount, and signs that lead to it. */
     before: new RegExp(
-      `(?:\\s|[${COLONS},\\uff0c\\u3001\\u2026\\u30fb]|${wordPattern(yieldWords('leadIns'))})+$`,
+      `(?:\\s|[${COLONS},\\uff0c\\u3001\\u2026\\u30fb]|${wordPattern(yieldWords('leadIns'))}|(?<!\\p{L})${wordPattern(yieldWords('leadIns', isHangul))})+$`,
       'u',
     ),
     /** What follows an amount that only describes the food: "6枚切り", "5cm角". */
@@ -152,10 +167,18 @@ function buildPatterns() {
       `^\\s*(?:\\u3001|${RANGE_SIGN}|${wordPattern(RANGE_WORDS.flat().filter(isUnspaced))})\\s*(?:${HAN_NUMERAL}|\\d)`,
       'u',
     ),
+    /** The same after an amount in Korean words: "한 개 또는 두 개". */
+    otherWordEnd: new RegExp(
+      `^\\s*(?:${RANGE_SIGN}|${wordPattern(RANGE_WORDS.flat().filter(isHangul))})\\s*(?:\\d|${wordPattern(amountWords('numberWords'))})`,
+      'u',
+    ),
     /** A number in the text before an amount, and not in a name such as "T45". */
     otherNumber: new RegExp(`(?<![\\p{L}\\d])(?:\\d|${VULGAR_FRACTION})`, 'u'),
     /** An "about" after an amount, as in "500g前後". */
-    after: new RegExp(`^${wordPattern(yieldWords('approximations'))}(?![\\p{L}\\p{N}])`, 'u'),
+    after: new RegExp(
+      `^(?:${wordPattern(yieldWords('approximations'))}|\\s?${hangulAbout()})(?![\\p{L}\\p{N}])`,
+      'u',
+    ),
   }
 }
 
@@ -183,7 +206,7 @@ const escaped = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, String.raw
  * `undotted` the words that mean something else with a dot.
  */
 function spellings(unit: string, names: readonly string[], undotted: readonly string[]): string[] {
-  if (isUnspaced(unit)) return [unit]
+  if (isUnspaced(unit) || isHangul(unit)) return [unit]
 
   const [first = '', ...others] = unit.split(' ')
   const last = others.at(-1)
@@ -263,9 +286,12 @@ function buildVocabulary(
   const names = Object.values(definitions).flatMap(namesOf).filter(Boolean)
   const phrases = names.filter((name) => name.includes(' ') && !isUnspaced(name))
   const units = names.filter(isUnspaced)
-  const counted = wordPattern([...units, ...amountWords('counters')].map(escaped))
-  const unitAfter = `(?:${counted}|${wordPattern(amountWords('sizes'))}${counted})`
-  const half = `(?<half>${wordPattern(amountWords('halves'))})?`
+  const counters = amountWords('counters')
+  const counted = wordPattern([...units, ...counters.filter(isUnspaced)].map(escaped))
+  const hangulUnits = [...names, ...counters].filter(isHangul).map(escaped)
+  const hangulUnit = `${wordPattern(hangulUnits)}(?=(?:${hangulHalf()})?${hangulEnd()})`
+  const unitAfter = `(?:${counted}|${wordPattern(amountWords('sizes'))}${counted}|${hangulUnit})`
+  const half = `(?<half>${wordPattern(amountWords('halves').filter(isUnspaced))}|${hangulHalf()}(?=${hangulEnd()}))?`
   const { amount, number, part, range } = patterns()
   const unitBefore = wordPattern(amountWords('unitsBefore'))
   // The parser also reads a unit's ID, which is its singular: "cup".
@@ -276,6 +302,8 @@ function buildVocabulary(
   const allHalves = Object.values(INGREDIENT_HALF_WORDS)
   const joiner = wordPattern(allHalves.flatMap(({ joiners }) => joiners))
   const anyHalf = wordPattern(allHalves.flatMap(({ halves }) => halves))
+  // It halves the word before it, also one that is no unit we can name: "1 chén rưỡi".
+  const halfAfter = wordPattern(allHalves.flatMap(({ halvesAfter = [] }) => halvesAfter))
   const partitive = wordPattern(allHalves.flatMap(({ partitives = [] }) => partitives))
   // English is not one of the languages with declared words, so it has none.
   const ownHalves = INGREDIENT_HALF_WORDS[language]
@@ -288,7 +316,7 @@ function buildVocabulary(
   return {
     definitions,
     mixed: new RegExp(
-      `^(?<head>${noNumber})(?<![\\p{L}.,/])(?<from>${number}${range})?(?<whole>\\d+)(?<unit>\\s*${spacedUnit})?(?:\\s+${joiner}\\s+|\\s*&\\s*)(?:(?<part>${part})|${anyHalf}(?![\\p{L}-]))`,
+      `^(?<head>${noNumber})(?<![\\p{L}.,/])(?<from>${number}${range})?(?<whole>\\d+)(?:(?<unit>\\s*${spacedUnit})?(?:\\s+${joiner}\\s+|\\s*&\\s*)(?:(?<part>${part})|${anyHalf}(?![\\p{L}-]))|(?<halved>\\s*${spacedUnit}|\\s+\\p{L}+)?\\s+${halfAfter}(?![\\p{L}-]))`,
       'iu',
     ),
     half:
@@ -315,6 +343,10 @@ function buildVocabulary(
       `(?<!${HAN_NUMERAL}|\\d)(?<amount>${HAN_NUMERAL}+)(?<after>${unitAfter})${half}`,
       'giu',
     ),
+    numberWords: new RegExp(
+      `(?<![\\p{L}\\p{N}])(?<amount>${wordPattern([...amountWords('numberWords'), ...amountWords('halves').filter(isHangul)])})\\s?(?<after>${hangulUnit})${half}`,
+      'u',
+    ),
     upperEnd: new RegExp(
       `^${range}(?:(?<before>${unitBefore})\\s*(?<last>${number})|(?<first>${number})\\s*(?<after>${unitAfter}|${METRIC}))`,
       'iu',
@@ -334,7 +366,8 @@ function vocabularyFor(
   const key = callerUnits ?? unitsOfMeasure
   const code = language?.split(/[-_]/)[0]?.toLowerCase() ?? ''
   // The script shows the language when the page declares none, or another one.
-  const fromScript = hasUnspacedLetter(line) ? 'zh' : ''
+  const fromHangul = hasHangul(line) ? 'ko' : ''
+  const fromScript = hasUnspacedLetter(line) ? 'zh' : fromHangul
   const known = Object.hasOwn(DECLARED_INGREDIENT_UNIT_WORDS, code) ? code : fromScript
   const byLanguage = vocabularies.get(key) ?? new Map<string, UnitVocabulary>()
   const vocabulary =
@@ -487,8 +520,28 @@ function findNumerals(text: string, vocabulary: UnitVocabulary, decimal: string)
   return attached.length === 1 ? attached[0] : undefined
 }
 
+/** Finds an amount in Korean words, as in "양파 반 개" (half an onion). */
+function findNumberWords(text: string, vocabulary: UnitVocabulary, decimal: string): FoundAmount {
+  const match = vocabulary.numberWords.exec(text)
+  if (!match) return undefined
+
+  const { amount = '', after: unit = '', half } = match.groups ?? {}
+  // A half is not one of the number words, which start at one.
+  const value = amountWords('numberWords').indexOf(amount) + 1 || 0.5
+  const end = match.index + match[0].length
+  const found = {
+    amount: String(value).replace('.', decimal),
+    unit,
+    start: match.index,
+    end,
+  }
+  if (half) return withHalf(found, text, decimal)
+
+  return patterns().otherWordEnd.test(text.slice(end)) ? null : found
+}
+
 /**
- * Finds a line's amount and its unit, in digits or else in Chinese numerals.
+ * Finds a line's amount and its unit, in digits or else in words.
  * Remarks in parentheses are not looked into.
  */
 function findUnspacedAmount(
@@ -504,17 +557,20 @@ function findUnspacedAmount(
   if (found !== undefined) return found
 
   const numeral = findNumerals(text, vocabulary, decimal)
+  if (numeral !== undefined) return numeral
 
-  return numeral === undefined ? length : numeral
+  const word = findNumberWords(text, vocabulary, decimal)
+
+  return word === undefined ? length : word
 }
 
 /**
- * Writes a line in a script without spaces in the order the parser reads best:
+ * Writes a Chinese, Japanese or Korean line in the order the parser reads best:
  * amount, unit, then the rest. Other lines, and those without an amount we are
  * sure of, are returned as they are.
  */
 function amountFirst(line: string, vocabulary: UnitVocabulary, decimal: string): string {
-  if (!hasUnspacedLetter(line)) return line
+  if (!hasUnspacedLetter(line) && !hasHangul(line)) return line
 
   const found = findUnspacedAmount(line, vocabulary, decimal)
   if (!found) return line
@@ -549,12 +605,13 @@ function amountInDigits(
     const mixed = vocabulary.mixed.exec(text)
     if (!mixed) return text
 
-    const { head = '', from = '', whole = '', part = '1/2', unit = '' } = mixed.groups ?? {}
+    const { head = '', from = '', whole = '', part = '1/2' } = mixed.groups ?? {}
+    const { unit = '', halved = '' } = mixed.groups ?? {}
     const rest = text.slice(mixed[0].length)
     // "1 càc et 1/2 citron" is a teaspoon and half a lemon.
     const isOne = isAmount(head, rest) && (!unit || vocabulary.afterUnitHalf.test(rest))
 
-    return isOne ? `${head}${from}${writeAmount(`${whole} ${part}`)}${unit}${rest}` : text
+    return isOne ? `${head}${from}${writeAmount(`${whole} ${part}`)}${unit}${halved}${rest}` : text
   }
   // Once for each end of a range.
   const text = withMixed(withMixed(line))
@@ -627,7 +684,7 @@ function decimalSeparatorOf(text: string, language: string | null | undefined): 
  *
  * Keep the original line to show: the text returned is only for parsing.
  *
- * @param line One ingredient, as the page wrote it
+ * @param ingredient One ingredient, as the page wrote it
  * @param context The parser's units, the line's language, and your own options
  *
  * @example
@@ -639,9 +696,11 @@ function decimalSeparatorOf(text: string, language: string | null | undefined): 
  * ```
  */
 export function prepareIngredient(
-  line: string,
+  ingredient: string,
   { unitsOfMeasure, language, options = {} }: PrepareIngredientContext,
 ): PreparedIngredient {
+  // An accent can be a character of its own, which looks the same: "te\u0301p".
+  const line = ingredient.normalize('NFC')
   const vocabulary = vocabularyFor(unitsOfMeasure, options.additionalUOMs, language, line)
   // Moving an amount across a line break would give it to another ingredient.
   const isOneLine = !/[\r\n]/.test(line.trim())

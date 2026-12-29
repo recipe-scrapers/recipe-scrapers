@@ -32,6 +32,11 @@ import {
   ingredientUnitWords as ja,
 } from './ja'
 import {
+  declaredIngredientUnitWords as koDeclared,
+  ingredientAmountWords as koAmounts,
+  ingredientUnitWords as ko,
+} from './ko'
+import {
   declaredIngredientUnitWords as nlDeclared,
   ingredientHalfWords as nlHalf,
   ingredientUnitWords as nl,
@@ -55,6 +60,11 @@ import {
 } from './sv'
 import type { IngredientAmountWords, IngredientHalfWords, IngredientUnitWords } from './types'
 import {
+  declaredIngredientUnitWords as viDeclared,
+  ingredientHalfWords as viHalf,
+  ingredientUnitWords as vi,
+} from './vi'
+import {
   declaredIngredientUnitWords as zhDeclared,
   ingredientAmountWords as zhAmounts,
   ingredientUnitWords as zh,
@@ -76,6 +86,8 @@ export const INGREDIENT_UNIT_WORDS: readonly IngredientUnitWords[] = [
   sk,
   ja,
   zh,
+  ko,
+  vi,
 ]
 
 /**
@@ -97,6 +109,8 @@ export const DECLARED_INGREDIENT_UNIT_WORDS: Readonly<Record<string, IngredientU
   sk: skDeclared,
   ja: jaDeclared,
   zh: zhDeclared,
+  ko: koDeclared,
+  vi: viDeclared,
   nb: noDeclared,
   nn: noDeclared,
 }
@@ -129,7 +143,12 @@ export const INGREDIENT_HALF_WORDS: Readonly<Record<string, IngredientHalfWords>
   no: noHalf,
   nb: noHalf,
   nn: noHalf,
+  vi: viHalf,
 }
 
 /** The words around ingredient amounts, of every language that has them. */
-export const INGREDIENT_AMOUNT_WORDS: readonly IngredientAmountWords[] = [zhAmounts, jaAmounts]
+export const INGREDIENT_AMOUNT_WORDS: readonly IngredientAmountWords[] = [
+  zhAmounts,
+  jaAmounts,
+  koAmounts,
+]
