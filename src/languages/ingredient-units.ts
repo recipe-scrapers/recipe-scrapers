@@ -9,7 +9,7 @@ import {
   ingredientUnitWords as de,
   undottedIngredientUnitWords as deUndotted,
 } from './de'
-import { ingredientUnitWords as en } from './en'
+import { ingredientHalfWords as enHalf, ingredientUnitWords as en } from './en'
 import {
   declaredIngredientUnitWords as esDeclared,
   ingredientHalfWords as esHalf,
@@ -113,9 +113,11 @@ export const UNDOTTED_INGREDIENT_UNIT_WORDS: Readonly<Record<string, readonly st
 /**
  * The words for halves, by language. A half after a whole number is read on
  * every page, but one on its own needs its language declared: "halve" is also
- * an English verb.
+ * an English verb. One on its own is never read in English, where it is often
+ * part of a food: "half and half", "half-fat milk".
  */
 export const INGREDIENT_HALF_WORDS: Readonly<Record<string, IngredientHalfWords>> = {
+  en: enHalf,
   de: deHalf,
   nl: nlHalf,
   fr: frHalf,

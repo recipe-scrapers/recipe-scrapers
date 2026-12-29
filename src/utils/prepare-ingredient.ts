@@ -262,11 +262,16 @@ function buildVocabulary(
   const half = `(?<half>${wordPattern(amountWords('halves'))})?`
   const { amount, number, part, range } = patterns()
   const unitBefore = wordPattern(amountWords('unitsBefore'))
-  const spacedUnit = wordPattern(names.filter((name) => !isUnspaced(name)).map(escaped))
+  // The parser also reads a unit's ID, which is its singular: "cup".
+  const allNames = Object.entries({ ...unitsOfMeasure, ...definitions })
+    .flatMap(([id, unit]) => [id, ...namesOf(unit)])
+    .filter(Boolean)
+  const spacedUnit = wordPattern(allNames.filter((name) => !isUnspaced(name)).map(escaped))
   const allHalves = Object.values(INGREDIENT_HALF_WORDS)
   const joiner = wordPattern(allHalves.flatMap(({ joiners }) => joiners))
   const anyHalf = wordPattern(allHalves.flatMap(({ halves }) => halves))
   const partitive = wordPattern(allHalves.flatMap(({ partitives = [] }) => partitives))
+  // English is not one of the languages with declared words, so it has none.
   const ownHalves = INGREDIENT_HALF_WORDS[language]
   const notName = ownHalves?.names ? `(?!${wordPattern(ownHalves.names)}(?!\\p{L}))` : ''
   const noNumber = '[^\\d\\u00bc-\\u00be\\u2150-\\u215e]*'
@@ -277,7 +282,7 @@ function buildVocabulary(
   return {
     definitions,
     mixed: new RegExp(
-      `^(?<head>${noNumber})(?<![\\p{L}.,/])(?<whole>\\d+)(?<unit>\\s*${spacedUnit})?\\s+${joiner}\\s+(?:(?<part>${part})|${anyHalf}(?![\\p{L}-]))`,
+      `^(?<head>${noNumber})(?<![\\p{L}.,/])(?<whole>\\d+)(?<unit>\\s*${spacedUnit})?(?:\\s+${joiner}\\s+|\\s*&\\s*)(?:(?<part>${part})|${anyHalf}(?![\\p{L}-]))`,
       'iu',
     ),
     half:

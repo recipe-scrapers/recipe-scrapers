@@ -1,5 +1,6 @@
 import type {
   DurationWords,
+  IngredientHalfWords,
   IngredientUnitWords,
   InstructionHeadingWords,
   RangeWords,
@@ -105,4 +106,10 @@ export const ingredientUnitWords: IngredientUnitWords = {
   deciliter: ['decilitre', 'decilitres'],
   centiliter: ['centilitre', 'centilitres'],
   milliliter: ['millilitre', 'millilitres'],
+}
+
+export const ingredientHalfWords: IngredientHalfWords = {
+  joiners: ['and'],
+  halves: ['half', 'a half', 'one half'],
+  partitives: ['of'],
 }
