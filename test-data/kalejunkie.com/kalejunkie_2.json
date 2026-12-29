@@ -1,0 +1,111 @@
+{
+  "author": "Nicole Modic",
+  "description": "This bright and vibrant Summer Citrus Salad with Lemon-Shallot Vinaigrette is filled with oranges, grapefruit, and a blend of three crisp lettuces for the ultimate summertime salad. It's a copycat of a recipe from the popular Los Angeles health food store, Erewhon, and is perfect for cooling down on those warm summer days!",
+  "yields": "4 servings",
+  "siteName": "KaleJunkie",
+  "category": ["Main Course", "Salad"],
+  "cookTime": null,
+  "prepTime": 10,
+  "totalTime": 12,
+  "cuisine": ["American"],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [
+    "LowFatDiet",
+    "LowLactoseDiet",
+    "LowSaltDiet",
+    "VeganDiet",
+    "VegetarianDiet"
+  ],
+  "keywords": ["Dairy Free", "gluten-free", "Grain Free", "Refined Sugar Free", "Vegan"],
+  "canonicalUrl": "https://kalejunkie.com/summer-citrus-salad-with-lemon-shallot-vinaigrette-erewhon-copycat/",
+  "host": "kalejunkie.com",
+  "language": "en-US",
+  "title": "Summer Citrus Salad with Lemon-Shallot Vinaigrette (Erewhon Copycat)",
+  "ingredients": [
+    {
+      "name": "For the Salad",
+      "items": [
+        {
+          "value": "1 Cup Radicchio (sliced thin - this is approximately 1/2 a head)"
+        },
+        {
+          "value": "1 Small Bunch Curly Kale (stems removed and chopped thin - this is approximately 1/2 cup)"
+        },
+        {
+          "value": "1 Head Romaine Lettuce (this is approximately 2 cups)"
+        },
+        {
+          "value": "2 Avocados (chopped)"
+        },
+        {
+          "value": "1 Large Grapefruit (segmented & cut into 1-inch pieces)"
+        },
+        {
+          "value": "1 Orange (segmented & cut into 1-inch pieces)"
+        },
+        {
+          "value": "1/2 Cup Sunflower Seeds (salted or unsalted - use what you have!)"
+        }
+      ]
+    },
+    {
+      "name": "For the Dressing",
+      "items": [
+        {
+          "value": "1/3 Cup Olive Oil"
+        },
+        {
+          "value": "2 Shallots (finely chopped)"
+        },
+        {
+          "value": "2 Cloves Garlic (mashed)"
+        },
+        {
+          "value": "1 Tablespoon Dijon Mustard"
+        },
+        {
+          "value": "1 Lemon (zested and juiced)"
+        },
+        {
+          "value": "1/2 Teaspoon Kosher Salt"
+        },
+        {
+          "value": "1/2 Teaspoon Ground Black Pepper"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "To make this salad, start by preparing the dressing. Add the dressing ingredients (the olive oil, shallots, garlic, dijon mustard, lemon, kosher salt, and ground black pepper) to a small bowl and whisk until fully combined."
+        },
+        {
+          "value": "Taste and adjust the seasonings as needed, then set the dressing aside and prepare the rest of the salad."
+        },
+        {
+          "value": "Next, wash and chop the radicchio, kale, and romaine, and transfer them to a large bowl."
+        },
+        {
+          "value": "Then, cut the avocado and add it to the bowl alongside the sunflower seeds."
+        },
+        {
+          "value": "Peel, segment, and chop the orange and grapefruit and add them to the salad bowl"
+        },
+        {
+          "value": "Finally, pour in the dressing and toss to fully combine."
+        },
+        {
+          "value": "Once the salad is tossed, taste and adjust the seasonings as needed. Then, serve and enjoy!"
+        }
+      ]
+    }
+  ],
+  "image": "https://kalejunkie.com/wp-content/uploads/2024/07/KJ-Citrus-Salad-with-Lemon-Shallot-Vinaigrette-9.jpg"
+}

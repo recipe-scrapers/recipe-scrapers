@@ -1,0 +1,114 @@
+{
+  "author": "Sam",
+  "description": "A decadent and ultra delicious warm chocolate malva pudding with hot fudgy sauce recipe",
+  "yields": "6 servings",
+  "siteName": "Drizzle and Dip",
+  "category": ["Baking", "Desserts"],
+  "cookTime": 45,
+  "prepTime": 10,
+  "totalTime": 55,
+  "cuisine": ["South African"],
+  "cookingMethod": null,
+  "rating": {
+    "value": 5,
+    "count": 4
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["best malva pudding", "chocolate", "chocolate malva pudding", "hot chocolate sauce"],
+  "canonicalUrl": "https://drizzleanddip.com/2024/03/22/the-best-chocolate-malva-pudding/",
+  "host": "drizzleanddip.com",
+  "language": "en-US",
+  "title": "The best chocolate malva pudding",
+  "ingredients": [
+    {
+      "name": "Chocolate malva pudding",
+      "items": [
+        {
+          "value": "200 gms (1 cup of white sugar)"
+        },
+        {
+          "value": "1 large free-range egg"
+        },
+        {
+          "value": "140 gms flour (1 cup aerated scooped and levelled flour)"
+        },
+        {
+          "value": "6 Tbs cocoa powder"
+        },
+        {
+          "value": "50 gms melted Lurpak butter"
+        },
+        {
+          "value": "1 tsp baking soda/bicarb"
+        },
+        {
+          "value": "1 tsp white vinegar"
+        },
+        {
+          "value": "250 ml / 1 cup milk"
+        }
+      ]
+    },
+    {
+      "name": "Chocolate sauce",
+      "items": [
+        {
+          "value": "250 ml cream (1 cup)"
+        },
+        {
+          "value": "100 gm Lurpak salted butter"
+        },
+        {
+          "value": "90 gms sugar (1/3 cup)"
+        },
+        {
+          "value": "100 gms Good quality dark chocolate such as Lindt 70%"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Preheat the oven to 180 C (350F) and butter a medium sized ceramic oven dish with butter."
+        },
+        {
+          "value": "Using an electric mixer, beat the egg, and sugar on high for about 5 minutes until pale and fluffy."
+        },
+        {
+          "value": "In a separate bowl sift or whisk the flour, cocoa and bicarb of soda together."
+        },
+        {
+          "value": "Melt the butter in the microwave and then add the vinegar and add that to the batter."
+        },
+        {
+          "value": "whilst the mixer is still going alternate between adding the flour/cocoa and the milk in parts until it's well combined"
+        },
+        {
+          "value": "Pour the batter into a greased baking dish approx. 20cm in diameter (glass Pyrex or ceramic works well)."
+        },
+        {
+          "value": "Spray the one side of a piece of with foil well with baking spray, cover the pudding properly and bake for 45 minutes."
+        },
+        {
+          "value": "The pudding is ready when it has risen and is springy to the touch."
+        },
+        {
+          "value": "While the Malva pudding is baking, make the chocolate sauce. Place all the ingredients into a double boiler or in a bowl over a small pot of boiling water and stir until the sugar has dissolved and the chocolate melted. You should have a smooth warm sauce."
+        },
+        {
+          "value": "As soon as the malva pudding comes out the oven, pour over ¾ of the sauce. It will seem like a lot but it does soak in. Reserve the rest to serve warm with the pudding."
+        },
+        {
+          "value": "Serve chocolate Malva with vanilla ice cream or fresh whipped cream."
+        }
+      ]
+    }
+  ],
+  "image": "https://drizzleanddip.com/wp-content/uploads/2024/03/7O9A1599.jpg"
+}

@@ -1,0 +1,85 @@
+{
+  "author": "Michael's Restaurant",
+  "description": null,
+  "yields": "4 servings",
+  "siteName": "Food Republic",
+  "category": [],
+  "cookTime": 40,
+  "prepTime": 20,
+  "totalTime": 60,
+  "cuisine": ["Dutch"],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.foodrepublic.com/recipes/dutch-white-asparagus-recipe/",
+  "host": "foodrepublic.com",
+  "language": "en-US",
+  "title": "Dutch White Asparagus Recipe",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "12 spears Dutch white asparagus"
+        },
+        {
+          "value": "1/2 each Meyer lemon"
+        },
+        {
+          "value": "2 cups water"
+        },
+        {
+          "value": "1 cup grated Parmesan cheese"
+        },
+        {
+          "value": "1/2 cup Chardonnay"
+        },
+        {
+          "value": "1/2 cup white wine vinegar"
+        },
+        {
+          "value": "2 sprigs fresh thyme"
+        },
+        {
+          "value": "1/2 cup shallots"
+        },
+        {
+          "value": "small chunk of Parmesan rind"
+        },
+        {
+          "value": "4 tablespoons unsalted butter"
+        },
+        {
+          "value": "4 fresh eggs"
+        },
+        {
+          "value": "4 slices prosciutto"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "After peeling and trimming the asparagus, steam it in citrus water — water with Meyer lemon, orange and grapefruit slices — until fork tender."
+        },
+        {
+          "value": "In a pot add the Chardonnay, white wine vinegar, thyme, shallots and chunk of Parmesan rind; reduce about a quarter."
+        },
+        {
+          "value": "Remove from heat and slowly whisk in cubes of butter until sauce is thick and glossy."
+        },
+        {
+          "value": "Pour 2 tablespoons of beurre blanc on a plate, top it with a poached egg, steamed white asparagus, prosciutto and grated Parmesan."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.foodrepublic.com/img/gallery/dutch-white-asparagus-recipe/intro-import.jpg"
+}

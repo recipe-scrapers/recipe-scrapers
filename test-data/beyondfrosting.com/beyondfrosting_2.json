@@ -1,0 +1,135 @@
+{
+  "author": "Julianne Dell",
+  "description": "This no-bake strawberry cheesecake is the perfect summer dessert, with a cool and creamy filling made with fresh strawberry purée set in a crunchy graham cracker crust.",
+  "yields": "8-10 servings",
+  "siteName": "Beyond Frosting",
+  "category": ["Cheesecake"],
+  "cookTime": null,
+  "prepTime": 300,
+  "totalTime": 300,
+  "cuisine": ["American"],
+  "cookingMethod": "No-Bake",
+  "rating": null,
+  "equipment": ["9-inch Springform pan", "Angled Spatula"],
+  "reviews": {},
+  "nutrients": {
+    "servingSize": "1 Slice",
+    "calories": "610 calories",
+    "fatContent": "42.6 g",
+    "saturatedFatContent": "25.3 g",
+    "transFatContent": "0.5 g",
+    "carbohydrateContent": "53.3 g",
+    "sugarContent": "38.7 g",
+    "proteinContent": "6.3 g",
+    "sodiumContent": "306.5 mg",
+    "fiberContent": "2.2 g",
+    "cholesterolContent": "113.6 mg"
+  },
+  "dietaryRestrictions": [],
+  "keywords": ["no-bake strawberry cheesecake", "no-bake cheesecake", "strawberry cheesecake"],
+  "canonicalUrl": "https://beyondfrosting.com/no-bake-strawberry-cheesecake/",
+  "host": "beyondfrosting.com",
+  "language": "en-US",
+  "title": "No-Bake Strawberry Cheesecake",
+  "ingredients": [
+    {
+      "name": "For the Crust",
+      "items": [
+        {
+          "value": "2 cups (224g) graham cracker crumbs (about 2 sleeves)"
+        },
+        {
+          "value": "6 tablespoons (84g) unsalted butter, melted"
+        }
+      ]
+    },
+    {
+      "name": "For the Cheesecake Filling",
+      "items": [
+        {
+          "value": "1 lb (16oz) fresh strawberries, washed and hulled"
+        },
+        {
+          "value": "4 ounces (113g) white chocolate bar, chopped and melted"
+        },
+        {
+          "value": "1 cup (236ml) heavy whipping cream, cold"
+        },
+        {
+          "value": "½ cup (65g) powdered sugar"
+        },
+        {
+          "value": "16 ounces (452) full-fat cream cheese, at room temperature"
+        },
+        {
+          "value": "½ cup (95g) granulated sugar"
+        },
+        {
+          "value": "1 teaspoon (5ml) pure vanilla extract"
+        }
+      ]
+    },
+    {
+      "name": "For the Topping",
+      "items": [
+        {
+          "value": "¾ cup (177ml) heavy whipping cream, cold"
+        },
+        {
+          "value": "½ cup (65g) powdered sugar"
+        },
+        {
+          "value": "Additional fresh strawberries for garnish"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": "For the Crust",
+      "items": [
+        {
+          "value": "Prepare a 9-inch springform pan by lightly greasing the edges of the pan with cooking spray, and then wiping gently with a paper towel."
+        },
+        {
+          "value": "Grind the graham crackers into a fine crumb using a food processor or blender. Combine the melted butter and graham cracker crumbs, stirring until well combined."
+        },
+        {
+          "value": "Pour the crumbs into the springform pan and press firmly into the bottom and up on the sides of the pan to create the crust. Refrigerate the crust while preparing the filling."
+        }
+      ]
+    },
+    {
+      "name": "For the Filling",
+      "items": [
+        {
+          "value": "Wash and hull the strawberries. Puree them in a food processor or blender until smooth, yielding about 1¾ cups of puree."
+        },
+        {
+          "value": "Transfer the puree to a medium-sized saucepan. Heat over medium to medium-low heat, stirring as needed to prevent burning and sticking, until the mixture reduces to about ½ cup. This can take up to 30 minutes. Allow the mixture to cool completely. Refrigerate to speed up the cooling process."
+        },
+        {
+          "value": "Chop the white chocolate bar into smaller pieces. Microwave at 50% power in 30-second increments, stirring each time until the chocolate is melted. Stir until completely smooth. Set aside to cool."
+        },
+        {
+          "value": "Prepare the whipped cream. Chill the mixing bowl and beater blade for 5-10 minutes in the freezer or refrigerator. Beat the heavy cream in the chilled bowl and using the whisk attachment and beat at a high speed until the cream thickens to soft peaks. Add the powdered sugar and continue beating on high speed until stiff peaks form. If needed, transfer to a separate bowl and set aside."
+        },
+        {
+          "value": "Next beat the cream cheese until it’s completely smooth, scraping down the sides of the bowl as needed. Add the granulated sugar and vanilla extract and continue beating until smooth. Then add the melted chocolate and strawberry puree, beating until combined."
+        },
+        {
+          "value": "Finally, slowly fold in the whipped cream until it’s completely smooth. Pour the filling into the prepared cooled crust, spreading evenly. Refrigerate for 3-4 hours until it’s firm."
+        }
+      ]
+    },
+    {
+      "name": "For the Topping",
+      "items": [
+        {
+          "value": "Prepare another batch of whipped cream following the instructions above. Use a large piping bag to pipe the borders of the cheesecake. Garnish with fresh fruit."
+        }
+      ]
+    }
+  ],
+  "image": "https://beyondfrosting.com/wp-content/uploads/2024/08/No-Bake-Strawberry-Cheesecake-6120-2-225x225.jpg"
+}

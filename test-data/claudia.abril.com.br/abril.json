@@ -1,0 +1,100 @@
+{
+  "author": "CLAUDIA",
+  "description": "Derreta a manteiga e refogue a cebola até ficar transparente. Junte a carne e tempere com o sal. Mexa até a carne dourar de todos os lados. Acrescente a mostarda, o catchup, a pimenta-do-reino e o tomate picado. Cozinhe até formar um molho espesso. Se necessário, adicione água quente aos poucos. Quando o molho estiver […]",
+  "yields": "4 servings",
+  "siteName": "CLAUDIA",
+  "category": ["Carne"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 30,
+  "cuisine": ["Brasileira"],
+  "cookingMethod": null,
+  "rating": {
+    "value": 4,
+    "count": 27
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://claudia.abril.com.br/receitas/estrogonofe-de-carne",
+  "host": "claudia.abril.com.br",
+  "language": "pt-BR",
+  "title": "Estrogonofe de carne",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "500 gramas de alcatra cortada em tirinhas"
+        },
+        {
+          "value": "1/4 xícara (chá) de manteiga"
+        },
+        {
+          "value": "1 unidade de cebola picada"
+        },
+        {
+          "value": "1 colher (sobremesa) de mostarda"
+        },
+        {
+          "value": "1 colher (sopa) de ketchup (ou catchup)"
+        },
+        {
+          "value": "1 pitada de pimenta-do-reino"
+        },
+        {
+          "value": "1 unidade de tomate sem pele picado"
+        },
+        {
+          "value": "1 xícara (chá) de cogumelo variado | variados escorridos"
+        },
+        {
+          "value": "1 lata de creme de leite"
+        },
+        {
+          "value": "sal a gosto"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Derreta a manteiga e refogue a cebola até ficar transparente."
+        },
+        {
+          "value": "Junte a carne e tempere com o sal."
+        },
+        {
+          "value": "Mexa até a carne dourar de todos os lados."
+        },
+        {
+          "value": "Acrescente a mostarda, o catchup, a pimenta-do-reino e o tomate picado."
+        },
+        {
+          "value": "Cozinhe até formar um molho espesso."
+        },
+        {
+          "value": "Se necessário, adicione água quente aos poucos."
+        },
+        {
+          "value": "Quando o molho estiver encorpado e a carne macia, adicione os cogumelos e o creme de leite."
+        },
+        {
+          "value": "Mexa por 1 minuto e retire do fogo."
+        },
+        {
+          "value": "Sirva imediatamente, acompanhado de arroz e batata palha."
+        },
+        {
+          "value": "Dica: Se juntar água ao refogar a carne, frite-a até todo o líquido evaporar."
+        }
+      ]
+    }
+  ],
+  "image": "https://claudia.abril.com.br/wp-content/uploads/2020/02/receita-estrogonofe-de-carne.jpg?quality=85&strip=info&w=620&h=372&crop=1"
+}

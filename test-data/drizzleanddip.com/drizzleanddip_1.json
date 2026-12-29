@@ -1,0 +1,100 @@
+{
+  "author": "Sam",
+  "description": "A delicious creamy broccoli and Cheddar soup recipe",
+  "yields": "4 servings",
+  "siteName": "Drizzle and Dip",
+  "category": ["Appetizer", "Soup"],
+  "cookTime": 30,
+  "prepTime": 10,
+  "totalTime": 40,
+  "cuisine": ["American"],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["Broccoli", "Cheddar", "creamy", "soup"],
+  "canonicalUrl": "https://drizzleanddip.com/2024/07/03/creamy-broccoli-and-cheddar-soup/",
+  "host": "drizzleanddip.com",
+  "language": "en-US",
+  "title": "Creamy broccoli and Cheddar soup",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "40 grams salted butter"
+        },
+        {
+          "value": "1 onion finely chopped"
+        },
+        {
+          "value": "2 medium carrots (peeled and finely chopped)"
+        },
+        {
+          "value": "3 cloves garlic (minced)"
+        },
+        {
+          "value": "1 bay leaf (optional)"
+        },
+        {
+          "value": "3 Tbsp flour"
+        },
+        {
+          "value": "500 ml 2 cups milk (skim or full cream)"
+        },
+        {
+          "value": "2 tsp Dijon Mustard"
+        },
+        {
+          "value": "1 medium head of broccoli approx. 400grams"
+        },
+        {
+          "value": "625 ml 2 ½ cups vegetable or chicken stock"
+        },
+        {
+          "value": "1 Tbsp Chicken or vegetable bouillon powder (or one stock cube)"
+        },
+        {
+          "value": "160 grams Mature Cheddar cheese grated (or more as desired)"
+        },
+        {
+          "value": "A sprinkle of chopped parsley (optional)"
+        },
+        {
+          "value": "Salt and pepper"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Heat the butter in a medium pot and add the onion, carrots, and bay leaf. Sauté for about 4 minutes until softened."
+        },
+        {
+          "value": "Add the garlic and cook for a minute."
+        },
+        {
+          "value": "Add the flour to create a paste and cook for about a minute stirring constantly."
+        },
+        {
+          "value": "Slowly add the mild in parts and stir until it’s well combined. Add the Dijon mustard to the now thickish sauce."
+        },
+        {
+          "value": "Add the broccoli florets (and any chopped-up stems) and then add the stock and bouillon powder. Stir to combine. Put the lid on the pot and allow to simmer over a low heat for about 20 minutes and until the broccoli is cooked through."
+        },
+        {
+          "value": "Using a stick blender blitz about half the soup leaving the other half with whole pieces of broccoli."
+        },
+        {
+          "value": "Add the cheese and allow this to melt into the sauce and continue cooking for a minute or two. Check seasoning and adjust by adding salt and freshly ground pepper if necessary."
+        }
+      ]
+    }
+  ],
+  "image": "https://drizzleanddip.com/wp-content/uploads/2024/07/7O9A3381.jpg"
+}

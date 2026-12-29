@@ -1,0 +1,82 @@
+{
+  "author": "Mari Hult",
+  "description": null,
+  "yields": "2 servings",
+  "siteName": "Vegetarbloggen",
+  "category": ["hovedrett"],
+  "cookTime": 20,
+  "prepTime": 10,
+  "totalTime": 30,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["gresskar", "pasta"],
+  "canonicalUrl": "https://www.vegetarbloggen.no/2021/11/25/pasta-i-gresskarsaus-2/",
+  "host": "vegetarbloggen.no",
+  "language": "en-US",
+  "title": "Pasta i gresskarsaus",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "0,5 flaskegresskar (eller annen type gresskar)"
+        },
+        {
+          "value": "1 sjalottløk"
+        },
+        {
+          "value": "salt"
+        },
+        {
+          "value": "200 g tørka pasta (pass på at den er uten egg)"
+        },
+        {
+          "value": "olivenolje (til steking)"
+        },
+        {
+          "value": "10 blad salvie (sånn ca. )"
+        },
+        {
+          "value": "1,5 dl vegansk matfløte"
+        },
+        {
+          "value": "1 ts eplesidereddik (eventuelt sitronsaft)"
+        },
+        {
+          "value": "4 ss gresskarkjerner"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Skjær skallet av gresskaret, del det i to på midten og fjern eventuelle kjerner (disse kan du steke i olje og ha på salt, blir godt!). Skjær fruktkjøttet i terninger med lengder på litt under 1 cm. Finhakk sjalottløk."
+        },
+        {
+          "value": "Kok opp godt med vann i en gryte, ha i litt salt. Kok pasta etter anvisning på pakken."
+        },
+        {
+          "value": "Varm opp litt olje til medium/høy varme i en stor gryte eller panne. Ha i gresskar, krydre med litt salt, og la det steke i noen minutter. Ha så i sjalottløk, og stek i et par minutter til."
+        },
+        {
+          "value": "Dytt gresskaret til side slik at det tar ca. halvparten av bunnen gryten. Ha i litt mer olje i den tomme delen, og ha i salviebladene. Fres dem i et par minutter. Rør dem deretter sammen med gresskarterningene."
+        },
+        {
+          "value": "Hell på vegansk fløte og eddik, og la gresskaret putre til pastaen er klar. Sil vannet av pastaen, ha den over i gryten med gresskarblandingen, rør sammen, smak eventuelt til med mer salt."
+        },
+        {
+          "value": "Servér retten rykende varm, topp med gresskarkjerner."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.vegetarbloggen.no/content/uploads/sites/7/2021/11/gresskarpasta-oppskriftsbilde.jpg"
+}

@@ -1,0 +1,88 @@
+{
+  "author": "neta",
+  "description": null,
+  "yields": "12 cookies",
+  "siteName": "Neta Cooks",
+  "category": [],
+  "cookTime": 15,
+  "prepTime": 10,
+  "totalTime": 25,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": {
+    "value": 5,
+    "count": 1
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["chocolate chip", "cookies"],
+  "canonicalUrl": "https://netacooks.com/instant-chocolate-chip-cookies/",
+  "host": "netacooks.com",
+  "language": "en-US",
+  "title": "Instant Chocolate Chip Cookies",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1 stick butter (110 gr)"
+        },
+        {
+          "value": "3/4 cup sugar"
+        },
+        {
+          "value": "3/4 cup dark brown sugar"
+        },
+        {
+          "value": "1 large egg"
+        },
+        {
+          "value": "1 tsp vanilla extract"
+        },
+        {
+          "value": "3/4 tsp backing powder"
+        },
+        {
+          "value": "1/4 tsp fine sea salt"
+        },
+        {
+          "value": "1 3/4 cups plain flour"
+        },
+        {
+          "value": "1/2 pound large chocolate chips (225 gr)"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Heat oven to 360°F (180°C) and line a baking sheet with parchment paper."
+        },
+        {
+          "value": "In a mixer bowl with flat beater, cream the butter and sugars together until very light and fluffy, about 3 minutes."
+        },
+        {
+          "value": "Add egg and vanilla, beating until incorporated, and scraping down the bowl as needed."
+        },
+        {
+          "value": "Beat in salt fine sea or table salt and baking soda until combined, then the flour on a low speed until just mixed. Dough will look crumbly at this point."
+        },
+        {
+          "value": "With a spatula, fold in the chocolate chunks."
+        },
+        {
+          "value": "Scoop cookies with a cookie or ice cream scooper, spacing them apart on the prepared baking sheet."
+        },
+        {
+          "value": "Bake for 9 to 12 minutes, until golden on the outside but still very soft inside. Let rest on the baking sheet for 5 minutes before transferring a cooling rack."
+        }
+      ]
+    }
+  ],
+  "image": "https://i1.wp.com/netacooks.com/wp-content/uploads/2018/10/IMG_6840.jpg?fit=1200%2C800&ssl=1"
+}

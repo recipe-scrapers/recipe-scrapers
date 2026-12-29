@@ -185,6 +185,17 @@ export function unwrapIngredientNotes(value: string): string {
 }
 
 /**
+ * Removes the stray "\u00c2" that UTF-8 text read as Latin-1 leaves before
+ * characters such as a vulgar fraction ("1\u00c2\u00bc cups") or a no-break space.
+ */
+export function removeMojibake(ingredients: Ingredients): Ingredients {
+  return ingredients.map((group) => ({
+    ...group,
+    items: group.items.map((item) => ({ ...item, value: item.value.replaceAll('\u00c2', '') })),
+  }))
+}
+
+/**
  * Restores Ingredient Groups for previously extracted Structured Data
  * ingredients using the Recipe Page structure a Scraper trusts.
  *

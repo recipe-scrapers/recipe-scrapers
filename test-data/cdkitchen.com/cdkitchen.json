@@ -1,0 +1,75 @@
+{
+  "author": "FAKelco",
+  "description": null,
+  "yields": "4 servings",
+  "siteName": "CDKitchen",
+  "category": [],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 45,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.cdkitchen.com/recipes/recs/473/Veal-Steak-Vesuvio92364.shtml",
+  "host": "cdkitchen.com",
+  "language": "en",
+  "title": "Veal Steak Vesuvio",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "2 veal shoulder arm or blade steaks, cut 1 inch thick"
+        },
+        {
+          "value": "2 baking potatoes, cut lengthwise into 8 wedges"
+        },
+        {
+          "value": "1 lemon, cut lengthwise into 8 wedges"
+        },
+        {
+          "value": "1/2 cup frozen peas, cooked"
+        }
+      ]
+    },
+    {
+      "name": "Seasoning",
+      "items": [
+        {
+          "value": "2 tablespoons olive oil"
+        },
+        {
+          "value": "3 cloves garlic, minced"
+        },
+        {
+          "value": "1 teaspoon dried oregano"
+        },
+        {
+          "value": "1/2 teaspoon black pepper"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Combine seasoning ingredients. Brush 1/2 of seasoning on veal steaks. Toss remaining seasoning with potatoes."
+        },
+        {
+          "value": "Place steaks and potatoes on rack in broiler pan so surface of veal is 3 to 4 inches from heat. Squeeze juice from lemon wedges over steaks and potatoes; place wedges on rack. Broil 26 to 28 minutes for medium doneness, turning steaks, potatoes and lemon once. Remove steaks."
+        },
+        {
+          "value": "Continue broiling potatoes and lemon 3 to 5 minutes or until lightly browned. Carve veal; season with salt. Serve with potatoes, lemon and peas."
+        }
+      ]
+    }
+  ],
+  "image": "https://cdn.cdkitchen.com/recipes/images/sharing/25/veal-steak-vesuvio-63237-small.png"
+}
