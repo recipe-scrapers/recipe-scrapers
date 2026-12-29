@@ -1,5 +1,6 @@
 import type {
   DurationWords,
+  IngredientHalfWords,
   IngredientUnitWords,
   RangeWords,
   StepLabelWords,
@@ -30,6 +31,7 @@ export const ingredientUnitWords: IngredientUnitWords = {
   gram: ['gramo', 'gramos'],
   kilogram: ['kilogramo', 'kilogramos'],
   liter: ['litro', 'litros'],
+  centiliter: ['centilitro', 'centilitros'],
   milliliter: ['mililitro', 'mililitros'],
   cup: ['taza', 'tazas'],
   tablespoon: ['cucharada', 'cucharadas', 'cda', 'cdas'],
@@ -45,6 +47,14 @@ export const ingredientUnitWords: IngredientUnitWords = {
 }
 
 export const declaredIngredientUnitWords: IngredientUnitWords = {
+  centiliter: ['cl'],
+
   gram: ['gr'],
-  kilogram: ['kilo', 'kilos'],
+}
+
+export const ingredientHalfWords: IngredientHalfWords = {
+  joiners: ['y'],
+  halves: ['medio', 'media'],
+  names: ['media crema', 'media luna', 'medias lunas'],
+  partitives: ['de'],
 }

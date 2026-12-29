@@ -1,13 +1,31 @@
-import { declaredIngredientUnitWords as daDeclared, ingredientUnitWords as da } from './da'
+import {
+  declaredIngredientUnitWords as daDeclared,
+  ingredientHalfWords as daHalf,
+  ingredientUnitWords as da,
+} from './da'
 import {
   declaredIngredientUnitWords as deDeclared,
+  ingredientHalfWords as deHalf,
   ingredientUnitWords as de,
   undottedIngredientUnitWords as deUndotted,
 } from './de'
-import { declaredIngredientUnitWords as esDeclared, ingredientUnitWords as es } from './es'
+import { ingredientHalfWords as enHalf, ingredientUnitWords as en } from './en'
+import {
+  declaredIngredientUnitWords as esDeclared,
+  ingredientHalfWords as esHalf,
+  ingredientUnitWords as es,
+} from './es'
 import { declaredIngredientUnitWords as fiDeclared, ingredientUnitWords as fi } from './fi'
-import { declaredIngredientUnitWords as frDeclared, ingredientUnitWords as fr } from './fr'
-import { declaredIngredientUnitWords as itDeclared, ingredientUnitWords as it } from './it'
+import {
+  declaredIngredientUnitWords as frDeclared,
+  ingredientHalfWords as frHalf,
+  ingredientUnitWords as fr,
+} from './fr'
+import {
+  declaredIngredientUnitWords as itDeclared,
+  ingredientHalfWords as itHalf,
+  ingredientUnitWords as it,
+} from './it'
 import {
   declaredIngredientUnitWords as jaDeclared,
   ingredientAmountWords as jaAmounts,
@@ -15,14 +33,27 @@ import {
 } from './ja'
 import {
   declaredIngredientUnitWords as nlDeclared,
+  ingredientHalfWords as nlHalf,
   ingredientUnitWords as nl,
   undottedIngredientUnitWords as nlUndotted,
 } from './nl'
-import { declaredIngredientUnitWords as noDeclared, ingredientUnitWords as no } from './no'
-import { declaredIngredientUnitWords as ptDeclared, ingredientUnitWords as pt } from './pt'
+import {
+  declaredIngredientUnitWords as noDeclared,
+  ingredientHalfWords as noHalf,
+  ingredientUnitWords as no,
+} from './no'
+import {
+  declaredIngredientUnitWords as ptDeclared,
+  ingredientHalfWords as ptHalf,
+  ingredientUnitWords as pt,
+} from './pt'
 import { declaredIngredientUnitWords as skDeclared, ingredientUnitWords as sk } from './sk'
-import { declaredIngredientUnitWords as svDeclared, ingredientUnitWords as sv } from './sv'
-import type { IngredientAmountWords, IngredientUnitWords } from './types'
+import {
+  declaredIngredientUnitWords as svDeclared,
+  ingredientHalfWords as svHalf,
+  ingredientUnitWords as sv,
+} from './sv'
+import type { IngredientAmountWords, IngredientHalfWords, IngredientUnitWords } from './types'
 import {
   declaredIngredientUnitWords as zhDeclared,
   ingredientAmountWords as zhAmounts,
@@ -31,6 +62,7 @@ import {
 
 /** The ingredient unit words of every language that has them, matched on every page. */
 export const INGREDIENT_UNIT_WORDS: readonly IngredientUnitWords[] = [
+  en,
   de,
   nl,
   fr,
@@ -76,6 +108,27 @@ export const DECLARED_INGREDIENT_UNIT_WORDS: Readonly<Record<string, IngredientU
 export const UNDOTTED_INGREDIENT_UNIT_WORDS: Readonly<Record<string, readonly string[]>> = {
   de: deUndotted,
   nl: nlUndotted,
+}
+
+/**
+ * The words for halves, by language. A half after a whole number is read on
+ * every page, but one on its own needs its language declared: "halve" is also
+ * an English verb. One on its own is never read in English, where it is often
+ * part of a food: "half and half", "half-fat milk".
+ */
+export const INGREDIENT_HALF_WORDS: Readonly<Record<string, IngredientHalfWords>> = {
+  en: enHalf,
+  de: deHalf,
+  nl: nlHalf,
+  fr: frHalf,
+  it: itHalf,
+  es: esHalf,
+  pt: ptHalf,
+  sv: svHalf,
+  da: daHalf,
+  no: noHalf,
+  nb: noHalf,
+  nn: noHalf,
 }
 
 /** The words around ingredient amounts, of every language that has them. */

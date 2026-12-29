@@ -458,19 +458,27 @@ quantity, unit and description, read by the optional
 [parse-ingredient](https://github.com/jakeboone02/parse-ingredient). Units and
 numbers are read in the recipe's language:
 
-| Ingredient              | Language | Quantity | Unit ID      | Description |
-| ----------------------- | -------- | -------- | ------------ | ----------- |
-| `1,5 kg Mehl`           | any      | 1.5      | `kilogram`   | `Mehl`      |
-| `2 EL Zucker`           | German   | 2        | `tablespoon` | `Zucker`    |
-| `2 c. à soupe de sucre` | any      | 2        | `tablespoon` | `de sucre`  |
-| `五花肉500克`           | any      | 500      | `gram`       | `五花肉`    |
-| `砂糖大さじ2`           | any      | 2        | `tablespoon` | `砂糖`      |
-| `一个半 番茄`           | any      | 1.5      | `piece`      | `番茄`      |
-| `适量 盐` ("to taste")  | any      | `null`   | `null`       | `适量 盐`   |
+| Ingredient              | Language   | Quantity | Unit ID      | Description |
+| ----------------------- | ---------- | -------- | ------------ | ----------- |
+| `1,5 kg Mehl`           | any        | 1.5      | `kilogram`   | `Mehl`      |
+| `2 EL Zucker`           | German     | 2        | `tablespoon` | `Zucker`    |
+| `2 c. à soupe de sucre` | any        | 2        | `tablespoon` | `de sucre`  |
+| `1 and 1/2 cups flour`  | any        | 1.5      | `cup`        | `flour`     |
+| `2 à 3 dl de lait`      | any        | 2 to 3   | `deciliter`  | `de lait`   |
+| `meia xícara de leite`  | Portuguese | 0.5      | `cup`        | `de leite`  |
+| `五花肉500克`           | any        | 500      | `gram`       | `五花肉`    |
+| `砂糖大さじ2`           | any        | 2        | `tablespoon` | `砂糖`      |
+| `一个半 番茄`           | any        | 1.5      | `piece`      | `番茄`      |
+| `适量 盐` ("to taste")  | any        | `null`   | `null`       | `适量 盐`   |
 
-Short units such as `EL`, and numbers such as `1.200`, are only read in the
-language the page declares, or in `fallbackLanguage`. A word for a spoon or cup
-of no fixed size, such as `勺`, stays in the description.
+Short units such as `EL` and `cl`, a half on its own such as `meia`, and numbers
+such as `1.200` are only read in the language the page declares, or in
+`fallbackLanguage`. A word for a spoon or cup of no fixed size, such as `勺`,
+stays in the description.
+
+Centiliters get the unit ID `centiliter`, which `parse-ingredient` doesn't have.
+To convert it with `convertUnit`, pass on the `additionalUOMs` that
+`prepareIngredient` returns.
 
 Your own `parse-ingredient` options win. If you redefine a unit in
 `additionalUOMs`, both your words for it and the built-in ones are recognized.

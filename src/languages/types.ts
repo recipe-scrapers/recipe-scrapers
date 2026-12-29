@@ -80,12 +80,13 @@ export type StepReferenceWords = readonly string[]
 /** Headings a page can put at the start of its instructions text. */
 export type InstructionHeadingWords = readonly string[]
 
-/** The `parse-ingredient` units that languages have words for, by ID. */
+/** The units that languages have words for, by `parse-ingredient` ID, and our own `centiliter`. */
 export type IngredientUnit =
   | 'bag'
   | 'box'
   | 'bunch'
   | 'can'
+  | 'centiliter'
   | 'clove'
   | 'cup'
   | 'deciliter'
@@ -108,6 +109,20 @@ export type IngredientUnit =
  * as in "colher de sopa"; abbreviating dots and parentheses are added to it.
  */
 export type IngredientUnitWords = Readonly<Partial<Record<IngredientUnit, readonly string[]>>>
+
+/** Words that make a half part of an ingredient's amount, in a script with spaces. */
+export interface IngredientHalfWords {
+  /** Words between a whole number and its fraction, as in "1 e 1/2" and "1 et demie". */
+  readonly joiners: readonly string[]
+  readonly halves: readonly string[]
+  /**
+   * Words for "of", which show that a half after a unit belongs to it: "1 càc
+   * et demie de cannelle", but not "1 msk och en halv citron" (half a lemon).
+   */
+  readonly partitives?: readonly string[]
+  /** Foods that start with such a word, as in "media crema" (cooking cream). */
+  readonly names?: readonly string[]
+}
 
 /** Words around an ingredient's amount in a script without spaces. */
 export interface IngredientAmountWords {

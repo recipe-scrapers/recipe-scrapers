@@ -172,9 +172,9 @@
           "parsed": {
             "quantity": 0.5,
             "quantity2": null,
-            "unitOfMeasureID": null,
-            "unitOfMeasure": null,
-            "description": "krm tabasco",
+            "unitOfMeasureID": "milliliter",
+            "unitOfMeasure": "krm",
+            "description": "tabasco",
             "isGroupHeader": false
           }
         }

@@ -8,6 +8,7 @@ import { DURATION_WORDS } from '../durations'
 import {
   DECLARED_INGREDIENT_UNIT_WORDS,
   INGREDIENT_AMOUNT_WORDS,
+  INGREDIENT_HALF_WORDS,
   INGREDIENT_UNIT_WORDS,
   UNDOTTED_INGREDIENT_UNIT_WORDS,
 } from '../ingredient-units'
@@ -24,6 +25,7 @@ const COMBINED = {
   declaredIngredientUnitWords: Object.values(DECLARED_INGREDIENT_UNIT_WORDS),
   durationWords: DURATION_WORDS,
   ingredientAmountWords: INGREDIENT_AMOUNT_WORDS,
+  ingredientHalfWords: Object.values(INGREDIENT_HALF_WORDS),
   ingredientUnitWords: INGREDIENT_UNIT_WORDS,
   instructionHeadingWords: INSTRUCTION_HEADING_WORDS,
   rangeWords: RANGE_WORDS,
@@ -100,6 +102,7 @@ describe('Language Vocabularies', () => {
   it('limits declared words to their own language', () => {
     for (const { language, groups } of vocabularies) {
       expect(groups.declaredIngredientUnitWords).toBe(DECLARED_INGREDIENT_UNIT_WORDS[language])
+      expect(groups.ingredientHalfWords).toBe(INGREDIENT_HALF_WORDS[language])
       expect(groups.undottedIngredientUnitWords).toBe(UNDOTTED_INGREDIENT_UNIT_WORDS[language])
     }
   })
@@ -113,7 +116,8 @@ describe('Language Vocabularies', () => {
     }
 
     for (const [id, words] of INGREDIENT_UNIT_WORDS.flatMap(Object.entries<readonly string[]>)) {
-      expect(Object.keys(unitsOfMeasure)).toContain(id)
+      // `prepareIngredient` defines centiliters, which the parser doesn't have.
+      expect([...Object.keys(unitsOfMeasure), 'centiliter']).toContain(id)
 
       for (const word of words) {
         expect([word, units.get(word) ?? id]).toEqual([word, id])

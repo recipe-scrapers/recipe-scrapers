@@ -1,5 +1,6 @@
 import type {
   DurationWords,
+  IngredientHalfWords,
   IngredientUnitWords,
   RangeWords,
   StepLabelWords,
@@ -37,7 +38,14 @@ export const ingredientUnitWords: IngredientUnitWords = {
 }
 
 export const declaredIngredientUnitWords: IngredientUnitWords = {
+  centiliter: ['cl'],
+
   clove: ['fed'],
   pinch: ['nip'],
   bunch: ['bundt'],
+}
+
+export const ingredientHalfWords: IngredientHalfWords = {
+  joiners: ['og'],
+  halves: ['halv', 'halvt', 'en halv', 'et halvt'],
 }

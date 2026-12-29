@@ -25,6 +25,8 @@ export const ingredientUnitWords: IngredientUnitWords = {
 }
 
 export const declaredIngredientUnitWords: IngredientUnitWords = {
+  centiliter: ['cl'],
+
   tablespoon: ['pl'],
   teaspoon: ['čl', 'kl'],
   piece: ['ks'],

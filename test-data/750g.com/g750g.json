@@ -25,40 +25,136 @@
       "name": null,
       "items": [
         {
-          "value": "500g de carottes"
+          "value": "500g de carottes",
+          "parsed": {
+            "quantity": 500,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "g",
+            "description": "de carottes",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "3 jus d'orange"
+          "value": "3 jus d'orange",
+          "parsed": {
+            "quantity": 3,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "jus d'orange",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 c.c de coriandre en grain"
+          "value": "1 c.c de coriandre en grain",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "teaspoon",
+            "unitOfMeasure": "c.c",
+            "description": "de coriandre en grain",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 branche de thym"
+          "value": "1 branche de thym",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "branche de thym",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "30g d'huile d'olive"
+          "value": "30g d'huile d'olive",
+          "parsed": {
+            "quantity": 30,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "g",
+            "description": "d'huile d'olive",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "2 oranges"
+          "value": "2 oranges",
+          "parsed": {
+            "quantity": 2,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "oranges",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 fenouil"
+          "value": "1 fenouil",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "fenouil",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "10 cl de vinaigrette citron"
+          "value": "10 cl de vinaigrette citron",
+          "parsed": {
+            "quantity": 10,
+            "quantity2": null,
+            "unitOfMeasureID": "centiliter",
+            "unitOfMeasure": "cl",
+            "description": "de vinaigrette citron",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "500 g de carottes"
+          "value": "500 g de carottes",
+          "parsed": {
+            "quantity": 500,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "g",
+            "description": "de carottes",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1/4 de botte de coriandre hachée"
+          "value": "1/4 de botte de coriandre hachée",
+          "parsed": {
+            "quantity": 0.25,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "de botte de coriandre hachée",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "Sel"
+          "value": "Sel",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "Sel",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "Piment d'Espelette"
+          "value": "Piment d'Espelette",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "Piment d'Espelette",
+            "isGroupHeader": false
+          }
         }
       ]
     }

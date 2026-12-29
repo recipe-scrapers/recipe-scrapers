@@ -1,5 +1,6 @@
 import type {
   DurationWords,
+  IngredientHalfWords,
   IngredientUnitWords,
   RangeWords,
   StepLabelWords,
@@ -40,7 +41,14 @@ export const ingredientUnitWords: IngredientUnitWords = {
 }
 
 export const declaredIngredientUnitWords: IngredientUnitWords = {
+  centiliter: ['cl'],
+
   tablespoon: ['ss'],
   teaspoon: ['ts'],
   package: ['pk'],
+}
+
+export const ingredientHalfWords: IngredientHalfWords = {
+  joiners: ['og'],
+  halves: ['halv', 'halvt', 'en halv', 'et halvt'],
 }

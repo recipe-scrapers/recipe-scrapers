@@ -97,9 +97,11 @@ parsing is disabled.
 2. in a script without spaces, moves the amount and unit to the start
    ("五花肉500克" becomes "500 克 五花肉") and reads Chinese numerals that a
    known unit or counter follows
-3. turns on `partialUnitMatching` only for a unit of several words, such as
+3. in other scripts, writes ranges and halves in words as digits ("450 à 500 g"
+   becomes "450-500 g", "1 càc et demie" becomes "1 1/2 càc")
+4. turns on `partialUnitMatching` only for a unit of several words, such as
    "c. à soupe", because it looks for units anywhere in the text
-4. chooses `decimalSeparator` from the line's first number that has a point or
+5. chooses `decimalSeparator` from the line's first number that has a point or
    a comma
 
 `item.value` always keeps the page's line. When it isn't certain what an amount

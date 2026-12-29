@@ -26,7 +26,10 @@ export const ingredientUnitWords: IngredientUnitWords = {
   piece: ['個', '枚', '本', '片', '個分', '枚分', '本分', '片分'],
 }
 
-export const declaredIngredientUnitWords: IngredientUnitWords = { milliliter: ['cc'] }
+export const declaredIngredientUnitWords: IngredientUnitWords = {
+  centiliter: ['cl'],
+  milliliter: ['cc'],
+}
 
 export const ingredientAmountWords: IngredientAmountWords = {
   unitsBefore: ['大さじ', '小さじ', '大匙', '小匙', 'カップ'],
