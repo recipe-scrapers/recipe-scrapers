@@ -469,12 +469,15 @@ numbers are read in the recipe's language:
 | `五花肉500克`           | any        | 500      | `gram`       | `五花肉`    |
 | `砂糖大さじ2`           | any        | 2        | `tablespoon` | `砂糖`      |
 | `一个半 番茄`           | any        | 1.5      | `piece`      | `番茄`      |
+| `간장 3큰술`            | any        | 3        | `tablespoon` | `간장`      |
+| `양파 반 개` (half)     | any        | 0.5      | `piece`      | `양파`      |
+| `3 tép tỏi`             | any        | 3        | `clove`      | `tỏi`       |
 | `适量 盐` ("to taste")  | any        | `null`   | `null`       | `适量 盐`   |
 
 Short units such as `EL` and `cl`, a half on its own such as `meia`, and numbers
 such as `1.200` are only read in the language the page declares, or in
-`fallbackLanguage`. A word for a spoon or cup of no fixed size, such as `勺`,
-stays in the description.
+`fallbackLanguage`. A word for a spoon or cup of no fixed size, such as `勺` or
+`muỗng`, stays in the description.
 
 Centiliters get the unit ID `centiliter`, which `parse-ingredient` doesn't have.
 To convert it with `convertUnit`, pass on the `additionalUOMs` that
@@ -646,12 +649,15 @@ against at least one real recipe page:
 | German     |       ✓       |   ✓    |      ✓      |        ✓         |
 | Italian    |       ✓       |   ✓    |      ✓      |        ✓         |
 | Japanese   |               |   ✓    |             |        ✓         |
+| Korean     |               |        |             |        ✓         |
 | Portuguese |       ✓       |   ✓    |      ✓      |        ✓         |
 | Slovak     |               |   ✓    |      ✓      |        ✓         |
 | Swedish    |       ✓       |   ✓    |      ✓      |        ✓         |
+| Vietnamese |       ✓       |   ✓    |             |        ✓         |
 
-Finnish, Norwegian and Spanish ingredient units are recognized too, but haven't
-been checked against a real page yet.
+Finnish, Norwegian and Spanish ingredient units are recognized too, and so are
+Korean times, yields and step labels and Vietnamese step labels, but they
+haven't been checked against a real page yet.
 
 A written time is `null` when it holds a number that isn't recognized as time,
 and a yield whose unit isn't recognized keeps the page's wording. Words that

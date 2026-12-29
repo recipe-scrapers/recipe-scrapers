@@ -1,14 +1,17 @@
 import type { CheerioAPI } from 'cheerio'
 
 import { ExtractionFailedException } from '@/exceptions'
-import { INSTRUCTION_HEADING_WORDS } from '@/languages/instruction-headings'
+import {
+  INSTRUCTION_HEADING_WORDS,
+  INSTRUCTION_PHRASE_WORDS,
+} from '@/languages/instruction-headings'
 import {
   STEP_LABEL_SEPARATOR,
   STEP_LABEL_WORD,
   UNSPACED_STEP_LABEL,
 } from '@/languages/step-label-pattern'
 import { wordPattern } from '@/languages/word-pattern'
-import { COLONS, DIGIT } from '@/languages/writing-systems'
+import { anyEncoding, COLONS, DIGIT } from '@/languages/writing-systems'
 import type { InstructionGroup, InstructionItem, Instructions } from '@/types/recipe.interface'
 
 import { textGroups, type TextGroupStructure } from './dom'
@@ -34,6 +37,12 @@ export interface InstructionStructure extends TextGroupStructure {
  */
 const INSTRUCTION_HEADING_PATTERN = new RegExp(
   `^\\s*(?!${UNSPACED_STEP_LABEL})${wordPattern(INSTRUCTION_HEADING_WORDS.flat())}(?![\\p{L}\\p{N}])\\s*[${COLONS}]?\\s*`,
+  'iu',
+)
+
+/** A heading that can also start a sentence, so a colon or a line break must follow: "Cách làm:". */
+const INSTRUCTION_PHRASE_PATTERN = new RegExp(
+  `^\\s*${wordPattern(INSTRUCTION_PHRASE_WORDS.flat().map(anyEncoding))}[^\\S\\r\\n]*(?:[${COLONS}]|[\\r\\n])\\s*`,
   'iu',
 )
 
@@ -137,7 +146,7 @@ export function readPageInstructions(
  * Removes any heading from the start of the instructions string.
  */
 export function removeInstructionHeading(value: string) {
-  return value.replace(INSTRUCTION_HEADING_PATTERN, '')
+  return value.replace(INSTRUCTION_HEADING_PATTERN, '').replace(INSTRUCTION_PHRASE_PATTERN, '')
 }
 
 const NEW_LINE_REGEX = /\n\s*\n+/
@@ -212,7 +221,7 @@ export function splitNumberedInstructions(value: string): string[] {
  * "Schritt 2", "Passo 3", "Étape 4", "stap 5", "第6步", or a bare "1." / "2)".
  */
 const STEP_LABEL_PATTERN = new RegExp(
-  `^(?:(?:${STEP_LABEL_WORD}\\s*)?${DIGIT}+|${UNSPACED_STEP_LABEL})(?:\\s*${STEP_LABEL_SEPARATOR})?\\s*`,
+  `^(?:${UNSPACED_STEP_LABEL}|(?:${STEP_LABEL_WORD}\\s*)?${DIGIT}+)(?:\\s*${STEP_LABEL_SEPARATOR})?\\s*`,
   'iu',
 )
 

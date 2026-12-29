@@ -1,0 +1,206 @@
+{
+  "author": "Rose Truong",
+  "canonicalUrl": "https://cookpad.com/vn/cong-thuc/13840318",
+  "cookTime": 60,
+  "cookingMethod": null,
+  "description": "#BepAmCuoiNam",
+  "host": "cookpad.com",
+  "image": "https://img-global.cpcdn.com/recipes/098fcd228dc04c5d/1200x630cq80/photo.jpg",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1 kg thịt bò",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "kilogram",
+            "unitOfMeasure": "kg",
+            "description": "thịt bò",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "4 củ khoai tây",
+          "parsed": {
+            "quantity": 4,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "củ",
+            "description": "khoai tây",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "2 củ cà rốt",
+          "parsed": {
+            "quantity": 2,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "củ",
+            "description": "cà rốt",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "1 hộp đậu trắng",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "box",
+            "unitOfMeasure": "hộp",
+            "description": "đậu trắng",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "3 tép tỏi",
+          "parsed": {
+            "quantity": 3,
+            "quantity2": null,
+            "unitOfMeasureID": "clove",
+            "unitOfMeasure": "tép",
+            "description": "tỏi",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "2 củ hành tím",
+          "parsed": {
+            "quantity": 2,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "củ",
+            "description": "hành tím",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "1 trái dừa",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "trái",
+            "description": "dừa",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "1 muỗng muối",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "muỗng muối",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "1 ít bột ngọt",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "ít bột ngọt",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "5 cây hành lá",
+          "parsed": {
+            "quantity": 5,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "cây",
+            "description": "hành lá",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "5 cây ngò rí",
+          "parsed": {
+            "quantity": 5,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "cây",
+            "description": "ngò rí",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "1 ít tiêu",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "ít tiêu",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "2 muỗng dầu ăn",
+          "parsed": {
+            "quantity": 2,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "muỗng dầu ăn",
+            "isGroupHeader": false
+          }
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Chuẩn bị các nguyên liệu sẵn sàng sạch sẽ để ráo. Ướp thịt bò với gia vị để 30 phút. Làm nóng chảo cho ít tỏi hành tím vào phi cho dậy mùi thơm, rồi cho thịt khoai tây, cà rốt thịt bò xào lên. Rồi cho vào nồi thêm nước nấu sôi lên lại vớt thật sạch bọt"
+        },
+        {
+          "value": "Thêm nước dừa vào hầm chín mềm"
+        },
+        {
+          "value": "Rồi cho đậu hộp vào, nấu sôi lên nêm nếm lại cho vừa khẩu vị"
+        },
+        {
+          "value": "Múc ra tô ăn kèm với bánh mì"
+        }
+      ]
+    }
+  ],
+  "language": "vi",
+  "prepTime": null,
+  "rating": null,
+  "siteName": "Cookpad",
+  "title": "Bò Nấu Đậu Trắng",
+  "totalTime": 60,
+  "yields": "5 servings",
+  "category": [],
+  "cuisine": ["Việt Nam"],
+  "dietaryRestrictions": [],
+  "equipment": [],
+  "keywords": [
+    "thịt bò",
+    "khoai tây",
+    "cà rốt",
+    "đậu trắng",
+    "tỏi",
+    "hành tím",
+    "dừa",
+    "muối",
+    "bột ngọt",
+    "hành lá",
+    "ngò rí",
+    "tiêu",
+    "dầu ăn"
+  ],
+  "nutrients": {},
+  "reviews": {}
+}

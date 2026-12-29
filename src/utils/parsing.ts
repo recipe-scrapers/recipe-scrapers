@@ -86,7 +86,13 @@ const UNIT_MINUTES: ReadonlyMap<string, number> = new Map(
   ]),
 )
 
-const DURATION_UNIT = `(?<unit>${wordPattern(UNIT_MINUTES.keys())})${WORD_END}`
+const ENDINGS = wordPattern(DURATION_WORDS.flatMap(({ endings = [] }) => endings))
+
+/** A half that needs no joiner, as in "1시간 반" or "1 tiếng rưỡi". */
+const HALF_AFTER = `\\s?${wordPattern(DURATION_WORDS.flatMap(({ halvesAfter = [] }) => halvesAfter))}`
+
+// Korean attaches a half and an ending to the unit: "1시간반이내".
+const DURATION_UNIT = `(?<unit>${wordPattern(UNIT_MINUTES.keys())})(?=(?:${HALF_AFTER})?${ENDINGS}?${WORD_END})`
 
 const JOINERS = DURATION_WORDS.flatMap(({ joiners = [] }) => joiners)
 
@@ -94,8 +100,8 @@ const DURATION_JOINERS = wordPattern(JOINERS)
 
 const HALVES = DURATION_WORDS.flatMap(({ halves = [] }) => halves)
 
-/** A half of the unit before it, as in "1 hour and a half", "1 heure et demie" or "1小时半". */
-const AND_A_HALF = `(?<half> ${DURATION_JOINERS} ${wordPattern(HALVES)}${WORD_END}| ?${wordPattern(JOINERS.filter(isUnspaced))}?${wordPattern(HALVES.filter(isUnspaced))})?`
+/** A half of the unit before it, as in "1 hour and a half", "1 heure et demie", "1小时半" or "1시간 반". */
+const AND_A_HALF = `(?<half> ${DURATION_JOINERS} ${wordPattern(HALVES)}${WORD_END}| ?${wordPattern(JOINERS.filter(isUnspaced))}?${wordPattern(HALVES.filter(isUnspaced))}|${HALF_AFTER}(?=${ENDINGS}?${WORD_END}))?`
 
 /** A half of the unit after it, as in "1个半小时". */
 const HALF_BEFORE = `(?:(?<halfBefore>${wordPattern(DURATION_WORDS.flatMap(({ halvesBefore = [] }) => halvesBefore))})\\s*)?`
@@ -115,8 +121,8 @@ const BARE_MINUTES = new RegExp(
   'u',
 )
 
-/** Names of a unit that also label a time: "time" in English, "時間" in Chinese. */
-const TIME_LABELS: ReadonlySet<string> = new Set(['time', '時間'])
+/** Names of a unit that also label a time: "time" in English, "時間" in Chinese, "시간" in Korean. */
+const TIME_LABELS: ReadonlySet<string> = new Set(['time', '時間', '시간'])
 
 /** The Danish and Norwegian "time" after a word that makes it an hour: "en time". */
 const DANISH_HOUR = `${WORD_START}(?:en|\u00e9n|halv) time${WORD_END}`
@@ -126,6 +132,11 @@ const DANISH_HOUR = `${WORD_START}(?:en|\u00e9n|halv) time${WORD_END}`
  * as "d", which mean a unit only after a number: "d'attente".
  */
 const UNIT_NAME = `${WORD_START}${wordPattern([...UNIT_MINUTES.keys()].filter((name) => name.length > 1 && !TIME_LABELS.has(name)))}${WORD_END}`
+
+/** An hour or minute after a numeral of its language, as in "한 시간" or "삼십분". */
+const NUMERAL_TIMES = DURATION_WORDS.flatMap(({ numerals, hours = [], minutes = [] }) =>
+  numerals ? `${wordPattern(numerals)} ?${wordPattern([...hours, ...minutes])}` : [],
+)
 
 /**
  * A number, or a unit name without one as in "an hour", so the text around an
@@ -138,6 +149,8 @@ const UNREAD_TIME = new RegExp(
     UNIT_NAME,
     DANISH_HOUR,
     `${HAN_NUMERAL}${wordPattern([...UNIT_MINUTES.keys()].filter(isUnspaced))}`,
+    ...NUMERAL_TIMES,
+    ...DURATION_WORDS.flatMap(({ spans = [] }) => spans),
   ].join('|'),
   'u',
 )
@@ -164,7 +177,9 @@ const DURATION_JOINER = new RegExp(`^(?:[\\s.,+&]|${DURATION_JOINERS}${WORD_END}
  * one time written twice.
  */
 function parseHumanDurationMinutes(value: string, language?: string | null): number | null {
-  const text = normalizeString(asciiPunctuation(asciiAmounts(numbersInEnglish(value, language))))
+  const text = normalizeString(
+    asciiPunctuation(asciiAmounts(numbersInEnglish(value.normalize('NFC'), language))),
+  )
     .toLowerCase()
     .replace(BARE_MINUTES, '$1 $2 min')
 
@@ -205,7 +220,7 @@ function parseHumanDurationMinutes(value: string, language?: string | null): num
 export function statesTime(value: string): boolean {
   if (/\p{N}/u.test(value)) return /(?!0)\p{N}/u.test(value)
 
-  const text = normalizeString(value)
+  const text = normalizeString(value.normalize('NFC'))
     .toLowerCase()
     // An optional plural, as in "hour(s)".
     .replace(/(?<=\p{L})\(\p{L}{1,2}\)/gu, '')

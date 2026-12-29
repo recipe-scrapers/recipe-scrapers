@@ -18,6 +18,17 @@ export interface DurationWords {
   readonly halves?: readonly string[]
   /** Words for an extra half that stand before the unit, as in "1个半小时". */
   readonly halvesBefore?: readonly string[]
+  /** Words for an extra half that need no joiner, as in "1시간 반" and "1 tiếng rưỡi". */
+  readonly halvesAfter?: readonly string[]
+  /** Words such as "within" that attach to the end of the unit, as in "30분이내". */
+  readonly endings?: readonly string[]
+  /**
+   * Numerals that can stand before a unit, as in "한 시간" (an hour). We don't
+   * read them, so a time with one is not understood.
+   */
+  readonly numerals?: readonly string[]
+  /** Words that are an amount of time by themselves, as in "하루" (a day). Not read either. */
+  readonly spans?: readonly string[]
 }
 
 /** A unit as `[singular, plural]`, the words `parseYields` writes. */
@@ -71,13 +82,20 @@ export type StepLabelWords = readonly string[]
 /** Words on either side of the number of a Step Label, as in "第3步". */
 export type StepOrdinalWords = readonly (readonly [before: string, after: string])[]
 
+/** Words after the number of a Step Label, as in "3단계". */
+export type StepCounterWords = readonly string[]
+
 /**
  * Words after a step's number that make it part of the sentence, as in "步骤1
  * 中的面团", the dough of step 1.
  */
 export type StepReferenceWords = readonly string[]
 
-/** Headings a page can put at the start of its instructions text. */
+/**
+ * Headings a page can put at the start of its instructions text. Those that
+ * can also start a sentence, as in "Cách làm bánh" (how to make cake), are
+ * exported as `instructionPhraseWords`: a colon or a line break must follow.
+ */
 export type InstructionHeadingWords = readonly string[]
 
 /** The units that languages have words for, by `parse-ingredient` ID, and our own `centiliter`. */
@@ -124,7 +142,7 @@ export interface IngredientHalfWords {
   readonly names?: readonly string[]
 }
 
-/** Words around an ingredient's amount in a script without spaces. */
+/** Words around an ingredient's amount in Chinese, Japanese and Korean. */
 export interface IngredientAmountWords {
   /** Units that stand before the number, as in "大さじ2". */
   readonly unitsBefore?: readonly string[]
@@ -150,4 +168,6 @@ export interface IngredientAmountWords {
   readonly numeralPrefixes?: readonly string[]
   /** Foods that start with a numeral and a counter but state no amount, as in "三杯鸡". */
   readonly numeralNames?: readonly string[]
+  /** Words for one, two, three and so on before a unit, as in "두 개" (two pieces). */
+  readonly numberWords?: readonly string[]
 }

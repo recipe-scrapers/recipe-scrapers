@@ -1,6 +1,11 @@
-import { STEP_LABEL_WORDS, STEP_ORDINAL_WORDS, STEP_REFERENCE_WORDS } from './step-labels'
+import {
+  STEP_COUNTER_WORDS,
+  STEP_LABEL_WORDS,
+  STEP_ORDINAL_WORDS,
+  STEP_REFERENCE_WORDS,
+} from './step-labels'
 import { wordPattern } from './word-pattern'
-import { COLONS, DIGIT, HAN_NUMERAL, isUnspaced } from './writing-systems'
+import { anyEncoding, COLONS, DIGIT, HAN_NUMERAL, isUnspaced } from './writing-systems'
 
 const words = STEP_LABEL_WORDS.flat()
 const number = `(?:${DIGIT}+|${HAN_NUMERAL}+)`
@@ -9,17 +14,25 @@ const number = `(?:${DIGIT}+|${HAN_NUMERAL}+)`
 const space = String.raw`[^\S\r\n]*`
 
 /** Pattern source for the word of a label such as "Step 3". The caller adds the number. */
-export const STEP_LABEL_WORD = wordPattern(words.filter((word) => !isUnspaced(word)))
+export const STEP_LABEL_WORD = wordPattern(
+  words.filter((word) => !isUnspaced(word)).map(anyEncoding),
+)
 
 /** A label whose number comes last: "步骤3". */
 const NUMBER_LAST = `${wordPattern(words.filter(isUnspaced))}${space}${number}`
 
-/** A label with a word on each side of its number: "第三步". */
-const NUMBER_INSIDE = `(?:${STEP_ORDINAL_WORDS.flat()
-  .map(([before, after]) => `${before}${space}${number}${space}${after}`)
+/** The words around a label's number. Korean has none before it. */
+const ordinals = [
+  ...STEP_ORDINAL_WORDS.flat(),
+  ...STEP_COUNTER_WORDS.flat().map((after) => ['', anyEncoding(after)] as const),
+]
+
+/** A label with a word after its number, and usually before it too: "第三步", "3단계". */
+const NUMBER_INSIDE = `(?:${ordinals
+  .map(([before, after]) => `${before && before + space}${number}${space}${after}`)
   .join('|')})`
 
-/** Pattern source for a label in a script without spaces: "步骤3" or "第三步". */
+/** Pattern source for a label that needs a sign or a space after it: "步骤3", "第三步" or "3단계". */
 export const UNSPACED_STEP_LABEL = `(?:${NUMBER_LAST}|${NUMBER_INSIDE})`
 
 /** Signs that can also continue the number, as in "步骤2-3" or "步骤1、2". */
@@ -32,7 +45,7 @@ export const STEP_LABEL_SEPARATOR = `[${END_SIGNS}${LIST_SIGNS}]`
 
 /** More step numbers that share the label's last word: the "2、3步" of "第1步、2、3步". */
 const MORE_NUMBERS = `${number}(?:[${LIST_SIGNS}]${number})*${space}${wordPattern(
-  STEP_ORDINAL_WORDS.flat().map(([, after]) => after),
+  ordinals.map(([, after]) => after),
 )}`
 
 /**
