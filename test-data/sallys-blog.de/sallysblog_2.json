@@ -1,0 +1,131 @@
+{
+  "author": null,
+  "description": "Schnelle Rezepte zum Mittagessen oder Abendessen liebe ich. Dieses Pastagericht kannst du in etwa 20 Minuten zubereiten und auch hier Zutaten deiner Wahl verwenden. Als Gemüse verwende ich hier Brokkoli und Erbsen, aber auch Möhren, Zucchini oder andere Zutaten, die gerade im Kühlschrank liegen, dürfen gerne verwendet werden. Falls du das Gericht vegan zubereiten willst, tauschst du einfach die Butter gegen Olivenöl aus. Verwende statt Milch und Käse gerne eine pflanzliche Alternative und lasse den Schinken weg. Das Gericht kann auch als One-Pot-Gericht zubereitet werden, wenn du die Nudeln mit etwas mehr Wasser in der Soße garst. Allerdings finde ich es bei diesem Rezept besser zwei Töpfe zu verwenden, damit die Garzeiten besser kontrolliert werden können. Guten Appetit.",
+  "yields": "6 servings",
+  "siteName": "Sallys Blog",
+  "category": ["Hauptspeisen mit Fisch & Fleisch"],
+  "cookTime": null,
+  "prepTime": 20,
+  "totalTime": 20,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [
+    "20 Minuten Pasta Rezept",
+    "Brokkoli-Schinken-Nudeln",
+    "Sally und Murat kochen",
+    "Schinkennudeln",
+    "brokkoli",
+    "vegetarisch",
+    "vegan",
+    "nudeln",
+    "Orechiette",
+    "onepot",
+    "soße",
+    "sauce"
+  ],
+  "canonicalUrl": "https://sallys-blog.de/",
+  "host": "sallys-blog.de",
+  "language": "de-DE",
+  "title": "20 Minuten Pasta / Brokkoli-Schinken-Nudeln",
+  "ingredients": [
+    {
+      "name": "Käsesahnesoße",
+      "items": [
+        {
+          "value": "1 Zwiebel / Zwiebeln"
+        },
+        {
+          "value": "1 Knoblauchzehe / Knoblauchzehen"
+        },
+        {
+          "value": "20 g Butter"
+        },
+        {
+          "value": "20 g Mehl"
+        },
+        {
+          "value": "300 g Gemüsebrühe"
+        },
+        {
+          "value": "200 g Milch"
+        },
+        {
+          "value": "500 g Brokkoli"
+        },
+        {
+          "value": "200 g Gorgonzola"
+        },
+        {
+          "value": "50 g Parmesan"
+        },
+        {
+          "value": "0.25 TL Salz"
+        },
+        {
+          "value": "0.25 TL Pfeffer"
+        },
+        {
+          "value": "100 g Schinken (z. B. Pute)"
+        },
+        {
+          "value": "150 g Erbse / Erbsen (TK)"
+        }
+      ]
+    },
+    {
+      "name": "Pasta",
+      "items": [
+        {
+          "value": "500 g Nudel / Nudeln (z. B. Orechiette)"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": "Käsesahnesoße",
+      "items": [
+        {
+          "value": "Schäle die Zwiebel und Knoblauchzehe und schneide sie fein."
+        },
+        {
+          "value": "Erhitze die Butter in einer großen Pfanne und gib das Mehl hinzu. Brate es etwa 1 Minute an."
+        },
+        {
+          "value": "Füge die Knoblauch- und Zwiebelwürfel hinzu und brate sie auch etwa 2-3 Minuten an. Lasse in der Zwischenzeit Wasser für die Nudeln aufkochen und salze es gut."
+        },
+        {
+          "value": "Lösche die Mehlschwitze mit der Gemüsebrühe und Milch ab und lasse die Soße aufkochen."
+        },
+        {
+          "value": "Teile die Röschen des Brokkolis auf, schäle und schneide den Strunk fein. Gib die Strunkwürfel und die beiden Käsesorten grob zerkleinert in die Soße, würze sie mit Salz und Pfeffer und lasse sie mit Deckel etwa 2 Minuten köcheln."
+        }
+      ]
+    },
+    {
+      "name": "Nudeln kochen",
+      "items": [
+        {
+          "value": "Koche in der Zwischenzeit auch die Nudeln im Salzwasser nach Packungsanleitung bissfest."
+        }
+      ]
+    },
+    {
+      "name": "Brokkoli-Schinken-Nudeln fertigstellen",
+      "items": [
+        {
+          "value": "Schneide den Schinken in Würfel und gib ihn mit den Brokkoliröschen und den Erbsen in die Soße und lasse den Brokkoli etwa 3-4 Minuten in der Soße köcheln."
+        },
+        {
+          "value": "Gib etwa 1 Schöpfkelle Nudelwasser in die Soße, gieße die Nudeln ab und vermische sie mit der Soße."
+        }
+      ]
+    }
+  ],
+  "image": "https://sallyshop.b-cdn.net/media/82/59/c2/1717689800/1840_27755_sally-brokkoli-schinken-nudeln-rezept_1.jpg?width=3000"
+}

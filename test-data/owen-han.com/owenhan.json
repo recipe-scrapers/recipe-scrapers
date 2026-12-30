@@ -1,0 +1,114 @@
+{
+  "author": "Owen Han",
+  "description": null,
+  "yields": null,
+  "siteName": "Owen Han",
+  "category": [],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": null,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.owen-han.com/recipes/chicken-bacon-ranch",
+  "host": "owen-han.com",
+  "language": "en-US",
+  "title": "Chicken Bacon Ranch",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Baguette"
+        },
+        {
+          "value": "1 chicken breast"
+        },
+        {
+          "value": "3 slices bacon"
+        },
+        {
+          "value": "Salt + Pepper"
+        },
+        {
+          "value": "Oregano"
+        },
+        {
+          "value": "Pepper Jack cheese"
+        },
+        {
+          "value": "Avocado"
+        },
+        {
+          "value": "Pickled onions"
+        }
+      ]
+    },
+    {
+      "name": "Ranch",
+      "items": [
+        {
+          "value": "1 cup plain non fat greek yogurt"
+        },
+        {
+          "value": "1/3 cup buttermilk"
+        },
+        {
+          "value": "1 lemon juiced"
+        },
+        {
+          "value": "1 tbsp fresh parsley"
+        },
+        {
+          "value": "1 tbsp fresh dill"
+        },
+        {
+          "value": "2 tsp garlic powder"
+        },
+        {
+          "value": "2 tsp onion powder"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Cut the chicken and bacon into even thin strips."
+        },
+        {
+          "value": "Place bacon in a skillet over medium heat. Cook until it's almost completely cooked, but not too crispy."
+        },
+        {
+          "value": "Remove the bacon and add the chicken to the skillet."
+        },
+        {
+          "value": "Season with oregano and lightly with salt. Cook until no longer pink."
+        },
+        {
+          "value": "Turn off the heat, add the bacon back to the skillet and combine."
+        },
+        {
+          "value": "Add pepper jack on top and cover to melt."
+        },
+        {
+          "value": "For the ranch combine all the ingredients to a bowl and mix well to combine."
+        },
+        {
+          "value": "Assemble: to a toasted baguette add the chicken and bacon then top with sliced avocado pickled onions, and ranch. Add some mixed greens to the other half."
+        },
+        {
+          "value": "Close the sandwich, cut in half and enjoy!"
+        }
+      ]
+    }
+  ],
+  "image": "http://static1.squarespace.com/static/627be79397093e2de753b260/627c408602fed77ca384eb11/63120c4090e9bf706973d712/1662127792157/IMG_2037.jpg?format=1500w"
+}

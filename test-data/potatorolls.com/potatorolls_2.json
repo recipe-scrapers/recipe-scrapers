@@ -1,0 +1,91 @@
+{
+  "author": null,
+  "description": null,
+  "yields": "12 servings",
+  "siteName": "Martin's Famous Potato Rolls and Bread",
+  "category": [],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 20,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://potatorolls.com/recipes/pineapple-upside-down-sticky-buns/",
+  "host": "potatorolls.com",
+  "language": "en-US",
+  "title": "Pineapple Upside Down Sticky Buns",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "12 Martin’s Sweet Dinner Potato Rolls"
+        },
+        {
+          "value": "½ Cup Butter"
+        },
+        {
+          "value": "1 Cup Brown Sugar"
+        },
+        {
+          "value": "1 20-Ounce Can Sliced Pineapple, drained"
+        },
+        {
+          "value": "1 8-Ounce Jar Maraschino Cherries"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Preheat oven to 350 F."
+        },
+        {
+          "value": "Grease a 9” baking dish or pan. (A square springform pan works well.)"
+        },
+        {
+          "value": "Pat slices of pineapple dry between sheets of paper towels."
+        },
+        {
+          "value": "Arrange pineapple slices evenly in bottom of pan."
+        },
+        {
+          "value": "Place a cherry in the center of each pineapple ring."
+        },
+        {
+          "value": "In a medium saucepan over medium heat, melt butter and brown sugar, stirring until sugar is dissolved."
+        },
+        {
+          "value": "Carefully pour butter mixture over the pineapple and cherries."
+        },
+        {
+          "value": "Place Sweet Dinner Potato Rolls top-down on the pineapple and cherries."
+        },
+        {
+          "value": "With a knife, poke holes at the corners of the rolls."
+        },
+        {
+          "value": "Cover with foil and bake for 8-10 minutes."
+        },
+        {
+          "value": "Remove from oven and allow to cool for 5 minutes."
+        },
+        {
+          "value": "Carefully turn the pan upside down onto a serving platter."
+        },
+        {
+          "value": "Serve and enjoy!"
+        }
+      ]
+    }
+  ],
+  "image": "https://potatorolls.com/wp-content/uploads/Upside-Down-Pineapple6-960x640.jpg"
+}

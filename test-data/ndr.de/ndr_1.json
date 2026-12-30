@@ -1,0 +1,70 @@
+{
+  "author": null,
+  "description": "Dieses gesunde Gemüsegericht wird mit Haferflocken in der Pfanne zubereitet und passt gut zu Fisch oder einem Spiegelei.",
+  "yields": "2 servings",
+  "siteName": "NDR",
+  "category": [],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 20,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.ndr.de/ratgeber/kochen/rezepte/Fenchel-Moehren-Gemuese,fenchelgemuese108.html",
+  "host": "ndr.de",
+  "language": "de",
+  "title": "Fenchel-Möhren-Gemüse",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "250 g Möhren"
+        },
+        {
+          "value": "300 g Fenchel"
+        },
+        {
+          "value": "2 EL Rapsöl"
+        },
+        {
+          "value": "30 g Haferflocken"
+        },
+        {
+          "value": "50 ml Gemüsebrühe"
+        },
+        {
+          "value": "50 ml Hafer Cuisine"
+        },
+        {
+          "value": "alternativ: Kochsahne"
+        },
+        {
+          "value": "Salz"
+        },
+        {
+          "value": "Pfeffer"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Die Möhren schälen, putzen und in dünne Scheiben schneiden. Den Fenchel waschen, putzen, den Strunk entfernen und in feine Streifen schneiden."
+        },
+        {
+          "value": "Öl in einer Pfanne erhitzen. Möhren und Fenchel darin etwa 5 Minuten andünsten. Haferflocken hinzufügen und kurz mitrösten. Mit Gemüsebrühe und Hafer Cuisine ablöschen, mit Salz und Pfeffer abschmecken. Weitere 5-10 Minuten köcheln lassen, bis das Gemüse gar, aber noch bissfest ist."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.ndr.de/ratgeber/kochen/rezepte/fenchelgemuese104_v-fullhd.jpg"
+}

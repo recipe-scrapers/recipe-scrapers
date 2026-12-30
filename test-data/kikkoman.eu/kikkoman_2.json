@@ -1,0 +1,130 @@
+{
+  "author": null,
+  "description": "Enjoy the perfect balance of sweet and sour with this quick and easy pineapple chicken stir-fry, enhanced with a spicy dash of chilli.",
+  "yields": "2 servings",
+  "siteName": "Kikkoman",
+  "category": [
+    "Main courses",
+    "Stir fry",
+    "Spring",
+    "Autumn",
+    "Winter",
+    "Asian",
+    "Poultry",
+    "Vegetables"
+  ],
+  "cookTime": 15,
+  "prepTime": 15,
+  "totalTime": 60,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": {
+    "value": 4.7,
+    "count": 41
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "calories": "443 calories"
+  },
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.kikkoman.eu/recipes/detail/chicken-pepper-stir-fry-with-pineapple-chilli",
+  "host": "kikkoman.eu",
+  "language": "en-IE",
+  "title": "Chicken-pepper stir-fry with pineapple & chilli",
+  "ingredients": [
+    {
+      "name": "Marinade",
+      "items": [
+        {
+          "value": "300 g chicken breast (or boneless chicken thighs)"
+        },
+        {
+          "value": "80 ml Kikkoman Naturally Brewed Soy Sauce"
+        },
+        {
+          "value": "1 tsp brown sugar"
+        },
+        {
+          "value": "0.3 tsp ground cumin"
+        },
+        {
+          "value": "2 cm fresh ginger"
+        },
+        {
+          "value": "1 tbsp lime juice"
+        }
+      ]
+    },
+    {
+      "name": "Vegetables",
+      "items": [
+        {
+          "value": "1 onion"
+        },
+        {
+          "value": "2 cm fresh ginger"
+        },
+        {
+          "value": "1 chilli pepper"
+        },
+        {
+          "value": "100 g fresh pineapple, peeled"
+        },
+        {
+          "value": "¼ green pepper"
+        },
+        {
+          "value": "¼ red pepper"
+        },
+        {
+          "value": "¼ yellow pepper"
+        },
+        {
+          "value": "1 small carrot"
+        },
+        {
+          "value": "½ bunch of fresh coriander"
+        },
+        {
+          "value": "50 ml Kikkoman Naturally Brewed Soy Sauce"
+        },
+        {
+          "value": "1 tsp brown sugar"
+        },
+        {
+          "value": "Oil for cooking (e.g. rapeseed)"
+        }
+      ]
+    },
+    {
+      "name": "Garnish",
+      "items": [
+        {
+          "value": "1 lime (cut into wedges)"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Cut the chicken into cubes. Add the Kikkoman Soy Sauce, sugar, ground cumin, grated ginger and lime juice. Mix well and marinate for about 30 minutes."
+        },
+        {
+          "value": "Thinly slice the onion. Finely chop or grate the ginger. Chop the chilli pepper. Cut the pineapple into large cubes, the peppers into cubes or diamonds, and the carrot into half-moons. Chop the coriander."
+        },
+        {
+          "value": "Heat a little cooking oil in the pan. Add the chicken and cook over a high heat until it starts to brown. Add the onion, carrot, ginger, pineapple and chilli pepper and stir-fry for about 1 minute. Add the brown sugar and wait for it to caramelise. Add the peppers and mix everything together. Stir-fry for 1-2 minutes. Finally, add the Kikkoman Soy Sauce and cook until the excess liquid evaporates."
+        },
+        {
+          "value": "Serve with the fresh coriander and lime."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.kikkoman.eu/fileadmin/user_upload/Recipes/Bilder_EU/1398-recipe-page-fried-chicken-with-pineapple-and-chilli_Desktop.jpg"
+}

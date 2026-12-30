@@ -1,0 +1,112 @@
+{
+  "author": null,
+  "description": "Fudgey brownies are every kid's favourite. These brownies make a decadent dessert and are a great recipe for any bake sale, potluck or birthday celebration.",
+  "yields": "20 servings",
+  "siteName": "Eggs.ca",
+  "category": ["Desserts & Sweets"],
+  "cookTime": 15,
+  "prepTime": 15,
+  "totalTime": 55,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "calories": "294",
+    "fatContent": "14 g",
+    "transFatContent": "0 g",
+    "saturatedFatContent": "6 g",
+    "sodiumContent": "167 mg",
+    "carbohydrateContent": "42 g",
+    "sugarContent": "33 g",
+    "proteinContent": "5 g",
+    "fiberContent": "2 g",
+    "cholesterolContent": "2 mg"
+  },
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://eggs.ca/recipes/fudgey-brownies/",
+  "host": "eggs.ca",
+  "language": "en",
+  "title": "Fudgy Brownies",
+  "ingredients": [
+    {
+      "name": "Brownies",
+      "items": [
+        {
+          "value": "1 ¼ cup (315 mL) all-purpose flour"
+        },
+        {
+          "value": "1 tsp baking powder"
+        },
+        {
+          "value": "½ tsp (2.5 mL) salt"
+        },
+        {
+          "value": "¾ cup (175 mL) butter or margarine"
+        },
+        {
+          "value": "¾ cup (175 mL) unsweetened cocoa powder"
+        },
+        {
+          "value": "1 cup packed brown sugar"
+        },
+        {
+          "value": "1 cup granulated sugar"
+        },
+        {
+          "value": "4 eggs"
+        },
+        {
+          "value": "2 tsp vanilla extract"
+        },
+        {
+          "value": "1 cup chopped walnuts"
+        }
+      ]
+    },
+    {
+      "name": "Fudgey Icing",
+      "items": [
+        {
+          "value": "2 tbsp butter or margarine"
+        },
+        {
+          "value": "¼ cup (60 mL) unsweetened cocoa powder"
+        },
+        {
+          "value": "½ tsp (2.5 mL) vanilla extract"
+        },
+        {
+          "value": "2 cups sifted icing sugar"
+        },
+        {
+          "value": "¼ cup (60 mL) milk (1%)"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": "Brownies",
+      "items": [
+        {
+          "value": "Preheat oven to 350°F (180°C)."
+        },
+        {
+          "value": "Combine flour, baking powder and salt in medium bowl; set aside. Melt butter in large saucepan over low heat; remove from heat. Stir in cocoa. Beat in brown sugar, sugar, eggs and vanilla. Stir in dry ingredients and walnuts. Spray or butter a 9-inch (23 cm) square pan. Spread batter in pan. Bake in preheated 350°F (180°C) oven for 40 minutes. Do not overbake. Cool completely."
+        }
+      ]
+    },
+    {
+      "name": "Fudgey Icing",
+      "items": [
+        {
+          "value": "Melt butter over low heat in medium saucepan. Remove from heat. Stir in cocoa and vanilla. Stir in icing sugar and milk until smooth and of spreading consistency. Spread icing over cooled brownies."
+        }
+      ]
+    }
+  ],
+  "image": "https://eggs.ca/wp-content/uploads/2024/06/Fudgey-Brownies-UPDATED-CMS.jpg"
+}

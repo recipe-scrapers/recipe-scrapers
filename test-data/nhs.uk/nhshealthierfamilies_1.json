@@ -1,0 +1,88 @@
+{
+  "author": null,
+  "description": "This classic chilli is packed with flavour. It also freezes well, so is perfect to batch-cook.",
+  "yields": "4 servings",
+  "siteName": "nhs.uk",
+  "category": [],
+  "cookTime": 25,
+  "prepTime": 10,
+  "totalTime": 35,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://nhs.uk/",
+  "host": "nhs.uk",
+  "language": "en",
+  "title": "Chilli con carne recipe",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "300g extra-lean minced beef"
+        },
+        {
+          "value": "1 large onion, finely chopped"
+        },
+        {
+          "value": "2 garlic cloves, finely chopped"
+        },
+        {
+          "value": "400g chopped tomatoes"
+        },
+        {
+          "value": "2 tablespoons tomato purée"
+        },
+        {
+          "value": "2 teaspoons chilli powder"
+        },
+        {
+          "value": "1 teaspoon ground cumin"
+        },
+        {
+          "value": "1 red pepper, deseeded and chopped"
+        },
+        {
+          "value": "2 handfuls of cup or button mushrooms, sliced"
+        },
+        {
+          "value": "410g red kidney beans, drained"
+        },
+        {
+          "value": "150ml reduced-salt vegetable or chicken stock"
+        },
+        {
+          "value": "300g easy-cook white or brown rice"
+        },
+        {
+          "value": "1 pinch ground black pepper"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Heat a large saucepan and add the minced beef, a handful at a time, cooking it until browned. Add the onion and garlic, then cook for another 2 to 3 minutes."
+        },
+        {
+          "value": "Add the chopped tomatoes, tomato purée, spices, red pepper, mushrooms, kidney beans and stock. Stir well, bring to the boil, then lower the heat and simmer gently for 15 to 20 minutes."
+        },
+        {
+          "value": "Meanwhile, cook the rice according to pack instructions."
+        },
+        {
+          "value": "Season the chilli with pepper and serve with the boiled rice."
+        }
+      ]
+    }
+  ],
+  "image": "https://digitalcampaignsstorage.blob.core.windows.net/campaigns-cms-prod/images/Chilli-con-carne_x7m8d91.width-320.jpg"
+}

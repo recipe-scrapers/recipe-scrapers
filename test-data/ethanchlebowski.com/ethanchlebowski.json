@@ -1,0 +1,78 @@
+{
+  "author": "Ethan Chlebowski",
+  "description": "Huevos rancheros are one of the simplest and most common breakfasts in Mexico, all you have to do is make the salsa ranchera, pair it with some fried tortillas and eggs and it's ready.",
+  "yields": "1 serving",
+  "siteName": "Ethan",
+  "category": [],
+  "cookTime": 8,
+  "prepTime": 5,
+  "totalTime": 13,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.ethanchlebowski.com/cooking-techniques-recipes/huevos-rancheros",
+  "host": "ethanchlebowski.com",
+  "language": "en-US",
+  "title": "Huevos Rancheros",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "2 small corn tortillas"
+        },
+        {
+          "value": "2 eggs"
+        },
+        {
+          "value": "Salsa Ranchera (recipe below)"
+        },
+        {
+          "value": "Neutral oil for toasting tortillas and cooking eggs"
+        }
+      ]
+    },
+    {
+      "name": "Serve with",
+      "items": [
+        {
+          "value": "Chopped Cilantro"
+        },
+        {
+          "value": "Cotija cheeese or Queso fresco"
+        },
+        {
+          "value": "Pickled onions"
+        },
+        {
+          "value": "Seasoned Pinto Beans (recipe below)"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Heat the salsa ranchera in the microwave or a pan until warmed through."
+        },
+        {
+          "value": "Set a pan over medium-high heat and add a little bit of oil. Once hot, lightly fry the corn tortillas similar to enchiladas where they are still malleable or until crisp. Drain on a paper towel. Low-calorie option - Spritz with baking spray and toast tortillas under the broiler."
+        },
+        {
+          "value": "In the same pan and oil, fry the eggs sunny side up basting them with oil as needed. Low-calorie option - Poach the eggs in water."
+        },
+        {
+          "value": "Place the cooked eggs over the tortillas and spoon the warmed sauce over the whites. Top with some crumbling cheese and cilantro. Serve with seasoned pintos beans if you would like! Slice the yolk open and mix with the sauce to enjoy."
+        }
+      ]
+    }
+  ],
+  "image": "https://i.imgur.com/hzIuWpU.jpg"
+}

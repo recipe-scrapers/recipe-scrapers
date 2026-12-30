@@ -1,0 +1,97 @@
+{
+  "author": "Sam The Cooking Guy",
+  "description": null,
+  "yields": "6 servings",
+  "siteName": "Sam The Cooking Guy",
+  "category": [],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": null,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.thecookingguy.com/recipes/creamy-lemon-chicken",
+  "host": "thecookingguy.com",
+  "language": "en",
+  "title": "Creamy Lemon Chicken",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "3 tablespoons butter"
+        },
+        {
+          "value": "1 tablespoon olive oil"
+        },
+        {
+          "value": "6 bone in, skin on chicken"
+        },
+        {
+          "value": "Kosher salt & coarse ground black pepper"
+        },
+        {
+          "value": "1 tablespoon garlic paste, or 2 large cloves minced"
+        },
+        {
+          "value": "½ cup chicken broth"
+        },
+        {
+          "value": "1 cup coconut cream"
+        },
+        {
+          "value": "¼ cup fresh lemon juice"
+        },
+        {
+          "value": "½ cup grated Parmesan cheese"
+        },
+        {
+          "value": "1 teaspoon fresh thyme leaves plus more for garnish"
+        },
+        {
+          "value": "2 giant handfuls baby spinach, prob 5-6 ounces"
+        },
+        {
+          "value": "14 ounces canned cherry tomatoes, like these"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Pre-heat oven to 400"
+        },
+        {
+          "value": "Melt 2 tablespoons of the butter with the oil in a large, oven-proof pan over medium high heat"
+        },
+        {
+          "value": "Season chicken with salt & pepper, and cook skin-side down until the skin is golden brown, flip over and cook 2-3 more minutes then remove"
+        },
+        {
+          "value": "Put in remaining butter and garlic, and when fragrant add the broth, coconut cream,lemon juice, parm and thyme"
+        },
+        {
+          "value": "Bring to a boil, turn down and let simmer - you want it to start to thicken here, so give it about 5 minutes"
+        },
+        {
+          "value": "Add the spinach, stirring in and as it starts to wilt put in the tomatoes and the chicken"
+        },
+        {
+          "value": "Put in the oven until the chicken hits about 160-165"
+        },
+        {
+          "value": "Remove and serve"
+        }
+      ]
+    }
+  ],
+  "image": "https://cdn.prod.website-files.com/657a7aac36df076237527e36/66cc94ec694cf21c8ebaa6c5_Screenshot%202024-08-26%20at%207.44.37%E2%80%AFAM.webp"
+}

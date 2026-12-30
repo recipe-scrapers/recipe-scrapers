@@ -1,0 +1,100 @@
+{
+  "author": "Christian Sturm-Willms",
+  "description": "Sternekoch Christian Sturm-Willms ist Küchenchef des Restaurants Yunico-Japanese Fine Dining in Bonn. Aus einer Handvoll Glasnudeln, frischem Gemüse, gebratenem Lachs und vielen asiatischen Aromen zaubert er einen köstlichen Salat.",
+  "yields": "4 servings",
+  "siteName": "Westdeutscher Rundfunk Köln",
+  "category": [],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": null,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www1.wdr.de/verbraucher/rezepte/alle-rezepte/service-essen-und-trinken-sternekoch-Christian-Sturm-Willms100.html",
+  "host": "www1.wdr.de",
+  "language": "de",
+  "title": "Glasnudelsalat von Sternekoch Christian Sturm-Willms",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "250 g Glasnudeln"
+        },
+        {
+          "value": "Etwas Sesamöl"
+        },
+        {
+          "value": "6 Austernpilze"
+        },
+        {
+          "value": "zwei Stangen Frühlingslauch"
+        },
+        {
+          "value": "1 Karotte"
+        },
+        {
+          "value": "1 Stück Ingwer, klein gehackt"
+        },
+        {
+          "value": "1 Knoblauchzehe, klein gehackt"
+        },
+        {
+          "value": "1 Chili, klein gehackt"
+        },
+        {
+          "value": "50 ml Gemüsebrühe oder Fischfond"
+        },
+        {
+          "value": "1 EL Honig"
+        },
+        {
+          "value": "1 EL Sojasauce"
+        },
+        {
+          "value": "Saft von 1 ½ Limetten"
+        },
+        {
+          "value": "200 g Lachsfilet ohne Haut, in daumenbreite Streifen geschnitten"
+        },
+        {
+          "value": "Je 1 Handvoll Minz- und Korianderblätter"
+        },
+        {
+          "value": "1 EL Granatapfelkerne"
+        },
+        {
+          "value": "1 EL grob gehackte, geröstete Haselnüsse"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Bevor es ans Kochen geht, am besten alle Zutaten gut vorbereiten: Dazu Frühlingslauch in dünne Ringe schneiden, die Karotte stifteln und die Austernpilze in Streifen schneiden. Knoblauch, Chili und Ingwer fein hacken, Minz- und Korianderblätter abzupfen und in Streifen schneiden. Haselnüsse im Ofen rösten und grob hacken, Granatapfelkerne auslösen."
+        },
+        {
+          "value": "Nun ist schon fast alle Arbeit getan. Jetzt nur noch die Glasnudeln in kochendem (nicht gesalzenem!) Wasser 1-2 Minuten ziehen lassen, bis sie glasig sind. Abgießen und direkt mit etwas Sesamöl vermengen. Gemüse in einer Pfanne scharf anbraten, Knoblauch, Chili und Ingwer kurz mitbraten und dann mit der Gemüsebrühe oder dem Fischfond ablöschen."
+        },
+        {
+          "value": "Honig, Sojasauce und Limettensauce dazugeben und abschmecken – das Gemüse darf durchaus kräftig gewürzt sein. Dann noch warm unter die Nudeln heben."
+        },
+        {
+          "value": "In einer Pfanne die Lachsstreifen von einer Seite scharf anbraten, bis sich eine Kruste bildet und der Fisch sich vom Pfannenboden löst. Pfanne vom Herd nehmen und den Fisch noch ein paar Minuten in der Resthitze weitergaren lassen."
+        },
+        {
+          "value": "Glasnudelsalat in Schüsseln füllen, Lachs darauf setzen, darüber noch Kräuter, Nüsse und Granatapfelkerne geben."
+        }
+      ]
+    }
+  ],
+  "image": "https://www1.wdr.de/radio/wdr5/sendungen/neugier-genuegt/glasnudelsalat-lachs-100~_v-gseagaleriexl.jpg"
+}

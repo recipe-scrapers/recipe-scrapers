@@ -1,0 +1,101 @@
+{
+  "author": "Pauline",
+  "description": "Super lekker en makkelijk is deze ravioli met salieboter. Een top recept deze pasta met salie. Je likt je vingers erbij af.",
+  "yields": "4 servings",
+  "siteName": "Uit Paulines Keuken",
+  "category": [
+    "Makkelijke recepten",
+    "Pasta recepten",
+    "Snelle recepten",
+    "Ravioli",
+    "Italiaanse recepten",
+    "Notenvrije recepten",
+    "Kerst",
+    "Vegetarische recepten",
+    "Herfst recepten",
+    "Lente recepten",
+    "Winter recepten",
+    "Zomer recepten",
+    "Hoofdgerecht"
+  ],
+  "cookTime": 10,
+  "prepTime": 5,
+  "totalTime": 15,
+  "cuisine": ["Italiaanse recepten"],
+  "cookingMethod": null,
+  "rating": {
+    "value": 3.4,
+    "count": 152
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [
+    "Makkelijke recepten",
+    "Pasta recepten",
+    "Snelle recepten",
+    "Ravioli",
+    "Italiaanse recepten",
+    "Notenvrije recepten",
+    "Kerst",
+    "Vegetarische recepten",
+    "Herfst recepten",
+    "Lente recepten",
+    "Winter recepten",
+    "Zomer recepten",
+    "Hoofdgerecht"
+  ],
+  "canonicalUrl": "https://uitpaulineskeuken.nl/recept/ravioli-met-salieboter",
+  "host": "uitpaulineskeuken.nl",
+  "language": "nl-NL",
+  "title": "Ravioli met salieboter",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "500 gr verse ravioli (bijvoorbeeld gevuld met ricotta en spinazie)"
+        },
+        {
+          "value": "100 gr Parmezaanse kaas"
+        },
+        {
+          "value": "75 gr roomboter"
+        },
+        {
+          "value": "10 gr verse salie"
+        },
+        {
+          "value": "1 citroen (biologisch)"
+        },
+        {
+          "value": "Peper en zout"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Kook de ravioli in ruim water met zout. Houd de kooktijd van de verpakking aan."
+        },
+        {
+          "value": "Laat de boter smelten in een koekenpan. Wrijf de salieblaadjes voorzichtig in je handen, zodat de aroma’s vrijkomen. Voeg de salie bij de boter en voeg naar wens peper en zout toe. Laat dit op een laag vuur staan."
+        },
+        {
+          "value": "Voeg twee eetlepels pastawater bij de boter, dit zorgt voor een saus. Giet de ravioli af en voeg dit bij de boter."
+        },
+        {
+          "value": "Voeg de helft van de Parmezaanse kaas toe en zet het vuur iets hoger. Schud de pan heen en weer zodat alle zijdes bedekt raken en er een iets gebonden saus ontstaat."
+        },
+        {
+          "value": "Verdeel de ravioli met salieboter over vier borden. Garneer de ravioli met citroenrasp en de overgebleven Parmezaanse kaas."
+        }
+      ]
+    }
+  ],
+  "image": "https://uitpaulineskeuken.nl/wp-content/uploads/2016/11/Ravioli-met-salieboter-LR-2-1.jpg"
+}

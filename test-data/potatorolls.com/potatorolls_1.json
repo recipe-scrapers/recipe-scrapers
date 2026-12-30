@@ -1,0 +1,101 @@
+{
+  "author": null,
+  "description": null,
+  "yields": "12 servings",
+  "siteName": "Martin's Famous Potato Rolls and Bread",
+  "category": [],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 50,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://potatorolls.com/recipes/cheesy-roast-beef-sliders/",
+  "host": "potatorolls.com",
+  "language": "en-US",
+  "title": "Cheesy Roast Beef Sliders",
+  "ingredients": [
+    {
+      "name": "Caramelized Onions",
+      "items": [
+        {
+          "value": "2 Large Sweet Onions, thinly sliced"
+        },
+        {
+          "value": "4 Tablespoons Butter"
+        },
+        {
+          "value": "3 Tablespoons Brown Sugar"
+        },
+        {
+          "value": "2 Teaspoon Worcestershire Sauce"
+        },
+        {
+          "value": "Salt and Black Pepper, to taste"
+        }
+      ]
+    },
+    {
+      "name": "Roast Beef Sliders",
+      "items": [
+        {
+          "value": "12 Slices Roast Beef"
+        },
+        {
+          "value": "9 Slices White American Cheese"
+        },
+        {
+          "value": "Mayonnaise, to taste"
+        },
+        {
+          "value": "1 Package Martin’s Sweet Dinner Potato Rolls (12 Rolls)"
+        },
+        {
+          "value": "1 Tablespoon Butter, melted (for brushing buns)"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": "Prepare Caramelized Onions",
+      "items": [
+        {
+          "value": "In a large skillet, butter over medium heat."
+        },
+        {
+          "value": "Once the butter is melted, add the sliced onions."
+        },
+        {
+          "value": "Stir the onions occasionally with a wooden spoon. Continue to cook over medium-high heat until the onions are translucent."
+        },
+        {
+          "value": "Cook for about 20 minutes on medium heat. Or until the onions are soft and nicely golden brown in color. Add the brown sugar, salt and pepper. Season with Worcestershire sauce. Remove from the heat."
+        }
+      ]
+    },
+    {
+      "name": "Prepare Roast Beef Sliders",
+      "items": [
+        {
+          "value": "Preheat the oven to 350 degrees F."
+        },
+        {
+          "value": "Cut Martin’s Sweet Dinner Potato Rolls in half. Place the bottom halves of the buns on a half sheet pan and toast in oven for 7-10 minutes until lightly toasted. Remove from oven. Spread with mayonnaise. Top each bun with a slice of roast beef. Spoon caramelized onions over the roast beef. Top with slices of cheese. Add the tops of the rolls and brush with butter."
+        },
+        {
+          "value": "Cover entire sheet pan with aluminum foil. Bake for 15 minutes. Uncover and bake until the cheese is melted, about 5 minutes."
+        },
+        {
+          "value": "Let cool a few minutes before serving."
+        }
+      ]
+    }
+  ],
+  "image": "https://potatorolls.com/wp-content/uploads/Roast-Beef-Sliders7-960x640.jpg"
+}
