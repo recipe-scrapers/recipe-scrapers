@@ -1,0 +1,86 @@
+{
+  "author": "Ian",
+  "description": "One of the biggest questions I get is “What can I have instead of cereal?” Yes, if you’re following my approach, conventional breakfast cereal is off the table. My recipe for grain-free granola gives you the satisfaction of a crunchy, lightly sweet “cereal” without the refined grains.",
+  "yields": "1 serving",
+  "siteName": "Samsung Food",
+  "category": ["Snacks", "Breakfast", "Brunch"],
+  "cookTime": 25,
+  "prepTime": 10,
+  "totalTime": 35,
+  "cuisine": ["American"],
+  "cookingMethod": "Baking",
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "fatContent": "408.61 g",
+    "transFatContent": "0.06 g",
+    "calories": "4574.94 kcal",
+    "carbohydrateContent": "179.75 g",
+    "saturatedFatContent": "271.5 g",
+    "fiberContent": "83.02 g",
+    "sugarContent": "57.32 g",
+    "proteinContent": "72.81 g",
+    "sodiumContent": "925.37 mg"
+  },
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://app.samsungfood.com/recipes/10701a0b3571f7f7b13a1962c878b380cdd",
+  "host": "app.samsungfood.com",
+  "language": "en",
+  "title": "Grain-free Granola",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "¼ cup coconut oil or butter, melted"
+        },
+        {
+          "value": "3 cups unsweetened coconut flakes"
+        },
+        {
+          "value": "1 cup sliced almonds"
+        },
+        {
+          "value": "1 cup nuts; chopped, walnuts, pecans, hazelnuts, macadamia nuts"
+        },
+        {
+          "value": "2 tablespoons chia seeds, whole"
+        },
+        {
+          "value": "2 tablespoons pure maple syrup"
+        },
+        {
+          "value": "2 teaspoons ground cinnamon"
+        },
+        {
+          "value": "¼ teaspoon ground nutmeg"
+        },
+        {
+          "value": "½ teaspoon sea salt"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Melt coconut oil or butter in a small saucepan."
+        },
+        {
+          "value": "Mix with remaining ingredients."
+        },
+        {
+          "value": "Spread onto a large baking sheet and bake for 25 minutes at 275 degrees until golden brown and fragrant. Be sure not to over-bake. Granola will crisp as it cools."
+        },
+        {
+          "value": "Store at room temperature in an airtight container for up to 1 month."
+        }
+      ]
+    }
+  ],
+  "image": "https://example.com/granola.jpg"
+}

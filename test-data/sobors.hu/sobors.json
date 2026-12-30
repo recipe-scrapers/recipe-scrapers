@@ -1,0 +1,103 @@
+{
+  "author": "Botos Claudia",
+  "description": "A puha piskóta édes párizsi krémmel töltve készül, melyben a rum zamata is érződik, ettől lesz különleges.",
+  "yields": "6 servings",
+  "siteName": "SóBors",
+  "category": [],
+  "cookTime": 15,
+  "prepTime": 90,
+  "totalTime": 105,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [
+    "süti",
+    "sütemény",
+    "piskóta",
+    "piskótatekercs",
+    "csokoládékrém",
+    "párizsi krém",
+    "piskótarolád",
+    "piskótatekercs párizsi krémmel"
+  ],
+  "canonicalUrl": "https://sobors.hu/receptek/piskotatekercs-parizsi-kremmel-recept/",
+  "host": "sobors.hu",
+  "language": "hu",
+  "title": "Piskótatekercs párizsi krémmel",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "6 darab tojás"
+        },
+        {
+          "value": "6 evőkanál cukor"
+        },
+        {
+          "value": "6 evőkanál finomliszt"
+        },
+        {
+          "value": "1 dl habtejszín"
+        },
+        {
+          "value": "20 dkg cukor"
+        },
+        {
+          "value": "3 evőkanál kakaó (cukrozatlan)"
+        },
+        {
+          "value": "20 dkg vaj"
+        },
+        {
+          "value": "1 dl mascarpone"
+        },
+        {
+          "value": "1 evőkanál rum"
+        },
+        {
+          "value": "kakaó a szóráshoz"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Piskóta:"
+        },
+        {
+          "value": "A tojásokat válasszuk szét, majd a sárgáját keverjük fehéredésig a cukorral."
+        },
+        {
+          "value": "A tojásfehérjét verjük kemény habbá, majd forgassuk a sárgájához, ezután a lisztet szitáljuk hozzá, és óvatosan keverjük egybe a tojásos keverékkel."
+        },
+        {
+          "value": "A piskótát simítsuk sütőpapírral bélelt tepsire (24x18 centiméter), majd toljuk 180 fokosra előmelegített sütőbe, és 10-15 perc alatt süssük készre."
+        },
+        {
+          "value": "A piskótát még melegen tekerjük fel, és tegyük félre."
+        },
+        {
+          "value": "Krém:"
+        },
+        {
+          "value": "A habtejszínt öntsük lábasba és melegítsük fel a cukorral együtt, addig, amíg a cukor elolvad. Ezután keverjük hozzá a kakaót is, majd tegyük félre, és hűtsük ki."
+        },
+        {
+          "value": "A kihűlt főzött krémhez keverjük hozzá a vajat, mascarponét és a rumot."
+        },
+        {
+          "value": "A piskótát terítsük ki, és kenjük meg a krémmel, majd tekerjük fel. A rolád tetejét szórjuk meg kakaóval, és tálalásig tartsuk hűtőben."
+        }
+      ]
+    }
+  ],
+  "image": "https://kep.cdn.index.hu/1/0/4789/47897/478976/47897666_b1b9c0144433ad82534842ea54d4500f_wm.jpg"
+}

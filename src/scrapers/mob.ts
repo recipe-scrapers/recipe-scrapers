@@ -25,7 +25,11 @@ const isRecipe = isShape({
   servingSize: isNullish(isNumber),
   averageRating: isNullish(isString),
   recipeIngredients: isArrayOf(
-    isShape({ heading: isNullish(isString), label: isNullish(isString) }),
+    isShape({
+      heading: isNullish(isString),
+      label: isNullish(isString),
+      ingredient: isNullish(isTerms),
+    }),
   ),
   method: isArrayOf(isShape({ description: isNullish(isString) })),
 })
@@ -35,7 +39,11 @@ const isPage = isShape({ props: isShape({ pageProps: isShape({ recipe: isRecipe 
 const titles = (terms: GuardType<typeof isTerms> | undefined) =>
   new Set(terms?.map((term) => term.title))
 
-/** Mob publishes no Recipe Structured Data. The recipe is in the page's app data. */
+/**
+ * The recipe is in the page's app data. Mob's older pages have no Recipe
+ * Structured Data. The current ones give the amounts only to members, and their
+ * JSON-LD leaves out the names of the Ingredient Groups.
+ */
 export class Mob extends AbstractScraper {
   static host() {
     return 'mob.co.uk'
@@ -71,12 +79,15 @@ export class Mob extends AbstractScraper {
   protected ingredients(): RecipeFields['ingredients'] {
     const groups: RecipeFields['ingredients'] = []
 
-    for (const { heading, label } of this.recipe()?.recipeIngredients ?? []) {
+    for (const { heading, label, ingredient } of this.recipe()?.recipeIngredients ?? []) {
+      // An ingredient can have alternatives after it, which the page doesn't show.
+      const text = label || ingredient?.[0]?.title
+
       if (heading) groups.push(createIngredientGroup(heading, []))
 
-      if (label) {
+      if (text) {
         if (groups.length === 0) groups.push(createIngredientGroup(null, []))
-        groups.at(-1)?.items.push(createIngredientItem(label))
+        groups.at(-1)?.items.push(createIngredientItem(text))
       }
     }
 
@@ -95,7 +106,10 @@ export class Mob extends AbstractScraper {
     return stringsToInstructions(steps)
   }
 
-  protected rating(): RecipeFields['rating'] {
+  /** The page's app data has no number of ratings, but the current JSON-LD does. */
+  protected rating(prevValue: RecipeFields['rating'] | undefined): RecipeFields['rating'] {
+    if (prevValue) return prevValue
+
     const average = parseAverage(this.recipe()?.averageRating ?? '')
 
     return createRating(Math.round(average * 100) / 100, null)

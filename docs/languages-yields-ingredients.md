@@ -22,8 +22,8 @@ against at least one real recipe page:
 | Dutch      |       ✓       |   ✓    |      ✓      |        ✓         |
 | French     |       ✓       |   ✓    |      ✓      |        ✓         |
 | German     |       ✓       |   ✓    |      ✓      |        ✓         |
-| Greek      |               |        |             |        ✓         |
-| Hungarian  |       ✓       |   ✓    |             |        ✓         |
+| Greek      |       ✓       |        |             |        ✓         |
+| Hungarian  |       ✓       |   ✓    |      ✓      |        ✓         |
 | Italian    |       ✓       |   ✓    |      ✓      |        ✓         |
 | Japanese   |               |   ✓    |             |        ✓         |
 | Korean     |               |        |             |        ✓         |
@@ -35,9 +35,9 @@ against at least one real recipe page:
 | Vietnamese |       ✓       |   ✓    |             |        ✓         |
 
 Finnish, Norwegian and Spanish ingredient units are recognized too, and so are
-Greek, Korean and Russian times, yields and step labels, Polish times and step
-labels, and Vietnamese step labels. These are covered by unit tests only, because
-none of our sample recipe pages depends on them yet.
+Korean and Russian times, yields and step labels, Greek yields and step labels,
+Polish times and step labels, and Vietnamese step labels. These are covered by
+unit tests only, because none of our sample recipe pages depends on them yet.
 
 A written time is `null` when it holds a number that isn't recognized as time,
 and a yield whose unit isn't recognized keeps the page's wording. So does one

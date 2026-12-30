@@ -1,0 +1,90 @@
+{
+  "author": "Swissmilk",
+  "description": "Risotto mal anders: wunderbares Aroma von Tomaten und Oregano und herrlich sämig dank Mascarpone. Jede Gabel schmeckt wie Ferien im Tessin.",
+  "yields": "2 servings",
+  "siteName": "Swissmilk",
+  "category": ["Hauptgänge"],
+  "cookTime": null,
+  "prepTime": 30,
+  "totalTime": 30,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": {
+    "value": 4.6,
+    "count": 171
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "calories": "527",
+    "fatContent": "19",
+    "carbohydrateContent": "68",
+    "proteinContent": "12"
+  },
+  "dietaryRestrictions": [],
+  "keywords": ["Max. 30 Minuten", "Vegetarisch", "Klassiker", "Grundrezept"],
+  "canonicalUrl": "https://www.swissmilk.ch/de/rezepte-kochideen/rezepte/LM200910_59/tomatenrisotto/",
+  "host": "swissmilk.ch",
+  "language": "de",
+  "title": "Tomatenrisotto",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1 Knoblauchzehe, gepresst"
+        },
+        {
+          "value": "½ Zwiebel, fein gehackt"
+        },
+        {
+          "value": "Butter zum Dünsten"
+        },
+        {
+          "value": "150 g Risottoreis, z.B. Carnaroli"
+        },
+        {
+          "value": "3 EL Tomatenpüree"
+        },
+        {
+          "value": "1 dl Weisswein oder Gemüsebouillon"
+        },
+        {
+          "value": "3,5 - 4 dl Gemüsebouillon, heiss"
+        },
+        {
+          "value": "3 EL Schweizer Mascarpone"
+        },
+        {
+          "value": "2 EL fein gehackter Oregano"
+        },
+        {
+          "value": "2 Tomaten, halbiert, entkernt, klein gewürfelt"
+        },
+        {
+          "value": "2 - 3 EL geriebener Sbrinz AOP"
+        },
+        {
+          "value": "Pfeffer aus der Mühle"
+        },
+        {
+          "value": "Oregano zum Garnieren"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Knoblauch und Zwiebel in Butter andünsten. Reis und Tomatenpüree kurz mitdünsten. Mit Wein oder Bouillon ablöschen, einkochen. Nach und nach heisse Bouillon dazugiessen, unter häufigem Rühren 15-20 Minuten al dente kochen."
+        },
+        {
+          "value": "Mascarpone, Oregano, Tomaten und Sbrinz daruntermischen, nur heiss werden lassen, mit Pfeffer würzen, garnieren."
+        }
+      ]
+    }
+  ],
+  "image": "https://res.cloudinary.com/swissmilk/image/fetch/w_1600,c_fill,g_auto,f_auto,q_auto:eco,ar_16:9/https://api.swissmilk.ch/wp-content/uploads/2019/12/LM200910_59_Tomatenrisotto-2560x1707.jpg"
+}

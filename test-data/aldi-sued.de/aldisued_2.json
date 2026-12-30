@@ -1,0 +1,109 @@
+{
+  "author": "ALDI SÜD",
+  "description": "Ein klassischer französischer Salat, der besonders durch seine frischen Zutaten und die Kombination von Thunfisch und Ei überzeugt. Perfekt für ein leichtes Mittag- oder Abendessen.",
+  "yields": "4 servings",
+  "siteName": "ALDI SÜD",
+  "category": [],
+  "cookTime": 10,
+  "prepTime": 20,
+  "totalTime": 30,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.aldi-sued.de/rezepte/internationale-rezepte/frankreich/rdp-nizza-salat-salat-nioise",
+  "host": "aldi-sued.de",
+  "language": "de-DE",
+  "title": "Nizza-Salat (Salat Niçoise)",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "4 LANDFREUDE Eier"
+        },
+        {
+          "value": "1 Kopfsalat"
+        },
+        {
+          "value": "200 g grüne Bohnen"
+        },
+        {
+          "value": "LE GUSTO Salz"
+        },
+        {
+          "value": "4 Tomaten"
+        },
+        {
+          "value": "½ Gurke"
+        },
+        {
+          "value": "1 rote Zwiebel"
+        },
+        {
+          "value": "1 rote Paprika"
+        },
+        {
+          "value": "2 Dosen ALMARE Thunfischfilets"
+        },
+        {
+          "value": "50 g KING’S CROWN Spanische entsteinte (schwarze) Oliven"
+        },
+        {
+          "value": "1 EL CUCINA NOBILE Kapern"
+        },
+        {
+          "value": "½ Topf Bio-Topfkräuter Basilikum"
+        },
+        {
+          "value": "1 Knoblauchzehe"
+        },
+        {
+          "value": "1 Zitrone"
+        },
+        {
+          "value": "3 EL CUCINA NOBILE Condimento Bianco"
+        },
+        {
+          "value": "1 TL DELIKATO Delikatess-Senf"
+        },
+        {
+          "value": "6 EL CANTINELLE Natives Olivenöl extra"
+        },
+        {
+          "value": "DIADEM Zucker"
+        },
+        {
+          "value": "LE GUSTO Pfeffer"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Die Eier hart kochen. Den Salat waschen und abtropfen lassen. Die Bohnen waschen und putzen. In leicht gesalzenem Wasser ca. 5–7 Minuten bissfest garen. Anschließend die Bohnen in Eiswasser abschrecken, damit sie ihre grüne Farbe behalten."
+        },
+        {
+          "value": "Die Tomaten waschen und achteln. Die Gurke schälen und in Scheiben schneiden. Die rote Zwiebel schälen und in feine Ringe schneiden. Die Paprikaschote waschen, entkernen und in Streifen schneiden."
+        },
+        {
+          "value": "Den Thunfisch aus der Dose abtropfen lassen. Die Oliven und Kapern abtropfen lassen. Das Basilikum waschen und schneiden."
+        },
+        {
+          "value": "Den Knoblauch schälen und fein hacken. Zitronensaft, Weißweinessig, Senf, Olivenöl, 1 Prise Zucker, Salz und Pfeffer zu einem Dressing mixen."
+        },
+        {
+          "value": "Den Salat in einer Schüssel verteilen. Tomaten, Gurkenscheiben, Zwiebel, Paprika, grüne Bohnen und den Thunfisch darauf anrichten. Die abgekühlten und geschälten Eier halbieren und auf den Salat legen. Die Oliven und Kapern gleichmäßig auf dem Nizza-Salat verteilen. Das Dressing dazu reichen."
+        }
+      ]
+    }
+  ],
+  "image": "https://dm.emea.cms.aldi.cx/is/image/aldiprodeu/Rezept_Article_RZ49613620000000%3A2-1?wid=1200&fit=constrain&lastModified=2025-07-24T07:46:16.109Z"
+}

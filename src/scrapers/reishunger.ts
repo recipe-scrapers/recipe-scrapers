@@ -2,9 +2,12 @@ import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
 import { textGroups } from '@/utils/dom'
 import { readPageIngredients } from '@/utils/ingredients'
 
+/** Only some pages have an `id` on their headings. */
+const INGREDIENTS = 'h2:contains("Zutaten") ~ .divide-y'
+
 const LIST = {
-  heading: '#zutaten ~ .divide-y > .font-bold',
-  item: '#zutaten ~ .divide-y > :not(.font-bold)',
+  heading: `${INGREDIENTS} > .font-bold`,
+  item: `${INGREDIENTS} > :not(.font-bold)`,
   // A line about the product to buy, and labels such as "im Angebot".
   exclude: '.text-xs, .border',
 }
@@ -12,7 +15,7 @@ const LIST = {
 /** The last group is what to cook with: a wok, a sushi mat. */
 const EQUIPMENT = 'Hilfreich für die Zubereitung'
 
-const STEPS = '#zubereitung + div'
+const STEPS = 'h2:contains("Zubereitung") + div'
 
 /**
  * Reishunger's Recipe JSON-LD has no steps, and lists the equipment among the
@@ -37,6 +40,6 @@ export class Reishunger extends AbstractScraper {
    * a pot, needs no equipment that the recipe doesn't name.
    */
   protected override readonly instructionStructure = {
-    item: `${STEPS} #kochtopf li, ${STEPS} > div:not(#schritt):not(:has(#kochtopf))`,
+    item: `${STEPS} #kochtopf li, ${STEPS} > div:not(.font-bold):not(:has(#kochtopf))`,
   }
 }

@@ -1,0 +1,106 @@
+{
+  "author": "ALDI SUISSE",
+  "description": "Mit den Baby Bacon Bombs sorgst du bei gross und klein für ein kulinarisches Feuerwerk der Aromen. Denn die würzige Kombination von Hackfleisch, Mozzarella und Speck trifft mitten ins Herz jedes Grillfans. Ein leckerer, saftiger Genuss! Am besten, du probierst es gleich mal aus.",
+  "yields": "6 Kugeln",
+  "siteName": "ALDI SUISSE",
+  "category": [],
+  "cookTime": 20,
+  "prepTime": 30,
+  "totalTime": 50,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.aldi-suisse.ch/de/rezepte/aldi-rezeptwelt/baby-bacon-bombs",
+  "host": "aldi-suisse.ch",
+  "language": "de-CH",
+  "title": "Baby Bacon Bombs",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1 Stück Knoblauchzehe"
+        },
+        {
+          "value": "etwas Rote Zwiebeln"
+        },
+        {
+          "value": "etwas Oliven"
+        },
+        {
+          "value": "2 EL Sojasauce"
+        },
+        {
+          "value": "4 EL Bourbon Whiskey"
+        },
+        {
+          "value": "18 Scheibe Speck"
+        },
+        {
+          "value": "6 Kugel Mozzarella di Bufala Campana DOP à je 25 g"
+        },
+        {
+          "value": "1 TL Paprikapulver"
+        },
+        {
+          "value": "12 Stück getrocknete Tomaten"
+        },
+        {
+          "value": "Bund Petersilie"
+        },
+        {
+          "value": "3 EL Honig"
+        },
+        {
+          "value": "1 Stück Zwiebel"
+        },
+        {
+          "value": "500 g Rindshackfleisch"
+        },
+        {
+          "value": "etwas Chili aus der Mühle"
+        },
+        {
+          "value": "etwas Chili aus der Mühle"
+        },
+        {
+          "value": "etwas Etwas Pfeffer aus der Mühle"
+        },
+        {
+          "value": "Prise Salz"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Für die Marinade Knoblauch schälen, fein reiben und mit restlichen Zutaten mischen."
+        },
+        {
+          "value": "Petersilie, Zwiebel und getrocknete Tomaten fein schneiden."
+        },
+        {
+          "value": "Die Zutaten von Schritt 2 in einer Schüssel gut mit dem Rindshackfleisch vermischen. Die Masse dann mit Salz, Pfeffer und Chili aus der Mühle würzen. Beim Salz eher sparsam vorgehen, da der Speck später noch zusätzliches Salz bringt."
+        },
+        {
+          "value": "Die Hackfleischmasse in 6 Portionen teilen, jede Portion in der Handfläche flach drücken. Eine Kugel Mozzarella in die Mitte legen und mit Hackfleisch umschliessen, so dass kein mehr Käse zu sehen ist. Jede Kugel zusätzlich mit drei Scheiben Speck ummanteln."
+        },
+        {
+          "value": "Die Kugeln nun auf zwei Holzspiesse stecken und nach Belieben mit Oliven und roten Zwiebeln garnieren."
+        },
+        {
+          "value": "Bei rund 160°C 10 Minuten indirekt grillieren. Die Marinade mehrfach auftragen und erneut 5-10 Minuten garen."
+        }
+      ]
+    }
+  ],
+  "image": "https://dm.emea.cms.aldi.cx/is/image/aldiprodeu/Article_RZ41000730000000%3A2-1?wid=1200&fit=constrain&lastModified=2026-03-26T09:18:56.185Z"
+}

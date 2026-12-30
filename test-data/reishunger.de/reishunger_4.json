@@ -1,0 +1,129 @@
+{
+  "author": "Reishunger",
+  "description": "\"They see me rollin...\" - schlägt euer Herz bei Sushi auch immer höher?! Klassische Maki- und Inside-Out-Rolls dürfen bei keinem Sushi Abend mit Freunden fehlen! Ich persönlich liebe dieses Rezept, weil für jeden etwas an Füllung dabei ist. Aber natürlich könnt ihr hier selbst ganz kreativ werden und rollen was das Zeug hält. Guten Sushihunger!",
+  "yields": "3 servings",
+  "siteName": "Reishunger",
+  "category": ["Party", "Hauptgericht", "Digitaler Reiskocher"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 45,
+  "cuisine": ["Japanisch"],
+  "cookingMethod": null,
+  "rating": {
+    "value": 4.67,
+    "count": 6
+  },
+  "equipment": ["Sushi Rollmatte", "Hangiri Holzschüssel", "Reishunger Bambus Schneidebrett"],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.reishunger.de/rezepte/rezept/1268/klassisches-maki-sushi-und-inside-out-rolls",
+  "host": "reishunger.de",
+  "language": "de",
+  "title": "Klassisches Maki-Sushi und Inside-Out-Rolls",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "400g Sushi Reis"
+        },
+        {
+          "value": "3 EL Reisessig"
+        },
+        {
+          "value": "1 EL Zucker"
+        },
+        {
+          "value": "0.75 TL Salz"
+        },
+        {
+          "value": "1 Avocado"
+        },
+        {
+          "value": "0.5 rote Paprika"
+        },
+        {
+          "value": "0.5 Salatgurke"
+        },
+        {
+          "value": "Sesamkörner"
+        },
+        {
+          "value": "100 g Lachs, frisch in Sushi-Qualität"
+        },
+        {
+          "value": "100g Frischkäse"
+        },
+        {
+          "value": "Nori Algenblätter"
+        }
+      ]
+    },
+    {
+      "name": "Zum Dippen",
+      "items": [
+        {
+          "value": "Wasabi Paste"
+        },
+        {
+          "value": "Sojasauce"
+        },
+        {
+          "value": "Sushi Ingwer"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Reis in einen Kochtopf geben."
+        },
+        {
+          "value": "Reis zweimal im Topf durchwaschen, um die überschüssige Stärke zu entfernen."
+        },
+        {
+          "value": "Wasser dazugeben."
+        },
+        {
+          "value": "Reis 10 Minuten einweichen lassen."
+        },
+        {
+          "value": "Herd auf die höchste Hitzestufe stellen und Reis aufkochen lassen."
+        },
+        {
+          "value": "Sobald das Wasser kocht, den Herd auf die mittlere Hitzestufe stellen und den Reis ca. 20 Minuten bei geschlossenem Deckel köcheln lassen bis das Wasser verdampft ist."
+        },
+        {
+          "value": "5 Minuten ruhen lassen."
+        },
+        {
+          "value": "1.5 EL Reissessig mit 0.5 EL Zucker und 0.5 TL Salz verrühren."
+        },
+        {
+          "value": "Reis in eine Schüssel (am besten Hangiri) geben und Reisessigmischung durchziehen lassen."
+        },
+        {
+          "value": "Sushi Reis im \"Sushi\" Modus des Digitalen Reiskochers (alternativ in einem Basis Reiskocher oder im Kochtopf) kochen. Den gekochten Reis zum Abkühlen in eine Hangiri (oder andere Schüssel) geben. Reisessig, Salz und Zucker vermengen, mit einem Löffel über den lauwarmen Sushi Reis geben und vorsichtig unterrühren. Sushi Reis auf Zimmertemperatur abkühlen lassen."
+        },
+        {
+          "value": "Gemüse und Lachs waschen und in sehr dünne Streifen schneiden. Die Sushimatte mit Frischhaltefolie einwickeln (dann verschmutzt sie nicht)."
+        },
+        {
+          "value": "Für die Maki-Rolls: Noriblatt halbieren und mit der glatten Seite nach unten auf die Sushimatte legen, die unteren Kanten sollten miteinander abschließen. Reis darauf verteilen (Tipp: Wasser mit Essig mischen, die Finger eintauchen und damit verteilen), am oberen Rand ca. 2 cm freilassen. 2-3 Zutaten darauf geben und rollen."
+        },
+        {
+          "value": "Für Inside-Out-Rolls: Sushi Reis auf einem halbierten Nori Algenblatt verteilen, mit Sesam bestreuen. Freien Teil der Bambusmatte auf den Reis legen und diese umdrehen. Nun befindet sich die glatte Seite des Nori Algenblattes oben. Mit 2-3 Zutaten belegen und einrollen rollen."
+        },
+        {
+          "value": "Die Sushi-Rolls in der Mitte durchschneiden. Diese Hälften jeweils nochmal durch drei teilen, sodass man aus jeder Rolle sechs Sushi-Häppchen erhält. Fertig sind die Maki-und Inside-Out-Rolls! Mit Wasabi, Sushi-Ingwer und Sojasauce genießen. Guten Reishunger!"
+        }
+      ]
+    }
+  ],
+  "image": "https://cdn.reishunger.com/klassisches-maki-sushi-und-inside-out-rolls-von-reishunger.jpg?quality=85"
+}
