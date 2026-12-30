@@ -42,9 +42,7 @@ export class CookingCircle extends AbstractScraper {
    * Ingredient Groups. The cooking-mode modal repeats the list, so only the
    * first metric group on the page is used.
    */
-  protected ingredients(
-    prevValue: RecipeFields['ingredients'] | undefined,
-  ): RecipeFields['ingredients'] {
+  protected ingredients(): RecipeFields['ingredients'] {
     const container = this.$('.single-ingredients__group[data-unit="metric"]').first()
 
     const groups = container
@@ -63,19 +61,13 @@ export class CookingCircle extends AbstractScraper {
       return groups
     }
 
-    if (prevValue && prevValue.length > 0) {
-      return prevValue
-    }
-
     throw new NoIngredientsFoundException()
   }
 
   /**
    * Reads the method steps, dropping the "Step N" label above each one.
    */
-  protected instructions(
-    prevValue: RecipeFields['instructions'] | undefined,
-  ): RecipeFields['instructions'] {
+  protected instructions(): RecipeFields['instructions'] {
     const values = texts(
       this.$,
       this.$('ul.single-method__method').first().children('li'),
@@ -84,10 +76,6 @@ export class CookingCircle extends AbstractScraper {
 
     if (values.length > 0) {
       return stringsToInstructions(values)
-    }
-
-    if (prevValue && prevValue.length > 0) {
-      return prevValue
     }
 
     throw new ExtractionFailedException('instructions')

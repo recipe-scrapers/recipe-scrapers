@@ -1,5 +1,6 @@
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
 import { ExtractionFailedException } from '@/exceptions'
+import { TRAILING_COLON } from '@/languages/writing-systems'
 import type { RecipeFields } from '@/types/recipe.interface'
 import { createIngredientGroup, createIngredientItem } from '@/utils/ingredients'
 import { createInstructionGroup, createInstructionItem } from '@/utils/instructions'
@@ -168,7 +169,7 @@ export class QuakerOats extends AbstractScraper {
         if (current.items.length > 0) {
           sections.push(current)
         }
-        current = { name: text.replace(/:$/, ''), items: [] }
+        current = { name: text.replace(TRAILING_COLON, ''), items: [] }
       } else {
         current.items.push(text)
       }

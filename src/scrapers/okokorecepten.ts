@@ -26,9 +26,7 @@ export class OkokoRecepten extends AbstractScraper {
     item: '.list-ingredienten li:not(.tussenkop)',
   }
 
-  protected instructions(
-    prevValue: RecipeFields['instructions'] | undefined,
-  ): RecipeFields['instructions'] {
+  protected instructions(): RecipeFields['instructions'] {
     const groups = textGroups(this.$, {
       heading: '.list-ingredienten ~ h2',
       item: '.list-ingredienten ~ p',
@@ -40,8 +38,6 @@ export class OkokoRecepten extends AbstractScraper {
         createInstructionGroup(groups.length > 1 ? name : null, items.map(createInstructionItem)),
       )
     }
-
-    if (prevValue) return prevValue
 
     throw new ExtractionFailedException('instructions')
   }

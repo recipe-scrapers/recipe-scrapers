@@ -75,9 +75,7 @@ export class WeightWatchers extends AbstractScraper {
    * Rebuilds each ingredient as "amount unit name; note" from the ingredient
    * card, falling back to the structured-data ingredients.
    */
-  protected ingredients(
-    prevValue: RecipeFields['ingredients'] | undefined,
-  ): RecipeFields['ingredients'] {
+  protected ingredients(): RecipeFields['ingredients'] {
     const values = this.$('[class*="IngredientsCard_card"] [data-e2e-name="ingredient_item"]')
       .toArray()
       .map((element) => this.ingredientText(this.$(element)))
@@ -85,10 +83,6 @@ export class WeightWatchers extends AbstractScraper {
 
     if (values.length > 0) {
       return stringsToIngredients(values)
-    }
-
-    if (prevValue && prevValue.length > 0) {
-      return prevValue
     }
 
     throw new NoIngredientsFoundException()

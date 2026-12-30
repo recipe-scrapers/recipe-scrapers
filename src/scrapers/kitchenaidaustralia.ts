@@ -1,8 +1,7 @@
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
-import { requiredText, texts } from '@/utils/dom'
+import { optionalMinutes, requiredText } from '@/utils/dom'
 import { readPageIngredients } from '@/utils/ingredients'
 import { parseYields } from '@/utils/parse-yields'
-import { parseMinutes } from '@/utils/parsing'
 
 const SUMMARY = '.blogRecipe-summary li'
 
@@ -21,10 +20,8 @@ export class KitchenAidAustralia extends AbstractScraper {
         heading: '.leftPanel h2:not(:contains("Ingredients"))',
         item: '.leftPanel li',
       }),
-    totalTime: (prevValue) => {
-      const [time] = texts(this.$, `${SUMMARY}:contains("Prep & Cook Time") p`)
-      return prevValue ?? (time ? parseMinutes(time) : null)
-    },
+    totalTime: (prevValue) =>
+      prevValue ?? optionalMinutes(this.$, `${SUMMARY}:contains("Prep & Cook Time") p`),
     yields: (prevValue) =>
       prevValue || parseYields(requiredText(this.$, `${SUMMARY}:contains("Makes") p`, 'yields')),
   } satisfies ScraperExtractors

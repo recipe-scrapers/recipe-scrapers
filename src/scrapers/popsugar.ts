@@ -1,6 +1,7 @@
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
 import { NoIngredientsFoundException } from '@/exceptions'
 import type { IngredientGroup, RecipeFields } from '@/types/recipe.interface'
+import { textLines } from '@/utils/dom'
 import { createIngredientGroup, createIngredientItem } from '@/utils/ingredients'
 import { normalizeString } from '@/utils/parsing'
 
@@ -23,9 +24,7 @@ export class PopSugar extends AbstractScraper {
    * optional bold Ingredient Group heading followed by `<br>`-separated
    * ingredients. The Structured Data lists those headings as ingredients.
    */
-  protected ingredients(
-    prevValue: RecipeFields['ingredients'] | undefined,
-  ): RecipeFields['ingredients'] {
+  protected ingredients(): RecipeFields['ingredients'] {
     const section = this.$('.recipe-card h3.recipe-section-title')
       .filter((_, element) => normalizeString(this.$(element).text()) === 'Ingredients')
       .first()
@@ -38,11 +37,8 @@ export class PopSugar extends AbstractScraper {
       const name = stripColon($heading.text()) || null
 
       $heading.remove()
-      $item.find('br').replaceWith('\n')
 
-      const items = $item
-        .text()
-        .split('\n')
+      const items = textLines(this.$, $item)
         .map(stripColon)
         .filter((value) => value.length > 0)
         .map(createIngredientItem)
@@ -62,10 +58,6 @@ export class PopSugar extends AbstractScraper {
 
     if (groups.length > 0) {
       return groups
-    }
-
-    if (prevValue && prevValue.length > 0) {
-      return prevValue
     }
 
     throw new NoIngredientsFoundException()

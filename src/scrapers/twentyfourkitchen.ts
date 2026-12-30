@@ -33,9 +33,7 @@ export class TwentyFourKitchen extends AbstractScraper {
     return groups.length === 1 ? [{ ...groups[0], name: null }] : groups
   }
 
-  protected instructions(
-    prevValue: RecipeFields['instructions'] | undefined,
-  ): RecipeFields['instructions'] {
+  protected instructions(): RecipeFields['instructions'] {
     const preparationSteps = texts(this.$, '.preparation-step .field--name-field-text').filter(
       (step) => !/^stap:/i.test(step),
     )
@@ -45,8 +43,6 @@ export class TwentyFourKitchen extends AbstractScraper {
     if (steps.length > 0) {
       return [createInstructionGroup(null, steps.map(createInstructionItem))]
     }
-
-    if (prevValue) return prevValue
 
     throw new ExtractionFailedException('instructions')
   }

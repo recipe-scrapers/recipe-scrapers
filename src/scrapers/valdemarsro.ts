@@ -1,8 +1,7 @@
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
-import { ExtractionFailedException } from '@/exceptions'
 import type { RecipeFields } from '@/types/recipe.interface'
 import { isNumber } from '@/utils'
-import { texts } from '@/utils/dom'
+import { requiredText, texts } from '@/utils/dom'
 import { parseYields } from '@/utils/parse-yields'
 import { parseMinutes } from '@/utils/parsing'
 
@@ -19,7 +18,8 @@ export class Valdemarsro extends AbstractScraper {
   protected override readonly extractors = {
     cookTime: this.cookTime.bind(this),
     totalTime: this.totalTime.bind(this),
-    yields: this.yields.bind(this),
+    yields: () =>
+      parseYields(requiredText(this.$, '.recipe-stat:contains("Antal") strong', 'yields')),
   } satisfies ScraperExtractors
 
   /** The two published times, shortest first. The longer one is the total. */
@@ -37,14 +37,5 @@ export class Valdemarsro extends AbstractScraper {
 
   protected totalTime(prevValue: RecipeFields['totalTime'] | undefined): RecipeFields['totalTime'] {
     return (this.times.length === 2 ? this.times[1] : prevValue) ?? null
-  }
-
-  protected yields(prevValue: RecipeFields['yields'] | undefined): RecipeFields['yields'] {
-    const [amount] = texts(this.$, '.recipe-stat:contains("Antal") strong')
-
-    if (amount) return parseYields(amount)
-    if (prevValue) return prevValue
-
-    throw new ExtractionFailedException('yields')
   }
 }

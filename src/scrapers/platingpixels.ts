@@ -18,7 +18,7 @@ export class PlatingPixels extends AbstractScraper {
     author: this.author.bind(this),
   } satisfies ScraperExtractors
 
-  protected author(prevValue: RecipeFields['author'] | undefined): RecipeFields['author'] {
+  protected author(): RecipeFields['author'] {
     const label = this.$('strong')
       .toArray()
       .find((element) => normalizeString(this.$(element).text()) === 'Author:')
@@ -27,7 +27,6 @@ export class PlatingPixels extends AbstractScraper {
       next && 'data' in next && isString(next.data) ? normalizeString(next.data) : ''
 
     if (cardAuthor) return cardAuthor
-    if (prevValue) return prevValue
 
     throw new ExtractionFailedException('author')
   }

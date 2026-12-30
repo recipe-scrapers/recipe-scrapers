@@ -46,9 +46,7 @@ export class FoodNetworkUK extends AbstractScraper {
     return author
   }
 
-  protected instructions(
-    prevValue: RecipeFields['instructions'] | undefined,
-  ): RecipeFields['instructions'] {
+  protected instructions(): RecipeFields['instructions'] {
     const method = this.recipe()?.instructions.method_legacy?.replaceAll(/<br\s*\/?>/gi, '\n')
 
     if (method) {
@@ -56,8 +54,6 @@ export class FoodNetworkUK extends AbstractScraper {
         splitInstructions(method).map((step) => step.replace(/^\d+\)\s*/, '')),
       )
     }
-
-    if (prevValue) return prevValue
 
     throw new ExtractionFailedException('instructions')
   }

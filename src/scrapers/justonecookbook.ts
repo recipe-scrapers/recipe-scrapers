@@ -18,9 +18,7 @@ export class JustOneCookbook extends AbstractScraper {
    * shortcode from the Structured Data, so the ingredients are read from the
    * page, whose WP Recipe Maker groups also supply the group names.
    */
-  protected ingredients(
-    prevValue: RecipeFields['ingredients'] | undefined,
-  ): RecipeFields['ingredients'] {
+  protected ingredients(): RecipeFields['ingredients'] {
     const groups: Ingredients = []
 
     for (const group of this.$('.wprm-recipe-ingredient-group').toArray()) {
@@ -44,10 +42,6 @@ export class JustOneCookbook extends AbstractScraper {
 
     if (groups.length > 0) {
       return groups
-    }
-
-    if (prevValue) {
-      return prevValue
     }
 
     throw new NoIngredientsFoundException()

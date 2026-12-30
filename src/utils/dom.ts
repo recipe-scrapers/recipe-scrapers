@@ -6,7 +6,7 @@ import { TRAILING_COLON } from '@/languages/writing-systems'
 import type { RecipeFields } from '@/types/recipe.interface'
 
 import { isString } from '.'
-import { normalizeString } from './parsing'
+import { normalizeString, parseMinutes } from './parsing'
 
 /**
  * Recipe Page markup a Site-specific Extractor reads as groups of text, such
@@ -79,6 +79,40 @@ export function requiredText(
   if (!text) throw new ExtractionFailedException(field)
 
   return text
+}
+
+/**
+ * Returns the minutes in the text of the first element `selector` matches that
+ * has any, or `null` when there is none, for Hosts that publish a time only in
+ * the page's markup.
+ *
+ * @throws {RangeError} When the text is not a duration
+ */
+export function optionalMinutes($: CheerioAPI, selector: string, exclude?: string): number | null {
+  const [time] = texts($, selector, exclude)
+
+  return time ? parseMinutes(time) : null
+}
+
+/**
+ * Stands for a `<br>`, since a newline in the source is only wrapping: the
+ * information separator control character, which page text never contains.
+ */
+const LINE_BREAK = '\u001f'
+
+/**
+ * Returns the normalized lines, as separated by `<br>`, of each element
+ * `target` matches, skipping empty lines.
+ */
+export function textLines($: CheerioAPI, target: string | Cheerio<AnyNode>): string[] {
+  const $elements = (isString(target) ? $(target) : target).clone()
+  $elements.find('br').replaceWith(LINE_BREAK)
+
+  return $elements
+    .toArray()
+    .flatMap((element) => $(element).text().split(LINE_BREAK))
+    .map(normalizeString)
+    .filter(Boolean)
 }
 
 /**

@@ -1,4 +1,5 @@
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
+import { TRAILING_COLON } from '@/languages/writing-systems'
 import type { RecipeFields } from '@/types/recipe.interface'
 import { texts } from '@/utils/dom'
 import { createIngredientGroup, createIngredientItem } from '@/utils/ingredients'
@@ -81,7 +82,7 @@ export class Maangchi extends AbstractScraper {
     for (const element of start.nextUntil(end).filter('h3, ul, ol').toArray()) {
       if (this.$(element).is('h3')) {
         if (items.length > 0) groups.push({ name, items })
-        name = normalizeString(this.$(element).text()).replace(/:$/, '') || null
+        name = normalizeString(this.$(element).text()).replace(TRAILING_COLON, '') || null
         items = []
         continue
       }

@@ -1,4 +1,5 @@
 import type { ScraperExtractors } from '@/abstract-scraper'
+import { TRAILING_COLON } from '@/languages/writing-systems'
 import type { RecipeFields } from '@/types/recipe.interface'
 import { texts } from '@/utils/dom'
 import {
@@ -38,7 +39,8 @@ export class Rezeptwelt extends ThermomixCommunity {
     const groups = [createInstructionGroup(null, [])]
 
     for (const { value } of steps.items) {
-      if (headings.has(value)) groups.push(createInstructionGroup(value.replace(/:$/, ''), []))
+      if (headings.has(value))
+        groups.push(createInstructionGroup(value.replace(TRAILING_COLON, ''), []))
       else groups.at(-1)?.items.push(createInstructionItem(value.replace(/^\d+\.\s*/, '')))
     }
 

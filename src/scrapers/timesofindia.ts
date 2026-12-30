@@ -23,9 +23,7 @@ export class TimesOfIndia extends AbstractScraper {
    * Each group is in two columns, one list with the odd ingredients and one
    * with the even ones. The checkbox of each has its place in the group.
    */
-  protected ingredients(
-    prevValue: RecipeFields['ingredients'] | undefined,
-  ): RecipeFields['ingredients'] {
+  protected ingredients(): RecipeFields['ingredients'] {
     const groups: { name: string | null; items: { place: number; text: string }[] }[] = [
       { name: null, items: [] },
     ]
@@ -54,8 +52,6 @@ export class TimesOfIndia extends AbstractScraper {
         ),
       )
     }
-
-    if (prevValue) return prevValue
 
     throw new NoIngredientsFoundException()
   }

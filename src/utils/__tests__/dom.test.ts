@@ -4,7 +4,7 @@ import * as cheerio from 'cheerio'
 
 import { ExtractionFailedException } from '@/exceptions'
 
-import { requiredText, textGroups, texts } from '../dom'
+import { optionalMinutes, requiredText, textGroups, textLines, texts } from '../dom'
 
 describe('texts', () => {
   const $ = cheerio.load(`
@@ -39,6 +39,35 @@ describe('requiredText', () => {
 
   it('throws for the field when no element has text', () => {
     expect(() => requiredText($, 'h2', 'title')).toThrow(new ExtractionFailedException('title'))
+  })
+})
+
+describe('optionalMinutes', () => {
+  const $ = cheerio.load('<p> </p><p><b>Cook</b> 1 hour 20 mins</p><i>Quick</i>')
+
+  it('returns the minutes in the first text, without excluded descendants', () => {
+    expect(optionalMinutes($, 'p', 'b')).toBe(80)
+  })
+
+  it('returns null when no element has text', () => {
+    expect(optionalMinutes($, 'h2')).toBeNull()
+  })
+
+  it('throws when the text is not a duration', () => {
+    expect(() => optionalMinutes($, 'i')).toThrow(RangeError)
+  })
+})
+
+describe('textLines', () => {
+  const $ = cheerio.load('<p>Prep: 10\n mins<br>Serves <b>4<br/></b><br> </p><p>Enjoy.</p>')
+
+  it('splits each element at its line breaks, but not where the source wraps', () => {
+    expect(textLines($, 'p')).toEqual(['Prep: 10 mins', 'Serves 4', 'Enjoy.'])
+  })
+
+  it('accepts elements already selected and leaves the page unchanged', () => {
+    expect(textLines($, $('p').first())).toEqual(['Prep: 10 mins', 'Serves 4'])
+    expect($('br')).toHaveLength(3)
   })
 })
 

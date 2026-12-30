@@ -1,5 +1,6 @@
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
 import { NoIngredientsFoundException } from '@/exceptions'
+import { TRAILING_COLON } from '@/languages/writing-systems'
 import type { RecipeFields } from '@/types/recipe.interface'
 import { texts } from '@/utils/dom'
 import { createIngredientGroup, createIngredientItem } from '@/utils/ingredients'
@@ -36,9 +37,7 @@ export class TheCookingGuy extends AbstractScraper {
    * "Rub" in the list above it. Ungrouped ingredients come first, so that none
    * joins the group above it.
    */
-  protected ingredients(
-    prevValue: RecipeFields['ingredients'] | undefined,
-  ): RecipeFields['ingredients'] {
+  protected ingredients(): RecipeFields['ingredients'] {
     const groups = this.$(`${RECIPE} .card.ingredients ul`)
       .toArray()
       .map((list) => {
@@ -46,7 +45,7 @@ export class TheCookingGuy extends AbstractScraper {
         const [name = null] = texts(this.$, $list.prev('p:has(strong)'))
 
         return createIngredientGroup(
-          name?.replace(/:$/, '') ?? null,
+          name?.replace(TRAILING_COLON, '') ?? null,
           texts(this.$, $list.children('li')).map(createIngredientItem),
         )
       })
@@ -55,7 +54,6 @@ export class TheCookingGuy extends AbstractScraper {
     const filled = all.filter(({ items }) => items.length > 0)
 
     if (filled.length > 0) return filled
-    if (prevValue) return prevValue
 
     throw new NoIngredientsFoundException()
   }

@@ -1,7 +1,7 @@
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
 import { ExtractionFailedException, NoIngredientsFoundException } from '@/exceptions'
 import type { RecipeFields } from '@/types/recipe.interface'
-import { texts } from '@/utils/dom'
+import { requiredText, texts } from '@/utils/dom'
 import { groupIngredients } from '@/utils/ingredients'
 import { stringsToInstructions } from '@/utils/instructions'
 import { normalizeString } from '@/utils/parsing'
@@ -27,25 +27,15 @@ export class TastingHistory extends AbstractScraper {
     image: this.image.bind(this),
     ingredients: this.ingredients.bind(this),
     instructions: this.instructions.bind(this),
-    title: this.title.bind(this),
+    title: () => requiredText(this.$, 'h1', 'title'),
   } satisfies ScraperExtractors
 
-  protected title(prevValue: RecipeFields['title'] | undefined): RecipeFields['title'] {
-    const heading = normalizeString(this.$('h1').first().text())
-
-    if (heading) return heading
-    if (prevValue) return prevValue
-
-    throw new ExtractionFailedException('title')
-  }
-
-  protected author(prevValue: RecipeFields['author'] | undefined): RecipeFields['author'] {
+  protected author(): RecipeFields['author'] {
     const author =
       normalizeString(this.$('meta[itemprop="author"]').attr('content')) ||
       normalizeString(this.$('.blog-author-name').first().text())
 
     if (author) return author
-    if (prevValue) return prevValue
 
     throw new ExtractionFailedException('author')
   }
@@ -56,25 +46,21 @@ export class TastingHistory extends AbstractScraper {
     return tags.length > 0 ? new Set(tags) : (prevValue ?? new Set())
   }
 
-  protected description(
-    prevValue: RecipeFields['description'] | undefined,
-  ): RecipeFields['description'] {
+  protected description(): RecipeFields['description'] {
     const description =
       normalizeString(this.$('meta[property="og:description"]').attr('content')) ||
       normalizeString(this.$('meta[name="description"]').attr('content'))
 
     if (description) return description
-    if (prevValue) return prevValue
 
     throw new ExtractionFailedException('description')
   }
 
   /** Uses the full-size hero photo rather than the resized share image. */
-  protected image(prevValue: RecipeFields['image'] | undefined): RecipeFields['image'] {
+  protected image(): RecipeFields['image'] {
     const image = normalizeString(this.$('img[data-image]').first().attr('data-image'))
 
     if (image) return image
-    if (prevValue) return prevValue
 
     throw new ExtractionFailedException('image')
   }
