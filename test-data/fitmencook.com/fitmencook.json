@@ -1,0 +1,113 @@
+{
+  "author": "Kevin Curry",
+  "description": null,
+  "yields": "5 servings",
+  "siteName": "Fit Men Cook",
+  "category": [],
+  "cookTime": 30,
+  "prepTime": 5,
+  "totalTime": 35,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://fitmencook.com/recipes/healthy-chili-recipe/",
+  "host": "fitmencook.com",
+  "language": "en-US",
+  "title": "Lean Chili with Plantains",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1 tablespoon avocado oil (or olive oil)"
+        },
+        {
+          "value": "1 tablespoon garlic, minced"
+        },
+        {
+          "value": "2/3 cup onion, diced"
+        },
+        {
+          "value": "1 bell pepper, diced"
+        },
+        {
+          "value": "1 1/2 lb 95% lean beef (I used lean bison)"
+        },
+        {
+          "value": "2 cups low sodium beef stock"
+        },
+        {
+          "value": "4 tablespoons tomato paste (NOT sauce)"
+        },
+        {
+          "value": "1 can (14.5oz /411g) no salt added diced tomatoes"
+        },
+        {
+          "value": "1 ripe plantain (~200g), cut into 1-inch pieces"
+        },
+        {
+          "value": "sea salt & pepper to taste"
+        }
+      ]
+    },
+    {
+      "name": "Seasonings",
+      "items": [
+        {
+          "value": "1 tablespoon chili powder"
+        },
+        {
+          "value": "2 teaspoons smoked paprika"
+        },
+        {
+          "value": "2 teaspoons cumin"
+        },
+        {
+          "value": "1/2 teaspoon cinnamon"
+        },
+        {
+          "value": "2 teaspoons (Mexican) oregano"
+        }
+      ]
+    },
+    {
+      "name": "Garnish",
+      "items": [
+        {
+          "value": "cilantro"
+        },
+        {
+          "value": "jalapeño"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Set a pot on medium heat. Once hot, add the oil, garlic, onion and bell pepper. Cook for 2 – 3 minutes until the onion is browned along the edges."
+        },
+        {
+          "value": "Add the beef and chop it up finely as it cooks in the pot for 3 – 5 minutes. Sprinkle in the seasoning as the meat cooks."
+        },
+        {
+          "value": "Add the remaining ingredients EXCEPT plantain and stir everything together and bring to a light simmer. Cover and cook for 10 minutes."
+        },
+        {
+          "value": "Add the plantain after 10 minutes and stir everything together. ONLY if needed, add tablespoons of beef stock (or water) to the chili if it’s too thick, but also monitor the heat and make sure it’s not too high. Cover and cook for an additional 10 minutes."
+        },
+        {
+          "value": "Season to taste with sea salt & pepper (and lime) and garnish with cilantro and jalapeño."
+        }
+      ]
+    }
+  ],
+  "image": "https://fitmencook.com/wp-content/uploads/2023/03/chili-with-plantains-chile-con-carne-4-1.jpg"
+}

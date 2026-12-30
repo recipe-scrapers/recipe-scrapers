@@ -1,0 +1,103 @@
+{
+  "author": "Seema Pankhania",
+  "description": "This Indian snack is oozing with molten cheese and chilli garlicky goodness. They will be demolished in seconds, I can promise you that. Seema x",
+  "yields": "4 servings",
+  "siteName": "Mob",
+  "category": ["Sides", "Veggie Dishes"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 30,
+  "cuisine": ["Indian"],
+  "cookingMethod": null,
+  "rating": {
+    "value": 4.65,
+    "count": null
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": ["Veggie", "Pescatarian"],
+  "keywords": [
+    "chilli cheese paratha",
+    "indian cheese paratha",
+    "indian paratha recipe",
+    "cheese paratha recipe",
+    "chilli cheese paratha recipe",
+    "cheesy paratha recipe"
+  ],
+  "canonicalUrl": "https://www.mob.co.uk/recipes/chilli-cheese-paratha",
+  "host": "mob.co.uk",
+  "language": "en",
+  "title": "Chilli Cheese Paratha",
+  "ingredients": [
+    {
+      "name": "The Dough",
+      "items": [
+        {
+          "value": "200g Plain Flour"
+        },
+        {
+          "value": "140ml Hot Water"
+        }
+      ]
+    },
+    {
+      "name": "The Filling",
+      "items": [
+        {
+          "value": "7 Garlic Cloves"
+        },
+        {
+          "value": "3 Tsp Chilli Powder"
+        },
+        {
+          "value": "Handful Of Coriander"
+        },
+        {
+          "value": "3 Spring Onions"
+        },
+        {
+          "value": "250g Mozzarella"
+        },
+        {
+          "value": "250g Cheddar Cheese"
+        },
+        {
+          "value": "Salt"
+        },
+        {
+          "value": "Vegetable Oil"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Combine the plain flour, a pinch of salt and hot water (from the kettle) in a bowl and mix with a wooden spoon. Once it is cool enough to handle, knead the dough for 5 minutes until smooth. Pour in a tablespoon of oil and knead through. Cover and rest for 10 minutes"
+        },
+        {
+          "value": "Meanwhile, prepare the garlic chilli oil. Grate the garlic into a small microwaveable bowl with the chilli powder, ¼ teaspoon salt and 2 tablespoons of oil. Microwave for 1 minute to soften and cook the garlic."
+        },
+        {
+          "value": "Roughly chop your coriander and finely slice your spring onions."
+        },
+        {
+          "value": "Divide the dough into quarters, and then the quarters into halves to form eight even balls."
+        },
+        {
+          "value": "Roll two balls into large circles about 2mm thick so they are about the same size. Spread ½ a teaspoon of the chilli garlic paste on to one circle, sprinkle on a handful of shredded mozzarella and shredded cheddar. Sprinkle on your coriander and spring onions, then press a second dough circle on top – you can use some water along the edges to help it stick if you need it too"
+        },
+        {
+          "value": "Heat up a frying pan and pour in a small glug of oil. Slap on the paratha and cook on a high heat on both sides for 2 minutes. Flip using a large spatula."
+        },
+        {
+          "value": "Cut into quarters and serve whilst still hot and oozing with cheese."
+        }
+      ]
+    }
+  ],
+  "image": "https://files.mob-cdn.co.uk/recipes/2023/11/Chilli-Cheese-Paratha.jpg"
+}

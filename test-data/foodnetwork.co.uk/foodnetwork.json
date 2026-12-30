@@ -1,0 +1,76 @@
+{
+  "author": "Giada De Laurentiis",
+  "description": "Stuff these mushrooms with roasted red peppers and olives.",
+  "yields": "4 servings",
+  "siteName": "Food Network UK",
+  "category": [],
+  "cookTime": 20,
+  "prepTime": 10,
+  "totalTime": 30,
+  "cuisine": ["Italian"],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://foodnetwork.co.uk/recipes/tuscan-mushrooms-5389",
+  "host": "foodnetwork.co.uk",
+  "language": "en",
+  "title": "Tuscan mushrooms",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "50g diced jarred roasted sweet red peppers"
+        },
+        {
+          "value": "50g diced pitted green olives"
+        },
+        {
+          "value": "30g grated Pecorino Romano"
+        },
+        {
+          "value": "2 spring onions, diced"
+        },
+        {
+          "value": "2 tbsp extra-virgin olive oil"
+        },
+        {
+          "value": "1/2 tsp salt"
+        },
+        {
+          "value": "1/4 tsp freshly ground black pepper"
+        },
+        {
+          "value": "450g white button mushrooms, cleaned and stemmed"
+        },
+        {
+          "value": "10g finely chopped fresh basil leaves"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Preheat the oven to 200°C/gas mark 6."
+        },
+        {
+          "value": "In a medium bowl mix together the roasted red peppers, olives, cheese, spring onions, olive oil, salt, and pepper."
+        },
+        {
+          "value": "On a greaseproof paper-lined baking tray place the mushrooms, cavity side up. Spoon the filling into the cavity of the mushrooms. Bake until the mushrooms are tender, about 20 minutes."
+        },
+        {
+          "value": "Transfer the mushrooms to a serving platter, sprinkle with chopped basil, and serve."
+        }
+      ]
+    }
+  ],
+  "image": "https://d2vsf1hynzxim7.cloudfront.net/production/media/21503/conversions/foodnetwork-image-9b081a76-feaf-4b63-baea-077714959bc7-default.webp"
+}

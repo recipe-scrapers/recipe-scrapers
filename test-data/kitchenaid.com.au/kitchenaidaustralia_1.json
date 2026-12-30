@@ -1,0 +1,128 @@
+{
+  "author": "KitchenAid",
+  "description": "An everyday classic Easter treat! Ben Milbourne shares his recipe for hot cross buns, filled with fruit and spices. Serve fresh with a dollop of butter! Explore our Easter dessert and lunch recipe ideas too!",
+  "yields": "12 servings",
+  "siteName": "KitchenAid Australia",
+  "category": ["Dessert"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 80,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://kitchenaid.com.au/blogs/kitchenthusiast/hot-cross-buns",
+  "host": "kitchenaid.com.au",
+  "language": "en",
+  "title": "Hot Cross Buns",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "4 cups plain flour"
+        },
+        {
+          "value": "¼ cup caster sugar"
+        },
+        {
+          "value": "1 tsp cinnamon"
+        },
+        {
+          "value": "pinch of salt"
+        },
+        {
+          "value": "¾ cup sultanas"
+        },
+        {
+          "value": "2 x 7g sachets dried yeast"
+        },
+        {
+          "value": "3½ teaspoon ground allspice"
+        },
+        {
+          "value": "3¼ teaspoon grated nutmeg"
+        },
+        {
+          "value": "¾ cup currants"
+        },
+        {
+          "value": "300ml milk"
+        },
+        {
+          "value": "50g butter"
+        },
+        {
+          "value": "2 eggs"
+        }
+      ]
+    },
+    {
+      "name": "Crosses",
+      "items": [
+        {
+          "value": "4 Tbs plain flour"
+        },
+        {
+          "value": "4 Tbs water"
+        }
+      ]
+    },
+    {
+      "name": "Glaze",
+      "items": [
+        {
+          "value": "1/3 cup sugar"
+        },
+        {
+          "value": "½ cup hot water"
+        },
+        {
+          "value": "¼ tsp cinnamon"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Pre-heated oven to 220 degrees"
+        },
+        {
+          "value": "Using the KitchenAid Sifter + Scale Attachment, sift flour, sugar, salt and spices into KitchenAid stand mixer bowl with dough hook attachment."
+        },
+        {
+          "value": "Add yeast"
+        },
+        {
+          "value": "In a saucepan heat the milk over a low temperature, add butter, stir until melted"
+        },
+        {
+          "value": "Add milk and butter mixture to dry mix and turn stand mixer to level 2 until mixed thoroughly. Add the eggs and then the dried fruit continue mixing for 3-4 minutes until the dough is smooth and no longer sticky."
+        },
+        {
+          "value": "Remove bowl from mixer, shape dough into a ball and cover with plastic wrap and place in a warm spot to prove for 1 hour or until doubled in size."
+        },
+        {
+          "value": "Portion dough into 12 equal sized buns, placed closely together on a greased baking tray. Leave to rise for 1 hour"
+        },
+        {
+          "value": "To make the crosses, mix the flour and water thoroughly to form a thick paste. Spoon into a piping bag and pipe the paste in crosses on the buns"
+        },
+        {
+          "value": "Bake in oven for 20 minutes or until golden"
+        },
+        {
+          "value": "Mix glaze ingredients together until sugar has dissolved. Brush glaze over buns while still hot."
+        }
+      ]
+    }
+  ],
+  "image": "https://kitchenaid.com.au/cdn/shop/articles/1U9A1839_BM_1_1356x.jpg?v=1649313257"
+}
