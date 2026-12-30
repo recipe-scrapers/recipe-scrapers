@@ -1,15 +1,19 @@
 import { yieldWords as da } from './da'
 import { yieldWords as de } from './de'
+import { yieldWords as el } from './el'
 import { yieldWords as en } from './en'
 import { yieldWords as es } from './es'
 import { yieldWords as fi } from './fi'
 import { yieldWords as fr } from './fr'
+import { yieldWords as hu } from './hu'
 import { yieldWords as it } from './it'
 import { yieldWords as ja } from './ja'
 import { yieldWords as ko } from './ko'
 import { yieldWords as nl } from './nl'
 import { yieldWords as no } from './no'
+import { yieldWords as pl } from './pl'
 import { yieldWords as pt } from './pt'
+import { yieldWords as ru } from './ru'
 import { yieldWords as sk } from './sk'
 import { yieldWords as sv } from './sv'
 import type { YieldWords } from './types'
@@ -34,4 +38,8 @@ export const YIELD_WORDS: readonly YieldWords[] = [
   zh,
   ko,
   vi,
+  pl,
+  hu,
+  el,
+  ru,
 ]

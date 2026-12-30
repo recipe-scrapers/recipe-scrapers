@@ -10,6 +10,11 @@ import {
   undottedIngredientUnitWords as deUndotted,
 } from './de'
 import {
+  declaredIngredientUnitWords as elDeclared,
+  ingredientHalfWords as elHalf,
+  ingredientUnitWords as el,
+} from './el'
+import {
   ingredientAboutEndings as enAbout,
   ingredientFillWords as enFill,
   ingredientHalfWords as enHalf,
@@ -26,6 +31,12 @@ import {
   ingredientHalfWords as frHalf,
   ingredientUnitWords as fr,
 } from './fr'
+import {
+  declaredIngredientUnitWords as huDeclared,
+  ingredientFillWords as huFill,
+  ingredientHalfWords as huHalf,
+  ingredientUnitWords as hu,
+} from './hu'
 import {
   declaredIngredientUnitWords as itDeclared,
   ingredientHalfWords as itHalf,
@@ -53,10 +64,21 @@ import {
   ingredientUnitWords as no,
 } from './no'
 import {
+  declaredIngredientUnitWords as plDeclared,
+  ingredientFillWords as plFill,
+  ingredientHalfWords as plHalf,
+  ingredientUnitWords as pl,
+} from './pl'
+import {
   declaredIngredientUnitWords as ptDeclared,
   ingredientHalfWords as ptHalf,
   ingredientUnitWords as pt,
 } from './pt'
+import {
+  declaredIngredientUnitWords as ruDeclared,
+  ingredientHalfWords as ruHalf,
+  ingredientUnitWords as ru,
+} from './ru'
 import { declaredIngredientUnitWords as skDeclared, ingredientUnitWords as sk } from './sk'
 import {
   declaredIngredientUnitWords as svDeclared,
@@ -99,6 +121,10 @@ export const INGREDIENT_UNIT_WORDS: readonly IngredientUnitWords[] = [
   zh,
   ko,
   vi,
+  pl,
+  hu,
+  el,
+  ru,
 ]
 
 /**
@@ -122,6 +148,10 @@ export const DECLARED_INGREDIENT_UNIT_WORDS: Readonly<Record<string, IngredientU
   zh: zhDeclared,
   ko: koDeclared,
   vi: viDeclared,
+  pl: plDeclared,
+  hu: huDeclared,
+  el: elDeclared,
+  ru: ruDeclared,
   nb: noDeclared,
   nn: noDeclared,
 }
@@ -155,6 +185,10 @@ export const INGREDIENT_HALF_WORDS: Readonly<Record<string, IngredientHalfWords>
   nb: noHalf,
   nn: noHalf,
   vi: viHalf,
+  pl: plHalf,
+  hu: huHalf,
+  el: elHalf,
+  ru: ruHalf,
 }
 
 /** The words around ingredient amounts, of every language that has them. */
@@ -165,7 +199,7 @@ export const INGREDIENT_AMOUNT_WORDS: readonly IngredientAmountWords[] = [
 ]
 
 /** The words for how full a spoon or cup is, of every language that has them. */
-export const INGREDIENT_FILL_WORDS: readonly IngredientFillWords[] = [enFill]
+export const INGREDIENT_FILL_WORDS: readonly IngredientFillWords[] = [enFill, plFill, huFill]
 
 /** The endings that make an amount approximate, of every language that has them. */
 export const INGREDIENT_ABOUT_ENDINGS: readonly IngredientAboutEndings[] = [enAbout]

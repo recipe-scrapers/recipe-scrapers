@@ -105,11 +105,12 @@ interface UnitVocabulary {
 }
 
 /**
- * The unit of ours that `parse-ingredient` doesn't have. Its symbol is not in
+ * The units of ours that `parse-ingredient` doesn't have. Their symbols are not in
  * `short`, which is read on every page: "2 cl garlic" is two cloves in English.
  */
 const OWN_UNITS: UnitDefinitions = {
   centiliter: { short: 'centiliter', plural: 'centiliters', type: 'volume', conversionFactor: 10 },
+  decagram: { short: 'decagram', plural: 'decagrams', type: 'mass', conversionFactor: 10 },
 }
 
 /**
