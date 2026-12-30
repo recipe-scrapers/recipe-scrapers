@@ -381,8 +381,18 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     return this.processNonRecipeThing(obj)
   }
 
+  /**
+   * Adds a Recipe's fields to those read before it, and replaces the ones both
+   * have. An empty field replaces nothing: a page can have a full Recipe and
+   * then an empty one, from a second plugin.
+   */
   private processRecipe(obj: SchemaRecipe) {
-    this.recipe = { ...this.recipe, ...obj }
+    const published = Object.entries(obj).filter(
+      ([, value]) =>
+        value !== null && value !== '' && !(Array.isArray(value) && value.length === 0),
+    )
+
+    this.recipe = { ...obj, ...this.recipe, ...Object.fromEntries(published) }
     this.hasRecipeEntity = true
   }
 

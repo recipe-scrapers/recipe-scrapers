@@ -744,6 +744,33 @@ describe('SchemaOrgPlugin Recipe detection', () => {
     expect(scraped.extract('title')).toBe('Soup')
   })
 
+  it('keeps the fields of a Recipe when one after it leaves them empty', () => {
+    const scraped = plugin({
+      ...context,
+      '@graph': [
+        {
+          '@type': 'Recipe',
+          name: 'Soup',
+          description: 'Warm.',
+          recipeCuisine: ['Greek'],
+          recipeCategory: 'Starter',
+        },
+        {
+          '@type': 'Recipe',
+          name: 'Leek soup',
+          description: '',
+          recipeCuisine: [],
+          recipeCategory: null,
+        },
+      ],
+    })
+
+    expect(scraped.extract('title')).toBe('Leek soup')
+    expect(scraped.extract('description')).toBe('Warm.')
+    expect(scraped.extract('cuisine')).toEqual(new Set(['Greek']))
+    expect(scraped.extract('category')).toEqual(new Set(['Starter']))
+  })
+
   it('reads the steps of a section that is also typed as a step', () => {
     const scraped = plugin({
       ...context,
