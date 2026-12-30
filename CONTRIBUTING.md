@@ -20,6 +20,96 @@ This is a **library**, not a framework or application.
 
 ---
 
+## Development
+
+### Prerequisites
+
+- [Bun](https://bun.sh/) (latest version)
+
+### Setup
+
+```bash
+# Clone the repository
+git clone https://github.com/recipe-scrapers/recipe-scrapers.git
+cd recipe-scrapers
+
+# Install dependencies
+bun install
+
+# Run tests
+bun test
+
+# Build the project
+bun run build
+```
+
+### Scripts
+
+- `bun run build` - Build the library for distribution
+- `bun test` - Run the test suite
+- `bun test:coverage` - Run tests with a coverage report
+- `bun fetch-test-data` - Fetch test data from the original Python repository
+- `bun lint` - Run linting and type checking
+- `bun lint:fix` - Fix linting issues automatically
+
+### Adding New Scrapers
+
+1. Fetch test data from the original Python repository
+
+   ```bash
+   bun fetch-test-data
+   ```
+
+2. Convert the data into the expected JSON format (i.e. the `RecipeObject` interface)
+
+   ```bash
+   bun process-test-data <host>
+   ```
+
+3. Choose the scraper type:
+   - **Schema.org-only host** (no site-specific extraction needed): add the hostname to `SCHEMA_ORG_ONLY_HOSTS` in [src/scrapers/_index.ts](./src/scrapers/_index.ts)
+   - **Custom scraper** (site-specific extraction needed): create a new scraper class extending `AbstractScraper`
+4. If using a custom scraper, add it to `customScraperClasses` in [src/scrapers/_index.ts](./src/scrapers/_index.ts)
+5. Add optional host aliases to `scraperAliases` in [src/scrapers/_index.ts](./src/scrapers/_index.ts) when needed
+6. Run tests to ensure the extraction works as expected
+7. Update documentation as needed, using [CONTEXT.md](./CONTEXT.md) for the project's domain language
+
+```typescript
+import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
+import { requiredText } from '@/utils/dom'
+import { readPageIngredients } from '@/utils/ingredients'
+
+export class NewSite extends AbstractScraper {
+  static host() {
+    return 'recipes.example'
+  }
+
+  // Only the fields that the page's Structured Data lacks or gets wrong.
+  protected override readonly extractors = {
+    author: () => requiredText(this.$, '.byline', 'author'),
+    ingredients: (prevValue) =>
+      readPageIngredients(this.$, prevValue, {
+        heading: '.ingredients h3',
+        item: '.ingredients li',
+      }),
+  } satisfies ScraperExtractors
+}
+```
+
+### Testing
+
+The project uses test data from the original Python recipe-scrapers repository to ensure compatibility and accuracy. Tests are written using Bun's built-in test runner.
+
+```bash
+# Run all tests
+bun test
+
+# Run tests with coverage
+bun test:coverage
+```
+
+---
+
 ## Before Opening a PR
 
 For non-trivial changes, open an issue first.
@@ -129,6 +219,14 @@ However:
 - Tests are required for changed behavior
 
 Large AI-generated rewrites without justification may be rejected.
+
+If you use AI coding agents on this repo, install Matt Pocock's agent skills so the agent can follow the repo's issue, triage, and domain-documentation conventions:
+
+```bash
+npx skills@latest add mattpocock/skills
+```
+
+The repo-specific configuration lives in [AGENTS.md](./AGENTS.md), [CONTEXT.md](./CONTEXT.md), and [docs/agents/](./docs/agents/).
 
 ---
 
