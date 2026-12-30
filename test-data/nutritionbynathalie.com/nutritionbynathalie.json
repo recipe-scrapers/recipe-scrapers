@@ -1,0 +1,76 @@
+{
+  "author": null,
+  "description": null,
+  "yields": null,
+  "siteName": "nutritionbynathalie",
+  "category": [],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": null,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.nutritionbynathalie.com/single-post/2020/07/30/mexican-cauliflower-rice",
+  "host": "nutritionbynathalie.com",
+  "language": "pt",
+  "title": "Mexican Cauliflower Rice",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1 bag fresh or frozen cauliflower rice (if using fresh cauliflower rice, add olive oil, avocado oil or coconut oil to pan)"
+        },
+        {
+          "value": "1-2 Tbsp olive oil"
+        },
+        {
+          "value": "1/4 teaspoon turmeric"
+        },
+        {
+          "value": "1/4 teaspoon cayenne pepper (optional)"
+        },
+        {
+          "value": "1/2 teaspoon garlic powder"
+        },
+        {
+          "value": "3/4 cup salsa"
+        },
+        {
+          "value": "vegan chive or scallion cream cheese"
+        },
+        {
+          "value": "fresh cilantro, chopped"
+        },
+        {
+          "value": "sea salt and pepper to taste"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Heat a pan on medium heat with oil."
+        },
+        {
+          "value": "Add the cauliflower and allow it to cook for about 5 minutes (should be nearly fully cooked)."
+        },
+        {
+          "value": "Turn heat down to low and add turmeric, cayenne, garlic powder, salsa, salt and pepper and continue to cook until done (about 2-3 more minutes)."
+        },
+        {
+          "value": "Stir in vegan cream cheese and cilantro. Serve immediately and enjoy!"
+        }
+      ]
+    }
+  ],
+  "image": "https://static.wixstatic.com/media/d3b5ba_7ae468273837425aa869486557b06bac~mv2.jpg/v1/fill/w_837,h_1000,al_c,q_85,usm_0.66_1.00_0.01/d3b5ba_7ae468273837425aa869486557b06bac~mv2.jpg"
+}

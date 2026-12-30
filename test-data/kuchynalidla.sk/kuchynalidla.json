@@ -1,0 +1,145 @@
+{
+  "author": "Marcel Ihnačák",
+  "description": "Špízy sú výbornou grilovanou pochúťkou, ktorú si ľahko pripravíte aj doma na panvici. Dôležitá je marináda a chutná príloha. Marcel si pre vás pripravil recept na špízy z jahňacieho stehna a doplnil ho mätovou salsou.",
+  "yields": "6 servings",
+  "siteName": "Kuchyňa Lidla",
+  "category": ["Hlavné jedlá"],
+  "cookTime": null,
+  "prepTime": 90,
+  "totalTime": 90,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": ["alobal", "špajdle", "panvicu", "plech", "papier na pečenie"],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://kuchynalidla.sk/",
+  "host": "kuchynalidla.sk",
+  "language": "sk",
+  "title": "Špízy z jahňacieho stehna so zeleninou a s mätovou salsou",
+  "ingredients": [
+    {
+      "name": "Špízy",
+      "items": [
+        {
+          "value": "1,5 kg jahňacieho stehna"
+        },
+        {
+          "value": "olivový olej Primadonna"
+        },
+        {
+          "value": "soľ Kania"
+        },
+        {
+          "value": "čierne mleté korenie Kania"
+        },
+        {
+          "value": "kôra z 1 citróna"
+        },
+        {
+          "value": "čerstvá bazalka"
+        },
+        {
+          "value": "8 strúčikov cesnaku"
+        },
+        {
+          "value": "1 baklažán"
+        },
+        {
+          "value": "2 červené papriky"
+        },
+        {
+          "value": "2 červené cibule"
+        },
+        {
+          "value": "2 lyžice masla Pilos"
+        },
+        {
+          "value": "1,5 kg zemiakov"
+        },
+        {
+          "value": "čerstvý rozmarín"
+        }
+      ]
+    },
+    {
+      "name": "Salsa",
+      "items": [
+        {
+          "value": "2 kyslé uhorky Freshona"
+        },
+        {
+          "value": "1 strúčik cesnaku"
+        },
+        {
+          "value": "1 červená cibuľa"
+        },
+        {
+          "value": "striedka z 1 krajca chleba"
+        },
+        {
+          "value": "čerstvá bazalka"
+        },
+        {
+          "value": "čerstvá mäta"
+        },
+        {
+          "value": "olivový olej Primadonna"
+        },
+        {
+          "value": "soľ Kania"
+        },
+        {
+          "value": "čierne mleté korenie Kania"
+        },
+        {
+          "value": "1 štipľavá paprička"
+        },
+        {
+          "value": "šťava z ½ citróna"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Mäso očistíme, nakrájame na menšie kúsky, preložíme do misy, pokvapkáme olejom, ochutíme soľou a korením, kôrou z citróna, nasekanou bazalkou a plátkami 4 strúčikov cesnaku. Premiešame, prikryjeme alobalom a necháme marinovať v chladničke ideálne do ďalšieho dňa."
+        },
+        {
+          "value": "Baklažán ošúpeme a nakrájame ho na podobné kocky ako mäso, osolíme, okoreníme."
+        },
+        {
+          "value": "Papriky nakrájame na menšie kúsky, červenú cibuľu na mesiačiky."
+        },
+        {
+          "value": "Na drevené špajdle postupne napichávame mäso, baklažán, papriku a cibuľu, kým spracujeme všetky suroviny. Opekáme na rozpálenej panvici s olejom. Pred koncom prihodíme maslo a panvicu zakryjeme alobalom."
+        },
+        {
+          "value": "Zemiaky nakrájame na mesiačiky, osolíme, okoreníme, pridáme rozmarín a nasekané 4 strúčiky cesnaku. Premiešame, preložíme na plech vystlaný papierom na pečenie a pečieme v rúre vyhriatej na 200 °C približne 30 minút dozlatohneda."
+        }
+      ]
+    },
+    {
+      "name": "Salsa",
+      "items": [
+        {
+          "value": "V mise zmiešame nastrúhané kyslé uhorky, strúčik cesnaku, nadrobno nakrájanú červenú cibuľu, striedku z chleba, bazalku a mätu. Prilejeme olej, osolíme a okoreníme. Ochutíme nasekanou štipľavou papričkou a šťavou z ½ citróna."
+        }
+      ]
+    },
+    {
+      "name": "Servírovanie",
+      "items": [
+        {
+          "value": "Pečené zemiaky servírujeme s opečeným špízom a salsou."
+        }
+      ]
+    }
+  ],
+  "image": "https://kuchynalidla.sk/storage/app/uploads/public/65f/9dc/41c/65f9dc41c13a3718878451.jpg"
+}

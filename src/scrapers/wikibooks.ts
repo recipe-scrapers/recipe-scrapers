@@ -1,9 +1,9 @@
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
-import { ExtractionFailedException, NoIngredientsFoundException } from '@/exceptions'
+import { ExtractionFailedException } from '@/exceptions'
 import type { RecipeFields } from '@/types/recipe.interface'
 import { requiredText, texts, type TextGroup } from '@/utils/dom'
-import { createIngredientGroup, createIngredientItem } from '@/utils/ingredients'
-import { createInstructionGroup, createInstructionItem } from '@/utils/instructions'
+import { groupsToIngredients } from '@/utils/ingredients'
+import { groupsToInstructions } from '@/utils/instructions'
 import { parseYields } from '@/utils/parse-yields'
 import { parseMinutes } from '@/utils/parsing'
 
@@ -29,22 +29,8 @@ export class Wikibooks extends AbstractScraper {
       return texts(this.$, $introduction)[0] ?? null
     },
     image: this.image.bind(this),
-    ingredients: () => {
-      const groups = this.section('Ingredients')
-      if (groups.length === 0) throw new NoIngredientsFoundException()
-
-      return groups.map(({ name, items }) =>
-        createIngredientGroup(name, items.map(createIngredientItem)),
-      )
-    },
-    instructions: () => {
-      const groups = this.section('Procedure')
-      if (groups.length === 0) throw new ExtractionFailedException('instructions')
-
-      return groups.map(({ name, items }) =>
-        createInstructionGroup(name, items.map(createInstructionItem)),
-      )
-    },
+    ingredients: () => groupsToIngredients(this.section('Ingredients')),
+    instructions: () => groupsToInstructions(this.section('Procedure')),
     siteName: () => 'Wikibooks',
     title: () => requiredText(this.$, `${INFOBOX} .infobox-above`, 'title'),
     totalTime: this.totalTime.bind(this),
@@ -93,6 +79,6 @@ export class Wikibooks extends AbstractScraper {
       }
     }
 
-    return groups.filter(({ items }) => items.length > 0)
+    return groups
   }
 }

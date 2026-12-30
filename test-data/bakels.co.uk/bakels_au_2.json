@@ -1,0 +1,89 @@
+{
+  "author": null,
+  "description": null,
+  "yields": null,
+  "siteName": "Australian Bakels",
+  "category": [],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": null,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.bakels.com.au/recipes/plant-based-burger-patty-using-bakels-plant-based-savoury-mix/",
+  "host": "bakels.co.uk",
+  "language": "en",
+  "title": "Plant-Based Burger Patty (Using Bakels Plant-Based Savoury Mix)",
+  "ingredients": [
+    {
+      "name": "Group 1",
+      "items": [
+        {
+          "value": "1.000 kg Bakels Plant-Based Savoury Mix"
+        },
+        {
+          "value": "0.040 kg Vital Wheat Gluten"
+        }
+      ]
+    },
+    {
+      "name": "Group 2",
+      "items": [
+        {
+          "value": "0.010 kg Molasses (optional)"
+        },
+        {
+          "value": "0.100 kg Vegetable Oil"
+        },
+        {
+          "value": "1.200 kg Water (ambient)"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Dry blend Group 1 in mixing bowl."
+        },
+        {
+          "value": "Add Group 2 into mixing bowl."
+        },
+        {
+          "value": "Blend together on low speed for 5 minutes. Scrape down in between mixing."
+        },
+        {
+          "value": "Let the mix stand for 5-10 minutes for full hydration."
+        }
+      ]
+    },
+    {
+      "name": "Cooking Procedure",
+      "items": [
+        {
+          "value": "Divide the filling into desired portions and place on oiled surface to prevent sticking."
+        },
+        {
+          "value": "Shape each portion into desired patty shape. Patty should be thinner in the middle to prevent edges from breaking during frying/grilling"
+        },
+        {
+          "value": "Fry/grill at low flame as the patties are prone to over-browning."
+        },
+        {
+          "value": "Cooking time for each side is approximately 4-5 minute for 160g patty with 10cm diameter."
+        },
+        {
+          "value": "Let cooked patties cool down to rest and serve warm."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.bakels.com.au/wp-content/uploads/sites/21/2020/08/Vegan-Burger-Patty-scaled.jpg"
+}

@@ -1,0 +1,94 @@
+{
+  "author": "Festligare",
+  "description": "En doft och smakrik pastarätt som dessutom är vegetarisk från Tareq Taylor. Maträtten är busenkel att laga och snabbmat när den är som allra bäst. Ingredienserna för oss till Italien, det är tomater, aubergine, vitlök, olivolja och parmesan. Såklart gifter sig maträttens fylliga smaker med ett härligt vin från Toscana. Bästa av två världar. Boun Appetito! Tareq Taylor är en av Sveriges mest framstående kockar. Han har setts i de uppskattade tv-programmen Tareq Taylor’s Nordic Cookery, Trädgårdstider och Lyckomaten. Tareq vann Kockarnas Kamp 2017 och har skrivit många kokböcker och håller omtyckta och uppskattade föreläsningar. Han driver restaurang Kockeriet i Malmö, Paul Taylor Lanthandel i Stockholm och Matfabriken i Maten é klar i Lund. Varmt tack till Tareq Taylor som lånat ut fyra recept från sin nya kokbok Tareq Taylor Favoriter till våra viner. www.tareqtaylor.com",
+  "yields": "4 servings",
+  "siteName": "Festligare",
+  "category": [
+    "Pasta",
+    "Vegetariskt",
+    "Huvudrätt",
+    "Höstmat",
+    "Sommarmat",
+    "Vardagsmat",
+    "Vårmat",
+    "Vintermat"
+  ],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 30,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": {
+    "value": 3.5,
+    "count": 20
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://festligare.se/recept/matrecept/pasta/pasta-med-tomat-och-aubergine",
+  "host": "festligare.se",
+  "language": "sv-SE",
+  "title": "Pasta med tomat och aubergine",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "pastadeg eller färdig pasta"
+        },
+        {
+          "value": "1 aubergine"
+        },
+        {
+          "value": "1 bifftomat eller"
+        },
+        {
+          "value": "2-3 vanliga tomater"
+        },
+        {
+          "value": "1 klyfta vitlök"
+        },
+        {
+          "value": "½ röd chili"
+        },
+        {
+          "value": "1 ½ dl torrt vitt vin"
+        },
+        {
+          "value": "saften av ½ citron"
+        },
+        {
+          "value": "olivolja"
+        },
+        {
+          "value": "salt och peppar"
+        },
+        {
+          "value": "färsk parmesan"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Gör din egen pasta eller köp färdig."
+        },
+        {
+          "value": "Skålla och skala tomaten/erna. Skär ner den/dem i tärningar. Skär ner auberginen i 2x2 cm stora tärningar och stek dem hårt i olivolja tillsammans med vitlök och chili tills de är brynta."
+        },
+        {
+          "value": "Tillsätt tomat, vitt vin och smaka av med salt och peppar. Tomaterna får inte koka sönder allt för mycket."
+        },
+        {
+          "value": "Blanda samman med tagliatelle och toppa med riven färsk parmesan."
+        }
+      ]
+    }
+  ],
+  "image": "https://festligare.se/wp-content/uploads/2019/12/PASTA-MED-TOMAT-OCH-AUBERGINE-.jpg"
+}

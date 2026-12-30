@@ -4,7 +4,15 @@ import * as cheerio from 'cheerio'
 
 import { ExtractionFailedException } from '@/exceptions'
 
-import { optionalMinutes, requiredText, textGroups, textLines, texts } from '../dom'
+import {
+  groupLines,
+  joinSplitSentences,
+  optionalMinutes,
+  requiredText,
+  textGroups,
+  textLines,
+  texts,
+} from '../dom'
 
 describe('texts', () => {
   const $ = cheerio.load(`
@@ -125,5 +133,47 @@ describe('textGroups', () => {
     it('returns no groups when the scope matches nothing', () => {
       expect(textGroups($twice, { scope: '.missing', item: '.step' })).toEqual([])
     })
+  })
+})
+
+describe('groupLines', () => {
+  const isHeading = (line: string) => line.endsWith(':')
+
+  it('groups the lines under each heading', () => {
+    expect(groupLines(['1 egg', 'Sauce:', '1 onion', '1 carrot'], isHeading)).toEqual([
+      { name: null, items: ['1 egg'] },
+      { name: 'Sauce', items: ['1 onion', '1 carrot'] },
+    ])
+  })
+
+  it('leaves out a heading without lines', () => {
+    expect(groupLines(['Ingredients:', 'Sauce:', '1 onion'], isHeading)).toEqual([
+      { name: 'Sauce', items: ['1 onion'] },
+    ])
+    expect(groupLines([], isHeading)).toEqual([])
+  })
+})
+
+describe('joinSplitSentences', () => {
+  it('joins a line that starts in lowercase to the line before it', () => {
+    expect(joinSplitSentences(['Mix it', 'and knead it', '\u00e0 la main.', 'Bake it.'])).toEqual([
+      'Mix it and knead it \u00e0 la main.',
+      'Bake it.',
+    ])
+  })
+
+  it('keeps a first line that starts in lowercase', () => {
+    expect(joinSplitSentences(['mix it.', '2 eggs go in.'])).toEqual(['mix it.', '2 eggs go in.'])
+  })
+})
+
+describe('texts with line breaks', () => {
+  it('separates the words around a <br>', () => {
+    const $ = cheerio.load('<ul><li>Mix.<br>Bake. <i>photo</i></li></ul>')
+
+    expect(texts($, 'li')).toEqual(['Mix. Bake. photo'])
+    expect(textGroups($, { item: 'li', exclude: 'i' })).toEqual([
+      { name: null, items: ['Mix. Bake.'] },
+    ])
   })
 })

@@ -1,0 +1,79 @@
+{
+  "author": null,
+  "description": "Tagesstart à la Popeye: Fluffige Spinat-Pfannkuchen mit süßem Topping aus Joghurt, Honig und Beeren.",
+  "yields": null,
+  "siteName": "gesund + aktiv",
+  "category": ["Frühstück"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": null,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.gesund-aktiv.com/rezepte/fruehstueck/suesse-spinat-pancakes",
+  "host": "gesund-aktiv.com",
+  "language": "de",
+  "title": "Süße Spinat-Pancakes",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "80 g Spinat"
+        },
+        {
+          "value": "125 g Quark (Schaf)"
+        },
+        {
+          "value": "100 ml Milch (Schaf)"
+        },
+        {
+          "value": "100 g Dinkelmehl"
+        },
+        {
+          "value": "2 Stück Ei"
+        },
+        {
+          "value": "2 Esslöffel Joghurt (Schaf)"
+        },
+        {
+          "value": "50 g Blaubeere"
+        },
+        {
+          "value": "2 Esslöffel Honig"
+        },
+        {
+          "value": "2 Esslöffel Rapsöl"
+        },
+        {
+          "value": "1 Prise Salz"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Zu Beginn müssen der gefrorene Spinat und die gefrorenen Blaubeeren zum Auftauen beiseite gelegt werden. Dies am besten eine Stunde vorher erledigen. Dann aus dem aufgetauten Spinat das Wasser herauspressen. Anschließend Spinat zusammen mit Milch und Quark zu einer feinen, grünen Masse vermixen."
+        },
+        {
+          "value": "Nun die Eier unter die Spinat-Masse mischen uns salzen. Im Anschluss wird das Dinkelmehl hinzugegeben und so lange verrührt bis ein klumpenfreier Teig entsteht."
+        },
+        {
+          "value": "Etwas Rapsöl in einer beschichteten Pfanne auf mittlerer Stufe erhitzen. Jeweils eine kleine Kelle Teig in die Pfanne geben. Von beiden Seiten etwas anbraten lassen bis kleine Bläschen entstehen und je nach gewünschter Bräune immer wieder wenden. Tipp: Mit kleinen, für die Pfanne geeigneten Dessertringen lassen sich die Pancakes ganz einfach in Form halten."
+        },
+        {
+          "value": "Die fertigen Spinat-Pancakes mit zwei Esslöffeln Joghurt und ein wenig Honig beträufeln. Anschließend mit den aufgetauten Blaubeeren servieren und genießen."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.gesund-aktiv.com/fileadmin/data/rezepte/info/rezept_suesse_spinat_pancakes_a.png"
+}

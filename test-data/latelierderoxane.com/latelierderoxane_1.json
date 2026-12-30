@@ -1,0 +1,103 @@
+{
+  "author": null,
+  "description": "Je pense que nous avons déjà tous acheté, au moins une fois, un cake type Savane au supermarché ! Aujourd’hui, je te propose une recette facile et rapide pour réaliser un délicieux marbré au chocolat, moelleux à souhait au bon goût de vanille et cacao ! Réalise cette recette et tu n’achèteras plus l’industriel !",
+  "yields": "6-8 servings",
+  "siteName": "L'atelier de Roxane",
+  "category": [],
+  "cookTime": 45,
+  "prepTime": 20,
+  "totalTime": 65,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.latelierderoxane.com/blog/recette-cake-marbre/",
+  "host": "latelierderoxane.com",
+  "language": "fr-FR",
+  "title": "Recette cake savane maison",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "3 œufs"
+        },
+        {
+          "value": "70 g de sucre"
+        },
+        {
+          "value": "70 g de beurre fondu"
+        },
+        {
+          "value": "1 sachet de levure chimique"
+        },
+        {
+          "value": "250 g de farine"
+        },
+        {
+          "value": "150 g de lait"
+        },
+        {
+          "value": "150 g de chocolat noir fondu"
+        },
+        {
+          "value": "1 càc d'arôme ou poudre de vanille"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Préchauffe le four à 165°."
+        },
+        {
+          "value": "Commence par fouetter les œufs et le sucre, à l’aide de ton robot ou batteur électrique, pendant 10 minutes : ton mélange doit s’éclaircir et doubler de volume !"
+        },
+        {
+          "value": "Ajoute le beurre fondu, la levure, la farine et fouette brièvement."
+        },
+        {
+          "value": "Verse le lait et fouette jusqu’à l’obtention d’un mélange homogène."
+        },
+        {
+          "value": "Sépare la préparation obtenue dans deux bols."
+        },
+        {
+          "value": "Dans un des deux bols, ajoute l’arôme ou la poudre de vanille."
+        },
+        {
+          "value": "Fais fondre ton chocolat, au bain-marie ou au micro-ondes et incorpore-le dans le second bol à l’aide d’une maryse."
+        },
+        {
+          "value": "Récupère ton moule à cake et beurre-le généreusement."
+        },
+        {
+          "value": "Verse, dans le fond de ton moule, la moitié de la pâte à la vanille puis la moitié de celle au chocolat."
+        },
+        {
+          "value": "Répète l’opération une deuxième fois."
+        },
+        {
+          "value": "Enfourne pendant 45 min."
+        },
+        {
+          "value": "Tu peux vérifier la cuisson à l’aide d’un couteau, plante-le au centre de ton cake : ta lame doit ressortir sèche."
+        },
+        {
+          "value": "À la sortie du four, laisse tiédir ton cake afin de faciliter son démoulage."
+        },
+        {
+          "value": "À manger sans modération !"
+        }
+      ]
+    }
+  ],
+  "image": "https://www.latelierderoxane.com/blog/wp-content/uploads/img_7067-scaled.jpg"
+}

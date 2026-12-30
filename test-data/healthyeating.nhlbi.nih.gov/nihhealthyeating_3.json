@@ -1,0 +1,87 @@
+{
+  "author": null,
+  "description": "Tangy fruit and sweet yogurt make a perfect taste combination",
+  "yields": "4 servings",
+  "siteName": "National Heart, Lung, and Blood Institute",
+  "category": ["Appetizer/Snack"],
+  "cookTime": null,
+  "prepTime": 15,
+  "totalTime": null,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "calories": "71",
+    "fatContent": "0 g",
+    "saturatedFatContent": "0 g",
+    "cholesterolContent": "0 mg",
+    "sodiumContent": "10 mg",
+    "fiberContent": "2 g",
+    "proteinContent": "1 g",
+    "carbohydrateContent": "18 g"
+  },
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://healthyeating.nhlbi.nih.gov/",
+  "host": "healthyeating.nhlbi.nih.gov",
+  "title": "Fruit Skewers With Yogurt Dip",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1 C strawberries, rinsed, stems removed, and cut in half"
+        },
+        {
+          "value": "1 C fresh pineapple, diced (or canned pineapple chunks in juice, drained)"
+        },
+        {
+          "value": "½ C blackberries"
+        },
+        {
+          "value": "1 tangerine or Clementine, peeled and cut into 8 segments"
+        },
+        {
+          "value": "8 6-inch wooden skewers"
+        }
+      ]
+    },
+    {
+      "name": "For dip",
+      "items": [
+        {
+          "value": "1 C strawberries, rinsed, stems removed, and cut in half"
+        },
+        {
+          "value": "¼ C fat-free plain yogurt"
+        },
+        {
+          "value": "1/8 tsp vanilla extract"
+        },
+        {
+          "value": "1 Tbsp honey"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Thread two strawberry halves, two pineapple chunks, two blackberries, and one tangerine segment on each skewer."
+        },
+        {
+          "value": "To prepare the dip, puree strawberries in a blender or food processor. Add yogurt, vanilla, and honey, and mix well."
+        },
+        {
+          "value": "Serve two skewers with yogurt dip on the side."
+        }
+      ]
+    }
+  ],
+  "image": "https://healthyeating.nhlbi.nih.gov/images/food/Fruit_Skewers.jpg",
+  "language": null
+}

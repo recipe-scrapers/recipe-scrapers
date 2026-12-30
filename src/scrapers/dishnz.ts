@@ -1,8 +1,8 @@
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
-import { ExtractionFailedException, NoIngredientsFoundException } from '@/exceptions'
-import type { IngredientGroup, RecipeFields } from '@/types/recipe.interface'
-import { requiredText, textLines, texts } from '@/utils/dom'
-import { createIngredientGroup, createIngredientItem } from '@/utils/ingredients'
+import { ExtractionFailedException } from '@/exceptions'
+import type { RecipeFields } from '@/types/recipe.interface'
+import { groupLines, requiredText, textLines, texts } from '@/utils/dom'
+import { groupsToIngredients } from '@/utils/ingredients'
 import { parseYields } from '@/utils/parse-yields'
 
 const INGREDIENTS = '.ingredients-block__list'
@@ -39,16 +39,8 @@ export class DishNZ extends AbstractScraper {
 
   protected ingredients(): RecipeFields['ingredients'] {
     const names = new Set(texts(this.$, `${INGREDIENTS} strong`))
-    const groups: IngredientGroup[] = [createIngredientGroup(null)]
+    const lines = textLines(this.$, `${INGREDIENTS} p`)
 
-    for (const line of textLines(this.$, `${INGREDIENTS} p`)) {
-      if (names.has(line)) groups.push(createIngredientGroup(line))
-      else groups.at(-1)?.items.push(createIngredientItem(line))
-    }
-
-    const filled = groups.filter(({ items }) => items.length > 0)
-    if (filled.length === 0) throw new NoIngredientsFoundException()
-
-    return filled
+    return groupsToIngredients(groupLines(lines, (line) => names.has(line)))
   }
 }

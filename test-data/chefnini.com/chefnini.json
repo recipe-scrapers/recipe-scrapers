@@ -1,0 +1,91 @@
+{
+  "author": null,
+  "description": "En France, les pâtes carbonara sont très souvent cuisinées avec des oignons et de la crème liquide. C’est d’ailleurs de cette manière que je les ai découvertes. J’aimais bien mais j’ai toujours trouvé ça un peu écœurant et lourd.",
+  "yields": "2 servings",
+  "siteName": "chefNini",
+  "category": [],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": null,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.chefnini.com/tagliatelles-carbonara/",
+  "host": "chefnini.com",
+  "language": "fr-FR",
+  "title": "Tagliatelles carbonara",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "250 g de tagliatelles"
+        },
+        {
+          "value": "100 g de lardons fumés ou de pancetta"
+        },
+        {
+          "value": "1 oeuf"
+        },
+        {
+          "value": "1 jaune d’oeuf"
+        },
+        {
+          "value": "4 cs de parmesan fraîchement râpé"
+        },
+        {
+          "value": "1 gousse d’ail"
+        },
+        {
+          "value": "1 peu de noix de muscade (facultatif)"
+        },
+        {
+          "value": "poivre du moulin"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Versez l’œuf et le jaune dans un bol et battez-les à la fourchette."
+        },
+        {
+          "value": "Ajoutez le parmesan et mélangez."
+        },
+        {
+          "value": "Épluchez la gousse d’ail, dégermez-la et hachez-la."
+        },
+        {
+          "value": "Portez une grande casserole d’eau salée à ébullition et mettez à cuire les pâtes en comptant 2 minutes de moins que le temps du paquet. Une fois cuites, égouttez-les mais gardez 2 louches d’eau de cuisson."
+        },
+        {
+          "value": "Pendant ce temps, faites dorer les lardons dans une poêle, sans matière grasse."
+        },
+        {
+          "value": "Ajoutez la gousse d’ail et laissez cuire en mélangeant régulièrement."
+        },
+        {
+          "value": "Lorsque les pâtes sont cuites, versez-les dans les lardons et mélangez."
+        },
+        {
+          "value": "Versez la préparation œuf / parmesan et une petite louche d’eau de cuisson. Mettez sur feu moyen et mélangez délicatement."
+        },
+        {
+          "value": "Stoppez la cuisson lorsque la sauce est encore sirupeuse – trop tard, les pâtes seront sèches. Dosez l’eau de cuisson pour obtenir la consistance de sauce désirée."
+        },
+        {
+          "value": "Servez aussitôt, poivrez et ajoutez un peu de noix de muscade râpée."
+        }
+      ]
+    }
+  ],
+  "image": "https://static.chefnini.com/wp-content/uploads/2013/09/tagliatelle-carbonara10.jpg"
+}

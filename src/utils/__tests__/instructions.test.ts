@@ -8,6 +8,7 @@ import {
   createInstructionGroup,
   createInstructionItem,
   flattenInstructions,
+  groupsToInstructions,
   isInstructionGroup,
   isInstructionItem,
   isInstructions,
@@ -296,5 +297,23 @@ describe('isRedundantStepName in Chinese', () => {
 
   it('keeps a real title', () => {
     expect(isRedundantStepName('第1步\uff1a准备面团', '番茄切丁')).toBe(false)
+  })
+})
+
+describe('groupsToInstructions', () => {
+  it('creates a group from each group with steps', () => {
+    expect(
+      groupsToInstructions([
+        { name: null, items: [] },
+        { name: 'Sauce', items: ['Whisk.'] },
+      ]),
+    ).toEqual([{ name: 'Sauce', items: [{ value: 'Whisk.' }] }])
+  })
+
+  it('fails when no group has a step', () => {
+    expect(() => groupsToInstructions([])).toThrow(ExtractionFailedException)
+    expect(() => groupsToInstructions([{ name: 'Sauce', items: [] }])).toThrow(
+      ExtractionFailedException,
+    )
   })
 })

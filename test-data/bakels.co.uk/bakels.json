@@ -1,0 +1,67 @@
+{
+  "author": null,
+  "description": null,
+  "yields": "169 rolls",
+  "siteName": "British Bakels",
+  "category": [],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": null,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.britishbakels.co.uk/recipes/multiseed-rolls/",
+  "host": "bakels.co.uk",
+  "language": "en",
+  "title": "Multiseed Rolls",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "5.000 kg Wheat flour"
+        },
+        {
+          "value": "5.000 kg Country Oven® Multiseed Bread Concentrate"
+        },
+        {
+          "value": "0.250 kg Yeast"
+        },
+        {
+          "value": "5.000 kg Water"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Place all of the ingredients into a spiral mixing bowl."
+        },
+        {
+          "value": "Mix for 3 minutes on slow speed and 7 minutes on fast speed, until fully developed."
+        },
+        {
+          "value": "Dough temperature should be 24-26℃."
+        },
+        {
+          "value": "Scale at 90g for soft and crusty rolls."
+        },
+        {
+          "value": "Prove for 50 minutes."
+        },
+        {
+          "value": "Bake at 230℃ for 12 minutes (soft rolls: no steam, crusty rolls: with steam)."
+        }
+      ]
+    }
+  ],
+  "image": "https://britishbakels.b-cdn.net/wp-content/uploads/sites/2/2018/10/Bakels_040-Large.jpg"
+}

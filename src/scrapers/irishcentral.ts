@@ -1,9 +1,8 @@
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
-import { ExtractionFailedException, NoIngredientsFoundException } from '@/exceptions'
 import type { RecipeFields } from '@/types/recipe.interface'
 import { requiredText, textGroups, type TextGroup } from '@/utils/dom'
-import { stringsToIngredients } from '@/utils/ingredients'
-import { createInstructionGroup, createInstructionItem } from '@/utils/instructions'
+import { groupsToIngredients } from '@/utils/ingredients'
+import { groupsToInstructions } from '@/utils/instructions'
 import { parseYields } from '@/utils/parse-yields'
 import { stripLeadingBullet } from '@/utils/parsing'
 
@@ -36,20 +35,20 @@ export class IrishCentral extends AbstractScraper {
 
   /** Each ingredient is a paragraph: "- 250g shortcrust pastry". */
   protected ingredients(): RecipeFields['ingredients'] {
-    const [group] = this.parts('Ingredients')
-
-    if (!group) throw new NoIngredientsFoundException()
-
-    return stringsToIngredients(group.items.map(stripLeadingBullet))
+    return groupsToIngredients(
+      this.parts('Ingredients').map(({ items }) => ({
+        name: null,
+        items: items.map(stripLeadingBullet),
+      })),
+    )
   }
 
   protected instructions(): RecipeFields['instructions'] {
-    const groups = this.parts('Method', SUGGESTIONS)
-
-    if (groups.length === 0) throw new ExtractionFailedException('instructions')
-
-    return groups.map(({ name, items }) =>
-      createInstructionGroup(name === 'Method' ? null : name, items.map(createInstructionItem)),
+    return groupsToInstructions(
+      this.parts('Method', SUGGESTIONS).map(({ name, items }) => ({
+        name: name === 'Method' ? null : name,
+        items,
+      })),
     )
   }
 

@@ -1,0 +1,135 @@
+{
+  "author": "jerica",
+  "description": "Nech si nemusíme posúvať recepty na sladko a na slano, pridávam aj na slano, ale to musím napísať, ako som sa inšpirovala. Inšpirovala som sa receptom na syrové rožteky od @Maxinka, lebo bez jej receptu by ma to ani \"netrklo\" tvarovať rožteky. Ja som si prispôsobila zloženie cesta a tvar výsledneho pečiva podľa svojej chuti a chuti našej rodiny. Určite nekopírujem, receptov podobných a možno aj rovnakých je tu neúrekom. Poteším sa, keď vás recept osloví.",
+  "yields": "15 servings",
+  "siteName": "Varecha.sk",
+  "category": [],
+  "cookTime": 20,
+  "prepTime": 90,
+  "totalTime": 110,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [
+    "Chlieb a pečivo",
+    "Chody",
+    "Desiata",
+    "Múčne jedlá",
+    "Olovrant",
+    "Pečené",
+    "Predjedlá",
+    "Raňajky",
+    "* Recepty z Pravdy",
+    "Slané chuťovky",
+    "Spôsob prípravy",
+    "Syry",
+    "Večera"
+  ],
+  "canonicalUrl": "https://varecha.pravda.sk/",
+  "host": "varecha.pravda.sk",
+  "language": "sk",
+  "title": "Plnené pruhované slané rohlíčky Vršatec (fotorecept)",
+  "ingredients": [
+    {
+      "name": "Na cesto",
+      "items": [
+        {
+          "value": "460 g (na kysnuté cesto Babička) múka hladká"
+        },
+        {
+          "value": "250 ml mlieko"
+        },
+        {
+          "value": "50 ml vlažná voda"
+        },
+        {
+          "value": "1,5 PL jogurt smotanový"
+        },
+        {
+          "value": "1 KL cukor kryštálový"
+        },
+        {
+          "value": "25 g droždie čerstvé"
+        },
+        {
+          "value": "1 ks žĺtok"
+        },
+        {
+          "value": "100 ml olej slnečnicový"
+        },
+        {
+          "value": "1 PL (alebo kačacia) masť bravčová"
+        }
+      ]
+    },
+    {
+      "name": "Na plnku",
+      "items": [
+        {
+          "value": "masť bravčová"
+        },
+        {
+          "value": "strúhaný syr Vršatec"
+        }
+      ]
+    },
+    {
+      "name": "Na potretie a posypanie",
+      "items": [
+        {
+          "value": "vajce"
+        },
+        {
+          "value": "semienka sezamové"
+        }
+      ]
+    },
+    {
+      "name": "Po upečení na potretie",
+      "items": [
+        {
+          "value": "voda"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "\"Nekašlem sa\": do múky nalejem mlieko, vodu, olej, cukor, žĺtok, droždie, zamiesim nahrubo, potom pridám soľ !! a polievkovú lyžicu masti !!, vymiesim, vypracované cesto nechám na teplom mieste cca pol hodinu. Poznámka: kto nemá masť, môže miesto masti dať maslo ."
+        },
+        {
+          "value": "Po pol hodine cesto vyklopím, rukami roztiahnem do obdĺžnika, poskladám na obálku, nechám v mise znovu max. desať minút oddýchnuť."
+        },
+        {
+          "value": "Po desiatich minútach cesto vyklopím na pomúčenú dosku, vyvaľkam, nie celkom natenko, zoberiem pohár s väčším priemerom a vykrajujem. Povykrajujem si celé cesto a potom už len s valkom robím obdĺžničky, ktoré naplním a vyformujem do výsledneho tvaru."
+        },
+        {
+          "value": "Natrela som masťou a na to strúhaný syr. Poukladané na fólii potriem vajíčkom, posypem sezamom, môžeme aj rascou, soľou podľa chuti alebo čo máme doma po ruke, múže byť aj sekerka ! Vyskúšala som tvarovať bez plnky kaizerky, tie som aj posypala nastrúhaným syrom. Dáme do rúry na (na mojej rúre) spodný ohrev 10 minút na 170 °C a ďaľších 10 minút oboje: vrchný a spodný (teplovzduch) na 160 °C . Každý si musí podľa svojej rúry nastaviť pečenie."
+        },
+        {
+          "value": "Skúsila aj do plechu s väčššími mafinovými košíčkami, ale bolo treba o desať minút dlhšie piecť."
+        },
+        {
+          "value": "Upečené, ešte horúce potriem rožteky vodou pomocou mašľovačky."
+        },
+        {
+          "value": "V mafinovej forme."
+        },
+        {
+          "value": "Konečná, chrumkavé, voňavé :-)"
+        },
+        {
+          "value": "Nuž čo dodať, nech sa vám všetkým, ktorí vyskúšajú a sa inšpirujú, darí !! --- Môj recept na sladké rožteky Krútňava plnené MAKOVOU a ORECHOVOU plnkou nájdete tu: https://varecha.pravda.sk/recepty/plnene-pruhovane-rohlicky-krutnava-fotorece/69890-recept.html"
+        }
+      ]
+    }
+  ],
+  "image": "https://varecha.pravda.sk/usercontent/images/velky-recept1845_1515183680.jpg"
+}

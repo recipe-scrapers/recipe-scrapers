@@ -1,0 +1,109 @@
+{
+  "author": "Luca Gatti",
+  "description": "Le lasagne al radicchio e formaggio sono un primo piatto invernale molto gustoso, adatto anche a chi segue una dieta vegetariana. Prepariamole insieme.",
+  "yields": "4 servings",
+  "siteName": "Ricetta.it",
+  "category": ["Lasagne"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 60,
+  "cuisine": ["Italiana"],
+  "cookingMethod": null,
+  "rating": {
+    "value": 4.6,
+    "count": 1335
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://ricetta.it/lasagne-al-radicchio-e-formaggio",
+  "host": "ricetta.it",
+  "language": "it",
+  "title": "Lasagne al radicchio e formaggio",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "250 g di sfoglie di pasta fresca per lasagne"
+        },
+        {
+          "value": "300 g di radicchio"
+        },
+        {
+          "value": "200/250 g di Fontina"
+        },
+        {
+          "value": "q.b. parmigiano grattugiato"
+        },
+        {
+          "value": "q.b. sale"
+        },
+        {
+          "value": "q.b. olio extra vergine d'oliva"
+        },
+        {
+          "value": "80 g di burro"
+        },
+        {
+          "value": "80 g di farina"
+        },
+        {
+          "value": "1 l di latte"
+        },
+        {
+          "value": "q.b. noce moscata"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Per prima cosa procediamo a pulire il radicchio e a tagliarlo in due nel verso della lunghezza, e poi a listarelle. Mettiamolo in una pentola capiente con un filo d'olio extra vergine d’oliva e lasciamo stufare a fiamma dolce per dieci minuti circa. Saliamo e mescoliamo di tanto in tanto."
+        },
+        {
+          "value": "Per preparare la besciamella invece mettiamo il latte a bollire e in un altro pentolino facciamo sciogliere il burro."
+        },
+        {
+          "value": "Quando è del tutto fuso, uniamo la farina e facciamo addensare mescolando per un paio di minuti."
+        },
+        {
+          "value": "Dopodiché trasferiamo questo composto nel latte giunto ad ebollizione."
+        },
+        {
+          "value": "Insaporiamo con noce moscata e un pizzico di sale, mescoliamo il tutto e togliamo dal fuoco."
+        },
+        {
+          "value": "Teniamone 3-4 mestolini da parte, quindi uniamo il resto al radicchio stufato."
+        },
+        {
+          "value": "Infine tagliamo a cubetti la fontina."
+        },
+        {
+          "value": "Possiamo ora comporre le nostre lasagne: prendiamo una pirofila (noi ne abbiamo utilizzata una di 15x25 cm), distribuiamo un po' di besciamella e radicchio sul fondo, poi stendiamo le sfoglie di pasta fresca senza cuocerla in precedenza."
+        },
+        {
+          "value": "Aggiungiamo poi altra besciamella al radicchio, sopra un po' di fontina e una spolverata di parmigiano grattugiato. Ricopriamo con altre sfoglie di pasta e ripetiamo gli strati fino ad esaurimento degli ingredienti."
+        },
+        {
+          "value": "Completiamo distribuendo la besciamella bianca, tenuta da parte inizialmente e abbondante parmigiano grattugiato, che in cottura creerà una crosticina croccante."
+        },
+        {
+          "value": "Versiamo un filo d'olio extra vergine d'oliva e mettiamo a cuocere in forno ventilato preriscaldato a 200° per 20-25 minuti."
+        },
+        {
+          "value": "Come accennato in precedenza, il formaggio dovrà aver formato una bella crosticina, se però così non fosse, possiamo accendere la funzione grill del nostro forno e terminare la cottura per qualche minuto prestando però particolare attenzione che le lasagne non brucino."
+        },
+        {
+          "value": "Una volta cotte, attendiamo giusto un paio di minuti per tagliarle, poi serviamole molto calde, così da valorizzare l’effetto fondente del formaggio."
+        }
+      ]
+    }
+  ],
+  "image": "https://ricetta.it/Uploads/Imgs/lasagne-al-radicchio-e-formaggio_medium.jpg.webp"
+}

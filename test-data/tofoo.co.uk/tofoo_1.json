@@ -1,0 +1,103 @@
+{
+  "author": null,
+  "description": null,
+  "yields": "1 serving",
+  "siteName": "Tofoo",
+  "category": [],
+  "cookTime": 5,
+  "prepTime": 30,
+  "totalTime": 35,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["Naked", "Dinner", "Fakeaway", "Lunch"],
+  "canonicalUrl": "https://tofoo.co.uk/recipes/banh-mi-2/",
+  "host": "tofoo.co.uk",
+  "language": "en-GB",
+  "title": "Banh Mi",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "100g Naked Tofoo, sliced"
+        },
+        {
+          "value": "1 demi baguette"
+        },
+        {
+          "value": "1/2 tsp soy sauce"
+        },
+        {
+          "value": "1/2 lime, zested"
+        },
+        {
+          "value": "1/2 tsp grated ginger"
+        },
+        {
+          "value": "1/4 tsp garlic paste"
+        },
+        {
+          "value": "10g daikon, shredded"
+        },
+        {
+          "value": "10g carrot, shredded"
+        },
+        {
+          "value": "10g cucumber, shredded"
+        },
+        {
+          "value": "1 tbsp rice vinegar"
+        },
+        {
+          "value": "oil"
+        },
+        {
+          "value": "1g red chilli, sliced"
+        },
+        {
+          "value": "10g radish, sliced"
+        },
+        {
+          "value": "20g coriander (approx 10 sprigs)"
+        },
+        {
+          "value": "Freshly ground black pepper."
+        },
+        {
+          "value": "1/4 tsp Sriracha"
+        },
+        {
+          "value": "Squeeze of lime"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Slice the Baguette in half lengthways. Mix together the soy sauce, lime zest, ginger, and garlic in a bowl."
+        },
+        {
+          "value": "Marinade the Tofoo for 30 minutes."
+        },
+        {
+          "value": "Shred the Daikon, Carrot & Cucumber and lightly pickle in the rice vinegar for 10-20 minutes."
+        },
+        {
+          "value": "Heat a frying pan, add the oil, and lightly fry the Tofoo for a few minutes until it turns golden brown. Allow to cool."
+        },
+        {
+          "value": "Place all the fillings into the baguette, in layers, and drizzle over the Sriracha. Season with pepper and finish with a squeeze of lime."
+        }
+      ]
+    }
+  ],
+  "image": "https://tofoo.co.uk/wp-content/uploads/2020/09/Tofoo_Banh_Mi3134_v3_WebHeader.jpg"
+}

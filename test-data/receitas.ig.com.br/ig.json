@@ -1,0 +1,79 @@
+{
+  "author": "Fabiana Badra",
+  "description": null,
+  "yields": "4 servings",
+  "siteName": "Receitas",
+  "category": [],
+  "cookTime": null,
+  "prepTime": 30,
+  "totalTime": 30,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://receitas.ig.com.br/estrogonofe-de-cogumelos/4e7b634e7bb4e2ad5c000054.html",
+  "host": "receitas.ig.com.br",
+  "language": "pt-BR",
+  "title": "Estrogonofe de cogumelos",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "3 colheres (sopa) de azeite"
+        },
+        {
+          "value": "1 cebola roxa cortada em cubos"
+        },
+        {
+          "value": "2 dentes de alho espremidos"
+        },
+        {
+          "value": "500 g de cogumelos variados (shiitake, shimeji, portobelo e champignons)"
+        },
+        {
+          "value": "2 colheres (sopa) de suco de limão"
+        },
+        {
+          "value": "1 colher (sopa) de catchup"
+        },
+        {
+          "value": "400 ml de caldo de legumes"
+        },
+        {
+          "value": "1 colher (sopa) de amido de milho dissolvido em água fria"
+        },
+        {
+          "value": "100 g de creme de leite"
+        },
+        {
+          "value": "½ xícara (chá) de iogurte desnatado"
+        },
+        {
+          "value": "3 colheres (sopa) de salsinha picada"
+        },
+        {
+          "value": "Arroz branco para acompanhar"
+        },
+        {
+          "value": "Batata palha"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Em uma panela com o azeite, refogue a cebola e o alho até que a cebola comece a murchar. Junte os cogumelos, o limão, e o catchup. Cozinhe por 5 a 10 minutos. Adicione o caldo e cozinhe por mais 5 minutos. Junte a maisena e deixe ferver até engrossar ligeiramente. Por último, adicione o creme de leite, tempere e junte a salsinha. Sirva com arroz e batata palha."
+        }
+      ]
+    }
+  ],
+  "image": "https://i0.statig.com.br/bancodeimagens/4y/4c/rs/4y4crseb7npraepfzuhc8iimy.jpg"
+}

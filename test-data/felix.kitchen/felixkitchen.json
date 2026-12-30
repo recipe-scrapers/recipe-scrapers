@@ -1,0 +1,113 @@
+{
+  "author": "FEL!X",
+  "description": null,
+  "yields": "2 servings",
+  "siteName": "FEL!X KITCHEN",
+  "category": [],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": null,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [
+    "festtagstauglich",
+    "Kalbfleisch",
+    "Parmesan",
+    "Petersilie",
+    "Risotto",
+    "Schweinefleisch",
+    "Schweinsfilet",
+    "Zitronen",
+    "zum Vorbereiten"
+  ],
+  "canonicalUrl": "https://felix.kitchen/2024/04/07/piccata-milanese-schnitzel-parmesan-safran-risotto-petersilie/",
+  "host": "felix.kitchen",
+  "language": "de-DE",
+  "title": "PICCATA ALLA MILANESE",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "15 g Parmesan am Stück"
+        },
+        {
+          "value": "1/2 unbehandelte Zitrone"
+        },
+        {
+          "value": "1 Ei (kl.)"
+        },
+        {
+          "value": "1 EL Wasser"
+        },
+        {
+          "value": "1–2 EL Weizenmehl"
+        },
+        {
+          "value": "1 TL Senf, mittelscharf"
+        },
+        {
+          "value": "Salz, Pfeffer aus der Mühle"
+        },
+        {
+          "value": "2 Kalbs- oder Schweineschnitzel à ca. 125 g"
+        },
+        {
+          "value": "Salz, Pfeffer aus der Mühle"
+        },
+        {
+          "value": "Weizen- oder Reismehl"
+        },
+        {
+          "value": "1 EL Olivenöl"
+        },
+        {
+          "value": "1 EL Butter"
+        },
+        {
+          "value": "etwas glatte Petersilie"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "PICCATA-TEIG: Parmesan sehr fein reiben (Micro-Zestenreibe!), ebenfalls die Schale der halben Zitrone. Mit den weiteren Zutaten mischen, kurz ruhen lassen. Der Teig sollte nicht allzu dick sein."
+        },
+        {
+          "value": "Fleisch nach Belieben in kleinere Stücke schneiden, zwischen Klarsichtfolie leicht plattieren, es sollte nicht zu dünn werden (Fleischklopfer oder Pfannenboden)."
+        },
+        {
+          "value": "Saft der Zitronenhälfte auspressen, das Fleisch darin kurz marinieren."
+        },
+        {
+          "value": "Kann bis hierher vorbereitet werden!"
+        },
+        {
+          "value": "Fleisch zwischen Küchenpapier trocknen, würzen. Im Mehl wenden, dann durch den Teig ziehen, was am einfachsten mit der Kochpinzette geschieht."
+        },
+        {
+          "value": "Portionenweise in der Öl-Butter-Mischung beidseitig ausbacken. Auf Küchenpapier abtropfen lassen."
+        },
+        {
+          "value": "Im Ofen bei 80 °C (O+U) warm stellen."
+        },
+        {
+          "value": "Währenddessen einen Safran-Risotto zubereiten, siehe hier."
+        },
+        {
+          "value": "Risotto zusammen mit der Piccata anrichten. Mit gehackter Petersilie bestreuen."
+        }
+      ]
+    }
+  ],
+  "image": "https://felix.kitchen/wp-content/uploads/2023/09/piccata_milanese_beitragsbild.jpg"
+}

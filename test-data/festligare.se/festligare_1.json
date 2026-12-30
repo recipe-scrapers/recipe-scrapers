@@ -1,0 +1,202 @@
+{
+  "author": "Festligare",
+  "description": "En fruktig sallad som gör julbordet lite mer färgglatt och friskt. Marinerade vinteräpplen, vindruvor, rostade valnötter, granatäpple och späd blekeselleri. Serveras tillsammans med en pepprig senapsdressing och ett sötsyrligt äppelbröd. Att marinera äpplen ger god smak och hjälper dem även att behålla sin fina färg.",
+  "yields": "4 servings",
+  "siteName": "Festligare",
+  "category": ["Bakverk", "Sallad", "Vegetariskt", "Förrätt", "Huvudrätt", "Julmat"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 30,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": {
+    "value": 5,
+    "count": 3
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://festligare.se/recept/matrecept/bakverk/waldorfsallad-med-appelbrod",
+  "host": "festligare.se",
+  "language": "sv-SE",
+  "title": "Waldorfsallad med äppelbröd",
+  "ingredients": [
+    {
+      "name": "Waldorfsallad",
+      "items": [
+        {
+          "value": "1 romansallad"
+        },
+        {
+          "value": "150 g vindruvor"
+        },
+        {
+          "value": "10 st blekselleri, välj gärna späda selleristänger med blast"
+        },
+        {
+          "value": "5 st små vinteräpplen"
+        },
+        {
+          "value": "2 dl rostade valnötter"
+        },
+        {
+          "value": "1 st granatäpple"
+        },
+        {
+          "value": "1 msk citronjuice"
+        },
+        {
+          "value": "en nypa flingsalt"
+        }
+      ]
+    },
+    {
+      "name": "Senapsdressing",
+      "items": [
+        {
+          "value": "1.5 dl olivolja"
+        },
+        {
+          "value": "4 msk grovkornig senap"
+        },
+        {
+          "value": "3 msk äppelcidervinäger"
+        },
+        {
+          "value": "grovkornig svartpeppar"
+        },
+        {
+          "value": "nypa flingsalt"
+        },
+        {
+          "value": "lite vatten"
+        }
+      ]
+    },
+    {
+      "name": "Äppelbröd",
+      "items": [
+        {
+          "value": "1 paket jäst, 50 g"
+        },
+        {
+          "value": "5 dl ljummet vatten"
+        },
+        {
+          "value": "2-3 vinteräpplen, rivna"
+        },
+        {
+          "value": "2 dl valnötter, grovhackade"
+        },
+        {
+          "value": "3 dl havregryn"
+        },
+        {
+          "value": "11-12 dl vetemjöl"
+        },
+        {
+          "value": "2 tsk salt"
+        }
+      ]
+    },
+    {
+      "name": "Brödtopping",
+      "items": [
+        {
+          "value": "2 vinteräpplen, skivat"
+        },
+        {
+          "value": "1 ägg, uppvispat"
+        },
+        {
+          "value": "1 msk olja"
+        },
+        {
+          "value": "1 nypa flingsalt"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": "Dressing",
+      "items": [
+        {
+          "value": "Blanda dressingen i en skål. Späd med lite vatten för att få en bra konsistens. Smaka av med en nypa flingsalt och bra med svartpeppar."
+        }
+      ]
+    },
+    {
+      "name": "Äpplen",
+      "items": [
+        {
+          "value": "Kärna ur och dela äpplen på mitten. Skär i klyftor. Blanda samman med citronjuice och flingsalt."
+        }
+      ]
+    },
+    {
+      "name": "Sallad",
+      "items": [
+        {
+          "value": "Dra mozzarellen i bitar. Låt bitarna rinna av i ett durkslag."
+        },
+        {
+          "value": "Skär upp salladen."
+        },
+        {
+          "value": "Dela och kärna ur vindruvor."
+        },
+        {
+          "value": "Skiva selleri och selleriblast."
+        },
+        {
+          "value": "Dela granatäpplet och plocka ur kärnorna med en gaffel*"
+        },
+        {
+          "value": "Blanda samman sallad, vindruvor, selleri och mozzarella med dressing i en stor skål. Lägg upp allt på ett fat och toppa med äpplen, granatäpplen och valnötter."
+        },
+        {
+          "value": "Tips: Det skvätter när man kärnar ur granatäpplen. Ett tips är att göra det i ett vattenbad. Kärnorna sjunker till botten och innankråmet flyter."
+        }
+      ]
+    },
+    {
+      "name": "Äppelbrödet",
+      "items": [
+        {
+          "value": "Smula ner jästen i en bunke och rör ut i lite av vattnet. Häll i resten av vattnet, rivna äpplen, valnötter och havregryn."
+        },
+        {
+          "value": "Tillsätt vetemjöl och salt lite i taget och knåda till en smidig deg."
+        },
+        {
+          "value": "Låt jäsa under bakduk i ca 30 minuter."
+        },
+        {
+          "value": "Sätt ugnen på 225°C."
+        },
+        {
+          "value": "Dela degen i 5 bitar (för 5 längder). Rulla ut dem till längder och vrid dem något. Lägg på bakpappersklädda plåtar."
+        },
+        {
+          "value": "Låt bröden jäsa under bakduk ca 20 minuter."
+        },
+        {
+          "value": "Blanda uppvispat ägg med olja. Pensla bröden. Lägg på äppelskivor och pensla även skivorna. Strö över flingsalt"
+        },
+        {
+          "value": "Grädda bröden mitt i ugnen i 15-20 minuter eller tills de känns \"ihåliga\" undertill när man knackar på dem. Låt bröden svalna på ugnsgaller."
+        },
+        {
+          "value": "Resttips"
+        },
+        {
+          "value": "Skulle det bli något över så är detta sötsyrliga bröd ljuvligt att rosta i skivor och servera tillsammans med t. ex en ädelostcreme."
+        }
+      ]
+    }
+  ],
+  "image": "https://festligare.se/wp-content/uploads/2022/11/waldorfsallad_bord_vinflaska.jpg"
+}
