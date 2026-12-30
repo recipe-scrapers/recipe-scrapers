@@ -90,6 +90,36 @@ describe('microdata-extractor', () => {
     expect($('svg title').text()).toBe('Info')
   })
 
+  it('separates the cells of a table row', () => {
+    const $ = cheerio.load(`
+      <table itemscope itemtype="https://schema.org/Recipe">
+        <tr itemprop="recipeIngredient"><td>150 g</td><th>rice</th></tr>
+        <tr itemprop="recipeIngredient"><td>1</td><th>leek <svg><title>Info</title></svg></th></tr>
+      </table>
+    `)
+
+    expect(extractRecipeMicrodata($)[0]?.recipeIngredient).toEqual(['150 g rice', '1 leek'])
+  })
+
+  it('reads each item of a list that is marked as one value', () => {
+    const $ = cheerio.load(`
+      <div itemscope itemtype="https://schema.org/Recipe">
+        <ul itemprop="recipeIngredient"><li>1 egg</li><li>2 leeks</li><li> </li></ul>
+        <ul itemprop="recipeIngredient"><li>150 g rice</li></ul>
+        <p itemprop="recipeIngredient">salt</p>
+        <ol itemprop="recipeInstructions"><li>Boil the rice.</li></ol>
+        <ul itemprop="recipeCategory"><li>Dinner</li></ul>
+      </div>
+    `)
+
+    expect(extractRecipeMicrodata($)[0]).toEqual({
+      '@type': 'Recipe',
+      recipeIngredient: ['1 egg', '2 leeks', '150 g rice', 'salt'],
+      recipeInstructions: ['Boil the rice.'],
+      recipeCategory: 'Dinner',
+    })
+  })
+
   it('should extract nested microdata objects', () => {
     const html = `
       <div itemtype="https://schema.org/Recipe">
