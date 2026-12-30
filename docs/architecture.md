@@ -455,7 +455,8 @@ Fixture format:
    word applies to every page
 4. Add a Test Fixture from a real Recipe Page. Without one the words are
    recognized, but it is not a Supported Language
-5. List a Supported Language in the README's table
+5. List a Supported Language in the table in
+   [languages-yields-ingredients.md](./languages-yields-ingredients.md#supported-languages)
 
 ### Add a New Plugin
 
