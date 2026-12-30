@@ -1,8 +1,7 @@
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
 import { ExtractionFailedException } from '@/exceptions'
 import type { RecipeFields } from '@/types/recipe.interface'
-import { texts } from '@/utils/dom'
-import { parseMinutes } from '@/utils/parsing'
+import { optionalMinutes, texts } from '@/utils/dom'
 
 /** The name of the section holding a recipe's steps, which describes no group. */
 const METHOD_HEADING = /^modo de preparo$/i
@@ -19,7 +18,8 @@ export class ReceitasNestle extends AbstractScraper {
   protected override readonly extractors = {
     equipment: this.equipment.bind(this),
     instructions: this.instructions.bind(this),
-    totalTime: this.totalTime.bind(this),
+    totalTime: (prevValue) =>
+      prevValue || optionalMinutes(this.$, '.recipeDetail__infoItem--time', 'strong'),
   } satisfies ScraperExtractors
 
   protected equipment(): RecipeFields['equipment'] {
@@ -35,13 +35,5 @@ export class ReceitasNestle extends AbstractScraper {
       ...group,
       name: group.name && METHOD_HEADING.test(group.name) ? null : group.name,
     }))
-  }
-
-  protected totalTime(prevValue: RecipeFields['totalTime'] | undefined): RecipeFields['totalTime'] {
-    if (prevValue) return prevValue
-
-    const [time] = texts(this.$, '.recipeDetail__infoItem--time', 'strong')
-
-    return time ? parseMinutes(time) : null
   }
 }

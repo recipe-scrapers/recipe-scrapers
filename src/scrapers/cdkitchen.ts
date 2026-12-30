@@ -22,15 +22,12 @@ export class CDKitchen extends AbstractScraper {
     headingsInSource: true,
   }
 
-  protected instructions(
-    prevValue: RecipeFields['instructions'] | undefined,
-  ): RecipeFields['instructions'] {
+  protected instructions(): RecipeFields['instructions'] {
     const $directions = this.$('[itemprop="recipeInstructions"]').first().clone()
     $directions.find('br').replaceWith('\n')
     const steps = splitInstructions($directions.text())
 
     if (steps.length > 0) return stringsToInstructions(steps)
-    if (prevValue) return prevValue
 
     throw new ExtractionFailedException('instructions')
   }

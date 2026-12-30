@@ -1,10 +1,9 @@
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
 import { ExtractionFailedException } from '@/exceptions'
 import type { RecipeFields } from '@/types/recipe.interface'
-import { requiredText, texts } from '@/utils/dom'
+import { optionalMinutes, requiredText } from '@/utils/dom'
 import { readPageIngredients } from '@/utils/ingredients'
 import { parseYields } from '@/utils/parse-yields'
-import { parseMinutes } from '@/utils/parsing'
 
 /**
  * Poppy Cooks publishes no Recipe Structured Data. The page metadata names the
@@ -45,8 +44,6 @@ export class PoppyCooks extends AbstractScraper {
   }
 
   private time(name: 'cook' | 'prep' | 'total'): number | null {
-    const [time] = texts(this.$, `.kw-recipe-${name}-time`, 'strong')
-
-    return time ? parseMinutes(time) : null
+    return optionalMinutes(this.$, `.kw-recipe-${name}-time`, 'strong')
   }
 }

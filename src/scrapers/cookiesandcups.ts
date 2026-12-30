@@ -1,7 +1,6 @@
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
-import { ExtractionFailedException } from '@/exceptions'
 import type { RecipeFields } from '@/types/recipe.interface'
-import { texts } from '@/utils/dom'
+import { requiredText, texts } from '@/utils/dom'
 
 /**
  * Cookies and Cups credits the site ("Cookies &amp; Cups") as the Recipe's
@@ -15,18 +14,10 @@ export class CookiesAndCups extends AbstractScraper {
   }
 
   protected override readonly extractors = {
-    author: this.author.bind(this),
+    author: () =>
+      requiredText(this.$, '.post-author-detail.post-author-by .entry-author-name a', 'author'),
     equipment: this.equipment.bind(this),
   } satisfies ScraperExtractors
-
-  protected author(prevValue: RecipeFields['author'] | undefined): RecipeFields['author'] {
-    const [byline] = texts(this.$, '.post-author-detail.post-author-by .entry-author-name a')
-
-    if (byline) return byline
-    if (prevValue) return prevValue
-
-    throw new ExtractionFailedException('author')
-  }
 
   /** Tasty Links in the steps, in order of first use. */
   protected equipment(): RecipeFields['equipment'] {

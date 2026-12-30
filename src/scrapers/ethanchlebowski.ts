@@ -1,8 +1,7 @@
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
-import { requiredText, texts } from '@/utils/dom'
+import { optionalMinutes, requiredText, texts } from '@/utils/dom'
 import { readPageIngredients } from '@/utils/ingredients'
 import { parseYields } from '@/utils/parse-yields'
-import { parseMinutes } from '@/utils/parsing'
 
 /** The first recipe card. The ones after it are parts of the dish, such as its sauce. */
 const CARD = '.ccm-wrapper:first'
@@ -41,8 +40,6 @@ export class EthanChlebowski extends AbstractScraper {
   }
 
   private time(label: string): number | null {
-    const [time] = texts(this.$, `${CARD} .ccm-time > :contains("${label}")`, 'strong')
-
-    return time ? parseMinutes(time) : null
+    return optionalMinutes(this.$, `${CARD} .ccm-time > :contains("${label}")`, 'strong')
   }
 }

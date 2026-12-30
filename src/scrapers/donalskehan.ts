@@ -1,10 +1,9 @@
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
 import { ExtractionFailedException } from '@/exceptions'
 import type { RecipeFields } from '@/types/recipe.interface'
-import { requiredText, texts } from '@/utils/dom'
+import { optionalMinutes, requiredText, texts } from '@/utils/dom'
 import { readPageIngredients } from '@/utils/ingredients'
 import { parseYields } from '@/utils/parse-yields'
-import { parseMinutes } from '@/utils/parsing'
 
 /** The box with the title, introduction, servings and time. */
 const SUMMARY = '.main-description'
@@ -33,7 +32,8 @@ export class DonalSkehan extends AbstractScraper {
       }),
     keywords: () => new Set(texts(this.$, '.recipe.steps #tag a')),
     title: () => requiredText(this.$, `${SUMMARY} h1`, 'title'),
-    totalTime: this.totalTime.bind(this),
+    totalTime: () =>
+      optionalMinutes(this.$, `${SUMMARY} .dk-recipe-icons-section li:not(:contains("Serves"))`),
     yields: () => parseYields(requiredText(this.$, `${SUMMARY} li:contains("Serves")`, 'yields')),
   } satisfies ScraperExtractors
 
@@ -48,11 +48,5 @@ export class DonalSkehan extends AbstractScraper {
     if (!image) throw new ExtractionFailedException('image')
 
     return image
-  }
-
-  protected totalTime(): RecipeFields['totalTime'] {
-    const [time] = texts(this.$, `${SUMMARY} .dk-recipe-icons-section li:not(:contains("Serves"))`)
-
-    return time ? parseMinutes(time) : null
   }
 }

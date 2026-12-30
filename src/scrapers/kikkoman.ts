@@ -1,9 +1,9 @@
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
 import { NoIngredientsFoundException } from '@/exceptions'
+import { TRAILING_COLON } from '@/languages/writing-systems'
 import type { IngredientGroup, RecipeFields } from '@/types/recipe.interface'
-import { texts } from '@/utils/dom'
+import { optionalMinutes, texts } from '@/utils/dom'
 import { createIngredientGroup, createIngredientItem } from '@/utils/ingredients'
-import { parseMinutes } from '@/utils/parsing'
 
 const INGREDIENT = '.bb-ingredients-calculator__ingredient'
 
@@ -29,9 +29,7 @@ export class Kikkoman extends AbstractScraper {
     item: '.bb-recipe-detail__preparation__step__description',
   }
 
-  protected ingredients(
-    prevValue: RecipeFields['ingredients'] | undefined,
-  ): RecipeFields['ingredients'] {
+  protected ingredients(): RecipeFields['ingredients'] {
     const groups: IngredientGroup[] = [createIngredientGroup(null)]
 
     for (const element of this.$(`${INGREDIENT}__subtitle, ${INGREDIENT}`).toArray()) {
@@ -44,23 +42,20 @@ export class Kikkoman extends AbstractScraper {
         if (value) groups.at(-1)?.items.push(createIngredientItem(value))
       } else {
         const [name = null] = texts(this.$, $element)
-        groups.push(createIngredientGroup(name?.replace(/:$/, '') ?? null))
+        groups.push(createIngredientGroup(name?.replace(TRAILING_COLON, '') ?? null))
       }
     }
 
     const filled = groups.filter((group) => group.items.length > 0)
     if (filled.length > 0) return filled
-    if (prevValue) return prevValue
 
     throw new NoIngredientsFoundException()
   }
 
   private time(label: string): number | null {
-    const [time] = texts(
+    return optionalMinutes(
       this.$,
       `.bb-recipe-detail__preparation-time__detailed-item:contains("${label}") .bb-recipe-detail__preparation-time__detailed-item--value`,
     )
-
-    return time ? parseMinutes(time) : null
   }
 }

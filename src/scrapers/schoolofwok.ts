@@ -1,10 +1,9 @@
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
 import { ExtractionFailedException } from '@/exceptions'
 import type { RecipeFields } from '@/types/recipe.interface'
-import { requiredText, texts } from '@/utils/dom'
+import { optionalMinutes, requiredText, texts } from '@/utils/dom'
 import { readPageIngredients } from '@/utils/ingredients'
 import { parseYields } from '@/utils/parse-yields'
-import { parseMinutes } from '@/utils/parsing'
 
 const INTRO = '#recipe-home'
 const INGREDIENTS = '#recipe-ingredients h3:contains("Ingredients") ~ div'
@@ -27,10 +26,7 @@ export class SchoolOfWok extends AbstractScraper {
       }),
     siteName: (prevValue) => prevValue || 'School of Wok',
     title: () => requiredText(this.$, `${INTRO} h1`, 'title'),
-    totalTime: () => {
-      const [time] = texts(this.$, this.fact('Time'))
-      return time ? parseMinutes(time) : null
-    },
+    totalTime: () => optionalMinutes(this.$, this.fact('Time')),
     yields: () => parseYields(requiredText(this.$, this.fact('Servings'), 'yields')),
   } satisfies ScraperExtractors
 

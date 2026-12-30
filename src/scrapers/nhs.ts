@@ -1,4 +1,5 @@
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
+import { textLines } from '@/utils/dom'
 import { parseYields } from '@/utils/parse-yields'
 import { parseMinutes } from '@/utils/parsing'
 
@@ -32,10 +33,9 @@ export class NHS extends AbstractScraper {
   }
 
   private summary(): string {
-    const $summary = this.$('.bh-recipe__description p:contains("Serves")').first().clone()
-    $summary.find('br').replaceWith('\n')
+    const $summary = this.$('.bh-recipe__description p:contains("Serves")').first()
 
-    return $summary.text()
+    return textLines(this.$, $summary).join('\n')
   }
 
   private time(pattern: RegExp): number | null {

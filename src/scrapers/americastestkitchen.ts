@@ -118,13 +118,10 @@ export class AmericasTestKitchen extends AbstractScraper {
     }
   }
 
-  protected image(prevValue: RecipeFields['image'] | undefined): RecipeFields['image'] {
+  protected image(): RecipeFields['image'] {
     const data = this.getRecipeData()
 
     if (!data) {
-      if (prevValue) {
-        return prevValue
-      }
       throw new ExtractionFailedException('image')
     }
 
@@ -138,15 +135,10 @@ export class AmericasTestKitchen extends AbstractScraper {
     return this.parseIngredients() ?? recoverIngredientGroups(this.$, prevValue, INGREDIENT_GROUPS)
   }
 
-  protected instructions(
-    prevValue: RecipeFields['instructions'] | undefined,
-  ): RecipeFields['instructions'] {
+  protected instructions(): RecipeFields['instructions'] {
     const data = this.getRecipeData()
 
     if (!data) {
-      if (prevValue) {
-        return prevValue
-      }
       throw new ExtractionFailedException('instructions')
     }
 

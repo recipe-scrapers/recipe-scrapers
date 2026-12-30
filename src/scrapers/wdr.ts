@@ -1,7 +1,7 @@
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
 import { ExtractionFailedException } from '@/exceptions'
 import type { RecipeFields } from '@/types/recipe.interface'
-import { requiredText, textGroups, texts } from '@/utils/dom'
+import { requiredText, textGroups, textLines, texts } from '@/utils/dom'
 import { readPageIngredients } from '@/utils/ingredients'
 import { stringsToInstructions } from '@/utils/instructions'
 import { parseYields } from '@/utils/parse-yields'
@@ -35,10 +35,12 @@ export class WDR extends AbstractScraper {
   } satisfies ScraperExtractors
 
   protected author(prevValue: RecipeFields['author'] | undefined): RecipeFields['author'] {
-    const $credits = this.$(`${PARAGRAPH}:contains("${CREDITS}")`).first().clone()
-    $credits.find('br').replaceWith('\n')
+    const credit = textLines(this.$, `${PARAGRAPH}:contains("${CREDITS}")`)
+      .find((line) => line.startsWith(CREDITS))
+      ?.slice(CREDITS.length)
+      .trim()
 
-    return /Rezept:\s*(.+)/.exec($credits.text())?.[1]?.trim() || (prevValue ?? null)
+    return credit || (prevValue ?? null)
   }
 
   /** The steps are a list or paragraphs, which go on into the credits. */

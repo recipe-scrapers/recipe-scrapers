@@ -1,7 +1,5 @@
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
-import { ExtractionFailedException } from '@/exceptions'
-import type { RecipeFields } from '@/types/recipe.interface'
-import { texts } from '@/utils/dom'
+import { requiredText } from '@/utils/dom'
 
 /**
  * Kroll's Korner credits the site ("Krolls Korner") as the Recipe's author,
@@ -13,15 +11,6 @@ export class KrollsKorner extends AbstractScraper {
   }
 
   protected override readonly extractors = {
-    author: this.author.bind(this),
+    author: () => requiredText(this.$, '.wprm-recipe-author', 'author'),
   } satisfies ScraperExtractors
-
-  protected author(prevValue: RecipeFields['author'] | undefined): RecipeFields['author'] {
-    const [cardAuthor] = texts(this.$, '.wprm-recipe-author')
-
-    if (cardAuthor) return cardAuthor
-    if (prevValue) return prevValue
-
-    throw new ExtractionFailedException('author')
-  }
 }

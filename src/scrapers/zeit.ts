@@ -1,8 +1,7 @@
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
-import { requiredText, texts } from '@/utils/dom'
+import { optionalMinutes, requiredText } from '@/utils/dom'
 import { readPageIngredients } from '@/utils/ingredients'
 import { parseYields } from '@/utils/parse-yields'
-import { parseMinutes } from '@/utils/parsing'
 
 /**
  * ZEITmagazin's recipes are articles with no Recipe Structured Data. The dish
@@ -22,14 +21,8 @@ export class Zeit extends AbstractScraper {
         item: '.recipe-list-collection__special-ingredient, .recipe-list-collection__list-item',
       }),
     title: () => requiredText(this.$, '.headline__supertitle', 'title'),
-    totalTime: () => {
-      const [time] = texts(
-        this.$,
-        '.recipe-list-meta__item:contains("Minuten")',
-        '.visually-hidden',
-      )
-      return time ? parseMinutes(time) : null
-    },
+    totalTime: () =>
+      optionalMinutes(this.$, '.recipe-list-meta__item:contains("Minuten")', '.visually-hidden'),
     yields: () =>
       parseYields(
         requiredText(

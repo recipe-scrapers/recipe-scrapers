@@ -52,9 +52,7 @@ export class BrianLagerstrom extends AbstractScraper {
     return 'Brian Lagerstrom'
   }
 
-  protected description(
-    prevValue: RecipeFields['description'] | undefined,
-  ): RecipeFields['description'] {
+  protected description(): RecipeFields['description'] {
     const contentBlocks = this.recipeContentBlocks()
     const ingredientBlockIndex = this.ingredientBlockIndex()
     const introBlocks =
@@ -78,8 +76,6 @@ export class BrianLagerstrom extends AbstractScraper {
       extractMetaContent(this.$, 'meta[itemprop="description"]') ||
       extractMetaContent(this.$, 'meta[property="og:description"]')
     if (metaDescription) return metaDescription
-
-    if (prevValue) return prevValue
 
     throw new ExtractionFailedException('description')
   }

@@ -1,7 +1,6 @@
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
-import { ExtractionFailedException } from '@/exceptions'
 import type { RecipeFields } from '@/types/recipe.interface'
-import { texts } from '@/utils/dom'
+import { requiredText, texts } from '@/utils/dom'
 import { readPageInstructions } from '@/utils/instructions'
 import { parseYields } from '@/utils/parse-yields'
 
@@ -19,7 +18,7 @@ export class TheGlutenFreeAustrian extends AbstractScraper {
 
   protected override readonly extractors = {
     instructions: this.instructions.bind(this),
-    yields: this.yields.bind(this),
+    yields: () => parseYields(requiredText(this.$, '.mv-create-yield', 'yields')),
   } satisfies ScraperExtractors
 
   protected instructions(
@@ -44,14 +43,5 @@ export class TheGlutenFreeAustrian extends AbstractScraper {
         .map((item) => ({ ...item, value: withoutHeading(item.value) }))
         .filter((item) => item.value),
     }))
-  }
-
-  protected yields(prevValue: RecipeFields['yields'] | undefined): RecipeFields['yields'] {
-    const [cardYield] = texts(this.$, '.mv-create-yield')
-
-    if (cardYield) return parseYields(cardYield)
-    if (prevValue) return prevValue
-
-    throw new ExtractionFailedException('yields')
   }
 }

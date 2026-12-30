@@ -248,14 +248,10 @@ export class SpisBedre extends AbstractScraper {
    * Uses the payload's serving size and unit, since the microdata yield is a
    * bare number that cannot tell servings from items.
    */
-  protected yields(prevValue: RecipeFields['yields'] | undefined): RecipeFields['yields'] {
+  protected yields(): RecipeFields['yields'] {
     const servings = this.recipe?.serving_size
 
     if (!servings) {
-      if (prevValue) {
-        return prevValue
-      }
-
       throw new ExtractionFailedException('yields')
     }
 

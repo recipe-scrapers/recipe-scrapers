@@ -1,10 +1,9 @@
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
 import { ExtractionFailedException, NoIngredientsFoundException } from '@/exceptions'
 import type { RecipeFields } from '@/types/recipe.interface'
-import { textGroups, texts } from '@/utils/dom'
+import { requiredText, textGroups, texts } from '@/utils/dom'
 import { createIngredientGroup, createIngredientItem } from '@/utils/ingredients'
 import { parseYields } from '@/utils/parse-yields'
-import { normalizeString } from '@/utils/parsing'
 
 /** Bold Wix rich-text span used for each ingredient and method heading. */
 const GROUP_HEADING = 'span[style="font-weight:700"]'
@@ -21,7 +20,8 @@ export class JoshuaWeissman extends AbstractScraper {
 
   protected override readonly extractors = {
     author: this.author.bind(this),
-    description: this.description.bind(this),
+    // Uses the post's intro paragraph; the JSON-LD description runs into the ingredients.
+    description: () => requiredText(this.$, '#viewer-foo', 'description'),
     ingredients: this.ingredients.bind(this),
     yields: this.yields.bind(this),
   } satisfies ScraperExtractors
@@ -38,18 +38,6 @@ export class JoshuaWeissman extends AbstractScraper {
    */
   protected author(): RecipeFields['author'] {
     return 'Joshua Weissman'
-  }
-
-  /** Uses the post's intro paragraph; the JSON-LD description runs into the ingredients. */
-  protected description(
-    prevValue: RecipeFields['description'] | undefined,
-  ): RecipeFields['description'] {
-    const description = normalizeString(this.$('#viewer-foo').text())
-
-    if (description) return description
-    if (prevValue) return prevValue
-
-    throw new ExtractionFailedException('description')
   }
 
   protected ingredients(): RecipeFields['ingredients'] {
