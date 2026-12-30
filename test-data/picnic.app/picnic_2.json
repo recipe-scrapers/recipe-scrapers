@@ -1,0 +1,90 @@
+{
+  "author": "Picnic",
+  "description": "Gnocchi mit Würstchen? Passt überraschend gut zusammen, gelingt schnell und schmeckt der ganzen Bande!",
+  "yields": null,
+  "siteName": "Picnic",
+  "category": ["main"],
+  "cookTime": 10,
+  "prepTime": 10,
+  "totalTime": 20,
+  "cuisine": ["german"],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [
+    "Cremiger Gnocchi-Topf mit Würstchen",
+    "german",
+    "Kohlrabis",
+    "Möhren",
+    "Gnocchi",
+    "Wiener Würstchen",
+    "Frischkäse",
+    "Petersilie glatt",
+    "Gemüsebrühe",
+    "Salz",
+    "Pfeffer",
+    "Fresh",
+    "Picnic"
+  ],
+  "canonicalUrl": "https://picnic.app/",
+  "host": "picnic.app",
+  "language": null,
+  "title": "Cremiger Gnocchi-Topf mit Würstchen",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "2 Stk. Kohlrabis"
+        },
+        {
+          "value": "500 g Möhren"
+        },
+        {
+          "value": "500 g Gnocchi"
+        },
+        {
+          "value": "4 Stk. Wiener Würstchen"
+        },
+        {
+          "value": "200 g Frischkäse"
+        },
+        {
+          "value": "15 g Petersilie glatt"
+        },
+        {
+          "value": "1 l Gemüsebrühe"
+        },
+        {
+          "value": "Salz"
+        },
+        {
+          "value": "Pfeffer"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "2 Kohlrabis und 500 g Möhren waschen und schälen. Kohlrabis in dicke Stifte und die Möhren in Scheiben schneiden."
+        },
+        {
+          "value": "In einem Topf 1 L Gemüsebrühe anrühren und zum Kochen bringen. Das geschnittene Gemüse für ca. 20 Min. bei geschlossenem Deckel bissfest kochen. Nach 10 Min. 500 g Gnocchi zum Gemüse geben und mitköcheln lassen."
+        },
+        {
+          "value": "In der Zwischenzeit 4 Würstchen in siedenem Wasser erwärmen. 1 Bund Petersilie waschen und fein hacken."
+        },
+        {
+          "value": "200 g Frischkäse einrühren und das Gemüse mit Salz und Pfeffer abschmecken. Würstchen klein schneiden. Den Topf mit Würstchen und der Petersilie servieren."
+        }
+      ]
+    }
+  ],
+  "image": "https://storefront-prod.de.picnicinternational.com/static/images/recipes/c7ea169c435f6ecc34f6c635709260b14a4548f084484864371ed3101c32059e/1000x1000.png"
+}

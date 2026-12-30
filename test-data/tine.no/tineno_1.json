@@ -1,0 +1,112 @@
+{
+  "author": "TINE",
+  "description": "Butter chicken, også kjent som murgh makhani, er en populær indisk rett med saftige kyllingbiter i en smakfull smørsaus.",
+  "yields": "4 servings",
+  "siteName": "TINE",
+  "category": ["middag"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 20,
+  "cuisine": ["indisk"],
+  "cookingMethod": null,
+  "rating": {
+    "value": 4.1,
+    "count": 253
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["kylling"],
+  "canonicalUrl": "https://www.tine.no/oppskrifter/middag-og-hovedretter/kylling-og-fjarkre/butter-chicken-p%C3%A5-20-minutter",
+  "host": "tine.no",
+  "language": "no",
+  "title": "Butter chicken på 20 minutter",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1 stk rødløk"
+        },
+        {
+          "value": "650 g kyllingfileter"
+        },
+        {
+          "value": "2 ss malt gurkemeie"
+        },
+        {
+          "value": "2 ts malt spisskummen"
+        },
+        {
+          "value": "1 ss garam masala"
+        },
+        {
+          "value": "1 ss malt koriander"
+        },
+        {
+          "value": "0.5 ts tørket chiliflak"
+        },
+        {
+          "value": "0.5 ts sort pepper"
+        },
+        {
+          "value": "1 ts salt"
+        },
+        {
+          "value": "1 ss frisk ingefær, finrevet"
+        },
+        {
+          "value": "1 ss hvitløk finrevet"
+        },
+        {
+          "value": "2 ss sitronsaft"
+        },
+        {
+          "value": "2 ss matolje"
+        },
+        {
+          "value": "400 g hermetiske tomater finhakkede"
+        },
+        {
+          "value": "1 boks TINE® Lett Crème Fraîche 17 %"
+        },
+        {
+          "value": "1 ss honning"
+        },
+        {
+          "value": "1 ss TINE® Meierismør"
+        },
+        {
+          "value": "65 g spinat"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Skjær opp løken i tynne båter og kyllingen i biter på ca. 3x3 cm og ha over i en bolle."
+        },
+        {
+          "value": "Bland sammen gurkemeie, spisskummen, garam masala, malt koriander, chiliflak, pepper, salt, ingefær, hvitløk, sitron og olje og ha det over i bollen sammen med løk og kylling. Bland godt."
+        },
+        {
+          "value": "Varm opp en stor stekepanne på høy varme. Stek kyllingen til den har fått en fin og gyllen farge."
+        },
+        {
+          "value": "Ha i tomater, Crème Fraîche og honnig. Rør rundt til du har fått en jevn saus."
+        },
+        {
+          "value": "La det putre et par minutter og rør inn smør og spinat."
+        },
+        {
+          "value": "Server gjerne med kokt ris, salat eller naanbrød."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.tine.no/_/recipeimage/w_1080,h_1080,c_fill,x_5824,y_3276,g_xy_center/recipeimage/lnd9azjpxpfrd29az1ja.jpg"
+}

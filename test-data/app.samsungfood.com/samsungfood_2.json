@@ -1,0 +1,95 @@
+{
+  "author": "Jackie Z goes low carb & low sodium",
+  "description": "Delicious, fresh and healthy. Salmon is a great source of protein with many vital nutrients. Perfect for this low carb and low sodium poke bowl. For more recipes, join the community by clicking the source.",
+  "yields": "1 serving",
+  "siteName": "Samsung Food",
+  "category": ["Lunch"],
+  "cookTime": null,
+  "prepTime": 15,
+  "totalTime": 15,
+  "cuisine": ["American"],
+  "cookingMethod": null,
+  "rating": {
+    "value": 5,
+    "count": 40
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "calories": "296.27 calories",
+    "carbohydrateContent": "12.18 g",
+    "cholesterolContent": "74.08 mg",
+    "fatContent": "15.96 g",
+    "fiberContent": "2.76 g",
+    "proteinContent": "27.48 g",
+    "saturatedFatContent": "2.53 g",
+    "sugarContent": "6.04 g",
+    "servingSize": "1"
+  },
+  "dietaryRestrictions": [],
+  "keywords": ["Salmon poke bowl low carb low sodium", "Lunch", "American"],
+  "canonicalUrl": "https://app.samsungfood.com/recipes/107c68e61bfac05481dadbeffc49aceba32",
+  "host": "app.samsungfood.com",
+  "language": "en",
+  "title": "Salmon poke bowl low carb low sodium",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "120 g fresh salmon (skin and bones removed)"
+        },
+        {
+          "value": "1/2 cucumber"
+        },
+        {
+          "value": "1/2 punnet cherry tomatoes"
+        },
+        {
+          "value": "1/2 red onion"
+        },
+        {
+          "value": "Handful coriander"
+        },
+        {
+          "value": "Black sesame seeds"
+        },
+        {
+          "value": "1 tbs lime juice"
+        },
+        {
+          "value": "1 tsp low salt Tamari"
+        },
+        {
+          "value": "1/2 red chilli (optional)"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Set a frying pan on high heat and add the black sesame seeds. Toss and keep stirring until they are lightly toasted. You’ll be able to tell from the aroma. Set aside."
+        },
+        {
+          "value": "Cut the red onions into thin slices. Half the cherry tomatoes. Cut the cucumber into thick slices, then quarter the slices. Roughly chop the coriander. If using, thinly slice the red chilli."
+        },
+        {
+          "value": "Cut the fresh salmon into roughly one inch chunks."
+        },
+        {
+          "value": "In a bowl, mix the lemon juice and low salt tamari sauce."
+        },
+        {
+          "value": "Add the salmon and vegetables, and mix well."
+        },
+        {
+          "value": "Sprinkle on the black sesame seeds."
+        }
+      ]
+    }
+  ],
+  "image": "https://art.whisk.com/image/upload/fl_progressive,h_600,w_800,c_fill/v1601773914/recipe/79db89a60b1df448ca57c67291a96782.jpg"
+}

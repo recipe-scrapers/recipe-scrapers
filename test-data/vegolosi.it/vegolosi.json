@@ -1,0 +1,103 @@
+{
+  "author": "Vegolosi.it",
+  "description": null,
+  "yields": "4 servings",
+  "siteName": "Vegolosi",
+  "category": [],
+  "cookTime": 15,
+  "prepTime": 15,
+  "totalTime": 30,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.vegolosi.it/ricette-vegane/polpette-di-tofu-e-piselli-salsa-allo-zafferano/",
+  "host": "vegolosi.it",
+  "language": "it-IT",
+  "title": "Bocconcini tofu e piselli con salsa allo zafferano",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "250 g tofu al naturale"
+        },
+        {
+          "value": "150 g piselli lessati"
+        },
+        {
+          "value": "100 g cous cous"
+        },
+        {
+          "value": "100 ml acqua bollente"
+        },
+        {
+          "value": "20 g di mandorle"
+        },
+        {
+          "value": "20 g di olio extravergine di oliva"
+        },
+        {
+          "value": "basilico"
+        },
+        {
+          "value": "sale e pepe"
+        },
+        {
+          "value": "250 ml latte di soia senza zucchero (oppure brodo vegetale o latte di avena o farro)"
+        },
+        {
+          "value": "15 g amido di mais o fecola di patate"
+        },
+        {
+          "value": "1 bustina zafferano in polvere"
+        },
+        {
+          "value": "Sale"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Dopo aver messo il cous cous in una ciotola capiente o in una pentola, versateci sopra l’acqua bollente e lasciate riposate il tempo necessario affinché quest’ultimo assorba tutto il liquido. Dopo qualche minuto con i rebbi di una forchetta sgranatelo per bene e lasciatelo da parte."
+        }
+      ]
+    },
+    {
+      "name": "Formiamo le polpettine",
+      "items": [
+        {
+          "value": "Nel robot da cucina aggiungete il tofu spezzettato grossolanamente, il basilico, i piselli, metà del cous cous cotto, l’olio extravergine di oliva, il sale e il pepe. Tritate tutti gli ingredienti sino a ottenere un composto che potrete lavorare con le mani, quindi versatelo in una ciotola insieme al cous cous rimanente e mescolate. Correggete di sale, se ce ne fosse bisogno, e se il composto risultasse troppo asciutto, aggiungeteci ancora un filo di olio extravergine di oliva."
+        }
+      ]
+    },
+    {
+      "name": "In forno",
+      "items": [
+        {
+          "value": "Con le mani umide formate con l’impasto dei bocconcini: la grandezza dovrà essere, più o meno, quella di una noce. Passateli poi in un trito fine di mandorle, che potrete realizzare sia al coltello che con un tritatutto. Procedete adagiando le polpette di tofu su una leccarda ricoperta da carta da forno. Infornate a 180 gradi per circa 15 minuti. Negli ultimi minuti utilizzate la funzione grill del forno per creare una giusta doratura delle vostre polpette vegane."
+        }
+      ]
+    },
+    {
+      "name": "Prepariamo la crema",
+      "items": [
+        {
+          "value": "Nel frattempo, preparate la crema allo zafferano unendo tutti gli ingredienti, quindi il latte di soia, l’amido di mais, lo zafferano e il sale in un pentolino. Cuocete fino a raggiungere al consistenza desiderata."
+        },
+        {
+          "value": "Servite le polpette vegan ben calde e con la loro salsa come accompagnamento."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.vegolosi.it/wp-content/uploads/2017/03/polpette-tofu-mandorle-salsa-zafferano_3553_650.jpg"
+}

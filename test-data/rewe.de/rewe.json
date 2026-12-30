@@ -1,0 +1,112 @@
+{
+  "author": "Anne Lippert",
+  "description": "Wir treiben es gerne bunt! Starte auch du mit einer ausgewogenen Familien-Mahlzeit durch. Hol dir das REWE Rezept für Wintergemüse-Gnocchi-Pfanne & Kräuterdip.",
+  "yields": "4 servings",
+  "siteName": "REWE",
+  "category": ["Abendessen", "Hauptspeise", "Mittagessen", "Kindergerichte", "Pfannengericht"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 45,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": {
+    "value": 4.69,
+    "count": 42
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "servingSize": "4 Portionen",
+    "calories": "677 kcal"
+  },
+  "dietaryRestrictions": [],
+  "keywords": ["Vegetarisch", "Winter", "Party", "Dip", "gesund"],
+  "canonicalUrl": "https://www.rewe.de/rezepte/wintergemuese-gnocchi-pfanne-kraeuterdip/",
+  "host": "rewe.de",
+  "language": "de",
+  "title": "Wintergemüse-Gnocchi-Pfanne mit Kräuterdip",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "800.0 g REWE Beste Wahl Gnocchi (Kühlregal)"
+        },
+        {
+          "value": "Salz"
+        },
+        {
+          "value": "2.0 rote Zwiebeln"
+        },
+        {
+          "value": "0.5 Spitzkohl"
+        },
+        {
+          "value": "2.0 Möhren"
+        },
+        {
+          "value": "1.0 Stange(n) Lauch"
+        },
+        {
+          "value": "1.0 Rote Bete (frisch)"
+        },
+        {
+          "value": "50.0 g REWE Beste Wahl aromatische Walnüsse"
+        },
+        {
+          "value": "2.0 EL Rohrzucker"
+        },
+        {
+          "value": "0.5 Bd. Schnittlauch"
+        },
+        {
+          "value": "0.5 Bd. Petersilie"
+        },
+        {
+          "value": "400.0 g Quark (Halbfettstufe)"
+        },
+        {
+          "value": "Pfeffer"
+        },
+        {
+          "value": "Zitronensaft"
+        },
+        {
+          "value": "1.0 Prise(n) Zucker"
+        },
+        {
+          "value": "3.0 EL Rapsöl"
+        },
+        {
+          "value": "Muskatnuss"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Gnocchi gegebenenfalls (Packungsanweisung beachten) in Salzwasser al dente kochen."
+        },
+        {
+          "value": "Zwiebeln schälen, in feine Streifen schneiden. Kohl putzen, in Streifen schneiden. Möhren schälen und stifteln. Lauch der Länge nach halbieren, gut waschen und in halbe Ringe schneiden. Rote Bete schälen und in dünne Scheiben hobeln."
+        },
+        {
+          "value": "Walnüsse grob hacken und mit Rohrzucker in einer Pfanne unter Rühren rösten, sodass der Zucker leicht karamellisiert."
+        },
+        {
+          "value": "Für den Dip Kräuter hacken und unter den Quark rühren. Dip mit Salz, Pfeffer, Zitronensaft und einer Prise Zucker abschmecken."
+        },
+        {
+          "value": "2 EL Öl in einer großen Pfanne erhitzen, das Gemüse portionsweise, außer der roten Bete, unter Rühren 5 Minuten garen, sodass es gar ist aber noch leichten Biss hat. Mit Salz, Pfeffer und Muskatnuss würzen."
+        },
+        {
+          "value": "Gemüse aus der Pfanne nehmen und Gnocchi im restlichen Öl kurz goldbraun braten. Dann das Gemüse, inklusive Rote Bete, wieder zugeben, mischen und nochmals mit Salz und Pfeffer würzen. Mit Walnüssen und Dip servieren."
+        }
+      ]
+    }
+  ],
+  "image": "https://c.rewe-static.de/31535699/6/31535699.png"
+}

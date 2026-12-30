@@ -4,6 +4,7 @@ import { NoIngredientsFoundException } from '@/exceptions'
 import { COLONS, TRAILING_COLON } from '@/languages/writing-systems'
 import type { IngredientGroup, IngredientItem, Ingredients } from '@/types/recipe.interface'
 
+import { textGroups, type TextGroupStructure, texts } from './dom'
 import { isPlainObject, isString } from './index'
 import { normalizeString } from './parsing'
 
@@ -38,6 +39,11 @@ export interface IngredientGroupStructure {
   heading: string
   /** Selector matching ingredient items. */
   item: string
+  /**
+   * Set when the Structured Data lists the headings among the ingredients.
+   * Values that match a heading on the page are then left out.
+   */
+  headingsInSource?: boolean
   /** Returns true for Structured Data values that are not ingredients, such as group headers. */
   excludeSource?: (value: string) => boolean
 }
@@ -208,15 +214,44 @@ export function removeMojibake(ingredients: Ingredients): Ingredients {
 export function recoverIngredientGroups(
   $: CheerioAPI,
   ingredients: Ingredients | undefined,
-  { heading, item, excludeSource }: IngredientGroupStructure,
+  { heading, item, headingsInSource, excludeSource }: IngredientGroupStructure,
 ): Ingredients {
-  const values = flattenIngredients(ingredients ?? []).filter((value) => !excludeSource?.(value))
+  const withoutColon = (value: string) => normalizeString(value).replace(TRAILING_COLON, '')
+  const headings = new Set(headingsInSource ? texts($, heading).map(withoutColon) : [])
+  const values = flattenIngredients(ingredients ?? []).filter(
+    (value) => !headings.has(withoutColon(value)) && !excludeSource?.(value),
+  )
 
   if (values.length === 0) {
     throw new NoIngredientsFoundException()
   }
 
   return groupIngredients($, values, heading, item)
+}
+
+/**
+ * Reads ingredients from the Recipe Page markup a Scraper trusts, for Hosts
+ * whose Structured Data garbles them. Keeps the previously extracted ones when
+ * the page has none.
+ *
+ * @throws {NoIngredientsFoundException} When neither source has any ingredients
+ */
+export function readPageIngredients(
+  $: CheerioAPI,
+  ingredients: Ingredients | undefined,
+  structure: TextGroupStructure,
+): Ingredients {
+  const groups = textGroups($, structure)
+
+  if (groups.length > 0) {
+    return groups.map(({ name, items }) =>
+      createIngredientGroup(name, items.map(createIngredientItem)),
+    )
+  }
+
+  if (ingredients?.some((group) => group.items.length > 0)) return ingredients
+
+  throw new NoIngredientsFoundException()
 }
 
 /**

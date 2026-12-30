@@ -1,0 +1,92 @@
+{
+  "author": "okoko recepten",
+  "description": "Zuurkoolsoep. Kijk voor de bereidingswijze op okokorecepten.nl.",
+  "yields": "4 servings",
+  "siteName": "okoko recepten",
+  "category": ["Voorgerecht"],
+  "cookTime": 30,
+  "prepTime": null,
+  "totalTime": 30,
+  "cuisine": ["Hollands"],
+  "cookingMethod": null,
+  "rating": {
+    "value": 3.83,
+    "count": 18
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "calories": "75 kcal",
+    "proteinContent": "4 g eiwit",
+    "fatContent": "5 g vet",
+    "carbohydrateContent": "4 g koolhydraten"
+  },
+  "dietaryRestrictions": [],
+  "keywords": [
+    "recept",
+    "zuurkoolsoep",
+    "hollands",
+    "voorgerecht",
+    "gevogelte",
+    "olie",
+    "ui",
+    "zuurkool",
+    "tomaatstukjes",
+    "tijm",
+    "kippenbouillontablet",
+    "kipfilet",
+    "basilicum"
+  ],
+  "canonicalUrl": "https://okokorecepten.nl/",
+  "host": "okokorecepten.nl",
+  "language": "nl",
+  "title": "Zuurkoolsoep",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "2 eetlepels olie"
+        },
+        {
+          "value": "1 grote ui, gesnipperd"
+        },
+        {
+          "value": "200 g zuurkool, uitgelekt en fijngesneden"
+        },
+        {
+          "value": "½ blikje tomaatstukjes"
+        },
+        {
+          "value": "2 theelepels tijm"
+        },
+        {
+          "value": "2 kippenbouillontabletten"
+        },
+        {
+          "value": "2 plakjes kipfilet (vleeswaar), in dunne reepjes"
+        },
+        {
+          "value": "2 takjes basilicum, in fijne reepjes"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Verhit de olie in een pan en fruit de ui zachtjes aan. Bak de zuurkool ca. 2 minuten zachtjes mee. Roer de tomaatstukjes erdoor en verwarm alles nog ca. 1 minuut."
+        },
+        {
+          "value": "Voeg de tijm, de bouillontabletten en 1 liter water toe en breng alles aan de kook. Laat de soep ca. 20 minuten zachtjes koken."
+        },
+        {
+          "value": "Pureer de soep eventueel met een staafmixer. Schep de zuurkoolsoep in kommen en garneer met reepjes kipfilet en basilicum."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.okokorecepten.nl/i/recepten/redactie/2009-2/zuurkoolsoep-500.jpg"
+}

@@ -13,6 +13,7 @@ import {
   isIngredientGroup,
   isIngredientItem,
   isIngredients,
+  readPageIngredients,
   recoverIngredientGroups,
   scoreSentenceSimilarity,
   splitAtIngredientHeadings,
@@ -685,6 +686,44 @@ describe('recoverIngredientGroups', () => {
         excludeSource: () => true,
       }),
     ).toThrow(NoIngredientsFoundException)
+  })
+})
+
+describe('recoverIngredientGroups with headingsInSource', () => {
+  it('leaves out headings that the Structured Data lists as ingredients', () => {
+    const $ = cheerio.load('<h4>Apple slaw:</h4><li>1 fennel bulb</li><h4>Mayo</h4><li>1 egg</li>')
+    const source = stringsToIngredients(['Apple slaw', '1 fennel bulb', 'Mayo:', '1 egg'])
+
+    expect(
+      recoverIngredientGroups($, source, { heading: 'h4', item: 'li', headingsInSource: true }),
+    ).toEqual([
+      { name: 'Apple slaw', items: [{ value: '1 fennel bulb' }] },
+      { name: 'Mayo', items: [{ value: '1 egg' }] },
+    ])
+  })
+})
+
+describe('readPageIngredients', () => {
+  const structure = { heading: 'h4', item: 'li' }
+  const published = stringsToIngredients(['2 eggs'])
+
+  it('reads the groups on the page instead of the published ingredients', () => {
+    const $ = cheerio.load('<h4>Dough:</h4><li>1 cup flour</li>')
+
+    expect(readPageIngredients($, published, structure)).toEqual([
+      { name: 'Dough', items: [{ value: '1 cup flour' }] },
+    ])
+  })
+
+  it('keeps the published ingredients when the page has none', () => {
+    expect(readPageIngredients(cheerio.load('<p></p>'), published, structure)).toEqual(published)
+  })
+
+  it('throws when neither source has any', () => {
+    const $ = cheerio.load('<p></p>')
+
+    expect(() => readPageIngredients($, undefined, structure)).toThrow(NoIngredientsFoundException)
+    expect(() => readPageIngredients($, [], structure)).toThrow(NoIngredientsFoundException)
   })
 })
 

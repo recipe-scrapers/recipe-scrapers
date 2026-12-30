@@ -1,10 +1,7 @@
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
 import { ExtractionFailedException } from '@/exceptions'
 import type { RecipeFields } from '@/types/recipe.interface'
-import { texts } from '@/utils/dom'
 import { splitInstructions, stringsToInstructions } from '@/utils/instructions'
-
-const GROUP_HEADING = '[itemprop="recipeIngredient"]:has(.uline)'
 
 /**
  * CDKitchen marks up ingredient group headings ("Seasoning") as ingredients,
@@ -20,9 +17,9 @@ export class CDKitchen extends AbstractScraper {
   } satisfies ScraperExtractors
 
   protected override readonly ingredientGroupStructure = {
-    heading: GROUP_HEADING,
+    heading: '[itemprop="recipeIngredient"]:has(.uline)',
     item: '[itemprop="recipeIngredient"]:not(:has(.uline))',
-    excludeSource: (value: string) => texts(this.$, GROUP_HEADING).includes(value),
+    headingsInSource: true,
   }
 
   protected instructions(

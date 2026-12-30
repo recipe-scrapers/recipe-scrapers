@@ -1,0 +1,113 @@
+{
+  "author": "Equipa Bimby",
+  "description": "Empadão de carne de Equipa Bimby. Receita Bimby® na categoria Pratos principais Carne do %site-name%, A Comunidade de Receitas Bimby®.",
+  "yields": "8 servings",
+  "siteName": "Mundo de Receitas Bimby",
+  "category": ["Pratos principais Carne"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 55,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": {
+    "value": 4.58,
+    "count": 38
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://mundodereceitasbimby.com.pt/",
+  "host": "mundodereceitasbimby.com.pt",
+  "language": null,
+  "title": "Empadão de carne",
+  "ingredients": [
+    {
+      "name": "Recheio",
+      "items": [
+        {
+          "value": "150 g cebola"
+        },
+        {
+          "value": "2 dentes de alho"
+        },
+        {
+          "value": "100 g tomate ou polpa de tomate"
+        },
+        {
+          "value": "30 g azeite"
+        },
+        {
+          "value": "400 g carne picada"
+        },
+        {
+          "value": "1 folha de louro"
+        },
+        {
+          "value": "1 cubo de caldo de carne ou 1 c.chá de caldo de carne caseiro"
+        },
+        {
+          "value": "50 g vinho branco"
+        },
+        {
+          "value": "20 g Salsa picada"
+        }
+      ]
+    },
+    {
+      "name": "Puré",
+      "items": [
+        {
+          "value": "1000 g batata p/ fritar, cortada em cubos"
+        },
+        {
+          "value": "350 g leite"
+        },
+        {
+          "value": "sal, q.b."
+        },
+        {
+          "value": "pimenta, q.b."
+        },
+        {
+          "value": "50 g margarina, mais q.b. untar"
+        },
+        {
+          "value": "1 gema de ovo, p/ pincelar"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": "Recheio",
+      "items": [
+        {
+          "value": "Coloque no copo a cebola, o alho, o tomate e o azeite, pique 5 seg/vel 5 e refogue 5 min/Varoma/vel 1."
+        },
+        {
+          "value": "Adicione a carne, o louro, o caldo de carne, o vinho, envolva com a espátula e programe 10 min/100°C/\"Velocidade inversa\" /vel \"Colher de pau\" . Retire o louro e com a ajuda da espátula misture a salsa. Retire e reserve."
+        }
+      ]
+    },
+    {
+      "name": "Puré",
+      "items": [
+        {
+          "value": "Coloque no copo a batata, o leite, o sal e a pimenta e programe 30 min/90°C/vel 1."
+        },
+        {
+          "value": "Adicione a margarina e programe 30 seg/vel 4."
+        },
+        {
+          "value": "Pré-aqueça o forno a 180°C."
+        },
+        {
+          "value": "Num pyrex untado com margarina, coloque metade do puré, a carne reservada, cubra com o puré restante, pincele com a gema de ovo e leve ao forno cerca de 20 minutos."
+        }
+      ]
+    }
+  ],
+  "image": "https://pt.rc-cdn.community.thermomix.com/recipeimage/eyfdj0p4-6f492-762035-cfcd2-j1gkapa1/f10b1aaa-e332-4ecc-9a69-75e6ece492c0/main/empadao-de-carne.jpg"
+}

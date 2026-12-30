@@ -1,0 +1,141 @@
+{
+  "author": "Melissa",
+  "description": null,
+  "yields": "12 servings",
+  "siteName": "No. 2 Pencil",
+  "category": ["Dessert"],
+  "cookTime": 15,
+  "prepTime": 30,
+  "totalTime": 45,
+  "cuisine": ["American"],
+  "cookingMethod": null,
+  "rating": {
+    "value": 5,
+    "count": 3
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "calories": "652 kcal",
+    "carbohydrateContent": "57 g",
+    "proteinContent": "8 g",
+    "fatContent": "45 g",
+    "saturatedFatContent": "28 g",
+    "transFatContent": "1 g",
+    "cholesterolContent": "158 mg",
+    "sodiumContent": "134 mg",
+    "fiberContent": "3 g",
+    "sugarContent": "26 g",
+    "unsaturatedFatContent": "14 g",
+    "servingSize": "1 serving"
+  },
+  "dietaryRestrictions": [],
+  "keywords": ["Strawberry Shortcake"],
+  "canonicalUrl": "https://www.number-2-pencil.com/sheet-pan-strawberry-shortcake-recipe/",
+  "host": "number-2-pencil.com",
+  "language": "en-US",
+  "title": "Sheet Pan Strawberry Shortcake Recipe",
+  "ingredients": [
+    {
+      "name": "Shortcake",
+      "items": [
+        {
+          "value": "3 1/2 cups all-purpose flour"
+        },
+        {
+          "value": "3/4 cup sugar (granulated)"
+        },
+        {
+          "value": "5 teaspoons baking powder"
+        },
+        {
+          "value": "1/2 teaspoon table salt"
+        },
+        {
+          "value": "1 cup unsalted butter (cold, 2 sticks)"
+        },
+        {
+          "value": "2 eggs (lightly beaten)"
+        },
+        {
+          "value": "2 cups heavy whipping cream"
+        },
+        {
+          "value": "1 teaspoon pure vanilla extract"
+        }
+      ]
+    },
+    {
+      "name": "Whipped Cream",
+      "items": [
+        {
+          "value": "2 cups heavy whipping cream"
+        },
+        {
+          "value": "1/3 cup powdered sugar"
+        }
+      ]
+    },
+    {
+      "name": "Strawberry Topping",
+      "items": [
+        {
+          "value": "2 pounds strawberries (washed and sliced)"
+        },
+        {
+          "value": "1/4 cup sugar (granulated, more or less depending on berry sweetness)"
+        },
+        {
+          "value": "1 teaspoon fresh lemon juice"
+        },
+        {
+          "value": "chamomile flowers (optional)"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": "Shortcake",
+      "items": [
+        {
+          "value": "Preheat oven to 400℉ and set aside a non stick 13x10 sheet pan."
+        },
+        {
+          "value": "If using a food processor, add flour, sugar, baking powder, and salt in food processor. Pulse briefly to combine. Add cold butter to food processor and pulse briefly several times until butter is combined with flour and mixture resembles coarse sand. Transfer mixture to mixing bowl and stir in eggs, heavy whipping cream, and vanilla extract. Stir just until combined."
+        },
+        {
+          "value": "Transfer shortcake dough to sheet pan and use slightly damp hand to spread dough evenly on sheet pan. Use a spoor or spatula to smooth dough."
+        },
+        {
+          "value": "Bake for 20-25 minutes until shortcake is golden brown. Remove and let cool completely."
+        }
+      ]
+    },
+    {
+      "name": "Whipped Cream",
+      "items": [
+        {
+          "value": "In a large bowl, use an electric mixer to beat heavy whipping cream and powdered sugar together until soft peaks form. Do not over beat. You can also use a stand mixer with a whisk attachment."
+        }
+      ]
+    },
+    {
+      "name": "Strawberry Topping",
+      "items": [
+        {
+          "value": "Slice strawberries and mix with sugar and lemon juice."
+        }
+      ]
+    },
+    {
+      "name": "To Assemble Strawberry Shortcake",
+      "items": [
+        {
+          "value": "Let shortcake cool, then top with whipped cream, followed by strawberries. Serve immediately for best results."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.number-2-pencil.com/wp-content/uploads/2023/05/Sheet-Pan-Strawberry-Shortcake-7.jpg"
+}

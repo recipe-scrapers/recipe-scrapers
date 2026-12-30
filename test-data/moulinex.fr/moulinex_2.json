@@ -1,0 +1,103 @@
+{
+  "author": "delf et dom",
+  "description": null,
+  "yields": "4 servings",
+  "siteName": "Moulinex",
+  "category": [],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 70,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": {
+    "value": 4.9,
+    "count": 2701
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.moulinex.fr/recette/detail/PRO/Blanquette%20de%20veau/250881",
+  "host": "moulinex.fr",
+  "language": "fr-fr",
+  "title": "Blanquette de veau",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "800g Veau (morceaux pour blanquette)"
+        },
+        {
+          "value": "1 Oignon"
+        },
+        {
+          "value": "3 Carottes"
+        },
+        {
+          "value": "250g Champignons de Paris frais"
+        },
+        {
+          "value": "1 Bouquet garni"
+        },
+        {
+          "value": "1 Bouillon de volaille"
+        },
+        {
+          "value": "40cl Eau"
+        },
+        {
+          "value": "4 Grains de poivre"
+        },
+        {
+          "value": "30g Beurre"
+        },
+        {
+          "value": "30g Farine"
+        },
+        {
+          "value": "1 Jaune d’œuf"
+        },
+        {
+          "value": "2càs Crème fraîche"
+        },
+        {
+          "value": "Sel"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Préparer les ingrédients. Eplucher et couper les carotres en rondelles. Nettoyer les champignons et les couper en 4. Eplucher l'oignon et le couper en 4."
+        },
+        {
+          "value": "Mettre dans la cuve le veau, les carottes, les champignons, l'oignon, le bouquet garni, le bouillon de volaille émietté, les grains de poivre et l'eau."
+        },
+        {
+          "value": "Cuire sous pression 35 minutes."
+        },
+        {
+          "value": "Une fois la cuisson terminée. Mettre le veau et sa garniture dans un plat. Et le bouillon dans un saladier."
+        },
+        {
+          "value": "Passer en mode cuisson douce. Faire fondre le beurre et mettre la farine afin de préparer un roux."
+        },
+        {
+          "value": "Mouiller avec le bouillon jusqu'à obtenir une sauce onctueuse en remuant constamment."
+        },
+        {
+          "value": "Ajouter le jaune d'oeuf, la crème fraîche. Mélanger le tout et remettre la viande et sa garniture. Laisser en mode cuisson douce 15 minutes en remuant de temps en temps. Gouter et rectifier l'assaisonnement en fonction de votre goût."
+        },
+        {
+          "value": "Bon appétit......"
+        }
+      ]
+    }
+  ],
+  "image": "https://sebplatform.api.groupe-seb.com/statics/2d871c8e-c671-4497-85fd-55f8da1a99e9.jpg"
+}

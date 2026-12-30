@@ -1,0 +1,121 @@
+{
+  "author": "Albert Heijn",
+  "description": "Vul je pastasalade met semi-gedroogde tomaten, olijven en aubergine. Garneer met verse kruiden en gerookte amandelen voor extra smaakplezier.",
+  "yields": "4 servings",
+  "siteName": "Allerhande",
+  "category": ["hoofdgerecht"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 20,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": {
+    "value": 4.65,
+    "count": 52
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "calories": "590 kcal energie",
+    "fatContent": "27 g vet",
+    "saturatedFatContent": "3 g waarvan verzadigd",
+    "carbohydrateContent": "65 g koolhydraten",
+    "proteinContent": "17 g eiwit"
+  },
+  "dietaryRestrictions": ["VegetarianDiet", "VeganDiet", "LowLactoseDiet"],
+  "keywords": [
+    "vegetarisch",
+    "zonder vlees/vis",
+    "veganistisch",
+    "lactosevrij",
+    "vooraf te maken",
+    "salade",
+    "hoofdgerecht",
+    "koken"
+  ],
+  "canonicalUrl": "https://www.ah.nl/allerhande/recept/R-R1198767/rijkgevulde-vegan-pastasalade",
+  "host": "ah.nl",
+  "language": "nl",
+  "title": "Rijkgevulde vegan pastasalade",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "300 g fusilli"
+        },
+        {
+          "value": "1 teen knoflook"
+        },
+        {
+          "value": "2 aubergines"
+        },
+        {
+          "value": "2 el milde olijfolie"
+        },
+        {
+          "value": "1 el gedroogde oregano"
+        },
+        {
+          "value": "240 g biologische kalamata-olijven"
+        },
+        {
+          "value": "295 g semi-zongedroogde tomaten"
+        },
+        {
+          "value": "1 rode ui"
+        },
+        {
+          "value": "15 g verse basilicum"
+        },
+        {
+          "value": "1 el rodewijnazijn"
+        },
+        {
+          "value": "50 g gerookte amandelen"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Kook de pasta volgens de aanwijzingen op de verpakking. Spoel onder koud stromend water en laat uitlekken."
+        },
+        {
+          "value": "Snijd ondertussen de knoflook fijn en de aubergines in blokken van 2 cm. Verhit de olie in een koekenpan en roerbak de aubergine 10 min. op hoog vuur."
+        },
+        {
+          "value": "Schep regelmatig om. Zet het vuur laag en meng de laatste minuut de oregano en de helft van de knoflook door de aubergine."
+        },
+        {
+          "value": "Breng op smaak met peper."
+        },
+        {
+          "value": "Laat ondertussen de olijven en gedroogde tomaten uitlekken. Vang 2 el olie van de gedroogde tomaten (per 4 personen) op en snijd de tomaten doormidden."
+        },
+        {
+          "value": "Snijd de ui in halve ringen. Pluk de blaadjes van de basilicum en snijd de steeltjes fijn."
+        },
+        {
+          "value": "Meng de azijn met de apart gehouden zongedroogdetomaten-olie, de rest van de knoflook, de basilicumtakjes en de helft van de zongedroogde tomaten in de hakmolen tot een saus."
+        },
+        {
+          "value": "Breng op smaak met peper en eventueel zout."
+        },
+        {
+          "value": "Hak de amandelen grof. Serveer de pasta over een serveerschaal en meng met de saus."
+        },
+        {
+          "value": "Meng de aubergine, de rest van de zongedroogde tomaten, de olijven, de ui en de blaadjes basilicum erdoor."
+        },
+        {
+          "value": "Garneer met de rest van de oregano en de amandelen."
+        }
+      ]
+    }
+  ],
+  "image": "https://static.ah.nl/static/recepten/img_RAM_PRD180565_1024x748_JPG.jpg"
+}

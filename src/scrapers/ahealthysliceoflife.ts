@@ -1,8 +1,6 @@
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
-import { NoIngredientsFoundException } from '@/exceptions'
 import type { RecipeFields } from '@/types/recipe.interface'
-import { textGroups } from '@/utils/dom'
-import { createIngredientGroup, createIngredientItem } from '@/utils/ingredients'
+import { readPageIngredients } from '@/utils/ingredients'
 
 const CARD = '.tasty-recipes-ingredients-body'
 
@@ -25,20 +23,11 @@ export class AHealthySliceOfLife extends AbstractScraper {
   ): RecipeFields['ingredients'] {
     // Beside a list, a paragraph is a heading; without one, it is an ingredient.
     const hasList = this.$(`${CARD} li`).length > 0
-    const groups = textGroups(this.$, {
+
+    return readPageIngredients(this.$, prevValue, {
       scope: CARD,
       heading: hasList ? 'h4, p:not(li p)' : 'h4',
       item: hasList ? 'li' : 'p',
     })
-
-    if (groups.length > 0) {
-      return groups.map(({ name, items }) =>
-        createIngredientGroup(name, items.map(createIngredientItem)),
-      )
-    }
-
-    if (prevValue) return prevValue
-
-    throw new NoIngredientsFoundException()
   }
 }

@@ -1,5 +1,4 @@
 import { AbstractScraper } from '@/abstract-scraper'
-import { texts } from '@/utils/dom'
 
 const GROUP_HEADING = '.wprm-recipe-ingredient-name > strong'
 
@@ -15,6 +14,6 @@ export class NetaCooks extends AbstractScraper {
   protected override readonly ingredientGroupStructure = {
     heading: GROUP_HEADING,
     item: `.wprm-recipe-ingredient:not(:has(${GROUP_HEADING}))`,
-    excludeSource: (value: string) => texts(this.$, GROUP_HEADING).includes(value),
+    headingsInSource: true,
   }
 }

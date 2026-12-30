@@ -1,0 +1,117 @@
+{
+  "author": "Peter Gordon",
+  "description": "Dichtgeschroeide zalm met norisaus, gomasio en avocado, uit het kookboek 'Sensationele salades' van Peter Gordon. Kijk voor de bereidingswijze op okokorecepten.nl.",
+  "yields": "4 servings",
+  "siteName": "okoko recepten",
+  "category": ["Hoofdgerecht"],
+  "cookTime": 15,
+  "prepTime": 10,
+  "totalTime": 25,
+  "cuisine": ["Japans"],
+  "cookingMethod": null,
+  "rating": {
+    "value": 4.06,
+    "count": 3
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [
+    "recept",
+    "dichtgeschroeide zalm met norisaus gomasio en avocado",
+    "dichtgeschroeide",
+    "zalm",
+    "norisaus",
+    "gomasio",
+    "avocado",
+    "japans",
+    "hoofdgerecht",
+    "vis",
+    "slaolie",
+    "limoen",
+    "wortel",
+    "waterkers",
+    "sesamzaad"
+  ],
+  "canonicalUrl": "https://okokorecepten.nl/",
+  "host": "okokorecepten.nl",
+  "language": "nl",
+  "title": "Dichtgeschroeide zalm met norisaus, gomasio en avocado",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "600 g gekoelde zalmloin (zie tips onderaan het recept), in vier porties van 150 g"
+        },
+        {
+          "value": "lichte slaolie"
+        },
+        {
+          "value": "2 avocado's"
+        },
+        {
+          "value": "2 eetlepels limoensap (of citroensap)"
+        },
+        {
+          "value": "¼ theelepel fijn geraspte limoenschil (of citroenschil)"
+        },
+        {
+          "value": "2 wortels, geschild, boven- en onderkant eraf, daarna in linten geschaafd"
+        },
+        {
+          "value": "100 g waterkers, alleen de topjes, gewassen"
+        },
+        {
+          "value": "4 eetlepels norisaus (zie onderaan het recept)"
+        },
+        {
+          "value": "4 eetlepels knapperig gebakken boekweit of geroosterde noten of pompoenpitten"
+        }
+      ]
+    },
+    {
+      "name": "voor de gomasio",
+      "items": [
+        {
+          "value": "1 eetlepel geroosterde witte sesamzaadjes"
+        },
+        {
+          "value": "½ theelepel zoutvlokken"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": "Voorbereiden",
+      "items": [
+        {
+          "value": "Zet een grote kom ijswater klaar. Haal de zalm uit de koelkast, dep die droog met keukenpapier, bestrijk elk stuk zalm met ½ theelepel olie en besprenkel het met een beetje zout."
+        },
+        {
+          "value": "Verhit een koekenpan met dikke bodem en antiaanbaklaag. Leg er een stuk zalm in als de pan begint te roken en bak de zalm 15 seconden. Draai deze daarna snel maar voorzichtig en schroei de zalm aan alle kanten dicht. Haal de zalm uit de pan en dompel die onder in het ijswater, zodat de zalm niet meer verder gaart. Bak de overige stukken zalm op dezelfde manier."
+        },
+        {
+          "value": "Haal de zalm voorzichtig uit het water als alle stukken er 4 minuten in ondergedompeld zijn geweest en dep ze droog op een theedoek. Zet ze afgedekt zo'n 6 uur in de koelkast voordat je het gerecht samenstelt."
+        }
+      ]
+    },
+    {
+      "name": "Bereiden",
+      "items": [
+        {
+          "value": "Maak de gomasio door de sesamzaadjes grof te stampen met een vijzel en stamper en daarna kort het zout erdoor te stampen zodat het een beetje grof blijft."
+        },
+        {
+          "value": "Verwijder vlak voor het serveren het vlees van de avocado's en snij dat in blokjes. Vermeng ze met de limoenschil en het limoensap. Voeg de wortel toe en hussel alles voorzichtig met een kwart van de gomasio."
+        },
+        {
+          "value": "Verdeel voor het serveren de salade over de borden en bestrooi met de waterkers. Snij de zalm in plakjes van 5 mm en leg die erbovenop. Lepel de norisaus erover en bestrooi het geheel daarna met de rest van de gomasio en de knapperige boekweit (of noten of pompoenpitten). Serveer op kamertemperatuur."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.okokorecepten.nl/i/recepten/kookboeken/2016/sensationele-salades/dichtgeschroeide-zalm-norisaus-gomasio-avocado-500.jpg"
+}

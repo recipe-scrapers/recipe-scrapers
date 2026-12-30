@@ -1,0 +1,82 @@
+{
+  "author": "lean.green",
+  "description": "Tip: Recipe makes 5 servings, but casserole can be divided into individual 1 serving portions and freezing for later.",
+  "yields": "5 servings",
+  "siteName": "Lean and Green Recipes",
+  "category": ["Accompaniment"],
+  "cookTime": 25,
+  "prepTime": 15,
+  "totalTime": 40,
+  "cuisine": ["Mexican"],
+  "cookingMethod": null,
+  "rating": {
+    "value": 3.7,
+    "count": 23
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://leanandgreenrecipes.net/recipes/mexican/yellow-squash-taco-casserole/",
+  "host": "leanandgreenrecipes.net",
+  "language": "en",
+  "title": "Healthy Yellow Squash Taco Casserole Recipe",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1.25 lbs Lean Ground Beef"
+        },
+        {
+          "value": "2 cup Yellow Squash"
+        },
+        {
+          "value": "1.5 tsp Cumin"
+        },
+        {
+          "value": "1.5 tsp Paprika"
+        },
+        {
+          "value": "1.5 tsp Chili Powder"
+        },
+        {
+          "value": "1/8 tsp Cayenne Pepper"
+        },
+        {
+          "value": "1/2 tsp Salt"
+        },
+        {
+          "value": "3/4 tsp Garlic Powder"
+        },
+        {
+          "value": "2 cup Low Fat Cheddar Cheese"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Preheat oven to 350*F."
+        },
+        {
+          "value": "Cook the ground beef. After browning the meat, add the canned Diced tomatoes and seasonings to the ground beef and simmer for 5 minutes."
+        },
+        {
+          "value": "Place the sliced squash to the bottom of a 9 x 13 inch baking pan."
+        },
+        {
+          "value": "Place meat mixture on top of squash, sprinkle grated cheese on top."
+        },
+        {
+          "value": "Bake in preheated oven for about 25 minutes."
+        }
+      ]
+    }
+  ],
+  "image": "https://leanandgreenrecipes.net/sites/default/files/2021-08/Yellow%20Squash%20Taco%20Casserole.jpg"
+}

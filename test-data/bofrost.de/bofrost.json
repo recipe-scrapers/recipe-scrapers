@@ -1,0 +1,111 @@
+{
+  "author": "bofrost*",
+  "description": null,
+  "yields": "4 servings",
+  "siteName": "bofrost*Deutschland",
+  "category": ["Festliches"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 20,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "servingSize": "Portionen 1",
+    "calories": "272 kcal",
+    "fatContent": "22.5 g",
+    "saturatedFatContent": "4.01 g",
+    "carbohydrateContent": "12.1 g",
+    "sugarContent": "11.4 g",
+    "proteinContent": "5.13 g"
+  },
+  "dietaryRestrictions": [],
+  "keywords": ["Ostern"],
+  "canonicalUrl": "https://www.bofrost.de/rezeptwelt/rezepte/festliches_37982/melonen-carpaccio-mit-brotchips_120005.html?recipeCode=91a280c6-4011-4512-a5bd-d43d8131383c",
+  "host": "bofrost.de",
+  "language": "de",
+  "title": "Melonen-Carpaccio mit Brotchips",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1 EL bofrost*Zwiebelwürfel"
+        },
+        {
+          "value": "1 EL bofrost*Gehackter Knoblauch"
+        },
+        {
+          "value": "2 EL bofrost*Michel Maury Olivenöl extra nativ"
+        },
+        {
+          "value": "1 Msp. Salz"
+        },
+        {
+          "value": "1 Prise(n) Pfeffer aus der Mühe"
+        },
+        {
+          "value": "0.5 Stück Cantaloupe-Melone"
+        },
+        {
+          "value": "0.5 Stück Wassermelone"
+        },
+        {
+          "value": "100 g Parmaschinken"
+        },
+        {
+          "value": "50 ml bofrost*Michel Maury Olivenöl extra nativ"
+        },
+        {
+          "value": "50 g bofrost*Kräutergarten Petersilie"
+        },
+        {
+          "value": "50 g bofrost*Kräutergarten klassisch"
+        },
+        {
+          "value": "1 Prise(n) Salz"
+        },
+        {
+          "value": "1 Prise(n) Pfeffer aus der Mühe"
+        },
+        {
+          "value": "1 EL Orangenschalenstreifen"
+        },
+        {
+          "value": "100 ml Orangensaft"
+        },
+        {
+          "value": "1 Spritzer weißer Balsamico"
+        },
+        {
+          "value": "1 Msp. Zucker"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Den Backofen auf 200°C (Ober-/Unterhitze 220°C) vorheizen. Die tiefgefrorenen Brötchen mit Backpapier auf dem Backblech in der mittleren Schiene ca. 8 min (Ober-/Unterhitze ca. 8 min) backen."
+        },
+        {
+          "value": "Zwiebeln, Knoblauch und Olivenöl für die Brotchips verrühren und mit Salz und Pfeffer abschmecken."
+        },
+        {
+          "value": "Die Melonen in Stücke schneiden und das Fruchtfleisch in dünne Scheiben schneiden. Anschließend mit dem Schinken auf Tellern anrichten. Burrata auseinanderzupfen und darüber verteilen."
+        },
+        {
+          "value": "Das Olivenöl mit den Kräutern pürieren. Alles einmal durchsieben und mit Salz, Pfeffer, Orangeschalenstreifen, Orangensaft, Balsamicoessig und Zucker abschmecken."
+        },
+        {
+          "value": "Die Brötchen in sehr dünne Scheiben schneiden. Die Brotchips mit dem Zwiebel-Knoblauch-Oliven-Mix beträufeln und auf einem Backblech unter dem Backofengrill goldbraun rösten. Zum Carpaccio servieren."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.bofrost.de/medias/W920xH575R1.6-47990dd3-798c-41fb-8ec6-ad06727c3c67-4914e214-bc57-4cf2-934e-7351b07c5d9c?context=bWFzdGVyfHJvb3R8MTc2NTY4fGltYWdlL2pwZWd8YUdVeEwyZzBPQzh4TURJMk1qSTJOekF6TlRZM09DOVhPVEl3ZUVnMU56VlNNUzQyWHpRM09Ua3daR1F6TFRjNU9HTXROREZtWWkwNFpXTTJMV0ZrTURZM01qZGpNMk0yTjE4ME9URTBaVEl4TkMxaVl6VTNMVFJqWmpJdE9UTTBaUzAzTXpVeFlqQTNZelZrT1dNfDcyYjhkMDAyYzAxZDU2NGIwNzk2MDliODU5MzJkODAwODk2ODM4NzlkNTZhNjAwNDBiOTlmY2Q5MjRhMjE0MjE"
+}

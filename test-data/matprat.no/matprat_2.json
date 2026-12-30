@@ -1,0 +1,80 @@
+{
+  "author": "MatPrat",
+  "description": "Enkel mangosalat med smak av chili, lime og koriander. Mangosalaten er godt tilbehør til sommermat som ferske reker, grillet laks, kylling, sommerkoteletter og annen god grillmat.",
+  "yields": "4 servings",
+  "siteName": "MatPrat",
+  "category": ["Tilbehør"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 20,
+  "cuisine": ["Internasjonal"],
+  "cookingMethod": null,
+  "rating": {
+    "value": 4.85,
+    "count": 27
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "calories": "281 kcal",
+    "fatContent": "11,5 g",
+    "proteinContent": "6,3 g",
+    "carbohydrateContent": "38,15 g"
+  },
+  "dietaryRestrictions": [],
+  "keywords": [
+    "mangosalat med lime",
+    "mango",
+    "rødløk",
+    "pasjonsfrukt",
+    "olivenolje",
+    "salt",
+    "pepper"
+  ],
+  "canonicalUrl": "https://www.matprat.no/oppskrifter/sunn/mangosalat/",
+  "host": "matprat.no",
+  "language": "no",
+  "title": "Mangosalat",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "2 stk. modne mango"
+        },
+        {
+          "value": "0,5 stk. rødløk"
+        },
+        {
+          "value": "1 rød chili"
+        },
+        {
+          "value": "0,5 pk ruccula"
+        },
+        {
+          "value": "1 stk. lime"
+        },
+        {
+          "value": "0,5 bunt frisk koriander"
+        },
+        {
+          "value": "0,5 potte frisk mynte"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Skrell og del mango i små terninger. Kutt rødløk i syltynne skiver og finhakk chili."
+        },
+        {
+          "value": "Bland sammen mangobiter, rødløk, chili og ruccola i en vid bolle. Press over limesaft og press over limesaft."
+        }
+      ]
+    }
+  ],
+  "image": "https://images.matprat.no/5qallzq3pg"
+}

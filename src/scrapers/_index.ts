@@ -6,6 +6,7 @@ import type { ScraperOptions } from '@/types/scraper.interface'
 import { AbuelasCounter } from './abuelascounter'
 import { ACoupleCooks } from './acouplecooks'
 import { AHealthySliceOfLife } from './ahealthysliceoflife'
+import { AldiNord } from './aldinord'
 import { AlltOmMat } from './alltommat'
 import { AmericasTestKitchen } from './americastestkitchen'
 import { Arla } from './arla'
@@ -16,6 +17,7 @@ import { BettyCrocker } from './bettycrocker'
 import { BeyondFrosting } from './beyondfrosting'
 import { BigOven } from './bigoven'
 import { BlueJeanChef } from './bluejeanchef'
+import { Bofrost } from './bofrost'
 import { BongEats } from './bongeats'
 import { BrianLagerstrom } from './brianlagerstrom'
 import { CDKitchen } from './cdkitchen'
@@ -45,6 +47,7 @@ import { ForksOverKnives } from './forksoverknives'
 import { FranzoesischKochen } from './franzoesischkochen'
 import { G750g } from './g750g'
 import { GoodHousekeeping } from './goodhousekeeping'
+import { GourmetTraveller } from './gourmettraveller'
 import { GreatBritishChefs } from './greatbritishchefs'
 import { HeadbangersKitchen } from './headbangerskitchen'
 import { HELLOFRESH_COUNTRY_HOSTS, HelloFresh } from './hellofresh'
@@ -59,24 +62,34 @@ import { JustOneCookbook } from './justonecookbook'
 import { KiddoKitchen } from './kiddokitchen'
 import { KingArthur } from './kingarthur'
 import { KrollsKorner } from './krollskorner'
+import { LeanAndGreenRecipes } from './leanandgreenrecipes'
 import { LoveAndLemons } from './loveandlemons'
 import { Maangchi } from './maangchi'
+import { MatPrat } from './matprat'
 import { McCormick } from './mccormick'
+import { MundoDeReceitasBimby } from './mundodereceitasbimby'
 import { MyPlate } from './myplate'
 import { NetaCooks } from './netacooks'
 import { NordicWare } from './nordicware'
+import { NRK } from './nrk'
 import { NYTimes } from './nytimes'
+import { OkokoRecepten } from './okokorecepten'
 import { OnceUponAChef } from './onceuponachef'
+import { Picnic } from './picnic'
 import { PlatingPixels } from './platingpixels'
 import { PopSugar } from './popsugar'
 import { PrimalEdgeHealth } from './primaledgehealth'
 import { PurpleCarrot } from './purplecarrot'
 import { QuakerOats } from './quakeroats'
 import { RealFoodTesco } from './realfoodtesco'
+import { ReceitasNestle } from './receitasnestle'
+import { ReceptyPreVas } from './receptyprevas'
 import { RecettePlus } from './recetteplus'
 import { RicettePerBimby } from './ricetteperbimby'
 import { SaboresAjinomoto } from './saboresajinomoto'
+import { SamsungFood } from './samsungfood'
 import { SimplyRecipes } from './simplyrecipes'
+import { Sizzlefish } from './sizzlefish'
 import { Smulweb } from './smulweb'
 import { SouthernLiving } from './southernliving'
 import { SpisBedre } from './spisbedre'
@@ -88,17 +101,21 @@ import { TasteOfHome } from './tasteofhome'
 import { TastingHistory } from './tastinghistory'
 import { TenThousandRecipe } from './tenthousandrecipe'
 import { TheCleverCarrot } from './theclevercarrot'
+import { TheGlutenFreeAustrian } from './theglutenfreeaustrian'
 import { TheKitchenMagpie } from './thekitchenmagpie'
 import { TheKitchn } from './thekitchn'
 import { TheModernProper } from './themodernproper'
 import { TheOldWomanAndTheSea } from './theoldwomanandthesea'
 import { ThePioneerWoman } from './thepioneerwoman'
 import { TheSpruceEats } from './thespruceeats'
+import { Tine } from './tine'
 import { TudoGostoso } from './tudogostoso'
 import { TwentyFourKitchen } from './twentyfourkitchen'
+import { Valdemarsro } from './valdemarsro'
 import { WeightWatchers } from './weightwatchers'
 import { WholeFoodsMarket } from './wholefoodsmarket'
 import { WilliamsSonoma } from './williamssonoma'
+import { WomensWeeklyFood } from './womensweeklyfood'
 import { Xiachufang } from './xiachufang'
 
 /**
@@ -124,6 +141,7 @@ const customScraperClasses = [
   AbuelasCounter,
   ACoupleCooks,
   AHealthySliceOfLife,
+  AldiNord,
   AlltOmMat,
   AmericasTestKitchen,
   Arla,
@@ -134,6 +152,7 @@ const customScraperClasses = [
   BeyondFrosting,
   BigOven,
   BlueJeanChef,
+  Bofrost,
   BongEats,
   BrianLagerstrom,
   CDKitchen,
@@ -163,6 +182,7 @@ const customScraperClasses = [
   FranzoesischKochen,
   G750g,
   GoodHousekeeping,
+  GourmetTraveller,
   GreatBritishChefs,
   HeadbangersKitchen,
   HelloFresh,
@@ -177,24 +197,34 @@ const customScraperClasses = [
   KiddoKitchen,
   KingArthur,
   KrollsKorner,
+  LeanAndGreenRecipes,
   LoveAndLemons,
   Maangchi,
+  MatPrat,
   McCormick,
+  MundoDeReceitasBimby,
   MyPlate,
   NetaCooks,
   NordicWare,
+  NRK,
   NYTimes,
+  OkokoRecepten,
   OnceUponAChef,
+  Picnic,
   PlatingPixels,
   PopSugar,
   PrimalEdgeHealth,
   PurpleCarrot,
   QuakerOats,
   RealFoodTesco,
+  ReceitasNestle,
+  ReceptyPreVas,
   RecettePlus,
   RicettePerBimby,
   SaboresAjinomoto,
+  SamsungFood,
   SimplyRecipes,
+  Sizzlefish,
   Smulweb,
   SouthernLiving,
   SpisBedre,
@@ -206,17 +236,21 @@ const customScraperClasses = [
   TastingHistory,
   TenThousandRecipe,
   TheCleverCarrot,
+  TheGlutenFreeAustrian,
   TheKitchenMagpie,
   TheKitchn,
   TheModernProper,
   TheOldWomanAndTheSea,
   ThePioneerWoman,
   TheSpruceEats,
+  Tine,
   TudoGostoso,
   TwentyFourKitchen,
+  Valdemarsro,
   WeightWatchers,
   WholeFoodsMarket,
   WilliamsSonoma,
+  WomensWeeklyFood,
   Xiachufang,
 ] as const satisfies readonly ScraperClass[]
 
@@ -225,11 +259,13 @@ const customScraperClasses = [
  * and do not need dedicated scraper classes.
  */
 const SCHEMA_ORG_ONLY_HOSTS = [
+  '15gram.be',
   '40aprons.com',
   'addapinch.com',
   'adozensundays.com',
   'afarmgirlsdabbles.com',
   'aflavorjournal.com',
+  'ah.nl',
   'akispetretzikis.com',
   'allthehealthythings.com',
   'altonbrown.com',
@@ -250,16 +286,19 @@ const SCHEMA_ORG_ONLY_HOSTS = [
   'eatingwell.com',
   'chefjeanpierre.com',
   'chewoutloud.com',
+  'eatthismuch.com',
   'erinliveswhole.com',
   'familyfoodonthetable.com',
   'farmhouseonboone.com',
   'food.com',
+  'goodfooddiscoveries.com',
   'halfbakedharvest.com',
   'hassanchef.com',
   'hofer.at',
   'howtofeedaloon.com',
   'inbloombakery.com',
   'indianhealthyrecipes.com',
+  'innit.com',
   'insanelygoodrecipes.com',
   'joyfoodsunshine.com',
   'joythebaker.com',
@@ -273,21 +312,27 @@ const SCHEMA_ORG_ONLY_HOSTS = [
   'marmiton.org',
   'marthastewart.com',
   'misya.info',
+  'moulinex.fr',
   'mykoreankitchen.com',
   'natashaskitchen.com',
   'naturallyella.com',
   'noracooks.com',
   'norecipes.com',
   'nosalty.hu',
+  'number-2-pencil.com',
   'organicallyaddison.com',
+  'projectgezond.nl',
   'rachlmansfield.com',
   'recipetineats.com',
+  'rewe.de',
   'savorynothings.com',
   'seriouseats.com',
   'shelikesfood.com',
   'simplegreensmoothies.com',
   'skinnytaste.com',
+  'southerncastiron.com',
   'sunbasket.com',
+  'sundpaabudget.dk',
   'sweetcsdesigns.com',
   'tastesbetterfromscratch.com',
   'tasty.co',
@@ -297,8 +342,11 @@ const SCHEMA_ORG_ONLY_HOSTS = [
   'theincrediblebulks.com',
   'themediterraneandish.com',
   'therecipecritic.com',
+  'thevintagemixer.com',
   'tidymom.net',
   'unsophisticook.com',
+  'vegolosi.it',
+  'watchwhatueat.com',
   'wellplated.com',
   'whole30.com',
   'zestfulkitchen.com',
@@ -584,8 +632,12 @@ const SCHEMA_ORG_ONLY_HOSTS = [
 const SCHEMA_ORG_ONLY_SITE_NAMES: Readonly<Record<string, string>> = {
   'cybercook.com.br': 'CyberCook',
   'eatliverun.com': 'Eat, Live, Run',
+  'eatthismuch.com': 'Eat This Much',
+  'innit.com': 'Innit',
+  'moulinex.fr': 'Moulinex',
   'strongrfastr.com': 'Strongr Fastr',
   'sunbasket.com': 'Sunbasket',
+  'thevintagemixer.com': 'Vintage Mixer',
   'vegetarbloggen.no': 'Vegetarbloggen',
 }
 

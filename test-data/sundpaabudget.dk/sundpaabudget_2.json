@@ -1,0 +1,173 @@
+{
+  "author": "Britt // Sund på budget",
+  "description": null,
+  "yields": "4 servings",
+  "siteName": "Sund på budget",
+  "category": ["Burger", "Vegetar"],
+  "cookTime": 30,
+  "prepTime": 30,
+  "totalTime": 60,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": {
+    "value": 5,
+    "count": 2
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "calories": "300 kcal",
+    "servingSize": "1 person"
+  },
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://sundpaabudget.dk/veggieburger-ala-big-mac/",
+  "host": "sundpaabudget.dk",
+  "language": "da-DK",
+  "title": "Veggieburger ala Big Mac",
+  "ingredients": [
+    {
+      "name": "Bønnebøf",
+      "items": [
+        {
+          "value": "2 ds sorte bønner eller kidney bønner (ca. 450 g drænet vægt)"
+        },
+        {
+          "value": "2 æg"
+        },
+        {
+          "value": "1 alm. løg"
+        },
+        {
+          "value": "2 fed hvidløg"
+        },
+        {
+          "value": "4 spsk BBQ sauce, engelsk sauce eller worcestershire sauce"
+        },
+        {
+          "value": "4 spsk rasp"
+        },
+        {
+          "value": "2 spsk havregryn"
+        },
+        {
+          "value": "1 tsk salt"
+        },
+        {
+          "value": "peber"
+        },
+        {
+          "value": "1 spsk olie til stegning"
+        }
+      ]
+    },
+    {
+      "name": "Big Mac dressing",
+      "items": [
+        {
+          "value": "1 dl fraiche 5%"
+        },
+        {
+          "value": "0,5 dl mayonnaise"
+        },
+        {
+          "value": "1 spsk sød sennep"
+        },
+        {
+          "value": "2,5 spsk drueagurker, finthakket"
+        },
+        {
+          "value": "2 spsk finthakket løg"
+        },
+        {
+          "value": "2 tsk drueagurker"
+        },
+        {
+          "value": "1 tsk stødt løgpulver"
+        },
+        {
+          "value": "0,5 tsk hvidløgspulver"
+        },
+        {
+          "value": "0,5 paprika, gerne røget"
+        },
+        {
+          "value": "salt"
+        }
+      ]
+    },
+    {
+      "name": "Tilbehør",
+      "items": [
+        {
+          "value": "4 burgerboller"
+        },
+        {
+          "value": "4 skiver cheddar"
+        },
+        {
+          "value": "0,5 iceberg"
+        },
+        {
+          "value": "1 alm. løg"
+        },
+        {
+          "value": "cornichoner el. drueagurker"
+        },
+        {
+          "value": "500 g sweet potato fritter"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Tænd ovnen på 200 grader."
+        },
+        {
+          "value": "Når ovnen er varm bages sweet potato fritterne i ca. 25 minutter på en bageplade med bagepapir. Drys med salt."
+        }
+      ]
+    },
+    {
+      "name": "Bønnebøffer",
+      "items": [
+        {
+          "value": "Hæld væden fra bønnerne og skyl dem under den kolde hane. Sørg for at de er dryppet godt af inden du moser dem, da farsen ellers godt kan blive tynd."
+        },
+        {
+          "value": "Riv løg og hvidløg."
+        },
+        {
+          "value": "Kom bønnerne i en skål og mos dem med en gaffel eller stavblender. De må gerne have lidt struktur, det giver bid til burgeren, fremfor en hel jævn mos."
+        },
+        {
+          "value": "Rør de mosede bønner sammen med resten af ingredienserne. Er farsen for våd tilsættes mere rasp eller havregryn, er farsen for tør kan der tilsættes lidt ekstra æg eller mælk."
+        },
+        {
+          "value": "Form farsen til ønskede antal bøffer, og steg dem på begge sider i olie ved middelvarme – ca. 5-7 minutter på hver side, hold øje med at de ikke branker."
+        }
+      ]
+    },
+    {
+      "name": "Big mac dressing",
+      "items": [
+        {
+          "value": "Hak løg og drueagurker helt fint, og bland det sammen med de resterende ingredienser til dressingen. Smag til med salt og evt. mere lage."
+        }
+      ]
+    },
+    {
+      "name": "Veggie Big Mac",
+      "items": [
+        {
+          "value": "Snit salaten og lun bollerne. Saml burgerne med en bønnebøf, iceberg, bic mac dressing, løg, drueagurk i tynde skiver og cheddar. Server med sweet potato fritter."
+        }
+      ]
+    }
+  ],
+  "image": "https://sundpaabudget.dk/wp-content/uploads/2021/07/20210729165517_IMG_0665.jpg"
+}

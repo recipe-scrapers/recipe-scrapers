@@ -1,0 +1,76 @@
+{
+  "author": null,
+  "description": null,
+  "yields": "4 servings",
+  "siteName": "Eat This Much",
+  "category": [],
+  "cookTime": 20,
+  "prepTime": 10,
+  "totalTime": 30,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": {
+    "value": 5,
+    "count": null
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "calories": "900.5925600000002",
+    "carbohydrateContent": "6.4",
+    "cholesterolContent": "436.2",
+    "fatContent": "47",
+    "fiberContent": "1",
+    "proteinContent": "107.9",
+    "saturatedFatContent": "24.6",
+    "servingSize": "529.2 grams",
+    "sodiumContent": "2548",
+    "sugarContent": "0.3",
+    "transFatContent": "1.4"
+  },
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.eatthismuch.com/calories/easy-garlic-chicken,33501",
+  "host": "eatthismuch.com",
+  "language": "en",
+  "title": "Easy Garlic Chicken",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "3 tbsp Butter"
+        },
+        {
+          "value": "4 breast fillet Chicken breast"
+        },
+        {
+          "value": "2 tsp Garlic powder"
+        },
+        {
+          "value": "1 tsp Salt"
+        },
+        {
+          "value": "1 tsp Onion powder"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Melt butter in a large skillet over medium-high heat."
+        },
+        {
+          "value": "Add chicken to the skillet and sprinkle with garlic powder, salt, and onion powder."
+        },
+        {
+          "value": "Sauté for about 10 to 15 minutes per side, or until chicken is cooked through and juices run clear."
+        }
+      ]
+    }
+  ],
+  "image": "https://images.eatthismuch.com/img/33501_elm333_4bb41603-56fd-43db-8de6-af0ee43b8c16.jpg"
+}

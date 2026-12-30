@@ -1,0 +1,97 @@
+{
+  "author": "Moulinex",
+  "description": null,
+  "yields": "2 servings",
+  "siteName": "Moulinex",
+  "category": [],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 50,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": {
+    "value": 4.2,
+    "count": 4571
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.moulinex.fr/recette/detail/PRO/B%C5%93uf%20bourguignon/%2Fv1%2Frecipes%2F108166%2F",
+  "host": "moulinex.fr",
+  "language": "fr-fr",
+  "title": "Bœuf bourguignon",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "400g Bœuf coupé en cubes de 25 g"
+        },
+        {
+          "value": "10cl Vin rouge"
+        },
+        {
+          "value": "10cl Fond de veau"
+        },
+        {
+          "value": "50g Lardons"
+        },
+        {
+          "value": "100g Oignons émincés"
+        },
+        {
+          "value": "1càs Huile végétale"
+        },
+        {
+          "value": "1 Carottes émincées"
+        },
+        {
+          "value": "150g Champignons de Paris"
+        },
+        {
+          "value": "1 Bouquet garni"
+        },
+        {
+          "value": "Poivre"
+        },
+        {
+          "value": "Sel"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Préparer les ingrédients."
+        },
+        {
+          "value": "Emincer les oignons."
+        },
+        {
+          "value": "Émincer les champignons."
+        },
+        {
+          "value": "Verser l'huile dans la cuve."
+        },
+        {
+          "value": "Faire revenir tous les ingrédients sauf le liquide et le bouquet garni pendant 10 minutes."
+        },
+        {
+          "value": "Ajouter le liquide et le bouquet garni. Laisser évaporer l'alcool."
+        },
+        {
+          "value": "Cuisson sous pression"
+        },
+        {
+          "value": "Servir !"
+        }
+      ]
+    }
+  ],
+  "image": "https://sebplatform.api.groupe-seb.com/statics/b6d6c2a2-f476-4fc1-80ae-9944ccdaeda6.jpg"
+}
