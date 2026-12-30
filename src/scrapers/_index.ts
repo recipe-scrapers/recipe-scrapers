@@ -3,15 +3,20 @@ import type { NoUnknownKeys } from '@/types/recipe-result.interface'
 import type { RecipeFields } from '@/types/recipe.interface'
 import type { ScraperOptions } from '@/types/scraper.interface'
 
+import { AberleHome } from './aberlehome'
 import { AbuelasCounter } from './abuelascounter'
 import { ACoupleCooks } from './acouplecooks'
+import { AfghanKitchenRecipes } from './afghankitchenrecipes'
 import { AHealthySliceOfLife } from './ahealthysliceoflife'
 import { AldiAustralia } from './aldiaustralia'
 import { AldiNord } from './aldinord'
+import { ALittleBitYummy } from './alittlebityummy'
 import { AlltOmMat } from './alltommat'
+import { AmazingOriental } from './amazingoriental'
 import { AmericasTestKitchen } from './americastestkitchen'
 import { Arla } from './arla'
 import { AtelierDesChefs } from './atelierdeschefs'
+import { Bakels } from './bakels'
 import { BarefootContessa } from './barefootcontessa'
 import { BBCFood } from './bbcfood'
 import { BBCGoodFood } from './bbcgoodfood'
@@ -23,7 +28,9 @@ import { Bodybuilding } from './bodybuilding'
 import { Bofrost } from './bofrost'
 import { BongEats } from './bongeats'
 import { BrianLagerstrom } from './brianlagerstrom'
+import { BriceletBaklava } from './briceletbaklava'
 import { CDKitchen } from './cdkitchen'
+import { ChefNini } from './chefnini'
 import { CookEatShare } from './cookeatshare'
 import { CookiesAndCups } from './cookiesandcups'
 import { CookingCircle } from './cookingcircle'
@@ -49,7 +56,10 @@ import { EditionsLarousse } from './editionslarousse'
 import { EggsCa } from './eggsca'
 import { Epicurious } from './epicurious'
 import { EthanChlebowski } from './ethanchlebowski'
+import { FarmhouseDelivery } from './farmhousedelivery'
 import { FattoInCasaDaBenedetta } from './fattoincasadabenedetta'
+import { FelixKitchen } from './felixkitchen'
+import { Festligare } from './festligare'
 import { FineDiningLovers } from './finedininglovers'
 import { FitMenCook } from './fitmencook'
 import { FoodAndWine } from './foodandwine'
@@ -59,10 +69,12 @@ import { FoodRepublic } from './foodrepublic'
 import { ForksOverKnives } from './forksoverknives'
 import { FranzoesischKochen } from './franzoesischkochen'
 import { G750g } from './g750g'
+import { GesundAktiv } from './gesundaktiv'
 import { GoodHousekeeping } from './goodhousekeeping'
 import { GourmetTraveller } from './gourmettraveller'
 import { GrandFrais } from './grandfrais'
 import { GreatBritishChefs } from './greatbritishchefs'
+import { GrimGrains } from './grimgrains'
 import { GroupRecipes } from './grouprecipes'
 import { HeadbangersKitchen } from './headbangerskitchen'
 import { HELLOFRESH_COUNTRY_HOSTS, HelloFresh } from './hellofresh'
@@ -77,11 +89,17 @@ import { JoshuaWeissman } from './joshuaweissman'
 import { JulieGoodwin } from './juliegoodwin'
 import { JustBento } from './justbento'
 import { JustOneCookbook } from './justonecookbook'
+import { KellysCleanKitchen } from './kellyscleankitchen'
+import { KeukenLiefde } from './keukenliefde'
 import { KiddoKitchen } from './kiddokitchen'
 import { Kikkoman } from './kikkoman'
 import { KingArthur } from './kingarthur'
 import { KitchenAidAustralia } from './kitchenaidaustralia'
+import { Kochbucher } from './kochbucher'
+import { KookJij } from './kookjij'
 import { KrollsKorner } from './krollskorner'
+import { KuchynaLidla } from './kuchynalidla'
+import { LAtelierDeRoxane } from './latelierderoxane'
 import { LeanAndGreenRecipes } from './leanandgreenrecipes'
 import { LekkerEnSimpel } from './lekkerensimpel'
 import { LoveAndLemons } from './loveandlemons'
@@ -91,18 +109,23 @@ import { McCormick } from './mccormick'
 import { MelJoulwan } from './meljoulwan'
 import { Mob } from './mob'
 import { MundoDeReceitasBimby } from './mundodereceitasbimby'
+import { MyKitchen101 } from './mykitchen101'
 import { MyPlate } from './myplate'
 import { NDR } from './ndr'
 import { NetaCooks } from './netacooks'
 import { NHS } from './nhs'
+import { NibbleDish } from './nibbledish'
+import { NIHHealthyEating } from './nihhealthyeating'
 import { NordicWare } from './nordicware'
 import { NRK } from './nrk'
+import { NutritionByNathalie } from './nutritionbynathalie'
 import { NYTimes } from './nytimes'
 import { OkokoRecepten } from './okokorecepten'
 import { OnceUponAChef } from './onceuponachef'
 import { OttolenghiBooks } from './ottolenghibooks'
 import { OwenHan } from './owenhan'
 import { Panelinha } from './panelinha'
+import { PaniniHappy } from './paninihappy'
 import { PickUpLimes } from './pickuplimes'
 import { Picnic } from './picnic'
 import { PlatingPixels } from './platingpixels'
@@ -114,12 +137,14 @@ import { PurpleCarrot } from './purplecarrot'
 import { QuakerOats } from './quakeroats'
 import { Quitoque } from './quitoque'
 import { RealFoodTesco } from './realfoodtesco'
+import { ReceitasIG } from './receitasig'
 import { ReceitasNestle } from './receitasnestle'
 import { ReceptyPreVas } from './receptyprevas'
 import { RecettePlus } from './recetteplus'
 import { RecipeLand } from './recipeland'
 import { Reishunger } from './reishunger'
 import { Rezeptwelt } from './rezeptwelt'
+import { Ricetta } from './ricetta'
 import { RicettePerBimby } from './ricetteperbimby'
 import { RosannaPansino } from './rosannapansino'
 import { RutgerBakt } from './rutgerbakt'
@@ -127,6 +152,7 @@ import { SaboresAjinomoto } from './saboresajinomoto'
 import { SallysBlog } from './sallysblog'
 import { SamsungFood } from './samsungfood'
 import { SchoolOfWok } from './schoolofwok'
+import { SimplyCookit } from './simplycookit'
 import { SimplyRecipes } from './simplyrecipes'
 import { Sizzlefish } from './sizzlefish'
 import { Smulweb } from './smulweb'
@@ -153,11 +179,14 @@ import { ThePlantBasedSchool } from './theplantbasedschool'
 import { TheSpruceEats } from './thespruceeats'
 import { TimesOfIndia } from './timesofindia'
 import { Tine } from './tine'
+import { Tofoo } from './tofoo'
 import { TudoGostoso } from './tudogostoso'
 import { TwentyFourKitchen } from './twentyfourkitchen'
 import { UitPaulinesKeuken } from './uitpaulineskeuken'
 import { USAPears } from './usapears'
 import { Valdemarsro } from './valdemarsro'
+import { VarechaPravda } from './varechapravda'
+import { VeroniqueCloutier } from './veroniquecloutier'
 import { Waitrose } from './waitrose'
 import { WDR } from './wdr'
 import { WeightWatchers } from './weightwatchers'
@@ -165,6 +194,7 @@ import { WholeFoodsMarket } from './wholefoodsmarket'
 import { Wikibooks } from './wikibooks'
 import { WilliamsSonoma } from './williamssonoma'
 import { WomensWeeklyFood } from './womensweeklyfood'
+import { Woop } from './woop'
 import { Xiachufang } from './xiachufang'
 import { Zaubertopf } from './zaubertopf'
 import { Zeit } from './zeit'
@@ -189,15 +219,20 @@ export type ScraperClass = {
  * Adding a new scraper only requires adding it to this list.
  */
 const customScraperClasses = [
+  AberleHome,
   AbuelasCounter,
   ACoupleCooks,
+  AfghanKitchenRecipes,
   AHealthySliceOfLife,
   AldiAustralia,
   AldiNord,
+  ALittleBitYummy,
   AlltOmMat,
+  AmazingOriental,
   AmericasTestKitchen,
   Arla,
   AtelierDesChefs,
+  Bakels,
   BarefootContessa,
   BBCFood,
   BBCGoodFood,
@@ -209,7 +244,9 @@ const customScraperClasses = [
   Bofrost,
   BongEats,
   BrianLagerstrom,
+  BriceletBaklava,
   CDKitchen,
+  ChefNini,
   CookEatShare,
   CookiesAndCups,
   CookingCircle,
@@ -235,7 +272,10 @@ const customScraperClasses = [
   EggsCa,
   Epicurious,
   EthanChlebowski,
+  FarmhouseDelivery,
   FattoInCasaDaBenedetta,
+  FelixKitchen,
+  Festligare,
   FineDiningLovers,
   FitMenCook,
   FoodAndWine,
@@ -245,10 +285,12 @@ const customScraperClasses = [
   ForksOverKnives,
   FranzoesischKochen,
   G750g,
+  GesundAktiv,
   GoodHousekeeping,
   GourmetTraveller,
   GrandFrais,
   GreatBritishChefs,
+  GrimGrains,
   GroupRecipes,
   HeadbangersKitchen,
   HelloFresh,
@@ -263,11 +305,17 @@ const customScraperClasses = [
   JulieGoodwin,
   JustBento,
   JustOneCookbook,
+  KellysCleanKitchen,
+  KeukenLiefde,
   KiddoKitchen,
   Kikkoman,
   KingArthur,
   KitchenAidAustralia,
+  Kochbucher,
+  KookJij,
   KrollsKorner,
+  KuchynaLidla,
+  LAtelierDeRoxane,
   LeanAndGreenRecipes,
   LekkerEnSimpel,
   LoveAndLemons,
@@ -277,18 +325,23 @@ const customScraperClasses = [
   MelJoulwan,
   Mob,
   MundoDeReceitasBimby,
+  MyKitchen101,
   MyPlate,
   NDR,
   NetaCooks,
   NHS,
+  NibbleDish,
+  NIHHealthyEating,
   NordicWare,
   NRK,
+  NutritionByNathalie,
   NYTimes,
   OkokoRecepten,
   OnceUponAChef,
   OttolenghiBooks,
   OwenHan,
   Panelinha,
+  PaniniHappy,
   PickUpLimes,
   Picnic,
   PlatingPixels,
@@ -300,12 +353,14 @@ const customScraperClasses = [
   QuakerOats,
   Quitoque,
   RealFoodTesco,
+  ReceitasIG,
   ReceitasNestle,
   ReceptyPreVas,
   RecettePlus,
   RecipeLand,
   Reishunger,
   Rezeptwelt,
+  Ricetta,
   RicettePerBimby,
   RosannaPansino,
   RutgerBakt,
@@ -313,6 +368,7 @@ const customScraperClasses = [
   SallysBlog,
   SamsungFood,
   SchoolOfWok,
+  SimplyCookit,
   SimplyRecipes,
   Sizzlefish,
   Smulweb,
@@ -339,11 +395,14 @@ const customScraperClasses = [
   ThePlantBasedSchool,
   TimesOfIndia,
   Tine,
+  Tofoo,
   TudoGostoso,
   TwentyFourKitchen,
   UitPaulinesKeuken,
   USAPears,
   Valdemarsro,
+  VarechaPravda,
+  VeroniqueCloutier,
   Waitrose,
   WDR,
   WeightWatchers,
@@ -351,6 +410,7 @@ const customScraperClasses = [
   Wikibooks,
   WilliamsSonoma,
   WomensWeeklyFood,
+  Woop,
   Xiachufang,
   Zaubertopf,
   Zeit,
@@ -774,7 +834,9 @@ const schemaOrgOnlyScraperClasses = SCHEMA_ORG_ONLY_HOSTS.map((host) =>
  * Example: 'bbc.co.uk': BBCFood
  */
 const scraperAliases: Readonly<Record<string, ScraperClass>> = {
+  'bakels.com.au': Bakels,
   'bbc.co.uk': BBCFood,
+  'britishbakels.co.uk': Bakels,
   'm.10000recipe.com': TenThousandRecipe,
   'wholefoodsmarket.co.uk': WholeFoodsMarket,
   ...Object.fromEntries(HELLOFRESH_COUNTRY_HOSTS.map((host) => [host, HelloFresh])),

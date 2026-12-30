@@ -1,0 +1,131 @@
+{
+  "author": null,
+  "description": "Une délicieuse recette de gâteau à la butternut, parfaite pour célébrer Halloween. Effrayamment délicieux ! Mais aussi une façon ludique pour faire découvrir de nouvelles saveurs à nos petits monstres !",
+  "yields": "8-10 servings",
+  "siteName": "L'atelier de Roxane",
+  "category": [],
+  "cookTime": 45,
+  "prepTime": 20,
+  "totalTime": 65,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.latelierderoxane.com/blog/recette-gateau-halloween-a-la-butternut/",
+  "host": "latelierderoxane.com",
+  "language": "fr-FR",
+  "title": "Recette gâteau Halloween à la butternut",
+  "ingredients": [
+    {
+      "name": "Pour le gâteau",
+      "items": [
+        {
+          "value": "200g de farine"
+        },
+        {
+          "value": "300g chair butternut rapée"
+        },
+        {
+          "value": "130g de beurre fondu"
+        },
+        {
+          "value": "120g de sucre"
+        },
+        {
+          "value": "50g d'amandes en poudre"
+        },
+        {
+          "value": "1 càc et demie de cannelle"
+        },
+        {
+          "value": "1 pincée de sel"
+        },
+        {
+          "value": "11g de levure chimique"
+        },
+        {
+          "value": "2 oeufs"
+        }
+      ]
+    },
+    {
+      "name": "Pour le glaçage",
+      "items": [
+        {
+          "value": "200g de philadelphia"
+        },
+        {
+          "value": "4 càs de sucre glace"
+        },
+        {
+          "value": "1 demie càc poudre de vanille"
+        },
+        {
+          "value": "des décors en sucre"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": "Commence par réaliser le glaçage",
+      "items": [
+        {
+          "value": "À l’aide d’un batteur électrique, fouette le philadelphia avec le sucre glace, la vanille jusqu’à ce que le mélange soit bien homogène."
+        },
+        {
+          "value": "Recouvre le tout de papier film alimentaire et réserve au frais."
+        }
+      ]
+    },
+    {
+      "name": "Réalise le gâteau",
+      "items": [
+        {
+          "value": "Préchauffe ton four à 180°."
+        },
+        {
+          "value": "Clarifie les oeufs : sépare les blancs des jaunes."
+        },
+        {
+          "value": "Fouettes les jaunes avec le sucre, le sel et la cannelle pour faire blanchir le mélange."
+        },
+        {
+          "value": "Ajoute la farine, la levure, la poudre d’amande, le beurre fondu et incorpore le tout avec une maryse."
+        },
+        {
+          "value": "Incorpore la chair de butternut rapée."
+        },
+        {
+          "value": "À l’aide d’un batteur électrique, fouette les blancs pour les monter en neige et incorpore-les au mélange précédant avec ta maryse."
+        },
+        {
+          "value": "Verse la préparation obtenue dans un moule de 20cm de diamètre préalablement beurré."
+        },
+        {
+          "value": "Enfourne pendant 45 minutes : Vérifie la cuisson en plantant une lame de couteau au centre de ton gâteau, celle-ci doit ressortir sèche sinon, prolonge la cuisson de quelques minutes."
+        },
+        {
+          "value": "À la sortie du four démoule le gâteau et laisse le refroidir sur une grille."
+        },
+        {
+          "value": "Après 20 minutes emballe-le dans du papier film alimentaire et place-le au frais pour un complet refroidissement."
+        },
+        {
+          "value": "Un fois le gâteau complètement refroidis, dépose le sur un support ou une assiette plate."
+        },
+        {
+          "value": "Verse le glaçage sur le dessus de ton gâteau et lisse grossièrement à l’aide d’une spatule coudée."
+        },
+        {
+          "value": "Saupoudre le tout avec des vermicelles en sucre."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.latelierderoxane.com/blog/wp-content/uploads/gateau-butternut-scaled.jpg"
+}

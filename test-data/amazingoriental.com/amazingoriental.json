@@ -1,0 +1,84 @@
+{
+  "author": null,
+  "description": null,
+  "yields": "4 servings",
+  "siteName": "Amazing Oriental",
+  "category": ["Hoofdgerecht"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 20,
+  "cuisine": ["Chinese keuken"],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": ["Airfryer"],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://amazingoriental.com/recept/knapperige-kippenvleugels-met-rode-tofu-saus-nam-yue/",
+  "host": "amazingoriental.com",
+  "language": "nl-NL",
+  "title": "Knapperige kippenvleugels met rode tofu saus",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "20 kippenvleugels"
+        },
+        {
+          "value": "½ tl zout"
+        },
+        {
+          "value": "½ tl witte peper"
+        },
+        {
+          "value": "2 tl maiszetmeel"
+        },
+        {
+          "value": "1 el olie"
+        }
+      ]
+    },
+    {
+      "name": "Sausmix",
+      "items": [
+        {
+          "value": "2 à 3 blokjes gefermenteerde rode tofu (nam yue)"
+        },
+        {
+          "value": "1 el double deluxe sojasaus"
+        },
+        {
+          "value": "½ el premium donkere sojasaus"
+        },
+        {
+          "value": "2 tl shaoxing rijstwijn"
+        },
+        {
+          "value": "1½ el suiker"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Prak de rode gefermenteerde tofu in een kom, meng vervolgens de lichte sojasaus, donkere sojasaus, shaoxing rijstwijn en de suiker bij."
+        },
+        {
+          "value": "Was de kippenvleugels en dep het droog. Leg de kippenvleugels in een kom, strooi vervolgens het zout, witte peper en het maiszetmeel over de kippenvleugels heen. Meng het goed door elkaar en zorg ervoor dat alle kippenvleugels een dun laagje maiszetmeel hebben."
+        },
+        {
+          "value": "Bak de kippenvleugels in de aifryer op 180 graden voor 16-18 minuten totdat ze goudbruin en gaar zijn."
+        },
+        {
+          "value": "Verhit 1 eetlepel olie in een pan op middelhoog vuur. Voeg de sausmix toe en breng aan de kook. Leg daarna de kippenvleugels in de pan schep alles goed om totdat alle vleugels bedekt zijn met de saus."
+        }
+      ]
+    }
+  ],
+  "image": "https://amazingoriental.com/wp-content/uploads/2024/07/Knapperige-kippenvleugels-met-rode-tofu-saus_1380x550px.jpg"
+}

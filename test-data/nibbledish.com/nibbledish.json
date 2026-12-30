@@ -1,0 +1,100 @@
+{
+  "author": "NibbleDish Contributor",
+  "description": null,
+  "yields": null,
+  "siteName": "NibbleDish",
+  "category": ["Soups"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": null,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "http://nibbledish.com/soon-dubu-chigae/",
+  "host": "nibbledish.com",
+  "language": "en-CA",
+  "title": "Soon dubu Chigae",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "3 tablespoons of red pepper powder"
+        },
+        {
+          "value": "2 tablespoons sesame oil"
+        },
+        {
+          "value": "2 small onions, chopped."
+        },
+        {
+          "value": "3 cloves of garlic, minced."
+        },
+        {
+          "value": "Shrimp, peeled, deveined, as much as you like."
+        },
+        {
+          "value": "Red pepper flakes"
+        },
+        {
+          "value": "1 case of silken tofu, chopped into little cubes."
+        },
+        {
+          "value": "1 beef bouillon cube"
+        },
+        {
+          "value": "2 1/2 cups of water"
+        },
+        {
+          "value": "2 tsp fish sauce"
+        },
+        {
+          "value": "A bunch of green onions/scallions"
+        },
+        {
+          "value": "Mussels, as much as you like, removed from shell"
+        },
+        {
+          "value": "Mushrooms, any kind you like. (Shiitake and enoki mushrooms recommended but I only had button.)"
+        },
+        {
+          "value": "1 tablespoon of gochuchang"
+        },
+        {
+          "value": "1 egg."
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "In your pot, heat up sesame oil and add onions and garlic. Fry them till cooked."
+        },
+        {
+          "value": "Add the shrimp and mussels next. Add the red pepper powder and fry."
+        },
+        {
+          "value": "Put the water in the pot, let it boil and add the beef bouillon cube. Add fish sauce."
+        },
+        {
+          "value": "Add the mushrooms, tofu and gochuchang."
+        },
+        {
+          "value": "Add the egg and with a fork, whisk it around to make strands."
+        },
+        {
+          "value": "Add scallions on top and serve on top of rice."
+        }
+      ]
+    }
+  ],
+  "image": "http://media.nibbledish.com/wp-content/legacy-recipe-images/b2d1d675269ccfed2f246a99b3c04cbc.jpg"
+}

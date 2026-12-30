@@ -1,0 +1,52 @@
+{
+  "author": null,
+  "description": null,
+  "yields": null,
+  "siteName": "Australian Bakels",
+  "category": [],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": null,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.bakels.com.au/recipes/donut-glaze/",
+  "host": "bakels.co.uk",
+  "language": "en",
+  "title": "Donut Glaze",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "0.160 kg Boiling water (~100°C)"
+        },
+        {
+          "value": "1.000 kg Bakels Powdered Donut Glaze"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Place all ingredients into a mixing bowl."
+        },
+        {
+          "value": "Mix on low speed until lump free."
+        },
+        {
+          "value": "Apply to donuts."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.bakels.com.au/wp-content/uploads/sites/21/2021/11/i-QrWDhMX-X3-1.jpg"
+}

@@ -1,0 +1,91 @@
+{
+  "author": null,
+  "description": null,
+  "yields": null,
+  "siteName": "Kochbucher",
+  "category": ["Salzige Gerichte"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": null,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://kochbucher.com/putengeschnetzeltes-mit-reis-und-blattsalat/",
+  "host": "kochbucher.com",
+  "language": "en-US",
+  "title": "Putengeschnetzeltes mit Reis und Blattsalat",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "500 g Putenfleisch"
+        },
+        {
+          "value": "1 Zwiebel"
+        },
+        {
+          "value": "1 EL Tomatenmark"
+        },
+        {
+          "value": "50 Rohschinkenwürfel light"
+        },
+        {
+          "value": "1 EL Speisestärke"
+        },
+        {
+          "value": "250 ml Cremefine"
+        },
+        {
+          "value": "200 ml Wasser"
+        },
+        {
+          "value": "1 TL Tessiner Kräuter Gewürzmischung"
+        },
+        {
+          "value": "Pfeffer"
+        },
+        {
+          "value": "Salz"
+        },
+        {
+          "value": "Etwas Öl zum Anbraten"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Zwiebel würfeln, Fleisch in Streifen schneiden"
+        },
+        {
+          "value": "Gemeinsam in etwas Öl rundherum braun anbraten"
+        },
+        {
+          "value": "Tomatenmark hinzufügen, kurz anrösten"
+        },
+        {
+          "value": "Schinkenwürfel hinzufügen"
+        },
+        {
+          "value": "Mit Stärke bestäuben und gut vermischen"
+        },
+        {
+          "value": "Wasser und Cremefine hinzufügen, aufkochen lassen"
+        },
+        {
+          "value": "Gewürze hinzufügen"
+        }
+      ]
+    }
+  ],
+  "image": "https://kochbucher.com/wp-content/uploads/2023/07/360032370_811443810387852_6360593443735502032_n-1000x600.jpg"
+}

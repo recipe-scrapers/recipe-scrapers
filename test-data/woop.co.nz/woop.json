@@ -1,0 +1,96 @@
+{
+  "author": null,
+  "description": "with sesame drizzle and kimchi fried rice",
+  "yields": "2 servings",
+  "siteName": "WOOP!",
+  "category": [],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 20,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "calories": "2322kj (554Kcal)",
+    "proteinContent": "43g",
+    "carbohydrateContent": "43g",
+    "fatContent": "23g"
+  },
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://woop.co.nz/pan-seared-beef-309-2-b.html",
+  "host": "woop.co.nz",
+  "language": "en",
+  "title": "Pan-seared beef",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1 pack of beef sirloin"
+        },
+        {
+          "value": "1 pack of steamed brown rice"
+        },
+        {
+          "value": "1 pot of Korean seasoning"
+        },
+        {
+          "value": "1 pot of sesame drizzle"
+        },
+        {
+          "value": "1 pot of kimchi"
+        },
+        {
+          "value": "1 sachet of sesame sprinkle"
+        },
+        {
+          "value": "1 pot of edamame and peas"
+        },
+        {
+          "value": "1 capsicum"
+        },
+        {
+          "value": "1 bag of bok choy"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": "TO PREPARE THE VEGETABLES",
+      "items": [
+        {
+          "value": "Slice the capsicum into ½ cm slices. Cut the root end off the bok choy, discard and slice into 1 cm slices. Finely slice the kimchi."
+        }
+      ]
+    },
+    {
+      "name": "TO COOK THE KIMCHI RICE",
+      "items": [
+        {
+          "value": "Spray a non-stick frying pan with oil and place over a medium-high heat. Once hot add the sliced capsicum and cook for 2-3 mins stirring occasionally to create a char. Open the bag of steamed brown rice, squeezing gently on the bag to break up any large clumps and add to the pan with the bok choy, edamame and peas and cook for 1-2 mins. Pour in the Korean seasoning and add half the kimchi, stir and cook for 1-2 mins. Season with salt to taste, remove from the pan and cover to keep warm."
+        }
+      ]
+    },
+    {
+      "name": "TO COOK THE BEEF SIRLOIN",
+      "items": [
+        {
+          "value": "Remove the beef sirloin from its packaging and pat dry with a paper towel. Respray the pan with oil and place over a high heat. Season the beef with salt and pepper and place in the hot pan. Cook for 2-3 mins each side for medium-rare, a little longer for well done. Rest for 1-2 mins before slicing."
+        }
+      ]
+    },
+    {
+      "name": "TO SERVE",
+      "items": [
+        {
+          "value": "Spoon kimchi fried rice onto plates and top with sliced beef sirloin. Dollop with sesame drizzle and sprinkle remaining kimchi and sesame sprinkle on top."
+        }
+      ]
+    }
+  ],
+  "image": "https://woop.co.nz/media/catalog/product/cache/f4f005ad5960ef8c7b8a08a9a3fc244e/b/-/b-pan-seared-beef_s64dydtpoves1rbu.jpg"
+}

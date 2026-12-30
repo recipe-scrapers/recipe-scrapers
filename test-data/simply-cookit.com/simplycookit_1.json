@@ -1,0 +1,99 @@
+{
+  "author": "simply-cookit.com",
+  "description": "Ein besonders schnell zubereitetes Gericht - mit feiner Tomaten-Parmesansauce!",
+  "yields": "4 servings",
+  "siteName": "Simply Cookit",
+  "category": ["Vegetarisch"],
+  "cookTime": 19,
+  "prepTime": 2,
+  "totalTime": 21,
+  "cuisine": ["Italien"],
+  "cookingMethod": null,
+  "rating": {
+    "value": 4.33,
+    "count": 3
+  },
+  "equipment": ["Universalmesser", "Zwillings-Rührbesen", "Topf", "Schüsseln"],
+  "reviews": {},
+  "nutrients": {
+    "calories": "505 kcal",
+    "fatContent": "24 g",
+    "carbohydrateContent": "55 g",
+    "proteinContent": "19 g"
+  },
+  "dietaryRestrictions": [],
+  "keywords": ["Vegetarisch"],
+  "canonicalUrl": "https://www.simply-cookit.com/de/rezepte/gnocchi-zuckerschoten-parmesansauce",
+  "host": "simply-cookit.com",
+  "language": "de",
+  "title": "Gnocchi mit Zuckerschoten und getrockneten Tomaten in Parmesansauce",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "90 g Parmesan"
+        },
+        {
+          "value": "1 Zwiebel"
+        },
+        {
+          "value": "1 Knoblauchzehe"
+        },
+        {
+          "value": "0,5 TL Salz"
+        },
+        {
+          "value": "30 g Butter"
+        },
+        {
+          "value": "3 TL Weizenmehl, Type 405"
+        },
+        {
+          "value": "150 ml Gemüsefond"
+        },
+        {
+          "value": "250 ml Milch"
+        },
+        {
+          "value": "0,25 TL schwarzer Pfeffer, aus der Mühle"
+        },
+        {
+          "value": "800 g Gnocchi, aus dem Kühlregal"
+        },
+        {
+          "value": "100 g Tomaten, getrocknet, in Öl"
+        },
+        {
+          "value": "200 g Zuckerschoten"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Das Universalmesser einsetzen. Den Parmesan in ca. 3 cm großen Stücken in den Topf einwiegen. Den Deckel schließen, den Messbecher einsetzen und den Parmesan (Universalmesser | Stufe 18 | 20 Sek.) fein zerkleinern. Das Universalmesser entnehmen und das Lebensmittel mit dem Spatel abstreifen. Den Parmesan umfüllen und beiseitestellen."
+        },
+        {
+          "value": "Das Universalmesser einsetzen. Die Zwiebel schälen, halbieren und in den Topf geben. Die Knoblauchzehe schälen und zugeben. Den Deckel schließen und die Zutaten (Universalmesser | Stufe 14 | 10 Sek.) zerkleinern. Das Universalmesser entnehmen und das Lebensmittel mit dem Spatel abstreifen. Die Zutaten mit dem Spatel nach unten schieben."
+        },
+        {
+          "value": "In einem Kochtopf reichlich Salzwasser zum Kochen bringen. In der Zwischenzeit den Zwillings-Rührbesen einsetzen. Die Butter in den Topf einwiegen."
+        },
+        {
+          "value": "Den Deckel schließen, den Messbecher entnehmen und die Zwiebeln (Zwillings-Rührbesen | Stufe 3 | 120 °C | 4 Min.) andünsten. Das Mehl zugeben, den Deckel schließen und die Zutaten (Zwillings-Rührbesen | Stufe 3 | 120 °C | 3 Min.) anschwitzen. Den Gemüsefond und die Milch einwiegen sowie Salz und Pfeffer zugeben. Den Deckel schließen, den Messbecher einsetzen und die Zutaten (Zwillings-Rührbesen | Stufe 4 | 95 °C | 6 Min.) köcheln lassen."
+        },
+        {
+          "value": "Die Gnocchi im Kochtopf nach Packungsangabe garen und anschließend abgießen. In der Zwischenzeit die getrockneten Tomaten in ca. 3 mm feine Stücke schneiden und in den Topf einwiegen. 60 g Parmesan einwiegen, den Deckel schließen und die Zutaten (Zwillings-Rührbesen | Stufe 4 | 100 °C | 1 Min.) vermengen. Den Zwillings-Rührbesen entnehmen. Die Zuckerschoten in ca. 2 cm große Stücke schneiden, einwiegen und mit dem Spatel unterheben."
+        },
+        {
+          "value": "Die Sauce über die Gnocchi geben und mit dem restlichem Parmesan bestreut servieren."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.simply-cookit.com/sites/default/files/styles/square/public/assets/image/2021/03/gnocchi-mit-zuckerschoten-und-getrockneten-tomaten-in-parmesansosse_portrait.jpg?h=526df0cf&itok=wxxX6IM7"
+}

@@ -1,0 +1,116 @@
+{
+  "author": "Marilou",
+  "description": "Enfin une recette simple pour nourrir de grandes tablées sans trop d’efforts! Les restes font d’excellents sandwiches à l’effilochée de boeuf.",
+  "yields": "4-6 servings",
+  "siteName": "Véronique Cloutier",
+  "category": [],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": null,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://veroniquecloutier.com/cuisine/boeuf-braise-a-loignon-et-puree-de-pommes-de-terre-au-bacon",
+  "host": "veroniquecloutier.com",
+  "language": "fr-CA",
+  "title": "Boeuf braisé à l’oignon et purée de pommes de terre au bacon",
+  "ingredients": [
+    {
+      "name": "Boeuf braisé",
+      "items": [
+        {
+          "value": "30 ml (2 c. à soupe) de beurre et 30 ml (2 c. à soupe) de beurre supplémentaire au besoin"
+        },
+        {
+          "value": "225 g (1/2 lb) de champignons tranchés"
+        },
+        {
+          "value": "250 ml (1 t) d’oignons hachés"
+        },
+        {
+          "value": "2 gousses d’ail entières pelées"
+        },
+        {
+          "value": "900 g (2 lb) de rôti de palette de boeuf désossé"
+        },
+        {
+          "value": "1 sachet de 50 g (2 oz) de soupe à l’oignon déshydratée du commerce"
+        },
+        {
+          "value": "500 ml (2 t) d’eau"
+        }
+      ]
+    },
+    {
+      "name": "Purée de pommes de terre au bacon",
+      "items": [
+        {
+          "value": "6 pommes de terre Yukon Gold, pelées et coupées en dés"
+        },
+        {
+          "value": "30 ml (2 c. à soupe) de beurre"
+        },
+        {
+          "value": "30 ml (2 c. à soupe) de crème 35 %"
+        },
+        {
+          "value": "65 ml (1/4 t) de bacon croustillant émietté"
+        },
+        {
+          "value": "Sel et poivre du moulin"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": "Boeuf braisé",
+      "items": [
+        {
+          "value": "Préchauffer le four à 150 °C (300 °F)."
+        },
+        {
+          "value": "Dans une braisière ou une casserole pouvant aller au four, faire fondre le beurre et y faire dorer les champignons. Ajouter les oignons et l’ail, puis poursuivre la cuisson de 2 à 3 minutes."
+        },
+        {
+          "value": "Déposer le rôti sur les champignons et les oignons. Verser dessus le sachet de soupe à l’oignon."
+        },
+        {
+          "value": "Ajouter l’eau, mettre le couvercle, puis enfourner 3 1/2 heures."
+        },
+        {
+          "value": "Transférer la viande dans une grande assiette. Réserver."
+        },
+        {
+          "value": "Passer la sauce au mélangeur jusqu’à ce que qu’elle soit homogène. J’aime bien ajouter 2 c. à soupe de beurre, mais c’est optionnel."
+        },
+        {
+          "value": "Verser la sauce dans la braisière, remettre la viande dans la sauce, puis réserver jusqu’au moment de servir."
+        }
+      ]
+    },
+    {
+      "name": "Purée de pommes de terre au bacon",
+      "items": [
+        {
+          "value": "Faire bouillir les pommes de terre dans une casserole remplie d’eau salée jusqu’à ce qu’elles soient tendres."
+        },
+        {
+          "value": "Égoutter, puis passer au presse-purée. Bien assaisonner."
+        },
+        {
+          "value": "Ajouter le beurre et la crème avant de bien mélanger."
+        },
+        {
+          "value": "Ajouter le bacon et bien mélanger à nouveau."
+        }
+      ]
+    }
+  ],
+  "image": "https://s3.amazonaws.com/rose.vero/wp-content/uploads/2015/01/12154413/boeuf-braise-1.jpg"
+}

@@ -1,0 +1,189 @@
+{
+  "author": "nash",
+  "description": "Afghan mantu is perhaps the most popular dish from Afghanistan. It is a meat (Beef/Lamb) stuffed dumpling that is steamed in a multilayer steamer. Mantu is served on special occasions and large gatherings. In Afghanistan, cooked mantu is often sold at markets and busy streets much like hotdog stands. Mantu can be served as a main dish or a side dish.",
+  "yields": "4 servings",
+  "siteName": "Afghan Kitchen Recipes",
+  "category": ["Main Dishes"],
+  "cookTime": 40,
+  "prepTime": 35,
+  "totalTime": 75,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "http://www.afghankitchenrecipes.com/recipe/mantu-beef-dumplings/",
+  "host": "afghankitchenrecipes.com",
+  "language": "en-US",
+  "title": "Mantu (Beef Dumplings)",
+  "ingredients": [
+    {
+      "name": "Ingredients for Filling",
+      "items": [
+        {
+          "value": "2 cups of Onions"
+        },
+        {
+          "value": "1 pound of Ground Beef/Lamb"
+        },
+        {
+          "value": "½ tsp. Garlic"
+        },
+        {
+          "value": "2 tsp. Coriander Powder"
+        },
+        {
+          "value": "½ tsp. Salt"
+        },
+        {
+          "value": "½ tsp. Black Pepper Powder (freshly ground)"
+        }
+      ]
+    },
+    {
+      "name": "Ingredients for Topping",
+      "items": [
+        {
+          "value": "1 cup Chana Lentils"
+        },
+        {
+          "value": "½ pound Ground Beef/Lamb"
+        },
+        {
+          "value": "1 medium Onion (finely chopped)"
+        },
+        {
+          "value": "½ tsp. Garlic"
+        },
+        {
+          "value": "½ tsp. Salt"
+        },
+        {
+          "value": "½ tsp. Black Pepper Powder (freshly ground)"
+        },
+        {
+          "value": "2 tsp. Tomato Paste"
+        },
+        {
+          "value": "30 ml. Cooking Oil"
+        }
+      ]
+    },
+    {
+      "name": "Ingredients for Yogurt Dip",
+      "items": [
+        {
+          "value": "1 tsp. Dried Mint Leaves"
+        },
+        {
+          "value": "½ tsp. Garlic"
+        },
+        {
+          "value": "½ tsp. Salt"
+        },
+        {
+          "value": "500 ml. Plain Yogurt"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": "Method for Filling",
+      "items": [
+        {
+          "value": "Heat pan over a medium heat and add garlic, ground beef and salt and coriander. Cook until the meat is half-way cooked for about 15 to 20 minutes."
+        },
+        {
+          "value": "Add black pepper and remove from heat."
+        },
+        {
+          "value": "Combine one cup of raw chopped onions to the meat and let it cool down to room temperature"
+        }
+      ]
+    },
+    {
+      "name": "Method for Sauce Topping",
+      "items": [
+        {
+          "value": "Soak split peas for 2–3 hours or overnight."
+        },
+        {
+          "value": "Heat oil in a frying pan and cook onion and garlic until lightly browned."
+        },
+        {
+          "value": "Add tomato and tomato paste. Add split peas and ¾ cup water and cook for 30–45 minutes until soft."
+        },
+        {
+          "value": "Season with salt and pepper and set aside."
+        }
+      ]
+    },
+    {
+      "name": "Method for Yogurt Dip",
+      "items": [
+        {
+          "value": "Combine all of the ingredients for dip in a bowl and mix well."
+        }
+      ]
+    },
+    {
+      "name": "Method for Pastry (if making)",
+      "items": [
+        {
+          "value": "Place flour in a large mixing bowl and gradually add water, mixing with hands until it becomes doughy."
+        },
+        {
+          "value": "Leave the dough to settle for 15–20 minutes or until it becomes firm."
+        },
+        {
+          "value": "Separate dough into small handfuls and roll into individual ball shapes."
+        },
+        {
+          "value": "Scatter some flour on the bench surface and using a small rolling pin, roll the balls into circular shapes."
+        }
+      ]
+    },
+    {
+      "name": "Making the Mantu",
+      "items": [
+        {
+          "value": "Roll the dough ball into a very thin (1/16-inch) strips using a pasta machine. Cut the strips into 2-inch squares."
+        },
+        {
+          "value": "Place approximately one tablespoon of the cooled ground beef and onion mixture onto each wrap. To make the wraps stick together easily, wet the edges with water (you may use your fingers or a basting brush)."
+        },
+        {
+          "value": "Fold over first two opposite ends of the egg roll wrap and followed by other two ends to enclose dumplings. Press the edges tightly to seal together. Continue with the remaining wraps."
+        }
+      ]
+    },
+    {
+      "name": "Method for cooking",
+      "items": [
+        {
+          "value": "Take the racks out of the steamer dish. Add water to the dish, cover and bring to boil."
+        },
+        {
+          "value": "Oil the base of steamer to prevent sticking and place dumplings carefully across oil."
+        },
+        {
+          "value": "Cover lid and cook for approximately 40 minutes."
+        },
+        {
+          "value": "When the dumplings have cooked, add a thin layer of the yogurt mixture to a large serving plate. Place the steamed dumplings on top."
+        },
+        {
+          "value": "Pour some more of the yogurt mixture on top of the dumplings and coat everything with the the topping sauce."
+        },
+        {
+          "value": "Garnish with dried mint and a little bit of cayenne pepper."
+        }
+      ]
+    }
+  ],
+  "image": "http://www.afghankitchenrecipes.com/wp-content/uploads/2014/04/manto4-250x212.jpg"
+}

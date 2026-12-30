@@ -1,0 +1,82 @@
+{
+  "author": "Annemiek",
+  "description": "Een keer wat anders dan macaroni bolognese? Maak deze macaroni met stroganoffsaus: een goedgevulde saus met gehakt, paprika's en champignons.",
+  "yields": "4 servings",
+  "siteName": "Keuken♥Liefde",
+  "category": ["Hoofdgerecht"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 15,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.keukenliefde.nl/macaroni-stroganoff/",
+  "host": "keukenliefde.nl",
+  "language": "nl-NL",
+  "title": "Macaroni stroganoff",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "300 g macaroni"
+        },
+        {
+          "value": "1 ui, fijngesnipperd"
+        },
+        {
+          "value": "1 teen knoflook, uitgeperst"
+        },
+        {
+          "value": "2 paprika’s"
+        },
+        {
+          "value": "250 g champignons"
+        },
+        {
+          "value": "300 g rundergehakt"
+        },
+        {
+          "value": "1 blikje tomatenpuree"
+        },
+        {
+          "value": "1 el paprikapoeder"
+        },
+        {
+          "value": "1 tl chilipoeder (optioneel)"
+        },
+        {
+          "value": "1 runderbouillontablet"
+        },
+        {
+          "value": "Scheut kookroom of crème fraîche"
+        },
+        {
+          "value": "Olijfolie om in te bakken"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Verhit een hapjespan met een scheut olie en fruit de ui en knoflook op laag vuur, totdat ze zacht zijn. Was ondertussen de paprika’s en verwijder de zaadlijsten. Snijd de paprika’s in blokjes. Borstel de champignons schoon en snijd in plakken. Voeg de paprika’s, champignons, paprikapoeder (en chilipoeder) toe aan de ui en zet het vuur wat hoger. Bak kort verder, totdat de groenten iets geslinkt zijn. Voeg het gehakt, de tomatenpuree en verkruimelde bouillontablet toe. Roer het gehakt los. Doe de deksel op de pan en laat op laag tot middelhoog vuur zachtjes pruttelen. Roer — als het gehakt en de groenten gaar zijn — een scheut room door de saus en warm nog even door."
+        },
+        {
+          "value": "Kook ondertussen de macaroni gaar volgens de omschrijving op het pak. Giet de macaroni af en roer door het gehakt."
+        },
+        {
+          "value": "Garneer eventueel met wat vers gehakte peterselie."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.keukenliefde.nl/wp-content/uploads/2017/11/Macaroni-stroganoff-4568.jpg"
+}
