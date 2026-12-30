@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.2.0](https://github.com/recipe-scrapers/recipe-scrapers/compare/4.1.0...4.2.0) (2026-12-30)
+
+
+### Features
+
+* **scrapers:** add 29 hosts ([aaed031](https://github.com/recipe-scrapers/recipe-scrapers/commit/aaed031aaa27d9162aa2cd5b935cac962a72f932))
+* **scrapers:** add 31 hosts ([aaed031](https://github.com/recipe-scrapers/recipe-scrapers/commit/aaed031aaa27d9162aa2cd5b935cac962a72f932))
+* **utils:** export restoreIngredient for lines you parse yourself ([0458caa](https://github.com/recipe-scrapers/recipe-scrapers/commit/0458caabb50f8a88a23293b88918cb8e5052ef9b))
+
+
+### Bug Fixes
+
+* read hyphenated amounts and words such as "scant" in ingredients ([0458caa](https://github.com/recipe-scrapers/recipe-scrapers/commit/0458caabb50f8a88a23293b88918cb8e5052ef9b))
+* **schema-org:** leave the nutrition block's name out of the nutrients ([aaed031](https://github.com/recipe-scrapers/recipe-scrapers/commit/aaed031aaa27d9162aa2cd5b935cac962a72f932))
+* **schema-org:** read ratings published without a type ([aaed031](https://github.com/recipe-scrapers/recipe-scrapers/commit/aaed031aaa27d9162aa2cd5b935cac962a72f932))
+* **utils:** keep the wording of yields that count children apart ([#144](https://github.com/recipe-scrapers/recipe-scrapers/issues/144)) ([0489f6b](https://github.com/recipe-scrapers/recipe-scrapers/commit/0489f6b29ce75e267488adbb9e5614d0b5b92c70))
+* **utils:** read more hyphenated amounts in ingredients ([0458caa](https://github.com/recipe-scrapers/recipe-scrapers/commit/0458caabb50f8a88a23293b88918cb8e5052ef9b))
+* **utils:** remove invisible separators from text ([aaed031](https://github.com/recipe-scrapers/recipe-scrapers/commit/aaed031aaa27d9162aa2cd5b935cac962a72f932))
+
 ## [4.1.0](https://github.com/recipe-scrapers/recipe-scrapers/compare/4.0.0...4.1.0) (2026-12-29)
 
 
