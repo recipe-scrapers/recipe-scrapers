@@ -1,0 +1,79 @@
+{
+  "author": "Lukács Zsolt",
+  "description": "Maximum fél óra alatt tartalmas ebéd vagy vacsi? Parancsoljatok! Ilyen ez a gombás-spenótos gnocchi, amihez csak egy serpenyő kell!",
+  "yields": "2 servings",
+  "siteName": "Street Kitchen",
+  "category": ["Street Kitchen", "Receptek", "Friss", "Megúszós kaják", "Egytálételek", "Instant"],
+  "cookTime": null,
+  "prepTime": 30,
+  "totalTime": 30,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["egyserpenyős", "gombás-spenótos gnocchi", "parajos gnocchi"],
+  "canonicalUrl": "https://streetkitchen.hu/receptek/egyserpenyos-gombas-spenotos-gnocchi",
+  "host": "streetkitchen.hu",
+  "language": "hu",
+  "title": "Egyserpenyős gombás-spenótos gnocchi",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "50 g vaj"
+        },
+        {
+          "value": "300 g csiperkegomba"
+        },
+        {
+          "value": "1 fej vöröshagyma (120 g/fej)"
+        },
+        {
+          "value": "4 gerezd fokhagyma"
+        },
+        {
+          "value": "2 szál kakukkfű"
+        },
+        {
+          "value": "200 g bébispenót"
+        },
+        {
+          "value": "100 ml víz"
+        },
+        {
+          "value": "250 ml habtejszín"
+        },
+        {
+          "value": "500 g bolti gnocchi"
+        },
+        {
+          "value": "só, bors"
+        },
+        {
+          "value": "20 g parmezán"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "A gombás-spenótos gnocchi elkészítéséhez egy nagyobb serpenyőben habzásig melegítünk a vajat, és közepes-magas közötti hőmérsékleten aranybarnára sütjük benne a felszeletelt gombát kb. 10 perc alatt. Ha kész, kiszedjük egy tányérba és félretesszük."
+        },
+        {
+          "value": "A visszamaradt zsiradékban 2-3 perc alatt megdinszteljük a félfőre vágott vöröshagymát és a szeletelt fokhagymát. Jöhet hozzá a kakukkfű morzsolt levele és a spenót, amit megfonnyasztunk az alapon. Ha összeesett, felöntjük a vízzel és a tejszínnel."
+        },
+        {
+          "value": "Hozzáadjuk a gnocchit és 4-5 perc alatt összefőzzük az egészet. Visszatesszük a serpenyőbe a pirított gombát, sózzuk, borsozzuk, és egy alapos összeforgatás után már szedhetjük is a kész gnocchit a tányérokba. A tetejére reszelünk egy kis parmezánt, és már falhatjuk is!"
+        }
+      ]
+    }
+  ],
+  "image": "https://production.streetkitchen-cdn.com/gombas-spenotos-gnocchi-scaled-jKVvJG.webp"
+}

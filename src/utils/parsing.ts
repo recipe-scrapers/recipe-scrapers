@@ -258,6 +258,9 @@ const ISO_DURATION = /^\s*P(?:[\d.,]+[YMWD])*(?:T(?:[\d.,]+[HMS])*)?\s*$/
  */
 const NEGATIVE_ISO_DURATION = /^\s*(?:-P|P[\dT]\S*-)/i
 
+/** An ISO 8601 time whose template left out the amounts it had none for: `PTH30MS`. */
+const BLANK_ISO_PARTS = /^\s*PT(?=\D*\d)(?:[\d.,]*[HMS])+\s*$/
+
 /**
  * Converts an ISO 8601 or human-readable duration to whole minutes. Throws
  * when the value holds no time, or one that can only partly be read, and on
@@ -274,8 +277,10 @@ export function parseMinutes(value: string, language?: string | null) {
     throw new RangeError(`Negative duration: ${value}`)
   }
 
-  if (ISO_DURATION.test(value)) {
-    return Math.round(toSeconds(parseDuration(value)) / 60)
+  const filled = BLANK_ISO_PARTS.test(value) ? value.replace(/(?<=\D)[HMS]/g, '') : value
+
+  if (ISO_DURATION.test(filled)) {
+    return Math.round(toSeconds(parseDuration(filled)) / 60)
   }
 
   const minutes = parseHumanDurationMinutes(value, language)

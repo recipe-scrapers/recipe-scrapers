@@ -27,9 +27,9 @@ const ordinals = [
   ...STEP_COUNTER_WORDS.flat().map((after) => ['', anyEncoding(after)] as const),
 ]
 
-/** A label with a word after its number, and usually before it too: "第三步", "3단계". */
+/** A label with a word after its number, and usually before it too: "第三步", "3단계", "3. lépés". */
 const NUMBER_INSIDE = `(?:${ordinals
-  .map(([before, after]) => `${before && before + space}${number}${space}${after}`)
+  .map(([before, after]) => `${before && before + space}${number}\\.?${space}${after}`)
   .join('|')})`
 
 /** Pattern source for a label that needs a sign or a space after it: "步骤3", "第三步" or "3단계". */

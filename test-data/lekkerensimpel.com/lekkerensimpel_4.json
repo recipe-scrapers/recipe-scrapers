@@ -1,0 +1,73 @@
+{
+  "author": "Lekker en Simpel",
+  "description": "Deze gehakt-paprika schotel is een perfect recept voor een doordeweekse dag als je snel een lekkere maaltijd op tafel wil zetten.",
+  "yields": "2-3 servings",
+  "siteName": "Lekker en Simpel",
+  "category": ["Hoofdgerecht"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 30,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.lekkerensimpel.com/gehakt-paprika-schotel/",
+  "host": "lekkerensimpel.com",
+  "language": "nl-NL",
+  "title": "Gehakt-paprika schotel",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "300 gr rundergehakt"
+        },
+        {
+          "value": "2 paprika's (bijv. een rode en een gele)"
+        },
+        {
+          "value": "1 ui"
+        },
+        {
+          "value": "2 tenen knoflook"
+        },
+        {
+          "value": "1 tl paprikapoeder"
+        },
+        {
+          "value": "1 tl basilicum"
+        },
+        {
+          "value": "150 gr snelkookrijst"
+        },
+        {
+          "value": "450 ml bouillon (tuinkruiden of groenten)"
+        },
+        {
+          "value": "50 gr geraspte kaas"
+        },
+        {
+          "value": "zout en peper"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Snipper de ui en snij de knoflook fijn. Snijd de paprika’s in stukjes. Giet een scheutje olie in een pan en bak de ui en knoflook. Voeg na 2 minuten het gehakt en de kruiden toe. Bak het gehakt rul en voeg dan paprika toe. Bak de paprika kort mee en voeg vervolgens de bouillon en ongekookte rijst toe."
+        },
+        {
+          "value": "Zet de deksel op de pan en laat dit ongeveer 15 minuten pruttelen totdat de rijst gaar is. Vergeet niet om zo nu en dan te roeren. Na ongeveer 15 minuten is de rijst gaar en kun je wat geraspte kaas toevoegen. Meng dit door de rijstschotel en serveer direct."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.lekkerensimpel.com/wp-content/uploads/2020/09/IMG_2870.jpg"
+}

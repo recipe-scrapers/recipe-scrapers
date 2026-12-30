@@ -31,6 +31,7 @@ const MAX_MISSING = 0.15
 const ExpectedSchema = z.object({
   ingredients: z.array(z.string()).catch([]),
   instructions_list: z.array(z.string()).catch([]),
+  image: z.unknown().optional(),
   total_time: z.unknown().optional(),
   yields: z.unknown().optional(),
 })
@@ -78,7 +79,9 @@ export async function findProblems(
 ): Promise<string[]> {
   const expected = ExpectedSchema.parse(expectedJson)
   const Scraper = Object.hasOwn(scrapers, host) ? scrapers[host] : GenericScraper
-  const result = await new Scraper(html, `https://${host}/`).safeParse()
+  // We require an image. A page without one is read with the caller's.
+  const options = expected.image === null ? { fallbackImage: `https://${host}/image.jpg` } : {}
+  const result = await new Scraper(html, `https://${host}/`, options).safeParse()
 
   if (!result.success) {
     const { code, context, issues } = result.error

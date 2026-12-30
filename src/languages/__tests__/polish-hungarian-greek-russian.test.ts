@@ -3,6 +3,7 @@ import { describe, expect, it } from 'bun:test'
 import { parseIngredient, unitsOfMeasure } from 'parse-ingredient'
 
 import { StepLabelPlugin } from '@/plugins/step-label.processor'
+import { isRedundantStepName } from '@/utils/instructions'
 import { parseYields } from '@/utils/parse-yields'
 import { parseMinutes, statesTime } from '@/utils/parsing'
 import { prepareIngredient } from '@/utils/prepare-ingredient'
@@ -153,8 +154,15 @@ describe.each(ENCODINGS)('Polish, Hungarian, Greek and Russian %s', (_, encode) 
     ['Βήμα 2: Κόβουμε τις ντομάτες.', 'Κόβουμε τις ντομάτες.'],
     ['ΒΗΜΑ 2: Κόβουμε τις ντομάτες.', 'Κόβουμε τις ντομάτες.'],
     ['Шаг 3. Нагреть духовку.', 'Нагреть духовку.'],
+    ['1. lépés: Hámozzuk meg a burgonyát.', 'Hámozzuk meg a burgonyát.'],
+    ['12. lépés Hámozzuk meg a burgonyát.', 'Hámozzuk meg a burgonyát.'],
+    ['Az 1. lépés tésztáját kinyújtjuk.', 'Az 1. lépés tésztáját kinyújtjuk.'],
   ])('removes the label of the step "%s"', (value, expected) => {
     expect(step(encode(value))?.normalize('NFC')).toBe(expected)
+  })
+
+  it('drops a step name that is only a number', () => {
+    expect(isRedundantStepName(encode('1. lépés'), 'Hámozzuk meg a burgonyát.')).toBe(true)
   })
 
   it.each<Parsed>([

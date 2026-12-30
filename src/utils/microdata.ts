@@ -10,21 +10,42 @@ const addProperty = (obj: Record<string, unknown>, key: string, value: unknown) 
   if (obj[key] === undefined) {
     obj[key] = value
   } else if (Array.isArray(obj[key])) {
-    obj[key].push(value)
+    obj[key].push(...[value].flat())
   } else {
-    obj[key] = [obj[key], value]
+    obj[key] = [obj[key], value].flat()
   }
 }
 
 /**
  * An element's visible text. Inline `<svg>` icons are left out: their
- * `<title>` ("Info") is a tooltip, not part of the value.
+ * `<title>` ("Info") is a tooltip, not part of the value. Table cells are
+ * apart on the page, so a space separates them.
  */
 const textOf = <T extends Element>(element: Cheerio<T>): string => {
-  const svg = element.find('svg')
-  const text = svg.length > 0 ? element.clone().find('svg').remove().end().text() : element.text()
-  return text.trim()
+  if (element.find('svg, td, th').length === 0) return element.text().trim()
+
+  const copy = element.clone()
+  copy.find('svg').remove()
+  copy.find('td, th').append(' ')
+
+  return copy.text().trim()
 }
+
+/** Properties that have a value per ingredient or step. */
+const LIST_PROPERTIES = new Set(['ingredients', 'recipeIngredient', 'recipeInstructions'])
+
+/**
+ * The items of a list that is marked as one value:
+ * `<ul itemprop="recipeIngredient"><li>1 egg</li><li>2 leeks</li></ul>`.
+ */
+const listItems = <T extends Element>($: CheerioAPI, element: Cheerio<T>): string[] =>
+  element.is('ul, ol')
+    ? element
+        .children('li')
+        .toArray()
+        .map((item) => textOf($(item)))
+        .filter(Boolean)
+    : []
 
 const extractValueFromElement = <T extends Element>(element: Cheerio<T>): string | undefined => {
   // HTML only defines `content` on <meta>, but sites (and schema.org's own
@@ -116,7 +137,7 @@ export function extractMicrodata($: CheerioAPI, selector: string): MicrodataObje
       const propName = $prop.attr('itemprop')
       if (!propName) return
 
-      let propValue: string | MicrodataObject | undefined
+      let propValue: string | string[] | MicrodataObject | undefined
 
       // Check if this element has an itemtype (nested object)
       const nestedItemType = $prop.attr('itemtype')
@@ -147,8 +168,8 @@ export function extractMicrodata($: CheerioAPI, selector: string): MicrodataObje
         // microdata value is its URL, but the Person is named by the text.
         propValue = { name: personName($prop), url: $prop.attr('href') }
       } else {
-        // Handle simple property values
-        propValue = extractValueFromElement($prop)
+        const items = LIST_PROPERTIES.has(propName) ? listItems($, $prop) : []
+        propValue = items.length > 0 ? items : extractValueFromElement($prop)
       }
 
       if (propValue !== undefined && propValue !== '') {

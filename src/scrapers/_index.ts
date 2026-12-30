@@ -10,6 +10,8 @@ import { AfghanKitchenRecipes } from './afghankitchenrecipes'
 import { AHealthySliceOfLife } from './ahealthysliceoflife'
 import { AldiAustralia } from './aldiaustralia'
 import { AldiNord } from './aldinord'
+import { AldiSued } from './aldisued'
+import { AldiSuisse } from './aldisuisse'
 import { ALittleBitYummy } from './alittlebityummy'
 import { AlltOmMat } from './alltommat'
 import { AmazingOriental } from './amazingoriental'
@@ -78,6 +80,7 @@ import { GrandFrais } from './grandfrais'
 import { GreatBritishChefs } from './greatbritishchefs'
 import { GrimGrains } from './grimgrains'
 import { GroupRecipes } from './grouprecipes'
+import { HassanChef } from './hassanchef'
 import { HeadbangersKitchen } from './headbangerskitchen'
 import { HELLOFRESH_COUNTRY_HOSTS, HelloFresh } from './hellofresh'
 import { HersheyLand } from './hersheyland'
@@ -233,6 +236,8 @@ const customScraperClasses = [
   AHealthySliceOfLife,
   AldiAustralia,
   AldiNord,
+  AldiSued,
+  AldiSuisse,
   ALittleBitYummy,
   AlltOmMat,
   AmazingOriental,
@@ -301,6 +306,7 @@ const customScraperClasses = [
   GreatBritishChefs,
   GrimGrains,
   GroupRecipes,
+  HassanChef,
   HeadbangersKitchen,
   HelloFresh,
   HersheyLand,
@@ -469,7 +475,6 @@ const SCHEMA_ORG_ONLY_HOSTS = [
   'food.com',
   'goodfooddiscoveries.com',
   'halfbakedharvest.com',
-  'hassanchef.com',
   'hofer.at',
   'howtofeedaloon.com',
   'inbloombakery.com',
@@ -784,8 +789,6 @@ const SCHEMA_ORG_ONLY_HOSTS = [
   'whatsgabycooking.com',
   'wyseguide.com',
   'yemek.com',
-  'aldi-sued.de',
-  'aldi-suisse.ch',
   'bitsofcarey.com',
   'claudia.abril.com.br',
   'davidlebovitz.com',

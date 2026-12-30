@@ -636,6 +636,8 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
 
   public image(): RecipeFields['image'] {
     const image = this.getSchemaTextValue(this.recipe.image, ['url', 'contentUrl'])
+      // An address may leave the scheme to the page: "//images.example/soup.jpg".
+      .replace(/^\/\/(?=[^/])/, 'https://')
 
     if (!image.startsWith('http')) {
       throw new SchemaOrgException('image', image)
@@ -690,6 +692,18 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     return this.schemaValueToList(category)
   }
 
+  /** The text of a yield, which can be a QuantitativeValue with its amount and unit apart. */
+  private yieldText(entry: unknown): string {
+    if (isPlainObject(entry) && 'value' in entry) {
+      return [entry.value, entry.unitText]
+        .map((part) => this.getWrittenText(part) ?? '')
+        .join(' ')
+        .trim()
+    }
+
+    return this.getWrittenText(entry) ?? ''
+  }
+
   public yields(language?: string | null): RecipeFields['yields'] {
     const value: unknown = this.recipe.recipeYield ?? this.recipe.yield
     const entries: unknown[] = Array.isArray(value) ? value : [value]
@@ -697,10 +711,7 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     const texts = entries.map((entry) =>
       normalizeString(
         // Before whitespace is collapsed, because a no-break space can split thousands.
-        numbersInEnglish(
-          decodeEntities(this.getWrittenText(entry) ?? ''),
-          isNumber(entry) ? null : language,
-        ),
+        numbersInEnglish(decodeEntities(this.yieldText(entry)), isNumber(entry) ? null : language),
       ),
     )
     const yields = mostSpecificYield(texts)

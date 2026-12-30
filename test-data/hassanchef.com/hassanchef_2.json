@@ -1,0 +1,144 @@
+{
+  "author": "Chef Mobasir Hassan",
+  "description": "Shatteringly crispy restaurant-style chicken lollipop made using the professional double-fry technique. Juicy inside, glass-like crunch outside, vibrant red colour – no artificial colour needed. Includes dry, masala, gravy, biryani and green versions.",
+  "yields": "4 servings",
+  "siteName": "hassanchef restaurant style recipes",
+  "category": ["Appetizer"],
+  "cookTime": 15,
+  "prepTime": 15,
+  "totalTime": 30,
+  "cuisine": ["Indo-Chinese"],
+  "cookingMethod": "Deep Frying",
+  "rating": {
+    "value": 4.9,
+    "count": 38
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "calories": "322 kcal",
+    "proteinContent": "15g",
+    "fatContent": "22g",
+    "carbohydrateContent": "14g",
+    "sodiumContent": "520mg"
+  },
+  "dietaryRestrictions": [],
+  "keywords": [
+    "chicken lollipop",
+    "chicken lollipop recipe",
+    "crispy chicken lollipop",
+    "chicken lollipop dry",
+    "chicken lollipop masala",
+    "chicken lollipop gravy",
+    "how to make chicken lollipop",
+    "fried chicken lollipop",
+    "chicken lollipop masala dry",
+    "chicken lollipop biryani",
+    "raw chicken lollipop",
+    "chicken lollipop calories"
+  ],
+  "canonicalUrl": "https://www.hassanchef.com/2019/06/chicken-lollipop-recipe-lollipop-chicken.html",
+  "host": "hassanchef.com",
+  "language": "en",
+  "title": "Crispy Chicken Lollipop Recipe",
+  "ingredients": [
+    {
+      "name": "Chicken",
+      "items": [
+        {
+          "value": "6–8 chicken wings – drumette and wingette parts (raw chicken lollipop shaped, approx. 12–16 pieces)"
+        }
+      ]
+    },
+    {
+      "name": "The Three-Flour Batter",
+      "items": [
+        {
+          "value": "½ cup corn flour (cornstarch)"
+        },
+        {
+          "value": "¼ cup maida (all-purpose flour)"
+        },
+        {
+          "value": "2 tbsp rice flour – for glass-like crunch longevity"
+        },
+        {
+          "value": "1 egg, lightly beaten"
+        }
+      ]
+    },
+    {
+      "name": "Flavouring and Spices",
+      "items": [
+        {
+          "value": "1 tsp ginger-garlic paste"
+        },
+        {
+          "value": "½ tsp celery, finely chopped (the Indo-Chinese flavour secret)"
+        },
+        {
+          "value": "1 tbsp Kashmiri chilli powder – for natural vibrant red colour"
+        },
+        {
+          "value": "½ tsp red chilli paste"
+        },
+        {
+          "value": "½ tsp green chilli paste"
+        },
+        {
+          "value": "½ tsp red chilli sauce"
+        },
+        {
+          "value": "½ tsp schezwan sauce"
+        },
+        {
+          "value": "½ tsp white pepper powder"
+        },
+        {
+          "value": "½ tsp lemon juice"
+        },
+        {
+          "value": "Salt to taste"
+        },
+        {
+          "value": "Oil for deep frying"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "French the lollipops: Separate wings into drumette, wingette and tip. Cut around the thin bone end in a circular motion to sever connective tissue. Scrape all meat firmly down toward the thick end, exposing 1–2 inches of clean bone. Invert the meat ball inside-out to form the signature lollipop shape."
+        },
+        {
+          "value": "Brine (recommended): Soak shaped lollipops in yoghurt brine (3–4 tbsp yoghurt + 1¼ cup water + salt) for 1 hour or overnight in the fridge."
+        },
+        {
+          "value": "Marinate: Toss with lemon juice, salt, ginger-garlic paste and Kashmiri chilli powder. Rest minimum 30 minutes – overnight gives the deepest colour and flavour."
+        },
+        {
+          "value": "Make the batter: Whisk corn flour, maida, rice flour, egg, celery, all sauces, chilli pastes, white pepper and remaining chilli powder with water to a smooth, medium-thick, clinging consistency."
+        },
+        {
+          "value": "Primer fry at 160°C: Coat each lollipop fully in batter. Fry in oil at 160°C for 7–8 minutes until pale golden and cooked through. Drain on paper towels. Rest – can be refrigerated at this stage."
+        },
+        {
+          "value": "Flash fry at 200°C: Just before serving, heat oil to 200°C. Re-fry lollipops for exactly 60 seconds. This locks in the glass-like crunch. Verify internal temperature is 165°F / 74°C at the thickest part."
+        },
+        {
+          "value": "Serve: Drain, wrap bone ends in foil, garnish with spring onions and serve immediately with schezwan sauce."
+        },
+        {
+          "value": "For Masala / Drums of Heaven: After flash fry, toss in a hot wok with garlic, schezwan sauce, red chilli sauce and soy sauce on high flame for 1–2 minutes."
+        },
+        {
+          "value": "For Gravy: Follow the masala method, add 1 cup water and corn flour slurry. Simmer until thick and glossy. See full Chicken Lollipop Gravy Recipe."
+        }
+      ]
+    }
+  ],
+  "image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhxJHG7aqacXimbhLnd86hkHhI99b3VbBtzBQIZ9FcwsXAiE3GqSVcTqBRID6QWl8OoqrLGWli3Fo9y0Smep5zJMDYLwIVYh8PYt-ocZq7RfrmEdmVlaGrmxBm_e7TDV1mWn-gEOjK9jrY/w240-h320-rw/Chicken-lollipop.webp"
+}

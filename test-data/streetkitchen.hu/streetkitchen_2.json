@@ -1,0 +1,119 @@
+{
+  "author": "Eisler Zsolti",
+  "description": "Ha már unod a rántott verziót, akkor most íme, itt van a töltött patisszon! Ráadásul ennél a receptnél a pucolással sem kell bíbelődnöd.",
+  "yields": "4 servings",
+  "siteName": "Street Kitchen",
+  "category": [
+    "Street Kitchen",
+    "Receptek",
+    "Nyári receptek",
+    "Sertéshúsos ételek",
+    "Olcsó ételek és receptek",
+    "Friss",
+    "Olcsó ebédek",
+    "Darált sertéshús receptek"
+  ],
+  "cookTime": 20,
+  "prepTime": 60,
+  "totalTime": 80,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["töltött", "patisszon"],
+  "canonicalUrl": "https://streetkitchen.hu/receptek/toltott-patisszon",
+  "host": "streetkitchen.hu",
+  "language": "hu",
+  "title": "Töltött patisszon",
+  "ingredients": [
+    {
+      "name": "A patisszonhoz",
+      "items": [
+        {
+          "value": "1 db patisszon (1 kg/db)"
+        },
+        {
+          "value": "1 ek só"
+        }
+      ]
+    },
+    {
+      "name": "A raguhoz",
+      "items": [
+        {
+          "value": "1 ek sertészsír"
+        },
+        {
+          "value": "1 fej vöröshagyma (120 g/fej)"
+        },
+        {
+          "value": "3 gerezd fokhagyma"
+        },
+        {
+          "value": "1 ek sűrített paradicsom"
+        },
+        {
+          "value": "500 g darált sertéshús"
+        },
+        {
+          "value": "2 ek daráltpaprika-krém"
+        },
+        {
+          "value": "só, bors"
+        },
+        {
+          "value": "1 mk őrölt kömény"
+        },
+        {
+          "value": "1 tk őrölt fűszerpaprika"
+        },
+        {
+          "value": "200 ml víz"
+        },
+        {
+          "value": "150 g edami sajt"
+        }
+      ]
+    },
+    {
+      "name": "A tálaláshoz",
+      "items": [
+        {
+          "value": "175 g tejföl"
+        },
+        {
+          "value": "1 gerezd fokhagyma"
+        },
+        {
+          "value": "só"
+        },
+        {
+          "value": "4 szál snidling"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "A töltött patisszon első lépéseként a patisszon belsejét egy kis késsel kifaragjuk. A kieső részt a héjától megszabadítva apró darabokra vágjuk, nekem 200 g jött ki belőle. A patisszont bő, sós, forrásban lévő vízbe tesszük és 20 percig főzzük, majd kivesszük a vízből és félretesszük."
+        },
+        {
+          "value": "Zsírt melegítünk egy serpenyőben. Hozzáadjuk a finomra vágott vöröshagymát és fokhagymát, és közepes hőfokon 5 percig dinszteljük. Beletesszük a sűrített paradicsomot, közepesen erős hőfokon fél perc alatt lepirítjuk, majd rárakjuk a darált húst. 3 perc pirítás után ízesítjük a daráltpaprika-krémmel, sózzuk, borsozzuk, hozzáadjuk a fűszerköményt és az őrölt fűszerpaprikát, elkeverjük, majd felöntjük a vízzel és belerakjuk a korábban kifaragott és felaprított patisszondarabokat. Közepes hőfokon 15 percig főzzük."
+        },
+        {
+          "value": "Az előfőzött patisszon belsejét megsózzuk – óvatosan, mert sós vízben főztük –, belepakoljuk a ragut, a tetejét megszórjuk a reszelt sajttal és betesszük légkeverésen a 180 fokra előmelegített sütőbe kb. 15 percre. Az idő leteltével feltesszük 200 fokra a hőfokot és grillfokozaton 5 perc alatt rápirítunk."
+        },
+        {
+          "value": "Tálaláshoz a tejfölben elkeverjük a zúzott fokhagymát, sózzuk és a sült patisszonnal tálaljuk, amit még megszórunk a frissen aprított snidlinggel."
+        }
+      ]
+    }
+  ],
+  "image": "https://azureskproductionfs.blob.core.windows.net/azureskproduction/toltott-patisszon-3-scaled-2GDje-.webp"
+}

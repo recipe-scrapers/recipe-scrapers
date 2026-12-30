@@ -4,6 +4,7 @@ import type {
   IngredientHalfWords,
   IngredientUnitWords,
   RangeWords,
+  StepCounterWords,
   YieldWords,
 } from './types'
 
@@ -20,6 +21,8 @@ export const durationWords: DurationWords = {
 }
 
 export const rangeWords: RangeWords = ['vagy']
+
+export const stepCounterWords: StepCounterWords = ['lépés']
 
 export const yieldWords: YieldWords = {
   // A noun stays singular after a number: "4 adag".

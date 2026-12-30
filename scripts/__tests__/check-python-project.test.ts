@@ -51,6 +51,13 @@ describe('findProblems', () => {
     expect(await findProblems(HOST, recipePage(), EXPECTED)).toEqual([])
   })
 
+  it('misses an image only when the Python project has one', async () => {
+    const page = recipePage({ image: '' })
+
+    expect(await findProblems(HOST, page, { ...EXPECTED, image: null })).toEqual([])
+    expect(await findProblems(HOST, page, EXPECTED)).toEqual([expect.stringContaining('image')])
+  })
+
   it('reports the field that fails extraction', async () => {
     const html = recipePage({ recipeIngredient: [] })
     expect(await findProblems(HOST, html, EXPECTED)).toEqual(['extractor_not_found: ingredients'])

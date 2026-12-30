@@ -5,6 +5,7 @@ import { stepLabelWords as en } from './en'
 import { stepLabelWords as es } from './es'
 import { stepLabelWords as fi } from './fi'
 import { stepLabelWords as fr } from './fr'
+import { stepCounterWords as huCounters } from './hu'
 import { stepLabelWords as it } from './it'
 import { stepCounterWords as koCounters } from './ko'
 import { stepLabelWords as nl } from './nl'
@@ -52,7 +53,7 @@ export const STEP_LABEL_WORDS: readonly StepLabelWords[] = [
 export const STEP_ORDINAL_WORDS: readonly StepOrdinalWords[] = [zhOrdinals]
 
 /** The Step Label words that go after the number, of every language that has them. */
-export const STEP_COUNTER_WORDS: readonly StepCounterWords[] = [koCounters]
+export const STEP_COUNTER_WORDS: readonly StepCounterWords[] = [koCounters, huCounters]
 
 /** The words that show a Step Label's number is part of a sentence, of every language that has them. */
 export const STEP_REFERENCE_WORDS: readonly StepReferenceWords[] = [zhReferences]

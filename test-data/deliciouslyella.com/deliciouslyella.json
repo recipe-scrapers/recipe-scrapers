@@ -1,0 +1,76 @@
+{
+  "author": "Deliciously Ella",
+  "description": "Sweet potatoes and chickpeas are roasted with paprika and cumin, then tossed through kale with a creamy cashew dressing and finished with a sprinkling of parsley, chilli flakes and black pepper — simple, creamy and delicious.",
+  "yields": "4 servings",
+  "siteName": null,
+  "category": ["Mains"],
+  "cookTime": 35,
+  "prepTime": null,
+  "totalTime": 35,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.deliciouslyella.com/recipes/creamy-kale-and-sweet-potato-salad/",
+  "host": "deliciouslyella.com",
+  "language": "en",
+  "title": "Creamy Kale & Sweet Potato Salad",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "2 sweet potatoes"
+        },
+        {
+          "value": "8.5 oz canned chickpeas"
+        },
+        {
+          "value": "1 teaspoon ground cumin"
+        },
+        {
+          "value": "1 teaspoon paprika"
+        },
+        {
+          "value": "7 oz kale"
+        },
+        {
+          "value": "handful of parsley"
+        },
+        {
+          "value": "pinch of dried red chilli flakes"
+        },
+        {
+          "value": "drizzle of olive oil"
+        },
+        {
+          "value": "pinch of sea salt & black pepper"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Preheat oven to 190°C fan / 375°F. Place the sweet potato chunks and drained chickpeas on a baking tray and drizzle with olive oil, cumin, paprika and a pinch of salt. Mix well and roast for 30–35 minutes until the sweet potatoes begin to soften."
+        },
+        {
+          "value": "While they cook, make the dressing. Place all of the dressing ingredients into a powerful blender and blitz until smooth."
+        },
+        {
+          "value": "Place the kale into a large mixing bowl; add a drizzle of olive oil and a sprinkling of salt. Massage the kale with your hands for a few minutes, really rubbing the leaves until the kale is nice and soft. When ready, pour over the dressing and gently rub it into the kale, again using your hands."
+        },
+        {
+          "value": "Once the sweet potatoes and chickpeas are cooked, remove from the oven. Allow to cool for a few minutes and then toss through the kale. Transfer to a serving bowl and finish with fresh parsley, a crack of black pepper and a pinch of chilli flakes."
+        }
+      ]
+    }
+  ],
+  "image": "https://images.ctfassets.net/8ffyq0lxv9d2/3N5caHD03AfEq8k7Me0DYF/27a5316c0466144f918e5e0fc534c93c/kale_salad.jpg"
+}

@@ -4,9 +4,10 @@ import type { RecipeFields } from '@/types/recipe.interface'
 import { readPageIngredients } from '@/utils/ingredients'
 
 /**
- * Waitrose's microdata puts the whole ingredient list in one `ingredients`
- * property, and its image address has no scheme ("//d1v30…"). The page
- * publishes no site name.
+ * Waitrose has two designs. The older one's microdata puts the whole ingredient
+ * list in one `ingredients` property, and its image address has no scheme
+ * ("//d1v30…"). The current one's Recipe JSON-LD has only the first list of
+ * ingredients. The page publishes no site name.
  */
 export class Waitrose extends AbstractScraper {
   static host() {
@@ -16,7 +17,10 @@ export class Waitrose extends AbstractScraper {
   protected override readonly extractors = {
     image: this.image.bind(this),
     ingredients: (prevValue) =>
-      readPageIngredients(this.$, prevValue, { item: '[itemprop="ingredients"] li' }),
+      readPageIngredients(this.$, prevValue, {
+        heading: '[data-testid="ingredients"] h3',
+        item: ':is([itemprop="ingredients"], [data-testid="ingredients"]) li',
+      }),
     siteName: (prevValue) => prevValue || 'Waitrose',
   } satisfies ScraperExtractors
 

@@ -12,7 +12,14 @@
   "rating": null,
   "equipment": [],
   "reviews": {},
-  "nutrients": {},
+  "nutrients": {
+    "calories": "306cal",
+    "proteinContent": "32g",
+    "fatContent": "11g",
+    "carbohydrateContent": "23g",
+    "fiberContent": "3g",
+    "sugarContent": "7g"
+  },
   "dietaryRestrictions": [],
   "keywords": [],
   "canonicalUrl": "https://fitmencook.com/recipes/healthy-chili-recipe/",

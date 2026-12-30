@@ -94,7 +94,7 @@ export type StepLabelWords = readonly string[]
 /** Words on either side of the number of a Step Label, as in "第3步". */
 export type StepOrdinalWords = readonly (readonly [before: string, after: string])[]
 
-/** Words after the number of a Step Label, as in "3단계". */
+/** Words after the number of a Step Label, as in "3단계" or "3. lépés". */
 export type StepCounterWords = readonly string[]
 
 /**
