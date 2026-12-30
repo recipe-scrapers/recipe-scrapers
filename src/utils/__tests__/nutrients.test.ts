@@ -27,4 +27,12 @@ describe('readLabelledNutrients', () => {
   it('leaves out unknown labels and labels without an amount', () => {
     expect(read('<tr><td>Salz</td><td>1 g</td></tr><tr><td>Fett</td><td></td></tr>')).toEqual([])
   })
+
+  it('reads rows that are one text', () => {
+    const $ = cheerio.load('<ul><li>Fett: 11,5 g</li><li>Salz: 1 g</li><li>Zucker</li></ul>')
+
+    expect([...readLabelledNutrients($, { row: 'li', labels: table.labels })]).toEqual([
+      ['fatContent', '11,5 g'],
+    ])
+  })
 })

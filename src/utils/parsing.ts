@@ -60,6 +60,16 @@ export function stripLeadingBullet(value: string): string {
   return normalizeString(value.replace(/^[\u2022\u25aa*-]\s*/, ''))
 }
 
+/**
+ * Removes the number a page writes before a step: "1. ", "10- ", "\u2776 ". A
+ * number that is an amount ("1.5 cups", "2-3 eggs") stays.
+ */
+export function stripStepNumber(value: string): string {
+  return normalizeString(
+    value.replace(/^(?:\d{1,2}(?:[.)](?!\d)|-(?!\s*\d))|[\u2776-\u277f])\s*/, ''),
+  )
+}
+
 export function splitToList(value: string, separator: string | RegExp): string[] {
   if (!value) return []
 

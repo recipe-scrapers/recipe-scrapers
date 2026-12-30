@@ -10,6 +10,7 @@ import {
   createIngredientGroup,
   createIngredientItem,
   groupIngredients,
+  groupsToIngredients,
   isIngredientGroup,
   isIngredientItem,
   isIngredients,
@@ -757,5 +758,23 @@ describe('unwrapIngredientNotes', () => {
     )
     expect(unwrapIngredientNotes('(optional) salt')).toBe('(optional) salt')
     expect(unwrapIngredientNotes('((large))')).toBe('((large))')
+  })
+})
+
+describe('groupsToIngredients', () => {
+  it('creates a group from each group with items', () => {
+    expect(
+      groupsToIngredients([
+        { name: null, items: [] },
+        { name: 'Sauce', items: ['1 onion'] },
+      ]),
+    ).toEqual([{ name: 'Sauce', items: [{ value: '1 onion' }] }])
+  })
+
+  it('fails when no group has an item', () => {
+    expect(() => groupsToIngredients([])).toThrow(NoIngredientsFoundException)
+    expect(() => groupsToIngredients([{ name: 'Sauce', items: [] }])).toThrow(
+      NoIngredientsFoundException,
+    )
   })
 })

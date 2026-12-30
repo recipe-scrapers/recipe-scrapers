@@ -4,7 +4,7 @@ import { NoIngredientsFoundException } from '@/exceptions'
 import { COLONS, TRAILING_COLON } from '@/languages/writing-systems'
 import type { IngredientGroup, IngredientItem, Ingredients } from '@/types/recipe.interface'
 
-import { textGroups, type TextGroupStructure, texts } from './dom'
+import { type TextGroup, textGroups, type TextGroupStructure, texts } from './dom'
 import { isPlainObject, isString } from './index'
 import { normalizeString } from './parsing'
 
@@ -243,15 +243,25 @@ export function readPageIngredients(
 ): Ingredients {
   const groups = textGroups($, structure)
 
-  if (groups.length > 0) {
-    return groups.map(({ name, items }) =>
-      createIngredientGroup(name, items.map(createIngredientItem)),
-    )
+  if (groups.length === 0 && ingredients?.some((group) => group.items.length > 0)) {
+    return ingredients
   }
 
-  if (ingredients?.some((group) => group.items.length > 0)) return ingredients
+  return groupsToIngredients(groups)
+}
 
-  throw new NoIngredientsFoundException()
+/**
+ * Creates Ingredients from the groups of text on a Recipe Page. Fails when no
+ * group has an item, so that the Structured Data's value is kept.
+ */
+export function groupsToIngredients(groups: readonly TextGroup[]): Ingredients {
+  const filled = groups.filter(({ items }) => items.length > 0)
+
+  if (filled.length === 0) throw new NoIngredientsFoundException()
+
+  return filled.map(({ name, items }) =>
+    createIngredientGroup(name, items.map(createIngredientItem)),
+  )
 }
 
 /**

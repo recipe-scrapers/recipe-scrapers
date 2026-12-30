@@ -6,6 +6,7 @@ import {
   parseMinutes,
   splitToList,
   stripLeadingBullet,
+  stripStepNumber,
 } from '../parsing'
 
 describe('normalizeString', () => {
@@ -336,4 +337,24 @@ describe('languageTag', () => {
       expect(languageTag(value)).toBeNull()
     }
   })
+})
+
+describe('stripStepNumber', () => {
+  it.each([
+    ['1. Whisk.', 'Whisk.'],
+    ['1.Whisk.', 'Whisk.'],
+    ['2) Whisk.', 'Whisk.'],
+    ['10- Whisk.', 'Whisk.'],
+    ['3. 2 eggs go in.', '2 eggs go in.'],
+    ['\u2776 Whisk.', 'Whisk.'],
+  ])('removes the number of %p', (step, text) => {
+    expect(stripStepNumber(step)).toBe(text)
+  })
+
+  it.each(['1.5 cups of milk go in.', '2-3 eggs go in.', '2 - 3 eggs go in.', '200 g go in.'])(
+    'keeps the amount of %p',
+    (step) => {
+      expect(stripStepNumber(step)).toBe(step)
+    },
+  )
 })

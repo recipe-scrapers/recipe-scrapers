@@ -14,7 +14,7 @@ import { wordPattern } from '@/languages/word-pattern'
 import { anyEncoding, COLONS, DIGIT } from '@/languages/writing-systems'
 import type { InstructionGroup, InstructionItem, Instructions } from '@/types/recipe.interface'
 
-import { textGroups, type TextGroupStructure } from './dom'
+import { type TextGroup, textGroups, type TextGroupStructure } from './dom'
 import { isPlainObject, isString } from './index'
 import { normalizeString, splitToList } from './parsing'
 
@@ -129,17 +129,25 @@ export function readPageInstructions(
 
   const groups = textGroups($, structure)
 
-  if (groups.length > 0) {
-    return groups.map(({ name, items }) =>
-      createInstructionGroup(name, items.map(createInstructionItem)),
-    )
-  }
-
-  if (hasSteps && instructions) {
+  if (groups.length === 0 && hasSteps && instructions) {
     return instructions
   }
 
-  throw new ExtractionFailedException('instructions')
+  return groupsToInstructions(groups)
+}
+
+/**
+ * Creates Instructions from the groups of text on a Recipe Page. Fails when no
+ * group has a step, so that the Structured Data's value is kept.
+ */
+export function groupsToInstructions(groups: readonly TextGroup[]): Instructions {
+  const filled = groups.filter(({ items }) => items.length > 0)
+
+  if (filled.length === 0) throw new ExtractionFailedException('instructions')
+
+  return filled.map(({ name, items }) =>
+    createInstructionGroup(name, items.map(createInstructionItem)),
+  )
 }
 
 /**

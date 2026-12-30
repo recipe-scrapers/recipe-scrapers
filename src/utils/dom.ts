@@ -33,12 +33,17 @@ export interface TextGroup {
   items: string[]
 }
 
-function elementText($element: Cheerio<AnyNode>, exclude: string | undefined): string {
-  if (exclude && $element.find(exclude).length > 0) {
-    return normalizeString($element.clone().find(exclude).remove().end().text())
-  }
+/** The normalized text of an element, in which a `<br>` separates words. */
+function elementText($element: Cheerio<AnyNode>, exclude?: string): string {
+  const changed = exclude ? `br, ${exclude}` : 'br'
 
-  return normalizeString($element.text())
+  if ($element.find(changed).length === 0) return normalizeString($element.text())
+
+  const $copy = $element.clone()
+  if (exclude) $copy.find(exclude).remove()
+  $copy.find('br').replaceWith(' ')
+
+  return normalizeString($copy.text())
 }
 
 /**
@@ -142,7 +147,7 @@ export function textGroups(
     if ($element.is(heading)) {
       if (current.items.length > 0) groups.push(current)
       current = {
-        name: normalizeString($element.text()).replace(TRAILING_COLON, '') || null,
+        name: elementText($element).replace(TRAILING_COLON, '') || null,
         items: [],
       }
       continue
@@ -155,4 +160,49 @@ export function textGroups(
   if (current.items.length > 0) groups.push(current)
 
   return groups
+}
+
+/**
+ * Joins each line that starts with a lowercase letter to the line before it,
+ * for a page that puts a photo in the middle of a sentence.
+ *
+ * @param lines Normalized lines, in order
+ * @returns The lines with their sentences in one piece
+ */
+export function joinSplitSentences(lines: string[]): string[] {
+  const joined: string[] = []
+
+  for (const line of lines) {
+    const previous = joined.at(-1)
+
+    if (previous !== undefined && /^\p{Ll}/u.test(line)) {
+      joined[joined.length - 1] = `${previous} ${line}`
+    } else {
+      joined.push(line)
+    }
+  }
+
+  return joined
+}
+
+/**
+ * Groups lines under the lines that name a part of the recipe, for a page that
+ * marks those names only by how they read ("For the sauce:"). A name loses its
+ * trailing colon, and a name without lines is left out.
+ */
+export function groupLines(
+  lines: readonly string[],
+  isHeading: (line: string) => boolean,
+): TextGroup[] {
+  const groups: TextGroup[] = [{ name: null, items: [] }]
+
+  for (const line of lines) {
+    if (isHeading(line)) {
+      groups.push({ name: line.replace(TRAILING_COLON, '') || null, items: [] })
+    } else {
+      groups.at(-1)?.items.push(line)
+    }
+  }
+
+  return groups.filter(({ items }) => items.length > 0)
 }
