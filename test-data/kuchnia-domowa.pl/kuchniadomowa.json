@@ -1,0 +1,76 @@
+{
+  "author": "Kuchnia Domowa",
+  "description": "Lekka surówka do obiadu ze świeżego ogórka, śmietany lub jogurtu oraz koperku. Bardzo prosta, idealnie nadająca się do wielu dań obiadowych. Mizeria najsmaczniejsza jest z ziemniakami najlepiej młodymi i jakimś mięsem np. kotletem mielonym lub schabowym. My najbardziej lubimy kremową mizerię z miękkimi, cienkimi plasterkami ogórka doprawioną nie tylko solą i pieprzem, ale również (aby była słodko- winna) sokiem z cytryny i cukrem. A jak u Ciebie przygotowuje się mizerię?",
+  "yields": "4-5 servings",
+  "siteName": "Kuchnia Domowa",
+  "category": ["Dodatki do dań"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 30,
+  "cuisine": ["Polska"],
+  "cookingMethod": null,
+  "rating": {
+    "value": 4,
+    "count": 7
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "http://www.kuchnia-domowa.pl/przepisy/dodatki-do-dan/548-mizeria",
+  "host": "kuchnia-domowa.pl",
+  "language": "pl-pl",
+  "title": "Mizeria",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "600 g świeżych ogórków gruntowych (lub długich, szklarniowych)"
+        },
+        {
+          "value": "300 g gęstej, kwaśnej śmietany 18% lub jogurtu typu greckiego"
+        },
+        {
+          "value": "1 łyżeczka soli"
+        },
+        {
+          "value": "1 łyżka soku z cytryny (lub niepełna łyżka octu jabłkowego)"
+        },
+        {
+          "value": "1 łyżeczka cukru"
+        },
+        {
+          "value": "czarny pieprz mielony"
+        },
+        {
+          "value": "1 łyżka drobno posiekanego koperku"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Ogórki umyć, osuszyć, obrać i pokroić w jak najcieńsze plasterki."
+        },
+        {
+          "value": "Plasterki umieścić w misce i posypać 1 łyżeczką soli. Wymieszać i pozostawić na ok. 15 minut."
+        },
+        {
+          "value": "W międzyczasie śmietanę przełożyć do miseczki. Przyprawić sokiem z cytryny, cukrem, pieprzem i posiekanym koperkiem. Wymieszać."
+        },
+        {
+          "value": "Po 15 minutach odlać wodę, którą puściły ogórki. (Lekko je odcisnąć, ale nie za mocno, aby mizeria nie wyszła za sucha)."
+        },
+        {
+          "value": "Dodać przygotowaną śmietanę i wymieszać."
+        }
+      ]
+    }
+  ],
+  "image": "http://kuchnia-domowa.pl/images/content/548/mizeria.jpg"
+}

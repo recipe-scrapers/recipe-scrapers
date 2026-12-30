@@ -50,49 +50,169 @@
       "name": null,
       "items": [
         {
-          "value": "50 dkg Finomliszt"
+          "value": "50 dkg Finomliszt",
+          "parsed": {
+            "quantity": 50,
+            "quantity2": null,
+            "unitOfMeasureID": "decagram",
+            "unitOfMeasure": "dkg",
+            "description": "Finomliszt",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "2 dkg Friss élesztő"
+          "value": "2 dkg Friss élesztő",
+          "parsed": {
+            "quantity": 2,
+            "quantity2": null,
+            "unitOfMeasureID": "decagram",
+            "unitOfMeasure": "dkg",
+            "description": "Friss élesztő",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "7 dkg Vaj"
+          "value": "7 dkg Vaj",
+          "parsed": {
+            "quantity": 7,
+            "quantity2": null,
+            "unitOfMeasureID": "decagram",
+            "unitOfMeasure": "dkg",
+            "description": "Vaj",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "3 dl Tej"
+          "value": "3 dl Tej",
+          "parsed": {
+            "quantity": 3,
+            "quantity2": null,
+            "unitOfMeasureID": "deciliter",
+            "unitOfMeasure": "dl",
+            "description": "Tej",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 púpozott ek Cukor"
+          "value": "1 púpozott ek Cukor",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "ek",
+            "description": "Cukor (púpozott)",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "2 db Tojássárgája"
+          "value": "2 db Tojássárgája",
+          "parsed": {
+            "quantity": 2,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "db",
+            "description": "Tojássárgája",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 ek Vaj a forma kikenéséhez"
+          "value": "1 ek Vaj a forma kikenéséhez",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "ek",
+            "description": "Vaj a forma kikenéséhez",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "30 dkg Dió darált"
+          "value": "30 dkg Dió darált",
+          "parsed": {
+            "quantity": 30,
+            "quantity2": null,
+            "unitOfMeasureID": "decagram",
+            "unitOfMeasure": "dkg",
+            "description": "Dió darált",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "15 dkg Cukor ízlés szerint"
+          "value": "15 dkg Cukor ízlés szerint",
+          "parsed": {
+            "quantity": 15,
+            "quantity2": null,
+            "unitOfMeasureID": "decagram",
+            "unitOfMeasure": "dkg",
+            "description": "Cukor ízlés szerint",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "10 dkg Vaj"
+          "value": "10 dkg Vaj",
+          "parsed": {
+            "quantity": 10,
+            "quantity2": null,
+            "unitOfMeasureID": "decagram",
+            "unitOfMeasure": "dkg",
+            "description": "Vaj",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "7 dl Tej"
+          "value": "7 dl Tej",
+          "parsed": {
+            "quantity": 7,
+            "quantity2": null,
+            "unitOfMeasureID": "deciliter",
+            "unitOfMeasure": "dl",
+            "description": "Tej",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "4 db Tojássárgája"
+          "value": "4 db Tojássárgája",
+          "parsed": {
+            "quantity": 4,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "db",
+            "description": "Tojássárgája",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 db Vanília kikapart magja"
+          "value": "1 db Vanília kikapart magja",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "db",
+            "description": "Vanília kikapart magja",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "6 dkg Cukor"
+          "value": "6 dkg Cukor",
+          "parsed": {
+            "quantity": 6,
+            "quantity2": null,
+            "unitOfMeasureID": "decagram",
+            "unitOfMeasure": "dkg",
+            "description": "Cukor",
+            "isGroupHeader": false
+          }
         },
         {
-          "value": "1 púpozott ek Finomliszt"
+          "value": "1 púpozott ek Finomliszt",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "ek",
+            "description": "Finomliszt (púpozott)",
+            "isGroupHeader": false
+          }
         }
       ]
     }

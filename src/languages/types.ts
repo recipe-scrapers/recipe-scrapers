@@ -110,7 +110,7 @@ export type StepReferenceWords = readonly string[]
  */
 export type InstructionHeadingWords = readonly string[]
 
-/** The units that languages have words for, by `parse-ingredient` ID, and our own `centiliter`. */
+/** The units that languages have words for, by `parse-ingredient` ID, and our own `centiliter` and `decagram`. */
 export type IngredientUnit =
   | 'bag'
   | 'box'
@@ -119,6 +119,7 @@ export type IngredientUnit =
   | 'centiliter'
   | 'clove'
   | 'cup'
+  | 'decagram'
   | 'deciliter'
   | 'drop'
   | 'gram'

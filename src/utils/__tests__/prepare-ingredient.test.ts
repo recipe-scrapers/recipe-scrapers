@@ -47,6 +47,7 @@ describe('prepareIngredient', () => {
       ['2 msk smör', 2, 'tablespoon', 'smör'],
       ['1 tsk. salt', 1, 'teaspoon', 'salt'],
       ['2 cucharadas de azúcar', 2, 'tablespoon', 'de azúcar'],
+      ['2 ruokalusikallista sokeria', 2, 'tablespoon', 'sokeria'],
       ['100 grammi di farina', 100, 'gram', 'di farina'],
     ])('reads the unit of "%s" on any page', (line, quantity, unit, description) => {
       expect(read(line)).toEqual([quantity, unit, description])
@@ -57,6 +58,7 @@ describe('prepareIngredient', () => {
       ['2 EL Zucker', 'de-AT', 'tablespoon'],
       ['2 el suiker', 'nl_NL', 'tablespoon'],
       ['1 ss olje', 'nb', 'tablespoon'],
+      ['1 tl suolaa', 'fi', 'teaspoon'],
       ['2 cc de sel', 'fr', 'teaspoon'],
     ])('reads the short unit of "%s" in "%s"', (line, language, unit) => {
       expect(parse(line, language).unitOfMeasureID).toBe(unit)
@@ -154,6 +156,13 @@ describe('prepareIngredient', () => {
       const { additionalUOMs } = options
 
       expect(convertUnit(25, 'centiliter', 'milliliter', { additionalUOMs })).toBe(250)
+    })
+
+    it('defines decagrams so that they can be converted', () => {
+      const { options } = prepareIngredient('50 dkg liszt', { unitsOfMeasure })
+      const { additionalUOMs } = options
+
+      expect(convertUnit(50, 'decagram', 'gram', { additionalUOMs })).toBe(500)
     })
 
     it.each([
@@ -572,7 +581,7 @@ describe('prepareIngredient', () => {
         prepareIngredient('1 kg', { unitsOfMeasure, language }).options.additionalUOMs
 
       expect(units('de')).toBe(units('de-CH'))
-      expect(units('en')).toBe(units('pl'))
+      expect(units('en')).toBe(units('tr'))
       expect(units('de')).not.toBe(units('en'))
     })
   })

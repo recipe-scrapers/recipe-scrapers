@@ -477,6 +477,8 @@ numbers are read in the recipe's language:
 | `간장 3큰술`            | any        | 3        | `tablespoon` | `간장`          |
 | `양파 반 개` (half)     | any        | 0.5      | `piece`      | `양파`          |
 | `3 tép tỏi`             | any        | 3        | `clove`      | `tỏi`           |
+| `50 dkg liszt`          | any        | 50       | `decagram`   | `liszt`         |
+| `3 ст. л. сахара`       | any        | 3        | `tablespoon` | `сахара`        |
 | `适量 盐` ("to taste")  | any        | `null`   | `null`       | `适量 盐`       |
 
 Short units such as `EL` and `cl`, a half on its own such as `meia`, and numbers
@@ -487,8 +489,9 @@ such as `1.200` are only read in the language the page declares, or in
 A word for how full a spoon or cup is, such as "heaping" or "level", moves to the
 end of the description, and so does "ish" beside an amount or its unit.
 
-Centiliters get the unit ID `centiliter`, which `parse-ingredient` doesn't have.
-To convert it with `convertUnit`, pass on the `additionalUOMs` that
+Centiliters and decagrams (10 grams, common in Polish and Hungarian recipes) get
+the unit IDs `centiliter` and `decagram`, which `parse-ingredient` doesn't have.
+To convert them with `convertUnit`, pass on the `additionalUOMs` that
 `prepareIngredient` returns.
 
 Your own `parse-ingredient` options win. If you redefine a unit in
@@ -657,17 +660,22 @@ against at least one real recipe page:
 | Dutch      |       ✓       |   ✓    |      ✓      |        ✓         |
 | French     |       ✓       |   ✓    |      ✓      |        ✓         |
 | German     |       ✓       |   ✓    |      ✓      |        ✓         |
+| Greek      |               |        |             |        ✓         |
+| Hungarian  |       ✓       |   ✓    |             |        ✓         |
 | Italian    |       ✓       |   ✓    |      ✓      |        ✓         |
 | Japanese   |               |   ✓    |             |        ✓         |
 | Korean     |               |        |             |        ✓         |
+| Polish     |               |   ✓    |             |        ✓         |
 | Portuguese |       ✓       |   ✓    |      ✓      |        ✓         |
+| Russian    |               |        |             |        ✓         |
 | Slovak     |               |   ✓    |      ✓      |        ✓         |
 | Swedish    |       ✓       |   ✓    |      ✓      |        ✓         |
 | Vietnamese |       ✓       |   ✓    |             |        ✓         |
 
 Finnish, Norwegian and Spanish ingredient units are recognized too, and so are
-Korean times, yields and step labels and Vietnamese step labels, but they
-haven't been checked against a real page yet.
+Greek, Korean and Russian times, yields and step labels, Polish times and step
+labels, and Vietnamese step labels. These are covered by unit tests only, because
+none of our sample recipe pages depends on them yet.
 
 A written time is `null` when it holds a number that isn't recognized as time,
 and a yield whose unit isn't recognized keeps the page's wording. So does one

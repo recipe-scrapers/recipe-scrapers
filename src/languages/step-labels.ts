@@ -1,5 +1,6 @@
 import { stepLabelWords as da } from './da'
 import { stepLabelWords as de } from './de'
+import { stepLabelWords as el } from './el'
 import { stepLabelWords as en } from './en'
 import { stepLabelWords as es } from './es'
 import { stepLabelWords as fi } from './fi'
@@ -8,7 +9,9 @@ import { stepLabelWords as it } from './it'
 import { stepCounterWords as koCounters } from './ko'
 import { stepLabelWords as nl } from './nl'
 import { stepLabelWords as no } from './no'
+import { stepLabelWords as pl } from './pl'
 import { stepLabelWords as pt } from './pt'
+import { stepLabelWords as ru } from './ru'
 import { stepLabelWords as sk } from './sk'
 import { stepLabelWords as sv } from './sv'
 import type {
@@ -40,6 +43,9 @@ export const STEP_LABEL_WORDS: readonly StepLabelWords[] = [
   sk,
   zh,
   vi,
+  pl,
+  el,
+  ru,
 ]
 
 /** The Step Label words that go around the number, of every language that has them. */

@@ -129,8 +129,8 @@ describe('Language Vocabularies', () => {
     }
 
     for (const [id, words] of INGREDIENT_UNIT_WORDS.flatMap(Object.entries<readonly string[]>)) {
-      // `prepareIngredient` defines centiliters, which the parser doesn't have.
-      expect([...Object.keys(unitsOfMeasure), 'centiliter']).toContain(id)
+      // `prepareIngredient` defines the two units that the parser doesn't have.
+      expect([...Object.keys(unitsOfMeasure), 'centiliter', 'decagram']).toContain(id)
 
       for (const word of words) {
         expect([word, units.get(word) ?? id]).toEqual([word, id])
