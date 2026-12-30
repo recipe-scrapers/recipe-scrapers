@@ -1,7 +1,7 @@
 {
   "author": "Brdr. Price",
   "description": "Sprød mørdejsbund, et lag smægtende, blød karamel og endelig et lag chokolade. Disse kagesnitter er svære at holde fingrene fra! Del dem med dine kære, eller spis dem allesammen selv og tag konsekvensen med badevægten senere…",
-  "yields": null,
+  "yields": "cirka 16 styks",
   "siteName": "DR",
   "category": [],
   "cookTime": null,
@@ -85,9 +85,6 @@
     {
       "name": null,
       "items": [
-        {
-          "value": "Opskriften giver cirka 16 styks, afhængig af størrelsen."
-        },
         {
           "value": "I en foodprocessor kommes mel, farin, maizena og salt. Kør til alt er blandet."
         },
