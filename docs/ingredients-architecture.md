@@ -101,7 +101,8 @@ parsing is disabled.
    becomes "450-500 g", "1 càc et demie" becomes "1 1/2 càc")
 4. writes a hyphen inside an amount, or between it and its unit, as a space
    ("2-1/2 cups", "3-pound"), and moves a word for how full the unit is to the
-   end ("1 scant cup flour" becomes "1 cup flour (scant)")
+   end ("1 scant cup flour" becomes "1 cup flour (scant)"), and "ish" too
+   ("1/4-ish cup honey" becomes "1/4 cup honey (ish)")
 5. turns on `partialUnitMatching` only for a unit of several words, such as
    "c. à soupe", because it looks for units anywhere in the text
 6. chooses `decimalSeparator` from the line's first number that has a point or

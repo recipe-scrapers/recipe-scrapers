@@ -1,5 +1,6 @@
 import {
   DECLARED_INGREDIENT_UNIT_WORDS,
+  INGREDIENT_ABOUT_ENDINGS,
   INGREDIENT_AMOUNT_WORDS,
   INGREDIENT_FILL_WORDS,
   INGREDIENT_HALF_WORDS,
@@ -81,6 +82,8 @@ interface UnitVocabulary {
   countOrMixed: RegExp
   /** An amount with a word for how full its unit is: "1 scant cup", "scant 1/2 cup". */
   filled: RegExp
+  /** An amount, or an amount and its unit, that "ish" makes approximate. */
+  approximate: RegExp
   /** What follows a half that belongs to the unit before it: "de cannelle", or nothing. */
   afterUnitHalf: RegExp
   /** A half on its own, as in "meia xícara". Only for a language that has them. */
@@ -329,6 +332,8 @@ function buildVocabulary(
     wordPattern(names.filter((name) => !isUnspaced(name)).map(escaped))
   const spacedUnit = spacedUnits(allNames.map(([name]) => name))
   const sizeUnit = spacedUnits(allNames.flatMap(([name, type]) => (type === 'count' ? [] : name)))
+  // In "1 small-ish onion" the ending is about the size, not the amount.
+  const amountUnit = spacedUnits(allNames.flatMap(([name, type]) => (type === 'other' ? [] : name)))
   const allHalves = Object.values(INGREDIENT_HALF_WORDS)
   const joiner = wordPattern(allHalves.flatMap(({ joiners }) => joiners))
   const anyHalf = wordPattern(allHalves.flatMap(({ halves }) => halves))
@@ -336,6 +341,7 @@ function buildVocabulary(
   const halfAfter = wordPattern(allHalves.flatMap(({ halvesAfter = [] }) => halvesAfter))
   const partitive = wordPattern(allHalves.flatMap(({ partitives = [] }) => partitives))
   const fill = wordPattern(INGREDIENT_FILL_WORDS.flat())
+  const about = `(?:\\(${HYPHENS}?)?(?<about>${wordPattern(INGREDIENT_ABOUT_ENDINGS.flat())})(?![\\p{L}\\p{N}])\\)?`
   // English is not one of the languages with declared words, so it has none.
   const ownHalves = INGREDIENT_HALF_WORDS[language]
   const notName = ownHalves?.names ? `(?!${wordPattern(ownHalves.names)}(?!\\p{L}))` : ''
@@ -362,6 +368,10 @@ function buildVocabulary(
     countOrMixed: new RegExp(`^\\s*\\d+\\s+${part}${HYPHENS}(?=\\p{L})`, 'u'),
     filled: new RegExp(
       `^\\s*(?:(?<amount>${amount})\\s+(?!${spacedUnit}(?!\\p{L}))(?<fill>${fill})|(?<fillBefore>${fill})\\s+(?<amountAfter>${amount}))\\s+(?=(?<unit>${spacedUnit})(?!\\p{L}))`,
+      'iu',
+    ),
+    approximate: new RegExp(
+      `^\\s*(?<amount>${amount}(?:\\s*(?:${fill}\\s+)?${amountUnit}(?=[\\s(]|${HYPHENS}))?)\\s*${HYPHENS}?${about}${HYPHENS}?\\s*`,
       'iu',
     ),
     half:
@@ -744,6 +754,19 @@ function fillLast(
   return `${amount ?? amountAfter} ${line.slice(match[0].length).trimEnd()} (${fill ?? fillBefore})`
 }
 
+/**
+ * Moves an ending that makes the amount approximate to the end of the line, as
+ * `fillLast` does: "1/4 cup honey (ish)" for "1/4-ish cup honey".
+ */
+function aboutLast(line: string, { approximate }: UnitVocabulary): string {
+  const match = approximate.exec(line)
+  if (!match) return line
+
+  const { amount = '', about = '' } = match.groups ?? {}
+
+  return `${[amount, line.slice(match[0].length).trimEnd()].filter(Boolean).join(' ')} (${about})`
+}
+
 interface PhrasedLine {
   text: string
   /** The unit of several words that the line has, if any. */
@@ -814,7 +837,10 @@ export function prepareIngredient(
   const isMeasured = options.descriptionMeasurements ?? false
   const written = isOneLine
     ? fillLast(
-        amountInDigits(withoutHyphens(line, vocabulary, isMeasured), vocabulary, language),
+        aboutLast(
+          amountInDigits(withoutHyphens(line, vocabulary, isMeasured), vocabulary, language),
+          vocabulary,
+        ),
         vocabulary,
         options.ignoreUOMs,
       )

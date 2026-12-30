@@ -7,6 +7,7 @@ import { unitsOfMeasure } from 'parse-ingredient'
 import { DURATION_WORDS } from '../durations'
 import {
   DECLARED_INGREDIENT_UNIT_WORDS,
+  INGREDIENT_ABOUT_ENDINGS,
   INGREDIENT_AMOUNT_WORDS,
   INGREDIENT_FILL_WORDS,
   INGREDIENT_HALF_WORDS,
@@ -30,6 +31,7 @@ const LANGUAGES_DIR = path.resolve(import.meta.dir, '..')
 const COMBINED = {
   declaredIngredientUnitWords: Object.values(DECLARED_INGREDIENT_UNIT_WORDS),
   durationWords: DURATION_WORDS,
+  ingredientAboutEndings: INGREDIENT_ABOUT_ENDINGS,
   ingredientAmountWords: INGREDIENT_AMOUNT_WORDS,
   ingredientFillWords: INGREDIENT_FILL_WORDS,
   ingredientHalfWords: Object.values(INGREDIENT_HALF_WORDS),

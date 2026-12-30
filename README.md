@@ -466,6 +466,7 @@ numbers are read in the recipe's language:
 | `1 and 1/2 cups flour`  | any        | 1.5      | `cup`        | `flour`         |
 | `2-1/2 cups flour`      | any        | 2.5      | `cup`        | `flour`         |
 | `1 scant cup flour`     | any        | 1        | `cup`        | `flour (scant)` |
+| `1/4-ish cup honey`     | any        | 0.25     | `cup`        | `honey (ish)`   |
 | `2- to 3-pound chicken` | any        | 2 to 3   | `pound`      | `chicken`       |
 | `3-pound chicken`       | any        | 3        | `pound`      | `chicken`       |
 | `2 à 3 dl de lait`      | any        | 2 to 3   | `deciliter`  | `de lait`       |
@@ -484,7 +485,7 @@ such as `1.200` are only read in the language the page declares, or in
 `muỗng`, stays in the description.
 
 A word for how full a spoon or cup is, such as "heaping" or "level", moves to the
-end of the description.
+end of the description, and so does "ish" beside an amount or its unit.
 
 Centiliters get the unit ID `centiliter`, which `parse-ingredient` doesn't have.
 To convert it with `convertUnit`, pass on the `additionalUOMs` that

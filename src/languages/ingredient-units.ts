@@ -10,6 +10,7 @@ import {
   undottedIngredientUnitWords as deUndotted,
 } from './de'
 import {
+  ingredientAboutEndings as enAbout,
   ingredientFillWords as enFill,
   ingredientHalfWords as enHalf,
   ingredientUnitWords as en,
@@ -63,6 +64,7 @@ import {
   ingredientUnitWords as sv,
 } from './sv'
 import type {
+  IngredientAboutEndings,
   IngredientAmountWords,
   IngredientFillWords,
   IngredientHalfWords,
@@ -164,3 +166,6 @@ export const INGREDIENT_AMOUNT_WORDS: readonly IngredientAmountWords[] = [
 
 /** The words for how full a spoon or cup is, of every language that has them. */
 export const INGREDIENT_FILL_WORDS: readonly IngredientFillWords[] = [enFill]
+
+/** The endings that make an amount approximate, of every language that has them. */
+export const INGREDIENT_ABOUT_ENDINGS: readonly IngredientAboutEndings[] = [enAbout]

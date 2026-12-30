@@ -378,6 +378,36 @@ describe('prepareIngredient', () => {
     })
   })
 
+  describe('"ish" beside an amount', () => {
+    it.each<[string, ...Expected]>([
+      ['1/4-ish cup Honey', 0.25, 'cup', 'Honey (ish)'],
+      ['1/4 ish cup honey', 0.25, 'cup', 'honey (ish)'],
+      ['1/4 cup-ish honey', 0.25, 'cup', 'honey (ish)'],
+      ['2-ish cups flour', 2, 'cup', 'flour (ish)'],
+      ['10-ish basil leaves', 10, null, 'basil leaves (ish)'],
+      ['12ish cherry tomatoes', 12, null, 'cherry tomatoes (ish)'],
+      ['2 cups (ish) flour', 2, 'cup', 'flour (ish)'],
+      ['1-1/2-ish cups milk', 1.5, 'cup', 'milk (ish)'],
+      ['2 to 3-ish cups flour', [2, 3], 'cup', 'flour (ish)'],
+      ['3-ish-pound chicken', 3, 'pound', 'chicken (ish)'],
+      ['1 heaping cup-ish flour', 1, 'cup', 'flour (ish) (heaping)'],
+      ['1 cup-ish', 1, 'cup', '(ish)'],
+    ])('reads the amount and unit of "%s"', (line, quantity, unit, description) => {
+      expect(read(line, 'en')).toEqual([quantity, unit, description])
+    })
+
+    it.each([
+      '1 small-ish onion',
+      '2 large-ish carrots',
+      '1 cup sweet-ish wine',
+      '2 cups fish stock',
+      '1 fish',
+      '2 dish towels',
+    ])('leaves "%s" as it is', (line) => {
+      expect(prepareIngredient(line, { unitsOfMeasure, language: 'en' }).text).toBe(line)
+    })
+  })
+
   describe('scripts without spaces', () => {
     it.each<[string, ...Expected]>([
       ['五花肉500克', 500, 'gram', '五花肉'],
