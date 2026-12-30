@@ -59,8 +59,8 @@ export async function fetchLatestCommit(): Promise<string> {
  * Downloads the test data of `commit`, unless it is in the cache, and returns its
  * directory, which has one folder per Host. Other commits leave the cache.
  */
-export async function downloadTestData(commit: string): Promise<string> {
-  const target = path.join(CACHE_DIR, commit)
+export async function downloadTestData(commit: string, cacheDir = CACHE_DIR): Promise<string> {
+  const target = path.join(cacheDir, commit)
   const testData = path.join(target, `recipe-scrapers-${commit}`, TEST_DATA)
   if (existsSync(target)) return testData
 
@@ -69,8 +69,8 @@ export async function downloadTestData(commit: string): Promise<string> {
   const archive = new Bun.Archive(await response.blob())
 
   // Renamed when complete, so an interrupted download is not taken for a full one.
-  const partial = path.join(CACHE_DIR, 'partial')
-  await rm(CACHE_DIR, { recursive: true, force: true })
+  const partial = path.join(cacheDir, 'partial')
+  await rm(cacheDir, { recursive: true, force: true })
   await archive.extract(partial, { glob: `*/${TEST_DATA}/**` })
   await rename(partial, target)
 
