@@ -1,0 +1,81 @@
+{
+  "author": "sofie",
+  "description": null,
+  "yields": "2 servings",
+  "siteName": "Recette Plus : Découvrez toutes les recettes de cuisine française et du monde",
+  "category": ["Plat principal"],
+  "cookTime": 75,
+  "prepTime": 20,
+  "totalTime": 95,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": ["1 Four", "1 Set 3 poêles", "1 Dénoyauteur", "1 Balance de cuisine"],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [
+    "Pignons de poulet à la crème",
+    "oignon jaune",
+    "tomate",
+    "beurre",
+    "huile dolive",
+    "pignons",
+    "crème liquide",
+    "poulet en sauce",
+    "facile",
+    "bon marché"
+  ],
+  "canonicalUrl": "https://www.recette.plus/recettes/plat-principal/2330-pignons-de-poulet-a-la-creme.html",
+  "host": "recette.plus",
+  "language": "fr",
+  "title": "Pignons de poulet à la crème",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1 Oignon jaune"
+        },
+        {
+          "value": "2 Tomate"
+        },
+        {
+          "value": "10 g Beurre"
+        },
+        {
+          "value": "1 cuillère à soupe Huile d'olive"
+        },
+        {
+          "value": "4 Pignons"
+        },
+        {
+          "value": "20 cl Crème liquide"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Faites rôtir les pignons au four dans du beurre pendant 1 h."
+        },
+        {
+          "value": "Émincez l'oignon et faites-le revenir dans une poêle avec un peu d'huile d'olive et mettre de côté."
+        },
+        {
+          "value": "Une fois cuit, mettre les pignons de poulet dans la poêle avec le beurre, et les pignons qui sortent du four."
+        },
+        {
+          "value": "Ensuite ajoutez la crème, les tomates coupées en dés et les oignons cuits auparavant. Laissez mijoter 15 min le temps que les tomates se ramollissent."
+        },
+        {
+          "value": "Servir chaud accompagné par exemple de pommes de terre sautées."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.recette.plus/uploads/posts/2023-08/urecipes_d00e2528110cb18d8c3b33b0e0cf0b6a.webp"
+}

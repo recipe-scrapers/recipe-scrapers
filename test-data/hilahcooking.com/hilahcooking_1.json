@@ -1,0 +1,106 @@
+{
+  "author": "Hilah Johnson",
+  "description": "Chicken and waffles is a festive and heartily unhealthy breakfast or brunch recipe! Try my version with boneless chicken and maple syrup.",
+  "yields": "4 servings",
+  "siteName": "Hilah Cooking",
+  "category": [],
+  "cookTime": 15,
+  "prepTime": null,
+  "totalTime": 15,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": {
+    "value": 4.5,
+    "count": 2
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://hilahcooking.com/chicken-and-waffles/",
+  "host": "hilahcooking.com",
+  "language": "en-US",
+  "title": "Chicken and Waffles",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "4 boneless, skinless chicken thighs"
+        },
+        {
+          "value": "2 tablespoons maple syrup"
+        },
+        {
+          "value": "1 teaspoon Tabasco sauce"
+        },
+        {
+          "value": "1 teaspoon salt"
+        },
+        {
+          "value": "1/2 teaspoon pepper"
+        },
+        {
+          "value": "1/2 teaspoon dried thyme"
+        },
+        {
+          "value": "2 eggs"
+        },
+        {
+          "value": "1/2 cup buttermilk"
+        },
+        {
+          "value": "1 cup flour"
+        },
+        {
+          "value": "1 tablespoon cornstarch"
+        },
+        {
+          "value": "1/2 cup frying oil (peanut, canola, shortening, alrd, etc)"
+        },
+        {
+          "value": "Waffles"
+        },
+        {
+          "value": "Maple syrup"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Marinate the chicken in the maple syrup, Tabasco, salt, pepper, and thyme for 30 minutes to an hour. (Make your waffle batter now and set it aside.)"
+        },
+        {
+          "value": "Whisk together egg and buttermilk in a shallow bowl."
+        },
+        {
+          "value": "Combine flour and cornstarch in another bowl."
+        },
+        {
+          "value": "Drain excess marinade from chicken. Dip in egg, then flour, and lay in a single layer on a plate or baking sheet. Allow to sit for 10-15 minutes."
+        },
+        {
+          "value": "Heat oil in a skillet to 350ºF."
+        },
+        {
+          "value": "Fry chicken for 3-4 minutes on each side until dark golden brown and cooked through. To check, pierce with a knife tip and if juices run clear, you’re good!"
+        },
+        {
+          "value": "Drain on paper. Sprinkle with a little salt. Set aside."
+        },
+        {
+          "value": "Cook waffle batter in your waffle iron according to manufacturer’s directions."
+        },
+        {
+          "value": "Serve chicken on top of waffles with maple syrup."
+        }
+      ]
+    }
+  ],
+  "image": "https://hilahcooking.com/wp-content/uploads/2013/08/chicken-and-waffles-hilah-cooking.jpg"
+}

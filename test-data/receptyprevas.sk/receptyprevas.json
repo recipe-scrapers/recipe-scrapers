@@ -1,0 +1,126 @@
+{
+  "author": "Martina",
+  "description": "Tip pre vás. Na prípravu parených buchiet môžeme zvoliť aj múku špaldovú, pridáme jej však menej, lebo je hutnejšia. Pri bezlepkovej verzii pridáme múku bez lepku, vhodnú na kysnuté cesto.",
+  "yields": "4 servings",
+  "siteName": "Recepty pre Vás",
+  "category": [
+    "Bezmäsitá strava",
+    "Detské recepty",
+    "Hlavné jedlá",
+    "Klasické jedlá",
+    "Múčne jedlá"
+  ],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 120,
+  "cuisine": ["Slovenská"],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "servingSize": "1",
+    "calories": "790"
+  },
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.receptyprevas.sk/recepty/buchty-na-pare-babickin-recept-na-parene-buchty/",
+  "host": "receptyprevas.sk",
+  "language": "sk-SK",
+  "title": "Buchty na pare, babičkin RECEPT na parené buchty",
+  "ingredients": [
+    {
+      "name": "NA KVÁSOK",
+      "items": [
+        {
+          "value": "0.5 ks Čerstvé droždie"
+        },
+        {
+          "value": "1 dl Mlieko"
+        },
+        {
+          "value": "1 PL Kryštálový cukor"
+        }
+      ]
+    },
+    {
+      "name": "NA CESTO",
+      "items": [
+        {
+          "value": "500 g Polohrubá múka"
+        },
+        {
+          "value": "1 dl Minerálka"
+        },
+        {
+          "value": "1 dl Mlieko"
+        },
+        {
+          "value": "2 PL Kryštálový cukor"
+        },
+        {
+          "value": "1 ks Vajce"
+        },
+        {
+          "value": "2 PL Olej"
+        },
+        {
+          "value": "1 štipka Soľ"
+        }
+      ]
+    },
+    {
+      "name": "NA NÁPLŇ",
+      "items": [
+        {
+          "value": "16 ML Lekvár"
+        }
+      ]
+    },
+    {
+      "name": "NA POLIATIE",
+      "items": [
+        {
+          "value": "100 g Maslo"
+        }
+      ]
+    },
+    {
+      "name": "NA POSÝPKU",
+      "items": [
+        {
+          "value": "Granko"
+        },
+        {
+          "value": "Kakao"
+        },
+        {
+          "value": "Práškový cukor"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Kvások. Do vlažného mlieka pridáme cukor a nadrobené čerstvé droždie. Dôkladne premiešame, aby sa droždie s cukrom rozpustili. Kvások necháme vzísť, po 5 minútach sa urobí hustá pena. Do väčšej misky pridáme suroviny na cesto a kvások, vypracujeme pružné cesto. Cesto posypeme múkou a prikryjeme utierkou."
+        },
+        {
+          "value": "Cesto necháme na teplejšom mieste kysnúť približne hodinu, aby zdvojnásobilo objem. Tak ho preložíme na múkou vysypanú pracovnú dosku, rozvaľkáme na hrúbku 1 cm. Ostrým nožom nakrájame štvorce veľkosti cca 5x5 cm. Do každého štvorca pridáme 1 lyžičku lekváru, konce dôkladne stlačíme, otočíme spojom dole."
+        },
+        {
+          "value": "Keď všetky buchty pripravíme, prvé kusy môžeme pariť, lebo už nakysli. Do hrnca nalejeme vodu, vložíme paráčik. Vody pridáme toľko, aby nepresahovala paráčik, bola 1 cm pod paráčikom. Na paráčik položíme papier na pečenie alebo ho potrieme olejom. Hrniec prikryjeme pokrievkou, necháme vodu zovrieť, urobí sa para."
+        },
+        {
+          "value": "Vložíme buchty, nie príliš blízko seba, lebo parením narastú. Dávame pozor, para vie popáliť. Buchty paríme 8-10 minút. Potom pokrievku pomaly odstránime, aby nám kvapky pary nekvapli na buchty, a tak nepľasli. Opatrne ich vyberieme na tanier, popicháme ostrou špajdlou alebo ihlou. Na kvalitnej panvici opražíme maslo."
+        },
+        {
+          "value": "Hotové buchty podávame ešte teplé, posypané s obľúbenými posýpkami - kakaovou, makovou či orechovou, poliate voňavým opraženým maslom. Ak buchty budeme konzumovať neskôr, potrieme ich olejom a prikryjeme, aby nevyschli. Keď vychladnú, môžeme ich zamraziť, a túto sladkú pochúťku máme hotovú raz-dva."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.receptyprevas.sk/wp-content/uploads/2022/05/buchty_na_pare.jpg"
+}

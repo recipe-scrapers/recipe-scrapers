@@ -1,0 +1,129 @@
+{
+  "author": "Abuelas Cuban Counter",
+  "description": null,
+  "yields": "10 servings",
+  "siteName": "Abuela's Cuban Counter",
+  "category": ["Desserts", "Thanksgiving"],
+  "cookTime": 30,
+  "prepTime": 15,
+  "totalTime": 45,
+  "cuisine": ["American"],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "calories": "300 cal"
+  },
+  "dietaryRestrictions": [],
+  "keywords": [
+    "abuelau0026#039;s",
+    "dessert",
+    "dessert ideas",
+    "easy recipes",
+    "hosting",
+    "hosting thanksgiving",
+    "thanksgiving",
+    "tradition",
+    "traditional"
+  ],
+  "canonicalUrl": "https://abuelascounter.com/pecan-pie-bars/",
+  "host": "abuelascounter.com",
+  "language": "en-US",
+  "title": "Pecan Pie Bars",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1 cup unsalted butter, softened at room temperature"
+        },
+        {
+          "value": "2 cups of all-purpose flour"
+        },
+        {
+          "value": "½ cup of granulated sugar"
+        },
+        {
+          "value": "¼ teaspoon of fine sea salt"
+        },
+        {
+          "value": "½ teaspoon of vanilla bean powder"
+        }
+      ]
+    },
+    {
+      "name": "For the Filling",
+      "items": [
+        {
+          "value": "2 cups of chopped pecans"
+        },
+        {
+          "value": "2 cups of whole pecans"
+        },
+        {
+          "value": "6 tablespoons of unsalted butter, melted"
+        },
+        {
+          "value": "1 cup of maple syrup"
+        },
+        {
+          "value": "1 tablespoon of vanilla extract"
+        },
+        {
+          "value": "1 tablespoon of bourbon"
+        },
+        {
+          "value": "½ teaspoon of vanilla bean powder"
+        },
+        {
+          "value": "3 eggs"
+        },
+        {
+          "value": "3/4 cup of light brown sugar"
+        },
+        {
+          "value": "2 teaspoons of cornstarch"
+        },
+        {
+          "value": "Maldon salt"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Preheat the oven to 350 degrees. Line a 9*13 baking pan with parchment paper. You want some of the paper to hang off the sides. Then spray with oil."
+        },
+        {
+          "value": "In a bowl, whisk together the flour, sugar, salt and vanilla bean powder. When it’s all combined, add the softened butter. Press the butter into the flour mixture. The mixture should be crumbly."
+        },
+        {
+          "value": "Dump the mixture into the baking pan and gently press it down. You can use the bottom of a glass or measuring cup to even everything out."
+        },
+        {
+          "value": "Bake for 12-15 minutes until it is golden brown. Then set on a rack to cool."
+        },
+        {
+          "value": "While the crust is cooling make the filling."
+        },
+        {
+          "value": "In a bowl, mix together the eggs, brown sugar, maple syrup, corn starch, butter, vanilla powder, vanilla extract, salt. Beat with an electric mixer until the sugar is completely dissolved into the eggs. It will take a couple minutes."
+        },
+        {
+          "value": "Add the pecans to the mixture. The pecans should be coated completely."
+        },
+        {
+          "value": "Pour the mixture over the crust. Bake for 25 minutes or until it is completely set. You can stick a toothpick inside to be sure it’s ready."
+        },
+        {
+          "value": "Remove from the oven and cool over a wire rack for at least one hour. Once it is cool cut into square or rectangular bars."
+        }
+      ]
+    }
+  ],
+  "image": "https://abuelascounter.com/wp-content/uploads/2023/11/Pecan-Bars-Recipe-2.jpeg"
+}

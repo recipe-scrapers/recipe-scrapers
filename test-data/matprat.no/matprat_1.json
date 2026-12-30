@@ -1,0 +1,151 @@
+{
+  "author": "MatPrat",
+  "description": "Butter chicken – eller murgh makhani som retten heter på indisk – er en av de mest kjente indiske curryrettene. Hovedingrediens er er kylling marinert i yoghurt og krydder. Vi bruker kyllingfilet eller lårfilet, som er mørt og saftig. Basmatiris eller ferske nanbrød serveres til.",
+  "yields": "6 servings",
+  "siteName": "MatPrat",
+  "category": ["Kyllingfilet", "Gryter"],
+  "cookTime": 80,
+  "prepTime": 80,
+  "totalTime": 160,
+  "cuisine": ["Internasjonal"],
+  "cookingMethod": null,
+  "rating": {
+    "value": 4.82,
+    "count": 240
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [
+    "Butter chicken",
+    "smørkylling",
+    "kylling",
+    "murgh makhani",
+    "curry",
+    "gurkemeie",
+    "indisk",
+    "indisk gryte",
+    "basmatiris",
+    "koriander"
+  ],
+  "canonicalUrl": "https://www.matprat.no/oppskrifter/gjester/butter-chicken---indisk-smorkylling/",
+  "host": "matprat.no",
+  "language": "no",
+  "title": "Butter chicken - indisk smørkylling",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1 stk. kylling (ca. 1300 g)"
+        },
+        {
+          "value": "4 båter hvitløk"
+        },
+        {
+          "value": "0,5 ss revet frisk ingefær"
+        },
+        {
+          "value": "2 ss sitronsaft"
+        }
+      ]
+    },
+    {
+      "name": "Marinade",
+      "items": [
+        {
+          "value": "1 dl gresk yoghurt"
+        },
+        {
+          "value": "0,5 ss chilipulver (helst indisk)"
+        },
+        {
+          "value": "1 ss garam masala"
+        },
+        {
+          "value": "1 ss rapsolje eller sennepsolje"
+        }
+      ]
+    },
+    {
+      "name": "Smør- og tomatcurry",
+      "items": [
+        {
+          "value": "100 g cashewnøtter"
+        },
+        {
+          "value": "8 stk. tomat"
+        },
+        {
+          "value": "2 ss nøytral olje"
+        },
+        {
+          "value": "4 båter finhakket hvitløk"
+        },
+        {
+          "value": "0,5 ss revet frisk ingefær"
+        },
+        {
+          "value": "0,5 ss chilipulver (helst indisk)"
+        },
+        {
+          "value": "2 stk. hel kardemomme"
+        },
+        {
+          "value": "2 ts hel bukkehornkløver"
+        },
+        {
+          "value": "2 ss flytende honning"
+        },
+        {
+          "value": "1 stk. grønn chili"
+        },
+        {
+          "value": "2 ss smør"
+        },
+        {
+          "value": "1 dl fløte"
+        },
+        {
+          "value": "0,5 potte frisk koriander"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Fjern skinnet på kyllingen og tørk den godt. Kutt dype snitt i kjøttet på hele kyllingen. Finhakk hvitløk og bland med revet ingefær og sitronsaft, og gni kyllingen godt inn med blandingen. Dryss over litt salt. Sett kaldt i 20 minutter."
+        },
+        {
+          "value": "Bland sammen chilipulver, garam masala, olje og yoghurt. Tørk kyllingen med litt kjøkkenpapir og gni den godt inn med yoghurtblandingen. Plasser kyllingen på et fat og sett den kaldt i minst 4-6 timer, helst over natten."
+        },
+        {
+          "value": "Stek kyllingen midt i stekeovnen ved 200 °C, eller grill den til den er gyllenbrun og gjennomstekt, ca. 50 min. - 1 time."
+        },
+        {
+          "value": "Avkjøl og plukk kjøttet av beina i store biter."
+        },
+        {
+          "value": "Lag smør- og tomatcurry: Bløtlegg cashewnøtter i litt lunkent vann i minst 30 minutter. Hell av vannet og mos nøttene i hurtigmikser eller med stavmikser. Sett til side."
+        },
+        {
+          "value": "Del tomater i biter. Varm en sauteringspanne med olje og fres tomater, hvitløk, ingefær, chilipulver, Kardemomme og bukkehornkløver på middels varme til tomatene er helt myke."
+        },
+        {
+          "value": "Tilsett cashewpuré og bruk stavmikser eller hurtigmikser til å finmose sausen. Sil gjerne sausen gjennom en grov sikt for å få ut rester av skall, hvis du vil ha den ekstra fin."
+        },
+        {
+          "value": "Ha sausen tilbake i kjelen og la den småkoke i i noen minutter. Smak til med honning, finhakket grønn chili, salt og pepper. Visp inn fløte og romtemperert smør i den varme sausen."
+        },
+        {
+          "value": "Legg kyllingbitene i sausen og la alt bli gjennomvarmt. Pynt med koriander."
+        }
+      ]
+    }
+  ],
+  "image": "https://images.matprat.no/xftestavbe"
+}

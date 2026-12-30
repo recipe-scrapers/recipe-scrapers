@@ -36,6 +36,10 @@ describe('normalizeString', () => {
     expect(normalizeString('Berg\u00adkäse und Frisch\u00adkäse')).toBe('Bergkäse und Frischkäse')
   })
 
+  it('removes invisible separators', () => {
+    expect(normalizeString('1 orange (in pieces\u2063)')).toBe('1 orange (in pieces)')
+  })
+
   it('keeps zero-width joiners used in emoji sequences', () => {
     expect(normalizeString('chef 👨\u200d🍳')).toBe('chef 👨\u200d🍳')
   })

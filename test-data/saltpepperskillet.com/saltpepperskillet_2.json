@@ -1,0 +1,143 @@
+{
+  "author": "Justin McChesney-Wachs",
+  "description": "Elevate classic bread pudding with a kiss of smoke and decadent bourbon sauce. Cubes of bread soaked in a rich vanilla custard are smoked until golden and puffed.",
+  "yields": "12 servings",
+  "siteName": "Salt Pepper Skillet",
+  "category": [],
+  "cookTime": 60,
+  "prepTime": 10,
+  "totalTime": 70,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": {
+    "value": 5,
+    "count": 1
+  },
+  "equipment": ["Container: disposable aluminum or 12″ cast iron skillet"],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://saltpepperskillet.com/smoked-bread-pudding/",
+  "host": "saltpepperskillet.com",
+  "language": "en-US",
+  "title": "Smoked Bread Pudding",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1 lb brioche bread or croissants"
+        },
+        {
+          "value": "8 large eggs"
+        },
+        {
+          "value": "1 ½ cups heavy whipping cream"
+        },
+        {
+          "value": "3 ½ cups whole milk"
+        },
+        {
+          "value": "2 cups sugar"
+        },
+        {
+          "value": "1/4 tsp kosher salt"
+        },
+        {
+          "value": "1 teaspoon vanilla extract"
+        },
+        {
+          "value": "½ cup raisins"
+        },
+        {
+          "value": "3 tbsp bourbon for soaking the raisins (can use the same bourbon for the sauce)"
+        }
+      ]
+    },
+    {
+      "name": "Bourbon Sauce (Optional)",
+      "items": [
+        {
+          "value": "½ cup butter"
+        },
+        {
+          "value": "¾ cup packed brown sugar"
+        },
+        {
+          "value": "3 tablespoons bourbon (drained from the raisins)"
+        },
+        {
+          "value": "½ cup heavy cream"
+        },
+        {
+          "value": "½ teaspoon ground cinnamon"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": "To make the bread pudding",
+      "items": [
+        {
+          "value": "Dry the Bread: Preheat your smoker to 225° F (107° F). Your oven can also be used for this step."
+        },
+        {
+          "value": "Slice the bread with a sharp serrated knife into 1” cubes."
+        },
+        {
+          "value": "Place the bread cubes into a 13x9\" disposable aluminum roasting pan. Place into the smoker or oven until slightly dried out, about 30-45 minutes (tossing a once or twice so they dry evenly. ) Cool slightly before adding to the custard."
+        },
+        {
+          "value": "While the bread is drying, soak raisins in 3 tbsp bourbon in a small bowl."
+        },
+        {
+          "value": "Make the Custard: In a large bowl, whisk together eggs, milk, cream, sugar, salt, and vanilla until dissolved."
+        },
+        {
+          "value": "Coat the baking dish with butter or spray. Add the dried bread cubes."
+        },
+        {
+          "value": "Drain the raisins, reserving bourbon. Add to custard. Pour over bread, pressing down to soak."
+        },
+        {
+          "value": "For Creamier Pudding: Refrigerate 30 minutes to overnight."
+        },
+        {
+          "value": "Pour the custard over the cubed bread, mixing and pushing down with your hands to fully submerge all of the bread."
+        },
+        {
+          "value": "For a creamier and more flavorful bread pudding: Cover and refrigerate for at least 30 minutes or overnight to allow the bread to fully soak up the custard. (If you are in a hurry, you can skip this step, but it is much better to let it soak)"
+        },
+        {
+          "value": "Preheat smoker to 350°F (176°C). Smoke uncovered 50-70 minutes until puffed and golden brown and internal temperature reaches 170°F (76°C)."
+        },
+        {
+          "value": "Let the bread pudding cool slightly before serving with bourbon sauce or your favorite sauce."
+        }
+      ]
+    },
+    {
+      "name": "To make the bourbon sauce",
+      "items": [
+        {
+          "value": "In a saucepan over medium heat, melt butter with brown sugar, stirring until smooth."
+        },
+        {
+          "value": "Add reserved bourbon and cook 30 seconds."
+        },
+        {
+          "value": "Stir in cream and cinnamon. Simmer 5 minutes, stirring frequently."
+        },
+        {
+          "value": "Add bourbon and cook for 30 seconds before adding the cream and cinnamon. Bring to a simmer, reduce the heat and cook for about 5 minutes, stirring frequently."
+        },
+        {
+          "value": "Keep the sauce warm until ready to serve over bread pudding, or chill and gently re-heat when ready to serve."
+        }
+      ]
+    }
+  ],
+  "image": "https://saltpepperskillet.com/wp-content/uploads/smoked-bread-pudding-recipe-on-plate-overhead.jpg"
+}

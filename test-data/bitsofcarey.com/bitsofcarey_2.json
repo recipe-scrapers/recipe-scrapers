@@ -1,0 +1,118 @@
+{
+  "author": "Carey Erasmus",
+  "description": "A delicious gluten free alternative seasoned with lemon zest and dried herbs.",
+  "yields": "4 servings",
+  "siteName": "Bits of Carey",
+  "category": ["Main Course"],
+  "cookTime": 12,
+  "prepTime": 15,
+  "totalTime": 27,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": ["airfryer"],
+  "reviews": {},
+  "nutrients": {
+    "servingSize": "1 serving",
+    "calories": "679 kcal",
+    "fatContent": "33 g",
+    "saturatedFatContent": "10 g",
+    "unsaturatedFatContent": "8 g",
+    "transFatContent": "0.02 g",
+    "carbohydrateContent": "45 g",
+    "sugarContent": "3 g",
+    "proteinContent": "53 g",
+    "sodiumContent": "1395 mg",
+    "fiberContent": "9 g",
+    "cholesterolContent": "145 mg"
+  },
+  "dietaryRestrictions": [],
+  "keywords": ["chicken", "crispy chicken", "crumbed chicken", "Gluten Free"],
+  "canonicalUrl": "https://bitsofcarey.com/parmesan-polenta-almond-crumbed-chicken/",
+  "host": "bitsofcarey.com",
+  "language": "en-ZA",
+  "title": "Parmesan, Polenta & Almond Crumbed Chicken",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "4 chicken breast fillets (free range)"
+        },
+        {
+          "value": "½ tsp coarse salt (ground)"
+        },
+        {
+          "value": "½ tsp coarse black pepper (ground)"
+        },
+        {
+          "value": "1 egg (large)"
+        },
+        {
+          "value": "45 ml milk"
+        }
+      ]
+    },
+    {
+      "name": "Crumbing",
+      "items": [
+        {
+          "value": "¾ c (180 ml) yellow cornmeal (fine polenta)"
+        },
+        {
+          "value": "¾ c (180 ml) parmesan (finely grated)"
+        },
+        {
+          "value": "½ c (125 ml) almond meal (finely ground almonds)"
+        },
+        {
+          "value": "½ tsp (2.5 ml) coarse salt (ground)"
+        },
+        {
+          "value": "½ tsp (2.5 ml) coarse black pepper (ground)"
+        },
+        {
+          "value": "1 tsp (5 ml) dried rosemary"
+        },
+        {
+          "value": "½ tsp (2.5 ml) dried thyme"
+        },
+        {
+          "value": "1 lemon (zested and cut into wedges)"
+        },
+        {
+          "value": "olive oil (for drizzling)"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Slice the chicken fillets in half to make thinner fillets. By doing it this way, you get 8 pieces of crispy, tender chicken."
+        },
+        {
+          "value": "Season with salt and pepper."
+        },
+        {
+          "value": "Beat the egg and milk together."
+        },
+        {
+          "value": "In a large bowl, mix corn meal, parmesan almond meal, seasoning and lemon zest together until evenly combined."
+        },
+        {
+          "value": "Lightly coat each fillet with the crumb mixture. Then dip into egg mixture followed by a generous coating of crumb mixture. Set aside on a tray, cover and allow to stand for 10 minutes. This can be prepared beforehand and chilled."
+        },
+        {
+          "value": "Airfryer: Place crumbed chicken in the airfryer tray. Do not overcrowd. Drizzle with olive oil and use Airfry setting for 12 minutes or until golden and crispy. Oven Bake: Place on a lined baking tray. Drizzle generously with olive oil and bake for at 200°C for +- 20 - 25 minutes or until golden and crispy."
+        },
+        {
+          "value": "Serve immediately with lemon wedges, salad and sauce of your choice."
+        }
+      ]
+    }
+  ],
+  "image": "https://bitsofcarey.com/wp-content/uploads/2022/08/IMG_4215.jpg"
+}

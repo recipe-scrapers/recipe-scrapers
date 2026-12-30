@@ -1,0 +1,97 @@
+{
+  "author": "Britt // Sund på budget",
+  "description": null,
+  "yields": "4 servings",
+  "siteName": "Sund på budget",
+  "category": ["Kylling", "One pot"],
+  "cookTime": 20,
+  "prepTime": 10,
+  "totalTime": 30,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": {
+    "value": 4,
+    "count": 40
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "calories": "300 kcal",
+    "servingSize": "1 person"
+  },
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://sundpaabudget.dk/one-pot-pasta-med-kyllingekebab/",
+  "host": "sundpaabudget.dk",
+  "language": "da-DK",
+  "title": "One pot pasta med kyllingekebab",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "300 g kyllingekebab"
+        },
+        {
+          "value": "1 spsk olie"
+        },
+        {
+          "value": "2 alm. løg"
+        },
+        {
+          "value": "2 tomater"
+        },
+        {
+          "value": "2 peberfrugter"
+        },
+        {
+          "value": "300 g fuldkornsspaghetti (el. pasta)"
+        },
+        {
+          "value": "125 g flødeost m. hvidløg"
+        },
+        {
+          "value": "7 dl vand"
+        },
+        {
+          "value": "1 bouillonterning"
+        },
+        {
+          "value": "0,5 tsk spidskommen"
+        },
+        {
+          "value": "0,5 tsk paprika (evt. røget)"
+        },
+        {
+          "value": "chili eller cayennepeber efter smag"
+        },
+        {
+          "value": "salt og peber"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Rengør og hak løg, peberfrugt og tomater i tern."
+        },
+        {
+          "value": "Opvarm olie i en stor gryde og svits kyllingekebaben et par minutter. Tilsæt grøntsagerne og lad det svitse med yderligere 2 minutter."
+        },
+        {
+          "value": "Tilsæt spaghetti, flødeost, vand, bouillonterning og krydderier."
+        },
+        {
+          "value": "Lad retten simre ved middelvarme til spaghettien er aldente og vandet er kogt næsten ind til en cremet sauce."
+        },
+        {
+          "value": "Smag til med salt og peber."
+        }
+      ]
+    }
+  ],
+  "image": "https://sundpaabudget.dk/wp-content/uploads/2021/08/20210803123311_IMG_0714.jpg"
+}

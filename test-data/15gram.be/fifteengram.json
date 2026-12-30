@@ -1,0 +1,88 @@
+{
+  "author": null,
+  "description": "We nemen je mee op skivakantie! Of toch naar de après-ski maaltijd. De pompoenblokjes zijn al voorgesneden en mixen we door de saus. Daardoor kleurt die ook mooi oranje!",
+  "yields": "2 servings",
+  "siteName": "15gram",
+  "category": [],
+  "cookTime": 30,
+  "prepTime": null,
+  "totalTime": 30,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["Foodbag", "gehakt", "pasta", "pompoen", "skikost"],
+  "canonicalUrl": "https://15gram.be/",
+  "host": "15gram.be",
+  "language": "nl",
+  "title": "Mac 'n cheese met gehakt en pompoen",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "400 gr pompoenblokjes"
+        },
+        {
+          "value": "1 teentje knoflook"
+        },
+        {
+          "value": "300 gr rund-varkensgehakt"
+        },
+        {
+          "value": "200 gr tortiglioni pasta"
+        },
+        {
+          "value": "150 gr zure room"
+        },
+        {
+          "value": "75 gr geraspte cheddar"
+        },
+        {
+          "value": "olijfolie"
+        },
+        {
+          "value": "zout"
+        },
+        {
+          "value": "zwarte peper"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Breng een ruime pot gezouten water aan de kook voor de pasta."
+        },
+        {
+          "value": "Verwarm de oven voor op 220°C en bedek een bakplaat met bakpapier."
+        },
+        {
+          "value": "Schik de pompoenblokjes op de bakplaat en pers de knoflook erbij. Hussel door elkaar met olijfolie, zout en zwarte peper. Rooster in 20 min. gaar in de oven."
+        },
+        {
+          "value": "Verhit een scheutje olijfolie in een pan op hoog vuur. Bak het gehakt in 6-8 min. Prak met een spatel in \"chunks\", het hoeft niet helemaal fijn te zijn."
+        },
+        {
+          "value": "Kook de pasta volgens de instructies op de verpakking."
+        },
+        {
+          "value": "Schik de geroosterde pompoen in een blender of maatbeker en mix, samen met de zure room en de helft van de geraspte cheddar, tot een gladde saus. Proef en breng op smaak met extra zout of zwarte peper (zie tip)."
+        },
+        {
+          "value": "Giet de pasta af en schik opnieuw in de pot. Meng met de roomsaus en het gehakt. Stort in een ovenschaal en strooi de rest van de kaas erover. Gratineer nog 5-10 min. in de oven voor een mooi kaaskorstje."
+        },
+        {
+          "value": "TIP: Geef de saus wat extra punch met paprikapoeder, chilivlokken of bouillon."
+        }
+      ]
+    }
+  ],
+  "image": "https://image.15gram.be/uploads/recipes/5193_1706264487-1920x1280.jpg"
+}

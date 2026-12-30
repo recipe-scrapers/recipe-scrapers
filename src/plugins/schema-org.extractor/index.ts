@@ -725,7 +725,12 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
 
   /** The Recipe's AggregateRating, resolving an `@id` reference to the full entity. */
   private aggregateRating(): AggregateRating | null {
-    const rating = this.recipe.aggregateRating ?? this.findEntity(this.recipe, 'AggregateRating')
+    const published: unknown = this.recipe.aggregateRating
+    // The property only takes an AggregateRating, so one without a type is still a rating.
+    const rating =
+      isPlainObject(published) && !isBaseType(published)
+        ? { ...published, '@type': 'AggregateRating' }
+        : (published ?? this.findEntity(this.recipe, 'AggregateRating'))
 
     if (!isAggregateRating(rating)) return null
 
@@ -789,7 +794,8 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     const cleanedNutrients = new Map<string, string>()
 
     for (const [key, value] of Object.entries(nutrients)) {
-      if (!key || key.startsWith('@') || !value) continue
+      // `name` names the nutrition entity, often after the recipe.
+      if (!key || key.startsWith('@') || key === 'name' || !value) continue
       cleanedNutrients.set(key, this.getSchemaTextValue(value))
     }
 

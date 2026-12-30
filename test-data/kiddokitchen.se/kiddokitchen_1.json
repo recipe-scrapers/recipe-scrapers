@@ -1,0 +1,86 @@
+{
+  "author": "KiddoKitchen",
+  "description": "Pasta med broccolipesto är ett superlätt recept som passar små som stora. Det finns alternativ för gluten- och äggfri version, så vem som helst kan njuta av detta barnrecept. Koka din favoritpasta, mixa den ångade broccolin med parmesan, vitlök, basilika och olivolja till en pesto, och servera med pastan. Enkel och nyttig - perfekt för lunch eller middag.",
+  "yields": null,
+  "siteName": "KiddoKitchen",
+  "category": ["Plockmat"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 20,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": {
+    "value": 4.4,
+    "count": 13
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [
+    "Plockmat",
+    "10-20 min",
+    "Lätt",
+    "Lunch & Middag",
+    "För hela familjen",
+    "Vegetariskt",
+    "Äggfritt",
+    "Vetefritt",
+    "Glutenfritt",
+    "Nötfritt",
+    "Mejeriprodukter",
+    "Picknick"
+  ],
+  "canonicalUrl": "https://kiddokitchen.se/recept/pasta-med-broccolipesto",
+  "host": "kiddokitchen.se",
+  "language": "sv",
+  "title": "Pasta med broccolipesto",
+  "ingredients": [
+    {
+      "name": "Pesto",
+      "items": [
+        {
+          "value": "75 g Broccoli"
+        },
+        {
+          "value": "0.5 st Vitlöksklyfta"
+        },
+        {
+          "value": "1 dl Parmesan"
+        },
+        {
+          "value": "1 näve Färsk Basilika"
+        },
+        {
+          "value": "2.5 msk Olivolja"
+        },
+        {
+          "value": "Citron"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Koka valfri pasta"
+        },
+        {
+          "value": "Ånga broccolin tills den är mjuk"
+        },
+        {
+          "value": "Mixa den ångade broccolin med resterande ingredienser till peston i en matberedare el mixer. Citronen skall endast vara en skvätt"
+        },
+        {
+          "value": "Smaka av peston och se om man behöver addera något"
+        },
+        {
+          "value": "Blanda med den färdiga pastan"
+        }
+      ]
+    }
+  ],
+  "image": "https://api.kiddokitchen.se/v2/image/legacy/clp07b8j4004el741g5jvc624.jpg?quality=30&width=1000&height=1000&fit=cover"
+}

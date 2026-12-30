@@ -1,0 +1,111 @@
+{
+  "author": null,
+  "description": "Malandrinho, como se quer, saboroso e fresco, graças aos coentros e à hortelã, este arroz de tamboril vai deliciá-lo. Siga a receita e impressione lá em casa.",
+  "yields": "4 servings",
+  "siteName": "Pingo Doce",
+  "category": [],
+  "cookTime": null,
+  "prepTime": 60,
+  "totalTime": 60,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": {
+    "value": 3,
+    "count": 437
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "calories": "761 calories"
+  },
+  "dietaryRestrictions": [],
+  "keywords": ["arroz", "camarão", "marisco", "peixe", "pimento"],
+  "canonicalUrl": "https://www.pingodoce.pt/receitas/arroz-de-tamboril/",
+  "host": "pingodoce.pt",
+  "language": "pt",
+  "title": "Arroz de tamboril",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1 kg tamboril"
+        },
+        {
+          "value": "100 ml azeite"
+        },
+        {
+          "value": "2 unid. cebola grande"
+        },
+        {
+          "value": "5 dente alho"
+        },
+        {
+          "value": "1 q.b. coentros"
+        },
+        {
+          "value": "1 unid. pimento"
+        },
+        {
+          "value": "4 unid. tomate maduro"
+        },
+        {
+          "value": "1 unid. malagueta pequena"
+        },
+        {
+          "value": "3 c. de sopa polpa de tomate"
+        },
+        {
+          "value": "300 g arroz carolino"
+        },
+        {
+          "value": "2 c. de chá sal"
+        },
+        {
+          "value": "1 q.b. pimenta branca"
+        },
+        {
+          "value": "400 g miolo de camarão"
+        },
+        {
+          "value": "40 g manteiga"
+        },
+        {
+          "value": "1 q.b. hortelã"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Coza o tamboril já cortado em cubos. Reserve a água de cozedura."
+        },
+        {
+          "value": "Num tacho largo refogue em azeite as cebolas, os alhos e os coentros picados."
+        },
+        {
+          "value": "Quando a cebola estiver translúcida, junte ao refogado o pimento em tiras, o tomate em cubos e a malagueta picada, envolvendo bem os ingredientes."
+        },
+        {
+          "value": "Dilua a polpa de tomate na água de cozedura do tamboril e vá acrescentando, aos poucos, ao refogado."
+        },
+        {
+          "value": "Depois de lavado, junte o arroz e tempere de sal e pimenta."
+        },
+        {
+          "value": "A meio da cozedura do arroz, adicione o tamboril, previamente cozido, e o miolo de camarão."
+        },
+        {
+          "value": "Por fim, envolva a manteiga, polvilhe com a hortelã picada."
+        },
+        {
+          "value": "Sirva o seu arroz de tamboril com fatias de pão torrado."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.pingodoce.pt/wp-content/uploads/2016/09/arroz-de-tamboril.jpeg"
+}

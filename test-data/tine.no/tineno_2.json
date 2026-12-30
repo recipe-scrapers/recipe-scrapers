@@ -1,0 +1,135 @@
+{
+  "author": "TINE",
+  "description": "En god og rask oppskrift på en kylling tikka masala. Dette er en rett med små smakseksplosjoner som sender tankene til India.",
+  "yields": "4 servings",
+  "siteName": "TINE",
+  "category": ["middag"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 30,
+  "cuisine": ["indisk"],
+  "cookingMethod": null,
+  "rating": {
+    "value": 3.9,
+    "count": 377
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["kylling"],
+  "canonicalUrl": "https://www.tine.no/oppskrifter/middag-og-hovedretter/kylling-og-fjarkre/rask-kylling-tikka-masala",
+  "host": "tine.no",
+  "language": "no",
+  "title": "Rask kylling tikka masala",
+  "ingredients": [
+    {
+      "name": "Ris",
+      "items": [
+        {
+          "value": "4 dl basmatiris"
+        }
+      ]
+    },
+    {
+      "name": "Tikka masala",
+      "items": [
+        {
+          "value": "400 g kyllingfileter"
+        },
+        {
+          "value": "1 ss TINE® Meierismør til steking"
+        },
+        {
+          "value": "1 stk paprika"
+        },
+        {
+          "value": "0.5 dl chili"
+        },
+        {
+          "value": "3 stk vårløk"
+        },
+        {
+          "value": "1 ts hvitløksfedd"
+        },
+        {
+          "value": "1 ss hakket, frisk ingefær"
+        },
+        {
+          "value": "0.5 dl hakket, frisk koriander"
+        },
+        {
+          "value": "2 ts garam masala"
+        },
+        {
+          "value": "3 dl TINE® Lett Crème Fraîche 18 %"
+        },
+        {
+          "value": "3 ss tomatpuré"
+        },
+        {
+          "value": "0.5 ts salt"
+        },
+        {
+          "value": "0.25 ts pepper"
+        }
+      ]
+    },
+    {
+      "name": "Raita",
+      "items": [
+        {
+          "value": "0.5 dl slangeagurk"
+        },
+        {
+          "value": "3 dl TINE® Yoghurt Naturell"
+        },
+        {
+          "value": "0.5 dl frisk mynte"
+        },
+        {
+          "value": "1 ts hvitløksfedd"
+        },
+        {
+          "value": "0.5 ts salt"
+        },
+        {
+          "value": "0.25 ts pepper"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Kok ris etter anvisningen på pakken."
+        }
+      ]
+    },
+    {
+      "name": "Tikka masala",
+      "items": [
+        {
+          "value": "Del kylling i biter. Brun kyllingen i smør i en stekepanne på middels varme."
+        },
+        {
+          "value": "Rens og hakk paprika, chili, vårløk og hvitløk og ha det i stekepannen sammen med kyllingen. Rens og finhakk ingefær og frisk koriander. Krydre med garam masala, koriander og ingefær."
+        },
+        {
+          "value": "Hell i crème fraîche og tomatpuré, og la småkoke i 5 minutter. Smak til med salt og pepper."
+        }
+      ]
+    },
+    {
+      "name": "Raita",
+      "items": [
+        {
+          "value": "Riv agurk og bland den med yoghurt. Hakk mynte og hvitløk og bland det i. Smak til med salt og pepper."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.tine.no/_/recipeimage/w_1080,h_1080,c_fill,x_764,y_430,g_xy_center/recipeimage/yshftxnhdmojzhelrupo.png"
+}

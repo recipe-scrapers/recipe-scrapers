@@ -1,0 +1,102 @@
+{
+  "author": "Neta",
+  "description": null,
+  "yields": "16 servings",
+  "siteName": "Neta Cooks",
+  "category": [],
+  "cookTime": 20,
+  "prepTime": 10,
+  "totalTime": 30,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://netacooks.com/chocolate-vanilla-swirl-muffins/",
+  "host": "netacooks.com",
+  "language": "en-US",
+  "title": "Chocolate Vanilla Swirl Muffins",
+  "ingredients": [
+    {
+      "name": "Muffins dough",
+      "items": [
+        {
+          "value": "2 cups flour"
+        },
+        {
+          "value": "2 tsp baking powder"
+        },
+        {
+          "value": "½ tsp salt"
+        },
+        {
+          "value": "2 large eggs"
+        },
+        {
+          "value": "1 cup sugar"
+        },
+        {
+          "value": "125 gr cream cheese"
+        },
+        {
+          "value": "200 gr greek yogurt"
+        },
+        {
+          "value": "⅓ cup vegetable oil (I used canola)"
+        },
+        {
+          "value": "1 tsp vanilla extract"
+        }
+      ]
+    },
+    {
+      "name": "For the swirl",
+      "items": [
+        {
+          "value": "100 gr dark chocolate"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Preheat oven to 375 °F/195°C. Line muffin pan with muffin liners."
+        },
+        {
+          "value": "Melt the chocolate chips in the microwave in 30 sec intervals, mixing in between until fully melted. Set aside to cool down."
+        },
+        {
+          "value": "To make the muffins"
+        },
+        {
+          "value": "Mix flour, baking powder, and salt in a large bowl."
+        },
+        {
+          "value": "In a separate bowl whisk together sugar and eggs. Add the cream cheese, yogurt, oil, and vanilla, keep whisking until the mixture is pale and fluffy."
+        },
+        {
+          "value": "Fold the wet ingredients into the dry ones, mix well."
+        },
+        {
+          "value": "Pour the melted chocolate on top of muffin dough. With a wooden spoon swirl melted chocolate into batter."
+        },
+        {
+          "value": "Spoon batter into prepared muffin tins, filling about ⅔ of each cup."
+        },
+        {
+          "value": "Place them in the oven and bake for 18-20 minutes or until the toothpick inserted in the center comes out clean."
+        },
+        {
+          "value": "Cool for 5 minutes in the pan then remove muffins and cool on a wire rack."
+        }
+      ]
+    }
+  ],
+  "image": "https://i1.wp.com/netacooks.com/wp-content/uploads/2017/06/IMG_0107.jpg?fit=800%2C1200&ssl=1"
+}

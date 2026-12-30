@@ -1,0 +1,100 @@
+{
+  "author": "Magda",
+  "description": "Lemon Risotto",
+  "yields": "4 servings",
+  "siteName": "Good Food Discoveries",
+  "category": ["Sides", "Dinner"],
+  "cookTime": 25,
+  "prepTime": 5,
+  "totalTime": 30,
+  "cuisine": ["Italian"],
+  "cookingMethod": null,
+  "rating": {
+    "value": 5,
+    "count": 1
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["lemon", "lemon risotto", "parmesan", "risotto"],
+  "canonicalUrl": "https://goodfooddiscoveries.com/lemon-risotto/",
+  "host": "goodfooddiscoveries.com",
+  "language": "en",
+  "title": "Lemon Risotto",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1 1/2 cups (300g) Arborio rice"
+        },
+        {
+          "value": "4 cups (960ml) chicken or vegetable broth"
+        },
+        {
+          "value": "1/2 cup (120ml) dry white wine"
+        },
+        {
+          "value": "1 small onion, finely chopped"
+        },
+        {
+          "value": "2 cloves garlic, minced"
+        },
+        {
+          "value": "1/4 cup (60g) unsalted butter"
+        },
+        {
+          "value": "1/2 cup (60g) grated parmesan cheese"
+        },
+        {
+          "value": "2 tbsp (30ml) extra virgin olive oil"
+        },
+        {
+          "value": "1 lemon, zest and juice"
+        },
+        {
+          "value": "Salt and pepper, to taste"
+        },
+        {
+          "value": "Fresh parsley, for serving"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "In a medium saucepan, heat the broth over low heat until it's warm."
+        },
+        {
+          "value": "In a large saucepan or Dutch oven, heat the olive oil over medium heat. Add the onion and garlic, and sauté until the onion is soft and translucent, about 3-4 minutes."
+        },
+        {
+          "value": "Add the Arborio rice to the pan and stir to coat it in the oil. Cook for 2-3 minutes, stirring occasionally, until the rice is lightly toasted."
+        },
+        {
+          "value": "Add the white wine to the pan and stir until it's absorbed by the rice."
+        },
+        {
+          "value": "Begin adding the warm broth to the rice mixture, one cup at a time, stirring constantly until each cup of broth is absorbed before adding the next. Continue to stir frequently to ensure that the rice doesn't stick to the pan."
+        },
+        {
+          "value": "When the rice is tender and the mixture is creamy, after about 20-25 minutes, remove the pan from heat."
+        },
+        {
+          "value": "Add the butter, parmesan cheese, lemon zest, and lemon juice to the pan and stir until the butter is melted and the cheese is fully incorporated."
+        },
+        {
+          "value": "Season the risotto with salt and pepper to taste. If the risotto is too thick, add additional broth or water, one tablespoon at a time, until it reaches your desired consistency."
+        },
+        {
+          "value": "Serve the lemon risotto hot, garnished with fresh parsley."
+        }
+      ]
+    }
+  ],
+  "image": "https://goodfooddiscoveries.com/wp-content/uploads/2023/03/lemon-parmesan-risotto-3.jpeg"
+}

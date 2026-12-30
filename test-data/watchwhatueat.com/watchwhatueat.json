@@ -1,0 +1,131 @@
+{
+  "author": "Watch What U Eat",
+  "description": "Whole cauliflower head flavored with fresh garlic and herbs and cooked in the pressure cooker. Also, learn to make delicious gravy that compliments this steamed whole cauliflower dish.",
+  "yields": "4 servings",
+  "siteName": "Watch What U Eat",
+  "category": ["Lunch / Dinner", "Main Course"],
+  "cookTime": 15,
+  "prepTime": 10,
+  "totalTime": 25,
+  "cuisine": ["American Inspired"],
+  "cookingMethod": null,
+  "rating": {
+    "value": 4.59,
+    "count": 17
+  },
+  "equipment": ["Instant Pot"],
+  "reviews": {},
+  "nutrients": {
+    "calories": "99 kcal",
+    "carbohydrateContent": "17.9 g",
+    "proteinContent": "5.1 g",
+    "fatContent": "2.9 g",
+    "saturatedFatContent": "1 g",
+    "fiberContent": "6.4 g",
+    "sugarContent": "7.2 g",
+    "servingSize": "1 serving"
+  },
+  "dietaryRestrictions": ["LowFatDiet", "VeganDiet", "VegetarianDiet"],
+  "keywords": ["instant pot cauliflower", "instant pot whole cauliflower"],
+  "canonicalUrl": "https://www.watchwhatueat.com/healthy-instant-pot-cauliflower-head/",
+  "host": "watchwhatueat.com",
+  "language": "en-US",
+  "title": "Healthy Instant Pot Cauliflower With Gravy",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1 large cauliflower head"
+        }
+      ]
+    },
+    {
+      "name": "Marinade",
+      "items": [
+        {
+          "value": "3-4 garlic cloves finely chopped"
+        },
+        {
+          "value": "1 tbsp fresh thyme (or 1 tsp dried)"
+        },
+        {
+          "value": "1 tbsp fresh parsley finely chopped"
+        },
+        {
+          "value": "1/2 tbsp olive oil"
+        },
+        {
+          "value": "1 tbsp lemon juice"
+        },
+        {
+          "value": "1 tsp smoked paprika"
+        },
+        {
+          "value": "salt and pepper"
+        }
+      ]
+    },
+    {
+      "name": "For Gravy",
+      "items": [
+        {
+          "value": "1 onion cut into large pieces"
+        },
+        {
+          "value": "1 tsp oil"
+        },
+        {
+          "value": "2-3 garlic cloves whole"
+        },
+        {
+          "value": "1 1/2 cup vegetable stock"
+        },
+        {
+          "value": "1/2 tsp thyme (or more if fresh)"
+        },
+        {
+          "value": "1/2 tbsp lemon juice"
+        },
+        {
+          "value": "1 tbsp whole wheat flour"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "In a small bowl combine all the ingredients listed under marinade."
+        },
+        {
+          "value": "Cut leaves from the bottom of the cauliflower head. Carefully trim the stem flush without cutting the florets. It will help the cauliflower to sit flat on the trivet."
+        },
+        {
+          "value": "Rub the prepared garlic-herb marinade on the cauliflower head evenly."
+        },
+        {
+          "value": "For the gravy heat oil in saute mode of the Instant Pot. Add onion and whole garlic cloves; cook until translucent."
+        },
+        {
+          "value": "Then add vegetable stock, thyme and lemon juice. Place the trivet into the Instant Pot."
+        },
+        {
+          "value": "Put the whole cauliflower head on the trivet. Cook for 3 min on manual high-pressure mode. Allow pressure to release naturally for 5 min and then quick release the remaining pressure."
+        },
+        {
+          "value": "Carefully transfer the cauliflower to an oven-safe dish or tray. Optionally, broil it 3-4 min in the oven to get a nice crust."
+        },
+        {
+          "value": "Turn on the saute mode in the Instant Pot. Add flour to the gravy base and blend everything using a hand blender until it gets to a smooth consistency. Add salt and pepper according to taste."
+        },
+        {
+          "value": "Cook the gravy for 3-4 min and serve warm with the cooked cauliflower."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.watchwhatueat.com/wp-content/uploads/2018/10/Instant-Pot-Whole-Cauliflower-6.jpg"
+}

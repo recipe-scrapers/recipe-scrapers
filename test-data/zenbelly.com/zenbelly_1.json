@@ -1,0 +1,100 @@
+{
+  "author": "Simone Miller",
+  "description": null,
+  "yields": "20 pieces",
+  "siteName": "zenbelly",
+  "category": ["Dessert"],
+  "cookTime": 30,
+  "prepTime": 10,
+  "totalTime": 40,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": {
+    "value": 5,
+    "count": 4
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.zenbelly.com/gingerbread/",
+  "host": "zenbelly.com",
+  "language": "en-US",
+  "title": "Paleo Gingerbread",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "butter (ghee, or shortening for greasing the pan)"
+        },
+        {
+          "value": "3 cups almond flour"
+        },
+        {
+          "value": "1 1/2 cups tapioca starch (plus more for flouring pan)"
+        },
+        {
+          "value": "1/2 cup coconut flour"
+        },
+        {
+          "value": "1 1/2 teaspoons baking soda"
+        },
+        {
+          "value": "2 teaspoons ground ginger"
+        },
+        {
+          "value": "1 teaspoons ground cinnamon"
+        },
+        {
+          "value": "1/4 teaspoon ground allspice"
+        },
+        {
+          "value": "1/4 teaspoon ground cardamom"
+        },
+        {
+          "value": "1/2 teaspoon finely ground sea salt"
+        },
+        {
+          "value": "1 cup coconut sugar"
+        },
+        {
+          "value": "1 cup molasses (use true molasses if you can find it)"
+        },
+        {
+          "value": "2 teaspoons fresh ginger"
+        },
+        {
+          "value": "1 cup boiling water"
+        },
+        {
+          "value": "4 eggs"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Preheat the oven to 350ºF. Grease a 9×13-inch cake pan."
+        },
+        {
+          "value": "In a large bowl, whisk together the almond flour, tapioca starch, coconut flour, baking soda, ground ginger, cinnamon, allspice, cardamom, and salt."
+        },
+        {
+          "value": "In a medium heat proof bowl, whisk together the coconut sugar, molasses, fresh ginger, and boiling water. Once it’s lukewarm (the molasses and coconut sugar should take the temperature down enough), whisk in the eggs."
+        },
+        {
+          "value": "Pour the wet ingredients into the dry ingredients and whisk until there are no lumps."
+        },
+        {
+          "value": "Pour into the prepared pan and bake for 28-35 minutes*"
+        }
+      ]
+    }
+  ],
+  "image": "https://www.zenbelly.com/wp-content/uploads/2019/01/gingerbread-3-225x225.jpeg"
+}

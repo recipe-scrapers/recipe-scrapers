@@ -1,0 +1,93 @@
+{
+  "author": "Alexandra Harris",
+  "description": "A calamari salad perfect for your next alfresco feast.",
+  "yields": "4 servings",
+  "siteName": "Gourmet Traveller",
+  "category": [],
+  "cookTime": 10,
+  "prepTime": 20,
+  "totalTime": 30,
+  "cuisine": ["Greek"],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["squid"],
+  "canonicalUrl": "https://www.gourmettraveller.com.au/recipe/mains/greek-grilled-calamari-salad/",
+  "host": "gourmettraveller.com.au",
+  "language": "en-AU",
+  "title": "Grilled calamari salad with yoghurt and ouzo dressing",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1.2 kg baby calamari (200gm each), cleaned, hoods and tentacles separated"
+        },
+        {
+          "value": "60 ml (¼ cup) extra-virgin olive oil"
+        },
+        {
+          "value": "2 tbsp oregano leaves, finely chopped"
+        },
+        {
+          "value": "3 oxheart tomatoes, cut into rough"
+        },
+        {
+          "value": "3cm pieces"
+        },
+        {
+          "value": "80 gm (⅓ cup) mixed Greek olives"
+        },
+        {
+          "value": "¼ cup (loosely packed) small basil leaves, plus extra to serve"
+        },
+        {
+          "value": "Pita bread, pickled peppers and baby Greek basil, to serve"
+        }
+      ]
+    },
+    {
+      "name": "Yoghurt and Ouzo Dressing",
+      "items": [
+        {
+          "value": "1 tbsp extra-virgin olive oil"
+        },
+        {
+          "value": "1 tbsp ouzo"
+        },
+        {
+          "value": "70 gm (¼ cup) Greek-style yoghurt"
+        },
+        {
+          "value": "Juice of 1 small lemon"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "To marinate calamari, halve hood lengthways. Place oil and oregano in a small bowl, season to taste and stir to combine. Place calamari hoods and tentacles in a large bowl with half oregano mixture, season to taste and toss gently to coat. Marinate for 1 hour."
+        },
+        {
+          "value": "Meanwhile, for yoghurt and ouzo dressing, combine ingredients in a small bowl, season to taste and stir to combine."
+        },
+        {
+          "value": "Combine tomato and olives in a bowl with remaining oregano mixture. Season to taste and toss to combine."
+        },
+        {
+          "value": "Preheat a lightly greased barbecue or char-grill pan to high. Thread calamari hoods in an “S” shape onto skewers. Cook skewers and tentacles, turning frequently, until charred and cooked (3-5 minutes)."
+        },
+        {
+          "value": "Place tomato salad on a serving platter, arrange calamari on top and scatter with basil. Drizzle with yoghurt and ouzo dressing. Serve with pita bread and pickled peppers, on the side."
+        }
+      ]
+    }
+  ],
+  "image": "https://i0.wp.com/www.gourmettraveller.com.au/wp-content/uploads/sites/10/2024/04/Grilled-calamari-salad-with-yoghurt-and-ouzo-dressing.jpg?fit=1080%2C1080&ssl=1"
+}

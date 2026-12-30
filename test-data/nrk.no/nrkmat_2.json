@@ -1,0 +1,91 @@
+{
+  "author": "Rolf Tikkanen Øygarden i Sørlandssendinga/NRK P1",
+  "description": "Det er mange grunner til å nyte kikertsuppe med eple og karri. Suppen varmer godt i kroppen, den er stappfull av proteiner, kjernesunn og den koster ikke mer enn en tyggegummipakke!",
+  "yields": "2 servings",
+  "siteName": "NRK",
+  "category": ["Middag"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": null,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["Suppe", "Grønnsaker"],
+  "canonicalUrl": "https://www.nrk.no/mat/kikertsuppe-med-eple-og-karri--1.14384193",
+  "host": "nrk.no",
+  "language": "nb-NO",
+  "title": "Kikertsuppe med eple og karri",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1 stor gul løk"
+        },
+        {
+          "value": "2 hvitløkfedd"
+        },
+        {
+          "value": "3 ts karripulver"
+        },
+        {
+          "value": "5 dl kyllingbuljong"
+        },
+        {
+          "value": "1,5 boks ferdig kokte kikerter"
+        },
+        {
+          "value": "1 grønt eple"
+        },
+        {
+          "value": "limejuice"
+        },
+        {
+          "value": "salt"
+        },
+        {
+          "value": "pepper"
+        },
+        {
+          "value": "2 ss finhakket bladpersille"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Sett på en kasserolle på medium temperatur og ha i litt olje."
+        },
+        {
+          "value": "Hakk løk og hvitløk grovt, la det surre i oljen. Tilsett karripulveret."
+        },
+        {
+          "value": "Ha i kikertene og bland godt."
+        },
+        {
+          "value": "Slå over kyllingbuljong, og kok opp suppen."
+        },
+        {
+          "value": "La suppen koke i cirka 6–7 minutter."
+        },
+        {
+          "value": "Kjør suppen helt glatt med en stavmikser, ha den tilbake i kjelen og varm opp."
+        },
+        {
+          "value": "Kutt et eple i terninger."
+        },
+        {
+          "value": "Ha suppen i dype skåler, ringle over litt olivenolje, saften av en presset lime, salt og pepper. Topp suppen med finhakket grønt eple og bladpersille. Dersom du har litt røykt paprikapulver, kan du gjerne gi suppen et fint lite dryss."
+        }
+      ]
+    }
+  ],
+  "image": "https://gfx.nrk.no/N4ehJVVfjwllrjaJIVPlEwDrxwjw_2UhedQNN4ad9Pxw.jpg"
+}

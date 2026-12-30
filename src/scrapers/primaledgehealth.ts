@@ -1,6 +1,7 @@
 import { AbstractScraper, type ScraperExtractors } from '@/abstract-scraper'
 import { NoIngredientsFoundException } from '@/exceptions'
 import type { RecipeFields } from '@/types/recipe.interface'
+import { removeMojibake } from '@/utils/ingredients'
 
 /**
  * Primal Edge Health's Recipe JSON-LD carries mojibake before vulgar
@@ -22,9 +23,6 @@ export class PrimalEdgeHealth extends AbstractScraper {
       throw new NoIngredientsFoundException()
     }
 
-    return prevValue.map((group) => ({
-      ...group,
-      items: group.items.map((item) => ({ ...item, value: item.value.replaceAll('\u00c2', '') })),
-    }))
+    return removeMojibake(prevValue)
   }
 }

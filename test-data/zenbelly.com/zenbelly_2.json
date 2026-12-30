@@ -1,0 +1,125 @@
+{
+  "author": "zenbelly",
+  "description": null,
+  "yields": "4 servings",
+  "siteName": "zenbelly",
+  "category": ["fish and seafood"],
+  "cookTime": 10,
+  "prepTime": 30,
+  "totalTime": 40,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": {
+    "value": 5,
+    "count": 1
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["fish", "tacos", "AIP"],
+  "canonicalUrl": "https://www.zenbelly.com/crispy-fish-tacos/",
+  "host": "zenbelly.com",
+  "language": "en-US",
+  "title": "Crispy Fish Tacos",
+  "ingredients": [
+    {
+      "name": "for the fish",
+      "items": [
+        {
+          "value": "1/2 can coconut milk"
+        },
+        {
+          "value": "Juice of one lime"
+        },
+        {
+          "value": "4 cloves Garlic, minced"
+        },
+        {
+          "value": "1 teaspoon Salt"
+        },
+        {
+          "value": "1 teaspoon Onion powder"
+        },
+        {
+          "value": "1/4 teaspoon Oregano"
+        },
+        {
+          "value": "1 1/2 pounds firm fleshed fish such as mahi, cod, halibut"
+        },
+        {
+          "value": "1 cup Beth Blends flour blend"
+        },
+        {
+          "value": "tortillas and sliced avocado, for serving"
+        }
+      ]
+    },
+    {
+      "name": "for the slaw",
+      "items": [
+        {
+          "value": "1/2 head green or purple cabbage, shredded"
+        },
+        {
+          "value": "1 handful cilantro leaves and stems, chopped"
+        },
+        {
+          "value": "juice of one lime"
+        },
+        {
+          "value": "1/2 teaspoon ground coriander (optional)"
+        },
+        {
+          "value": "pinch salt"
+        }
+      ]
+    },
+    {
+      "name": "for the mango salsa",
+      "items": [
+        {
+          "value": "2 cups diced mango (thawed from frozen)"
+        },
+        {
+          "value": "1/2 large shallot, roughly chopped"
+        },
+        {
+          "value": "1 jalapeño, seeds and membrane removed if preferred, roughly chopped (optional)"
+        },
+        {
+          "value": "small handful cilantro leaves and stems"
+        },
+        {
+          "value": "juice of one lime"
+        },
+        {
+          "value": "pinch salt"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": "for the fish",
+      "items": [
+        {
+          "value": "In a medium bowl, combine the marinade ingredients (coconut milk, lime juice, garlic, salt, onion powder, and oregano."
+        },
+        {
+          "value": "Slice the fish into strips about 1-inch wide and add to the bowl. Set aside while you prep the rest of the tacos, or around 30 minutes."
+        },
+        {
+          "value": "After the fish has marinaded, set up a dredging station – a wide shallow bowl or plate with the flour, and an empty plate to place the dredged fish. Pull the fish out of the marinade, allowing the excess to drip off and roll in the flour."
+        },
+        {
+          "value": "Heat a large skillet over medium-high heat and add a good layer of oil. Once it’s shimmering, add the fish and cook for a minute or two on each side, or until browned on all sides and cooked through. Remove to a wire rack-lined baking sheet or several layers of paper towels."
+        },
+        {
+          "value": "Assemble tacos by placing a couple pieces of the fish on a warmed tortilla and top with slaw, salsa, and sliced avocado"
+        }
+      ]
+    }
+  ],
+  "image": "https://www.zenbelly.com/wp-content/uploads/2022/03/crispy-fish-tacos-2-scaled-225x225.jpg"
+}

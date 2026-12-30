@@ -1,0 +1,152 @@
+{
+  "author": "Sarah McInerney",
+  "description": "Sweet slaw and smoky mayo give these burgers a gorgeous edge.",
+  "yields": null,
+  "siteName": "Women's Weekly Food",
+  "category": [],
+  "cookTime": 150,
+  "prepTime": null,
+  "totalTime": 150,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.womensweeklyfood.com.au/recipe/dinner/pulled-pork-sliders-32716/",
+  "host": "womensweeklyfood.com.au",
+  "language": "en-AU",
+  "title": "Pulled pork sliders with apple slaw and chipotle mayo",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1.4 kg boneless pork roast shoulder"
+        },
+        {
+          "value": "2 chipotle chillies in adobo sauce (see tips), chopped finely"
+        },
+        {
+          "value": "2 tablespoons adobo sauce from canned chipotle chillies in adobo sauce"
+        },
+        {
+          "value": "¼ cup (25g) smoked paprika"
+        },
+        {
+          "value": "2 tablespoons ground cumin"
+        },
+        {
+          "value": "2 tablespoons ground coriander"
+        },
+        {
+          "value": "2 tablespoons olive oil"
+        },
+        {
+          "value": "2 tablespoons fresh thyme sprigs"
+        },
+        {
+          "value": "2 tablespoons fresh oregano sprigs"
+        },
+        {
+          "value": "330 ml beer"
+        },
+        {
+          "value": "1 cup (250ml) beef stock"
+        },
+        {
+          "value": "4 cloves garlic, bruised, skin on"
+        },
+        {
+          "value": "3 cinnamon sticks"
+        },
+        {
+          "value": "2 tablespoons lime juice"
+        },
+        {
+          "value": "12 mini wholemeal mixed seed bread rolls (580g)"
+        }
+      ]
+    },
+    {
+      "name": "Apple slaw",
+      "items": [
+        {
+          "value": "2 small red delicious apples (260g), unpeeled, cut into matchsticks, reserve cores"
+        },
+        {
+          "value": "1 small fennel bulb (200g), cut into matchsticks, reserve stems and fronds"
+        },
+        {
+          "value": "2 small shallots (50g), peeled (skins reserved), sliced thinly"
+        },
+        {
+          "value": "1 bunch fresh coriander (100g), stems reserved, leaves chopped"
+        },
+        {
+          "value": "1 tablespoon olive oil"
+        },
+        {
+          "value": "1 teaspoon finely grated lime rind"
+        },
+        {
+          "value": "1 tablespoon lime juice"
+        }
+      ]
+    },
+    {
+      "name": "Chipotle mayo",
+      "items": [
+        {
+          "value": "1 egg"
+        },
+        {
+          "value": "½ teaspoon hot English mustard"
+        },
+        {
+          "value": "1 cup (250ml) grape seed oil"
+        },
+        {
+          "value": "1 tablespoon apple cider vinegar"
+        },
+        {
+          "value": "1 chipotle chilli in adobo sauce (see tips), chopped finely"
+        },
+        {
+          "value": "2 tablespoons adobo sauce from canned chipotle chillies in adobo sauce"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Make apple slaw. Place ingredients, including reserved fennel fronds, in a medium bowl; toss gently to combine. Season to taste. Refrigerate until required."
+        },
+        {
+          "value": "Preheat oven to 150°C."
+        },
+        {
+          "value": "Cut pork in half lengthways; pat dry with paper towel. Combine chopped chipotle, adobo sauce, paprika, cumin and ground coriander in a large bowl; add pork, turn to coat. Season."
+        },
+        {
+          "value": "Heat oil in a large 4 litre (16 cup) flameproof baking dish over high heat. Cook pork for 2 minutes each side or until browned. Remove from dish. Wipe dish clean, add any leftover marinade to dish, with thyme, oregano, beer, stock, garlic, cinnamon and reserved off-cuts (from the apple slaw). Bring to the boil; cover, then transfer to oven. Bake pork for 2 hours or until tender."
+        },
+        {
+          "value": "Meanwhile, make chipotle mayo. Blend or process egg and mustard until combined. With the motor operating, add oil, drop by drop at first, then in a thin, steady stream, until mixture thickens. Stir in vinegar, chopped chipotle and adobo sauce. Season to taste."
+        },
+        {
+          "value": "Remove pork from dish. Using two forks, shred meat; place in a medium bowl. Transfer braising liquid to a large deep frying pan. Bring to the boil; boil for 15 minutes or until reduced to 1 cup (250ml). Stir lime juice into reduced liquid; pour over pork, toss to coat."
+        },
+        {
+          "value": "Split rolls in half; divide slaw, pork and mayo among rolls."
+        }
+      ]
+    }
+  ],
+  "image": "https://api.photon.aremedia.net.au/wp-content/uploads/sites/4/2021/09/17/32716/HL0944C14-scaled.jpg?resize=980%2C980"
+}

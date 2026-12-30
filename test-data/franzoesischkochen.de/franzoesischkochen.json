@@ -1,0 +1,105 @@
+{
+  "author": "Aurélie Bastian",
+  "description": "Ein einfaches Rezept mit Schritt-für-Schritt-Fotos und vielen Tipps über das Thema: Tourte mit Feigen und Confit de canard",
+  "yields": null,
+  "siteName": "Französisch Kochen by Aurélie Bastian",
+  "category": ["Fleisch"],
+  "cookTime": 30,
+  "prepTime": 60,
+  "totalTime": 90,
+  "cuisine": ["French"],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [
+    "Fleisch",
+    "Hauptspeisen",
+    "Herbst",
+    "Quiche",
+    "Traditionelle Rezepte",
+    "Weihnachten / Hauptspeisen",
+    "Wintergerichte"
+  ],
+  "canonicalUrl": "https://www.franzoesischkochen.de/tourte-mit-feigen-und-confit-de-canard/",
+  "host": "franzoesischkochen.de",
+  "language": "de-DE",
+  "title": "Tourte mit Feigen und Confit de canard",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "4-5 Feigen"
+        },
+        {
+          "value": "1 Confit de Canard (Brust bei mir oder 2 Keulen)"
+        },
+        {
+          "value": "3 Schalotten"
+        },
+        {
+          "value": "200-250 g Pfifferlingen"
+        },
+        {
+          "value": "1 Nelke"
+        },
+        {
+          "value": "1 Lorbeerblatt"
+        },
+        {
+          "value": "3 Kardamomkapseln"
+        },
+        {
+          "value": "1 TL Kastanien Honig"
+        },
+        {
+          "value": "150 ml Rotwein (optional)"
+        },
+        {
+          "value": "Rosmarin"
+        },
+        {
+          "value": "Thymian"
+        },
+        {
+          "value": "Salz und Pfeffer"
+        },
+        {
+          "value": "1 Rolle Blätterteig (Quadratisch, oder 2 runde)"
+        },
+        {
+          "value": "50 g gehobelte Mandeln"
+        },
+        {
+          "value": "Milch zum Pinseln."
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Die Schalotten schälen und in dünnen Scheiben schneiden...."
+        },
+        {
+          "value": "In einer großen Pfanne 2-3 EL Entenfett (aus den Confit Dose) geben ... und erhitzen... Die Schalotten darin braten und dann das Fleisch geben. 5 Minuten anbraten"
+        },
+        {
+          "value": "In einer kleinen Pfanne die gehobelten Mandeln kurz anbraten. Auf die Seite stellen."
+        },
+        {
+          "value": "Die Feigen in kleinen Scheiben schneiden und in einer Pfanne mit ein bisschen Rotwein (oder Wasser) und dem Kardamom köcheln lassen... dazu noch 1 gute TL Kastanien Honig geben."
+        },
+        {
+          "value": "Den Blätterteig ausrollen, halbieren und in einen 20 cm Ring (oder eine Backform legen). Die Fleisch Pfanne eingeben (das Lorbeerblatt und die Nelken herausfischen) ... Schön plattdrücken, so dass alles passt (wir hatten 1 EL zu viel ... leider leider direkt beim Zubereiten vernascht! )"
+        }
+      ]
+    }
+  ],
+  "image": "https://www.franzoesischkochen.de/wp-content/uploads/2020/09/Tourte-confit-de-canard.jpg"
+}

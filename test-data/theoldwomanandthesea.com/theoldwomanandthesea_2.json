@@ -1,0 +1,141 @@
+{
+  "author": "carolyn rauffer",
+  "description": null,
+  "yields": "4 servings",
+  "siteName": "the Old Woman and the Sea",
+  "category": ["Indian"],
+  "cookTime": 20,
+  "prepTime": 10,
+  "totalTime": 30,
+  "cuisine": ["Dinner"],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "calories": "238 calories",
+    "fatContent": "16.1 g",
+    "saturatedFatContent": "1.9 g",
+    "transFatContent": "0 g",
+    "carbohydrateContent": "9.4 g",
+    "sugarContent": "5.9 g",
+    "proteinContent": "14.1 g",
+    "sodiumContent": "29.9 mg",
+    "fiberContent": "1.4 g",
+    "cholesterolContent": "8.7 mg"
+  },
+  "dietaryRestrictions": [],
+  "keywords": [
+    "tikka masala",
+    "masala",
+    "paneer tikka masala",
+    "vegetarian tikka masala",
+    "how to make tikka masala",
+    "tikka masala paste"
+  ],
+  "canonicalUrl": "https://theoldwomanandthesea.com/paneer-tikka-masala/",
+  "host": "theoldwomanandthesea.com",
+  "language": "en-US",
+  "title": "Paneer Tikka Masala",
+  "ingredients": [
+    {
+      "name": "Tikka Paste",
+      "items": [
+        {
+          "value": "½ TB ground coriander"
+        },
+        {
+          "value": "½ TB ground cumin"
+        },
+        {
+          "value": "2 tsps paprika"
+        },
+        {
+          "value": "1 tsp garam masala"
+        },
+        {
+          "value": "1 tsp dried mint"
+        },
+        {
+          "value": "½ tsp chili powder"
+        },
+        {
+          "value": "¼ tsp ground turmeric"
+        },
+        {
+          "value": "¼ tsp salt"
+        },
+        {
+          "value": "1 lemon, zested & juiced"
+        },
+        {
+          "value": "¼ cup nonfat Greek yogurt"
+        },
+        {
+          "value": "couple drops of red & yellow food coloring (optional for vibrancy)"
+        }
+      ]
+    },
+    {
+      "name": "Tikka Masala",
+      "items": [
+        {
+          "value": "16 oz paneer, cut into bite-sized cubes"
+        },
+        {
+          "value": "¼ cup nonfat Greek yogurt"
+        },
+        {
+          "value": "1 small sweet onion, chopped"
+        },
+        {
+          "value": "1” ginger, finely minced"
+        },
+        {
+          "value": "2 garlic cloves, finely minced"
+        },
+        {
+          "value": "1 small jalapeño, deseeded and finely minced"
+        },
+        {
+          "value": "1 TB tomato paste"
+        },
+        {
+          "value": "1 TB brown sugar"
+        },
+        {
+          "value": "1 cup water"
+        },
+        {
+          "value": "1 TB ghee, divided"
+        },
+        {
+          "value": "handful cilantro, roughly chopped"
+        },
+        {
+          "value": "salt & pepper"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "In a medium bowl, mix together the tikka paste ingredients. Add in the paneer and toss to combine. Refrigerate and let marinate for 1 hour or overnight."
+        },
+        {
+          "value": "When ready, heat ½ tablespoon ghee in a large, nonstick saucepan. Add the onion and lightly salt. Sauté for about 5 minutes, stirring often, or until it starts to turn translucent. Add the garlic, ginger, and jalapeño and sauté an additional minute. Stir in the tomato paste and water and bring to a boil. Reduce the heat and let simmer for 10 minutes or until the sauce has started to thicken slightly. Remove from the heat and let cool slightly before add the sauce to a blender or food processor. Process until smooth."
+        },
+        {
+          "value": "Meanwhile, thread the paneer onto skewers and grill for about 10 minutes, turning frequently, until all sides are golden brown."
+        },
+        {
+          "value": "Return the sauce to the saucepan and stir in the marinade, grilled paneer, brown sugar, and remaining yogurt. Bring to a simmer over medium heat and let simmer for 5 minutes. Season to taste with salt & pepper. Garnish with cilantro and serve over basmati rice or grilled naan. Enjoy!"
+        }
+      ]
+    }
+  ],
+  "image": "https://theoldwomanandthesea.com/wp-content/uploads/2021/07/963E5476-D7CE-471C-B600-99FF767E4266-e1627140885786-225x225.jpeg"
+}

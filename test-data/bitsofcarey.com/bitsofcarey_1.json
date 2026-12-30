@@ -1,0 +1,119 @@
+{
+  "author": "Carey Erasmus",
+  "description": null,
+  "yields": "15 fritters",
+  "siteName": "Bits of Carey",
+  "category": ["Appetizer", "Side Dish", "Snack"],
+  "cookTime": 15,
+  "prepTime": 15,
+  "totalTime": 30,
+  "cuisine": ["Asian"],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": ["1 non stick frying pan"],
+  "reviews": {},
+  "nutrients": {
+    "servingSize": "1 serving",
+    "calories": "97 kcal",
+    "fatContent": "3 g",
+    "saturatedFatContent": "2 g",
+    "unsaturatedFatContent": "0.6 g",
+    "transFatContent": "0.001 g",
+    "carbohydrateContent": "17 g",
+    "sugarContent": "2 g",
+    "proteinContent": "3 g",
+    "sodiumContent": "51 mg",
+    "fiberContent": "1 g",
+    "cholesterolContent": "11 mg"
+  },
+  "dietaryRestrictions": [],
+  "keywords": ["Asian", "Fritters", "Sweetcorn"],
+  "canonicalUrl": "https://bitsofcarey.com/asian-style-sweetcorn-fritters/",
+  "host": "bitsofcarey.com",
+  "language": "en-ZA",
+  "title": "Asian Style Sweetcorn Fritters",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "2 cups (260 g) sweetcorn (canned (drained) or frozen (thawed))"
+        },
+        {
+          "value": "2 spring onions (finely chopped)"
+        },
+        {
+          "value": "½ cup fresh coriander (chopped)"
+        },
+        {
+          "value": "¼ cup mint leaves (chopped)"
+        },
+        {
+          "value": "1 ½ tsp sambal oelek (Garlic chilli paste)"
+        },
+        {
+          "value": "1 lime (zest of)"
+        },
+        {
+          "value": "salt and pepper (to taste)"
+        },
+        {
+          "value": "½ cup (65 g) all purpose flour"
+        },
+        {
+          "value": "¼ cup (30 g) corn flour"
+        },
+        {
+          "value": "1 tsp baking powder"
+        },
+        {
+          "value": "125 ml coconut milk (or milk of your choice)"
+        },
+        {
+          "value": "1 large egg (beaten)"
+        },
+        {
+          "value": "½ tsp fish sauce (optional)"
+        },
+        {
+          "value": "olive oil (to grease pan)"
+        },
+        {
+          "value": "sesame oil (a few drops)"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Mix all the ingredients together until evenly combined. It should resemble a chunky thick batter."
+        },
+        {
+          "value": "Lightly grease non stick pan with olive oil and some sesame oil for flavour."
+        },
+        {
+          "value": "Fry 1 Tbsp portions over moderate heat until golden brown on both sides and the centre in cooked."
+        },
+        {
+          "value": "1 Tbsp portions make 15 fritters, and 2 Tbsp portions make +- 7 large fritters."
+        },
+        {
+          "value": "Place on on kitchen paper towel to absorb excess oil."
+        },
+        {
+          "value": "Serve with a fragrant homemade soy dipping sauce, sweet chilli sauce, sriracha mayo or hot honey."
+        },
+        {
+          "value": "Garnish with extra herbs."
+        },
+        {
+          "value": "Eat immediately!"
+        }
+      ]
+    }
+  ],
+  "image": "https://bitsofcarey.com/wp-content/uploads/2022/07/IMG_1412.jpg"
+}

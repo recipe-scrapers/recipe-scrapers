@@ -1,0 +1,199 @@
+{
+  "author": "Innit Inc",
+  "description": null,
+  "yields": "4 servings",
+  "siteName": "Innit",
+  "category": ["Salads"],
+  "cookTime": 49,
+  "prepTime": 2,
+  "totalTime": 51,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "sugarContent": "18 g",
+    "proteinContent": "32 g",
+    "fiberContent": "11 g",
+    "unsaturatedFatContent": "53 g",
+    "fatContent": "61 g",
+    "cholesterolContent": "0 mg",
+    "calories": "800 kcal",
+    "carbohydrateContent": "34 g",
+    "saturatedFatContent": "8 g",
+    "sodiumContent": "1040 mg"
+  },
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://innit.com/",
+  "host": "innit.com",
+  "language": "en",
+  "title": "Tofu Mixed Greens Salad with Broccoli Beet Mix & Carrot Ginger Dressing",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "2 Carrots"
+        },
+        {
+          "value": "1 piece Ginger"
+        },
+        {
+          "value": "1/2 Orange"
+        },
+        {
+          "value": "1 Tbsp Fresh Chives"
+        },
+        {
+          "value": "2 cups Broccoli"
+        },
+        {
+          "value": "1 lb Precooked Beets"
+        },
+        {
+          "value": "2 Tbsp Italian Parsley"
+        },
+        {
+          "value": "4 cups Spring Mix"
+        },
+        {
+          "value": "2 packages Extra Firm Tofu"
+        },
+        {
+          "value": "1 Tbsp Miso Paste"
+        },
+        {
+          "value": "1/2 tsp Sesame Seed Oil"
+        },
+        {
+          "value": "1/2 Tbsp Honey"
+        },
+        {
+          "value": "1 1/4 tsp Kosher Salt"
+        },
+        {
+          "value": "2/3 cup Olive Oil"
+        },
+        {
+          "value": "2 pinches Black Pepper"
+        },
+        {
+          "value": "1/4 cup Rice Wine Vinegar"
+        },
+        {
+          "value": "1 cup Sunflower Seeds"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": "Preheat",
+      "items": [
+        {
+          "value": "Preheat the oven to 425F."
+        },
+        {
+          "value": "Line sheet pan with foil."
+        }
+      ]
+    },
+    {
+      "name": "Sear Tofu",
+      "items": [
+        {
+          "value": "Drain, pat dry & prepare tofu."
+        },
+        {
+          "value": "Heat pan on high heat for 2 minutes."
+        },
+        {
+          "value": "Cook for 7 min or until golden brown on all sides, seasoning half way."
+        },
+        {
+          "value": "Remove from pan."
+        }
+      ]
+    },
+    {
+      "name": "Bake Broccoli",
+      "items": [
+        {
+          "value": "Toss broccoli with oil & salt."
+        },
+        {
+          "value": "Bake for 22 minutes."
+        }
+      ]
+    },
+    {
+      "name": "Simmer Carrots & Ginger",
+      "items": [
+        {
+          "value": "Prepare ingredients."
+        },
+        {
+          "value": "Pre-heat pan. Add all ingredients; cover with water."
+        },
+        {
+          "value": "Cook until soft, about 5 minutes."
+        }
+      ]
+    },
+    {
+      "name": "Blend Dressing Ingredients",
+      "items": [
+        {
+          "value": "Transfer carrot-ginger mixture to blender."
+        },
+        {
+          "value": "Add orange juice/zest, miso, sesame oil, honey, rice vinegar."
+        },
+        {
+          "value": "Blend until smooth."
+        },
+        {
+          "value": "Let cool in fridge for 10 minutes. Fold in chives & season."
+        }
+      ]
+    },
+    {
+      "name": "Flavor Beets",
+      "items": [
+        {
+          "value": "Toss beets in oil. Season with salt, pepper & parsley."
+        }
+      ]
+    },
+    {
+      "name": "Toast Sunflower Seeds",
+      "items": [
+        {
+          "value": "Combine ingredients."
+        },
+        {
+          "value": "Toast in oven for 5 - 7 min or until golden brown."
+        }
+      ]
+    },
+    {
+      "name": "Mixed Greens",
+      "items": [
+        {
+          "value": "Wash greens & dry."
+        }
+      ]
+    },
+    {
+      "name": "Serve and Enjoy!",
+      "items": [
+        {
+          "value": "Pair with your favorite music!"
+        }
+      ]
+    }
+  ],
+  "image": "https://www.innit.com/meal-service/en-US/images/Meal-Salads%3A%20Blended-Carrot_Ginger_Dressing%2BAssembled-Broccoli_Beet_Mix%2BSeared-Tofu-Diced%2BOlive_Oil%2BPrepared-Mixed_Greens_480x480.png"
+}
