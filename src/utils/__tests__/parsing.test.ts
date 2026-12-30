@@ -107,6 +107,14 @@ describe('parseMinutes', () => {
     expect(() => parseMinutes('-PT5M')).toThrow()
   })
 
+  it('reads a blank part of an ISO 8601 time as none', () => {
+    expect(parseMinutes('PTH30MS')).toBe(30)
+    expect(parseMinutes('PT1HMS')).toBe(60)
+    expect(parseMinutes('PT1H5MS')).toBe(65)
+    expect(() => parseMinutes('PTHM')).toThrow()
+    expect(() => parseMinutes('PTHMS')).toThrow()
+  })
+
   it('parses human-readable minutes', () => {
     expect(parseMinutes('Cooks in 15 M')).toBe(15)
   })
