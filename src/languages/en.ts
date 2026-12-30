@@ -1,5 +1,6 @@
 import type {
   DurationWords,
+  IngredientAboutEndings,
   IngredientFillWords,
   IngredientHalfWords,
   IngredientUnitWords,
@@ -127,3 +128,5 @@ export const ingredientFillWords: IngredientFillWords = [
   'level',
   'generous',
 ]
+
+export const ingredientAboutEndings: IngredientAboutEndings = ['ish']

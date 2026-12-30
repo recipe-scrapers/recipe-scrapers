@@ -159,6 +159,9 @@ export interface IngredientHalfWords {
 /** Words that say how full a spoon or cup is, as in "1 scant cup". */
 export type IngredientFillWords = readonly string[]
 
+/** Endings that make an amount approximate, as in "2-ish cups" and "1 cup-ish". */
+export type IngredientAboutEndings = readonly string[]
+
 /** Words around an ingredient's amount in Chinese, Japanese and Korean. */
 export interface IngredientAmountWords {
   /** Units that stand before the number, as in "大さじ2". */
