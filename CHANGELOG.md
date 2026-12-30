@@ -5,6 +5,38 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.3.0](https://github.com/recipe-scrapers/recipe-scrapers/compare/4.2.0...4.3.0) (2026-12-30)
+
+
+### Features
+
+* **languages:** read Hungarian step labels ([71a812e](https://github.com/recipe-scrapers/recipe-scrapers/commit/71a812e057238d2360c12aee5eb60c8a0d224965))
+* read Polish, Hungarian, Greek and Russian recipes ([5df01e5](https://github.com/recipe-scrapers/recipe-scrapers/commit/5df01e53c0b287abc0589dc83eeaabb78485d188))
+* **scrapers:** add 18 hosts ([b9001c4](https://github.com/recipe-scrapers/recipe-scrapers/commit/b9001c48e8d8c611c2c80002528fbeac067a5328))
+* **scrapers:** add 18 hosts ([af7d578](https://github.com/recipe-scrapers/recipe-scrapers/commit/af7d57866b0ad2fc2bb2579aa9fe5b0871419b22))
+* **scrapers:** add 18 hosts ([#152](https://github.com/recipe-scrapers/recipe-scrapers/issues/152)) ([f109552](https://github.com/recipe-scrapers/recipe-scrapers/commit/f10955208f85ddde17bfae6ae5b10cd55b949eb8))
+* **scrapers:** add 31 hosts ([00771da](https://github.com/recipe-scrapers/recipe-scrapers/commit/00771da5931028bab12181462dcb4209e9267ffe))
+* **scrapers:** add 7 hosts ([5df01e5](https://github.com/recipe-scrapers/recipe-scrapers/commit/5df01e53c0b287abc0589dc83eeaabb78485d188))
+
+
+### Bug Fixes
+
+* **microdata:** keep table cells and list items apart ([71a812e](https://github.com/recipe-scrapers/recipe-scrapers/commit/71a812e057238d2360c12aee5eb60c8a0d224965))
+* **schema-org:** keep a recipe's values when a second block is empty ([5df01e5](https://github.com/recipe-scrapers/recipe-scrapers/commit/5df01e53c0b287abc0589dc83eeaabb78485d188))
+* **schema-org:** read a [@graph](https://github.com/graph) that is an object ([b9001c4](https://github.com/recipe-scrapers/recipe-scrapers/commit/b9001c48e8d8c611c2c80002528fbeac067a5328))
+* **schema-org:** read images without a scheme and yields with a separate unit ([71a812e](https://github.com/recipe-scrapers/recipe-scrapers/commit/71a812e057238d2360c12aee5eb60c8a0d224965))
+* **schema-org:** read steps written as directions ([af7d578](https://github.com/recipe-scrapers/recipe-scrapers/commit/af7d57866b0ad2fc2bb2579aa9fe5b0871419b22))
+* **scrapers:** read the current pages of 19 hosts ([71a812e](https://github.com/recipe-scrapers/recipe-scrapers/commit/71a812e057238d2360c12aee5eb60c8a0d224965))
+* **scrapers:** read the yield on dr.dk instead of listing it as a step ([af7d578](https://github.com/recipe-scrapers/recipe-scrapers/commit/af7d57866b0ad2fc2bb2579aa9fe5b0871419b22))
+* **utils:** read "-ish" amounts in ingredients ([#150](https://github.com/recipe-scrapers/recipe-scrapers/issues/150)) ([993b463](https://github.com/recipe-scrapers/recipe-scrapers/commit/993b46383b9118cf5d0ba35dd64510c2090d69ff))
+* **utils:** read times whose template left parts blank ([71a812e](https://github.com/recipe-scrapers/recipe-scrapers/commit/71a812e057238d2360c12aee5eb60c8a0d224965))
+
+
+### Code Refactoring
+
+* **scrapers:** share helpers for times and line breaks ([#153](https://github.com/recipe-scrapers/recipe-scrapers/issues/153)) ([b42f4e5](https://github.com/recipe-scrapers/recipe-scrapers/commit/b42f4e5e1a9fc1f56c9ae24cee7c43a1fc37bff4))
+* **utils:** share helpers for grouped lines and step numbers ([00771da](https://github.com/recipe-scrapers/recipe-scrapers/commit/00771da5931028bab12181462dcb4209e9267ffe))
+
 ## [4.2.0](https://github.com/recipe-scrapers/recipe-scrapers/compare/4.1.0...4.2.0) (2026-12-30)
 
 
