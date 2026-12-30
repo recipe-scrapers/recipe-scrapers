@@ -1,0 +1,129 @@
+{
+  "author": "przepisy.pl",
+  "description": "Jedni zajadają się plackami ziemniaczanymi posypanymi cukrem, inni z ochotą dodają do nich gęstą, kwaśną śmietanę, a jeszcze inni najbardziej cenią przepisy na placki ziemniaczane polane mięsnym gulaszem. Niewątpliwie najlepsze placki ziemniaczane to te usmażone na złoto, których chrupiąca, lekko przypieczona skórka skrywa miękki i delikatny środek. Niezależnie od tego, jakie dodatki należą do Twoich kulinarnych faworytów, poznaj naszą wersję przyrządzania tych przysmaków. Rumiane placki ziemniaczane to coś zdecydowanie więcej niż tylko potrawa charakterystyczna dla barów mlecznych.",
+  "yields": "8 servings",
+  "siteName": "Przepisy.pl",
+  "category": ["Placki ziemniaczane"],
+  "cookTime": null,
+  "prepTime": 40,
+  "totalTime": 40,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": {
+    "value": 4.42,
+    "count": 117
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["Na co dzień", "Ziemniaki", "Warzywa", "Jajka", "Łagodne", "Bez mięsa"],
+  "canonicalUrl": "https://www.przepisy.pl/przepis/placki-ziemniaczane",
+  "host": "przepisy.pl",
+  "language": "pl-PL",
+  "title": "Placki ziemniaczane",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "ziemniaki 1 kilogram",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "kilogram",
+            "unitOfMeasure": "kilogram",
+            "description": "ziemniaki",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "cebula 1 sztuka",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "sztuka",
+            "description": "cebula",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "jajka 2 sztuki",
+          "parsed": {
+            "quantity": 2,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "sztuki",
+            "description": "jajka",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "Przyprawa w Mini kostkach Czosnek Knorr 1 sztuka",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "sztuka",
+            "description": "Przyprawa w Mini kostkach Czosnek Knorr",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "gałka muszkatołowa 1 szczypta",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "pinch",
+            "unitOfMeasure": "szczypta",
+            "description": "gałka muszkatołowa",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "sól 1 szczypta",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "pinch",
+            "unitOfMeasure": "szczypta",
+            "description": "sól",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "mąka 3 łyżki",
+          "parsed": {
+            "quantity": 3,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "łyżki",
+            "description": "mąka",
+            "isGroupHeader": false
+          }
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Obierz ziemniaki, zetrzyj na tarce. Odsącz masę przez sito. Zetrzyj cebulę na tarce."
+        },
+        {
+          "value": "Dodaj do ziemniaków cebulę, jajka, gałkę muszkatołową oraz mini kostkę Knorr."
+        },
+        {
+          "value": "Wymieszaj wszystko dobrze, dodaj mąkę, aby nadać masie odpowiednią konsystencję."
+        },
+        {
+          "value": "Rozgrzej na patelni olej, nakładaj masę łyżką. Smaż placki z obu stron na złoty brąz i od razu podawaj."
+        }
+      ]
+    }
+  ],
+  "image": "https://s3.przepisy.pl/przepisy3ii/img/variants/800x0/placki-ziemniaczane.jpg"
+}

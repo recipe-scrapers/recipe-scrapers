@@ -14,6 +14,7 @@ import { ALittleBitYummy } from './alittlebityummy'
 import { AlltOmMat } from './alltommat'
 import { AmazingOriental } from './amazingoriental'
 import { AmericasTestKitchen } from './americastestkitchen'
+import { Argiro } from './argiro'
 import { Arla } from './arla'
 import { AtelierDesChefs } from './atelierdeschefs'
 import { Bakels } from './bakels'
@@ -39,6 +40,7 @@ import { Cookomix } from './cookomix'
 import { Cookpad } from './cookpad'
 import { CooksCountry } from './cookscountry'
 import { CooksIllustrated } from './cooksillustrated'
+import { CookTalk } from './cooktalk'
 import { CookWell } from './cookwell'
 import { Costco } from './costco'
 import { Culy } from './culy'
@@ -98,7 +100,9 @@ import { KitchenAidAustralia } from './kitchenaidaustralia'
 import { Kochbucher } from './kochbucher'
 import { KookJij } from './kookjij'
 import { KrollsKorner } from './krollskorner'
+import { KuchniaDomowa } from './kuchniadomowa'
 import { KuchynaLidla } from './kuchynalidla'
+import { KwestiaSmaku } from './kwestiasmaku'
 import { LAtelierDeRoxane } from './latelierderoxane'
 import { LeanAndGreenRecipes } from './leanandgreenrecipes'
 import { LekkerEnSimpel } from './lekkerensimpel'
@@ -107,6 +111,7 @@ import { Maangchi } from './maangchi'
 import { MatPrat } from './matprat'
 import { McCormick } from './mccormick'
 import { MelJoulwan } from './meljoulwan'
+import { Mindmegette } from './mindmegette'
 import { Mob } from './mob'
 import { MundoDeReceitasBimby } from './mundodereceitasbimby'
 import { MyKitchen101 } from './mykitchen101'
@@ -133,6 +138,7 @@ import { PoppyCooks } from './poppycooks'
 import { PopSugar } from './popsugar'
 import { PotatoRolls } from './potatorolls'
 import { PrimalEdgeHealth } from './primaledgehealth'
+import { Przepisy } from './przepisy'
 import { PurpleCarrot } from './purplecarrot'
 import { QuakerOats } from './quakeroats'
 import { Quitoque } from './quitoque'
@@ -159,6 +165,7 @@ import { Smulweb } from './smulweb'
 import { SouthernLiving } from './southernliving'
 import { SpisBedre } from './spisbedre'
 import { StaySnatched } from './staysnatched'
+import { StreetKitchenHu } from './streetkitchenhu'
 import { Sunset } from './sunset'
 import { TasteAtlas } from './tasteatlas'
 import { TasteAU } from './tasteau'
@@ -230,6 +237,7 @@ const customScraperClasses = [
   AlltOmMat,
   AmazingOriental,
   AmericasTestKitchen,
+  Argiro,
   Arla,
   AtelierDesChefs,
   Bakels,
@@ -255,6 +263,7 @@ const customScraperClasses = [
   Cookpad,
   CooksCountry,
   CooksIllustrated,
+  CookTalk,
   CookWell,
   Costco,
   Culy,
@@ -314,7 +323,9 @@ const customScraperClasses = [
   Kochbucher,
   KookJij,
   KrollsKorner,
+  KuchniaDomowa,
   KuchynaLidla,
+  KwestiaSmaku,
   LAtelierDeRoxane,
   LeanAndGreenRecipes,
   LekkerEnSimpel,
@@ -323,6 +334,7 @@ const customScraperClasses = [
   MatPrat,
   McCormick,
   MelJoulwan,
+  Mindmegette,
   Mob,
   MundoDeReceitasBimby,
   MyKitchen101,
@@ -349,6 +361,7 @@ const customScraperClasses = [
   PopSugar,
   PotatoRolls,
   PrimalEdgeHealth,
+  Przepisy,
   PurpleCarrot,
   QuakerOats,
   Quitoque,
@@ -375,6 +388,7 @@ const customScraperClasses = [
   SouthernLiving,
   SpisBedre,
   StaySnatched,
+  StreetKitchenHu,
   Sunset,
   TasteAtlas,
   TasteAU,

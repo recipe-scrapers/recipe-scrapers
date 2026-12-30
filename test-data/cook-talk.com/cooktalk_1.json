@@ -1,0 +1,137 @@
+{
+  "author": "Лариса Ивановна",
+  "description": "Куриная грудка по этому рецепту получается очень сочной (!) и вполне нарядной.",
+  "yields": null,
+  "siteName": "Cook-Talk",
+  "category": ["Птица"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": null,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["курица", "пармезан"],
+  "canonicalUrl": "https://cook-talk.com/?p=3163",
+  "host": "cook-talk.com",
+  "language": "ru-RU",
+  "title": "Курица с сыром пармезан",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "куриное филе без кожи - 4 шт.",
+          "parsed": {
+            "quantity": 4,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "шт.",
+            "description": "куриное филе без кожи",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "молотые белые сухари - 25г",
+          "parsed": {
+            "quantity": 25,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "г",
+            "description": "молотые белые сухари",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "сыр пармезан - 75 г",
+          "parsed": {
+            "quantity": 75,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "г",
+            "description": "сыр пармезан",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "зелёный лук - 2 стебля с листьями",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "зелёный лук - 2 стебля с листьями",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "лимон - 1 шт (цедра и сок)",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "лимон - 1 шт (цедра и сок)",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "сливочное масло - 50г",
+          "parsed": {
+            "quantity": 50,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "г",
+            "description": "сливочное масло",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "петрушка - 2 ст л. мелко нарезанной",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "петрушка - 2 ст л. мелко нарезанной",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "соль, черный перец - по вкусу",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "соль, черный перец - по вкусу",
+            "isGroupHeader": false
+          }
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Разогреть духовку до 190 градусов С."
+        },
+        {
+          "value": "Смешать сухари, растопленное масло, сыр и цедру лимона, натёртые на мелкой тёрке, измельчённый зеленый лук, соль и перец. Обмазать куриное филе этой смесью."
+        },
+        {
+          "value": "Выложить в низкую огнеупорную форму и поместить в духовку на 20 минут."
+        },
+        {
+          "value": "Вынуть филе из формы, выложить на тарелки. Добавить к жидкости, оставшейся в форме, лимонный сок и измельченную петрушку, перемешать, полить полученной подливкой куриное филе и подать немедленно."
+        }
+      ]
+    }
+  ],
+  "image": "https://cook-talk.com/archive/wp-content/uploads/2016/03/1-70.jpg"
+}

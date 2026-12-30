@@ -1,0 +1,152 @@
+{
+  "author": "kwestiasmaku",
+  "description": "To sprawdzony sposób na pieczonego kalafiora :) smakowity w wersji z kurkumą i czarnuszką, ale równie dobry z innym zestawem ziół. Sprawdzą się oregano, rozmaryn, papryka, ale również garam masala oraz przyprawa curry. Warto dodać kurkumę dla koloru. W zasadzie do zapamiętania są tutaj parametry pieczenia, a mianowicie 200 stopni C - 30 minut. Kalafiora pieczemy na dużej blaszce. Kalafiora można posypać po upieczeniu zieleniną, można podać z pokruszoną fetą lub sosem czosnkowym. Sprawdzi się jako przekąska lub dodatek np. do sałatki.",
+  "yields": "2-4 servings",
+  "siteName": "Kwestia Smaku",
+  "category": [
+    "Dodatki",
+    "Kalafior",
+    "Przepisy fit",
+    "Wegańskie",
+    "Wegetariańskie",
+    "Przyjęcia i imprezy"
+  ],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": null,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": {
+    "value": 4.77,
+    "count": 52
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["czarnuszka", "kurkuma"],
+  "canonicalUrl": "https://www.kwestiasmaku.com/przepis/pieczony-kalafior",
+  "host": "kwestiasmaku.com",
+  "language": "pl",
+  "title": "Pieczony kalafior",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1 kalafior",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "kalafior",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "4 łyżki oliwy z pierwszego tłoczenia",
+          "parsed": {
+            "quantity": 4,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "łyżki",
+            "description": "oliwy z pierwszego tłoczenia",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "świeżo zmielony pieprz",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "świeżo zmielony pieprz",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "1 i 1/2 łyżeczki kurkumy",
+          "parsed": {
+            "quantity": 1.5,
+            "quantity2": null,
+            "unitOfMeasureID": "teaspoon",
+            "unitOfMeasure": "łyżeczki",
+            "description": "kurkumy",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "1 łyżeczka czarnuszki",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "teaspoon",
+            "unitOfMeasure": "łyżeczka",
+            "description": "czarnuszki",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "sól morska",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "sól morska",
+            "isGroupHeader": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "do podania",
+      "items": [
+        {
+          "value": "sos czosnkowy lub ser feta",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "sos czosnkowy lub ser feta",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "natka pietruszki",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "natka pietruszki",
+            "isGroupHeader": false
+          }
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Odciąć liście z kalafiora, przekroić na pół i wyciąć nadmiar głąba. Główkę kalafiora rozdzielić na różyczki lub pokroić na cząstki."
+        },
+        {
+          "value": "Położyć na dużej blaszce (np. z wyposażenia piekarnika) wyłożonej papierem do pieczenia. Piekarnik nagrzać do 200 stopni C."
+        },
+        {
+          "value": "Kalafiora polać oliwą, posypać pieprzem, kurkumą i czarnuszką, a następnie dokładnie wymieszać i rozłożyć na całej powierzchni blachy."
+        },
+        {
+          "value": "Wstawić do nagrzanego piekarnika i piec przez 30 minut. Po upieczeniu doprawić solą i posiekaną natką pietruszki."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.kwestiasmaku.com/sites/v123.kwestiasmaku.com/files/pieczony-kalafior-00_1.jpg"
+}

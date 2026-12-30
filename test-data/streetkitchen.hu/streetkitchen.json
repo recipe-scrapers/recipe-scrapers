@@ -1,0 +1,246 @@
+{
+  "author": "Eisler Zsolt",
+  "description": "Ha már unod a rántott patisszont, akkor most íme egy töltött verzió. És van egy jó hírem. Itt még csak a pucolással – ami a patisszonban az egyik legbosszantóbb – sem kell bíbelődnöd.",
+  "yields": "4 servings",
+  "siteName": "Street Kitchen",
+  "category": ["Olcsó ebédek"],
+  "cookTime": 20,
+  "prepTime": 60,
+  "totalTime": 80,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["patisszon", "töltött"],
+  "canonicalUrl": "https://streetkitchen.hu/olcso-receptek/olcso-ebedek/toltott-patisszon/",
+  "host": "streetkitchen.hu",
+  "language": "hu",
+  "title": "Töltött patisszon",
+  "ingredients": [
+    {
+      "name": "A patisszonhoz",
+      "items": [
+        {
+          "value": "1 db patisszon (1 kg/db)",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "piece",
+            "unitOfMeasure": "db",
+            "description": "patisszon (1 kg/db)",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "1 ek só",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "ek",
+            "description": "só",
+            "isGroupHeader": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "A raguhoz",
+      "items": [
+        {
+          "value": "1 ek sertészsír",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "ek",
+            "description": "sertészsír",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "1 fej vöröshagyma (120 g/fej)",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "fej vöröshagyma (120 g/fej)",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "3 gerezd fokhagyma",
+          "parsed": {
+            "quantity": 3,
+            "quantity2": null,
+            "unitOfMeasureID": "clove",
+            "unitOfMeasure": "gerezd",
+            "description": "fokhagyma",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "1 ek sűrített paradicsom",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "ek",
+            "description": "sűrített paradicsom",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "500 g darált sertéshús",
+          "parsed": {
+            "quantity": 500,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "g",
+            "description": "darált sertéshús",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "2 ek daráltpaprika-krém",
+          "parsed": {
+            "quantity": 2,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "ek",
+            "description": "daráltpaprika-krém",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "só, bors",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "só, bors",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "1 mk őrölt kömény",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "mk őrölt kömény",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "1 tk őrölt fűszerpaprika",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "teaspoon",
+            "unitOfMeasure": "tk",
+            "description": "őrölt fűszerpaprika",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "200 ml víz",
+          "parsed": {
+            "quantity": 200,
+            "quantity2": null,
+            "unitOfMeasureID": "milliliter",
+            "unitOfMeasure": "ml",
+            "description": "víz",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "150 g edami sajt",
+          "parsed": {
+            "quantity": 150,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "g",
+            "description": "edami sajt",
+            "isGroupHeader": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "A tálaláshoz",
+      "items": [
+        {
+          "value": "175 g tejföl",
+          "parsed": {
+            "quantity": 175,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "g",
+            "description": "tejföl",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "1 gerezd fokhagyma",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "clove",
+            "unitOfMeasure": "gerezd",
+            "description": "fokhagyma",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "só",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "só",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "4 szál snidling",
+          "parsed": {
+            "quantity": 4,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "szál snidling",
+            "isGroupHeader": false
+          }
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "A töltött patisszon első lépéseként a patisszon belsejét egy kis késsel kifaragjuk. A kieső részt a héjától megszabadítva apró darabokra vágjuk, nekem 200 g jött ki belőle. A patisszont bő, sós, forrásban lévő vízbe tesszük és 20 percig főzzük, majd kivesszük a vízből és félretesszük."
+        },
+        {
+          "value": "Zsírt melegítünk egy serpenyőben. Hozzáadjuk a finomra vágott vöröshagymát és fokhagymát, és közepes hőfokon 5 percig dinszteljük. Beletesszük a sűrített paradicsomot, közepesen erős hőfokon fél perc alatt lepirítjuk, majd rárakjuk a darált húst. 3 perc pirítás után ízesítjük a daráltpaprika-krémmel, sózzuk, borsozzuk, hozzáadjuk a fűszerköményt és az őrölt fűszerpaprikát, elkeverjük, majd felöntjük a vízzel és belerakjuk a korábban kifaragott és felaprított patisszondarabokat. Közepes hőfokon 15 percig főzzük."
+        },
+        {
+          "value": "Az előfőzött patisszon belsejét megsózzuk – óvatosan, mert sós vízben főztük –, belepakoljuk a ragut, a tetejét megszórjuk a reszelt sajttal és betesszük légkeverésen a 180 fokra előmelegített sütőbe kb. 15 percre. Az idő leteltével feltesszük 200 fokra a hőfokot és grillfokozaton 5 perc alatt rápirítunk."
+        },
+        {
+          "value": "Tálaláshoz a tejfölben elkeverjük a zúzott fokhagymát, sózzuk és a sült patisszonnal tálaljuk, amit még megszórunk a frissen aprított snidlinggel."
+        }
+      ]
+    }
+  ],
+  "image": "https://streetkitchen.hu/wp-content/uploads/2024/07/toltott-patisszon-3-scaled.jpg"
+}

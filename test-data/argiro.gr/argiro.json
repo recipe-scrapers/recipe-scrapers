@@ -1,0 +1,311 @@
+{
+  "author": "Αργυρώ Μπαρμπαρίγου",
+  "description": "Παραδοσιακά γεμιστά από την Αργυρώ. Γεμιστά συνταγή με ρύζι, μυρωδικά και πολλά αρώματα. Το πιο ωραίο λαδερό του καλοκαιριού.",
+  "yields": "6 servings",
+  "siteName": "Argiro.gr",
+  "category": [
+    "Χορτοφαγικές - Vegetarian",
+    "Vegan",
+    "Συνταγές από την Πάρο",
+    "Ελληνική Κουζίνα",
+    "Παραδοσιακά φαγητά",
+    "Νηστίσιμα φαγητά",
+    "Καλοκαιρινά φαγητά",
+    "Μεσημεριανό φαγητό",
+    "Μαμαδίστικα φαγητά",
+    "Λαδερά φαγητά",
+    "Νηστεία",
+    "Παραδοσιακή",
+    "Φαγητά",
+    "Video"
+  ],
+  "cookTime": 75,
+  "prepTime": 30,
+  "totalTime": 105,
+  "cuisine": ["Ελληνική Κουζίνα"],
+  "cookingMethod": null,
+  "rating": {
+    "value": 5,
+    "count": 6418
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "calories": "468 kcal",
+    "fatContent": "39.1 γρ.",
+    "carbohydrateContent": "32 γρ.",
+    "proteinContent": "4 γρ."
+  },
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.argiro.gr/recipe/gemista/",
+  "host": "argiro.gr",
+  "language": "el",
+  "title": "Γεμιστά",
+  "ingredients": [
+    {
+      "name": "Για τα λαχανικά",
+      "items": [
+        {
+          "value": "6 ντομάτες ώριμες και σφιχτές μεγάλες",
+          "parsed": {
+            "quantity": 6,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "ντομάτες ώριμες και σφιχτές μεγάλες",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "3 μελιτζάνες φλάσκες μέτριες",
+          "parsed": {
+            "quantity": 3,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "μελιτζάνες φλάσκες μέτριες",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "3 πιπεριές πράσινες",
+          "parsed": {
+            "quantity": 3,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "πιπεριές πράσινες",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "12 αμπελόφυλλα",
+          "parsed": {
+            "quantity": 12,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "αμπελόφυλλα",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "2 κ.σ. φρυγανιά",
+          "parsed": {
+            "quantity": 2,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "κ.σ.",
+            "description": "φρυγανιά",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "1 κ.σ. ζάχαρη",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "κ.σ.",
+            "description": "ζάχαρη",
+            "isGroupHeader": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Για τη γέμιση",
+      "items": [
+        {
+          "value": "1 κολοκυθάκι ψιλοκομμένο",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "κολοκυθάκι ψιλοκομμένο",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "12 κ.σ. ρύζι καρολίνα",
+          "parsed": {
+            "quantity": 12,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "κ.σ.",
+            "description": "ρύζι καρολίνα",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "2 κρεμμύδια ξερά ψιλοκομμένα",
+          "parsed": {
+            "quantity": 2,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "κρεμμύδια ξερά ψιλοκομμένα",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "1⅓ φλ. ελαιόλαδο",
+          "parsed": {
+            "quantity": 1.333,
+            "quantity2": null,
+            "unitOfMeasureID": "cup",
+            "unitOfMeasure": "φλ.",
+            "description": "ελαιόλαδο",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "5 κ.σ. κουκουνάρι",
+          "parsed": {
+            "quantity": 5,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "κ.σ.",
+            "description": "κουκουνάρι",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "5 κ.σ. σταφίδα μαύρη",
+          "parsed": {
+            "quantity": 5,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "κ.σ.",
+            "description": "σταφίδα μαύρη",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "1 ματσ. μαϊντανό",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "bunch",
+            "unitOfMeasure": "ματσ.",
+            "description": "μαϊντανό",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "1 ματσ. δυόσμο",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "bunch",
+            "unitOfMeasure": "ματσ.",
+            "description": "δυόσμο",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "Αλάτι",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "Αλάτι",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "Πιπέρι",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "Πιπέρι",
+            "isGroupHeader": false
+          }
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Πλένουμε τις ντομάτες και κόβουμε μία φέτα από την κορυφή σχηματίζοντας ένα καπάκι. Με ένα κουτάλι αδειάζουμε με προσοχή την ψίχα, φροντίζοντας να αφήσουμε λίγη στη φλούδα ώστε να μην ανοίξουν τα γεμιστά."
+        },
+        {
+          "value": "Πασπαλίζουμε την καθεμία με λίγο αλάτι και ελάχιστη ζάχαρη."
+        },
+        {
+          "value": "Γυρνάμε τις άδειες ντομάτες ανάποδα σε δίσκο, να στραγγίσουν από τα υγρά τους. Αλέθουμε τη σάρκα της ντομάτας στο μπλέντερ."
+        },
+        {
+          "value": "Πλένουμε τις πιπεριές και κόβουμε μία φέτα από την κορυφή τους σχηματίζοντας ένα καπάκι. Αφαιρούμε τα σπόρια και τις λευκές μεμβράνες."
+        },
+        {
+          "value": "Κόβουμε μία λεπτή φέτα από τις μελιτζάνες και με κουτάλι αδειάζουμε την ψίχα τους, την οποία ψιλοκόβουμε."
+        }
+      ]
+    },
+    {
+      "name": "Για τη γέμιση",
+      "items": [
+        {
+          "value": "Ζεσταίνουμε σε βαθύ τηγάνι ½ φλιτζ. ελαιόλαδο και σοτάρουμε το ψιλοκομμένο κρεμμύδι για 2-3 λεπτά."
+        },
+        {
+          "value": "Προσθέτουμε το κολοκύθι και την ψίχα της μελιτζάνας και σοτάρουμε 2-3 λεπτά, να μαραθούν."
+        },
+        {
+          "value": "Ρίχνουμε το ρύζι, το κουκουνάρι και τη σταφίδα και ανακατεύουμε."
+        },
+        {
+          "value": "Περιχύνουμε με τη μισή αλεσμένη ψίχα της ντομάτας και 1 φλιτζ. νερό."
+        },
+        {
+          "value": "Αλατοπιπερώνουμε και σιγοβράζουμε για 5 λεπτά."
+        },
+        {
+          "value": "Αποσύρουμε το μείγμα από τη φωτιά και πασπαλίζουμε με τα ψιλοκομμένα μυρωδικά."
+        },
+        {
+          "value": "Ελέγχουμε τα υγρά του μείγματος, καθώς πρέπει να είναι αρκετά ζουμερό όταν θα γεμίσουμε τα λαχανικά."
+        },
+        {
+          "value": "Γεμίζουμε κάθε λαχανικό μέχρι τα 3/4, γιατί θα φουσκώσει το ρύζι με το ψήσιμο."
+        },
+        {
+          "value": "Τα κλείνουμε με τα καπάκια τους και τα αραδιάζουμε σε βαθύ ταψί, το ένα κοντά στο άλλο."
+        },
+        {
+          "value": "Τυλίγουμε με τα αμπελόφυλλα όση γέμιση περίσσεψε και τη βάζουμε ανάμεσα στα λαχανικά."
+        },
+        {
+          "value": "Χτυπάμε σε ένα μπολ με σύρμα την υπόλοιπη αλεσμένη ψίχα ντομάτας με το υπόλοιπο ελαιόλαδο. Αλατοπιπερώνουμε και με ένα κουτάλι περιχύνουμε τα γεμιστά στο ταψί."
+        },
+        {
+          "value": "Τέλος, ανακατεύουμε την τριμμένη φρυγανιά με τη ζάχαρη και πασπαλίζουμε τα λαχανικά."
+        }
+      ]
+    },
+    {
+      "name": "Για το ψήσιμο",
+      "items": [
+        {
+          "value": "Σκεπάζουμε το ταψί με αντικολλητικό χαρτί και αλουμινόχαρτο και ψήνουμε σε προθερμασμένο φούρνο στους 180°C στις αντιστάσεις, στην κάτω σχάρα για 30 λεπτά."
+        },
+        {
+          "value": "Αφαιρούμε το αντικολλητικό χαρτί και το αλουμινόχαρτο και συνεχίζουμε το ψήσιμο για 45 λεπτά."
+        },
+        {
+          "value": "Σερβίρουμε σε θερμοκρασία δωματίου."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.argiro.gr/wp-content/uploads/2023/08/gemista.jpg"
+}

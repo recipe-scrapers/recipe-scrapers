@@ -1,0 +1,209 @@
+{
+  "author": "Гаспадыня",
+  "description": "Плотные, насыщенные, слегка влажные маффины с контрастирующим вкусом шоколада и сливочного сыра.",
+  "yields": null,
+  "siteName": "Cook-Talk",
+  "category": ["Выпечка", "Кексы и маффины"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": null,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["крим-чиз", "сливочный сыр", "шоколад"],
+  "canonicalUrl": "https://cook-talk.com/?p=10440",
+  "host": "cook-talk.com",
+  "language": "ru-RU",
+  "title": "Шоколадные маффины с крим-чизом",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "140 г муки",
+          "parsed": {
+            "quantity": 140,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "г",
+            "description": "муки",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "150 г сахара",
+          "parsed": {
+            "quantity": 150,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "г",
+            "description": "сахара",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "30 г алкализованного какао-порошка",
+          "parsed": {
+            "quantity": 30,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "г",
+            "description": "алкализованного какао-порошка",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "1/4 ч. л. соли",
+          "parsed": {
+            "quantity": 0.25,
+            "quantity2": null,
+            "unitOfMeasureID": "teaspoon",
+            "unitOfMeasure": "ч. л.",
+            "description": "соли",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "1 ч. л. разрыхлителя",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": "teaspoon",
+            "unitOfMeasure": "ч. л.",
+            "description": "разрыхлителя",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "180 мл теплой воды (около 38 °С)",
+          "parsed": {
+            "quantity": 180,
+            "quantity2": null,
+            "unitOfMeasureID": "milliliter",
+            "unitOfMeasure": "мл",
+            "description": "теплой воды (около 38 °С)",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "80 мл растительного масла",
+          "parsed": {
+            "quantity": 80,
+            "quantity2": null,
+            "unitOfMeasureID": "milliliter",
+            "unitOfMeasure": "мл",
+            "description": "растительного масла",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "2 ст. л. темного рома",
+          "parsed": {
+            "quantity": 2,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "ст. л.",
+            "description": "темного рома",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "200 г полусладких шоколадных чипсов или мелко разломанного шоколада",
+          "parsed": {
+            "quantity": 200,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "г",
+            "description": "полусладких шоколадных чипсов или мелко разломанного шоколада",
+            "isGroupHeader": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "Начинка",
+      "items": [
+        {
+          "value": "240 г сливочного сыра (крим-чиза)",
+          "parsed": {
+            "quantity": 240,
+            "quantity2": null,
+            "unitOfMeasureID": "gram",
+            "unitOfMeasure": "г",
+            "description": "сливочного сыра (крим-чиза)",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "1 желток",
+          "parsed": {
+            "quantity": 1,
+            "quantity2": null,
+            "unitOfMeasureID": null,
+            "unitOfMeasure": null,
+            "description": "желток",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "3 ст. л. сахара",
+          "parsed": {
+            "quantity": 3,
+            "quantity2": null,
+            "unitOfMeasureID": "tablespoon",
+            "unitOfMeasure": "ст. л.",
+            "description": "сахара",
+            "isGroupHeader": false
+          }
+        },
+        {
+          "value": "щепотка соли",
+          "parsed": {
+            "quantity": null,
+            "quantity2": null,
+            "unitOfMeasureID": "pinch",
+            "unitOfMeasure": "щепотка",
+            "description": "соли",
+            "isGroupHeader": false
+          }
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Нагреть духовку до 180 °С. Форму для маффинов на 12 штук или мини-маффинов на 24 штуки смазать маслом и присыпать мукой."
+        },
+        {
+          "value": "Просеять вместе муку, разрыхлитель, соль и какао."
+        },
+        {
+          "value": "Смешать сахар, воду, растительное масло и ром."
+        },
+        {
+          "value": "Соединить сухие ингредиенты и жидкие и быстро перемешать только до однородности. Тесто будет комковатым - это нормально. Вмешать в тесто шоколад."
+        },
+        {
+          "value": "Для начинки взбить крим-чиз, сахар и соль одну минуту на низкой скорости, затем еще две минуты на средне-высокой. Соскрести начинку со стенок миски, добавить желток и взбить на средней скорости еще 30 минут. Как следует перемешать лопаткой."
+        },
+        {
+          "value": "Выкладывать по неполной столовой ложке теста в каждую емкость, затем по чайной ложке с верхом начинки и снова по неполной столовой ложке теста."
+        },
+        {
+          "value": "Выпекать посередине духовки около 12-20 минут (в зависимости от размера емкостей) или пока деревянная палочка, вставленная в центр маффина, не выйдет почти сухой."
+        },
+        {
+          "value": "Остудить в форме 10 минут, затем перевернуть на решетку."
+        }
+      ]
+    }
+  ],
+  "image": "https://cook-talk.com/archive/wp-content/uploads/2020/02/62.jpg"
+}

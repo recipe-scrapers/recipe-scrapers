@@ -1,0 +1,84 @@
+{
+  "author": "MME",
+  "description": "Egy finom Tepsis krumpli céklával és répával ebédre vagy vacsorára? Tepsis krumpli céklával és répával Receptek a Mindmegette.hu Recept gyűjteményében!",
+  "yields": "4 servings",
+  "siteName": "Mindmegette.hu",
+  "category": ["egytálétel", "köret"],
+  "cookTime": 45,
+  "prepTime": null,
+  "totalTime": 45,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [
+    "tepsis",
+    "céklás",
+    "burgonya",
+    "rozmaringos",
+    "vegetáriánus",
+    "klasszikus",
+    "ebéd-vacsora otthonra",
+    "egytálétel",
+    "köret",
+    "krumplis"
+  ],
+  "canonicalUrl": "https://www.mindmegette.hu/tepsis-krumpli-ceklaval-es-repaval.recept/",
+  "host": "mindmegette.hu",
+  "language": "hu",
+  "title": "Tepsis krumpli céklával és répával",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "6 db burgonya"
+        },
+        {
+          "value": "2 db cékla"
+        },
+        {
+          "value": "8 db répa"
+        },
+        {
+          "value": "4 db lilahagyma"
+        },
+        {
+          "value": "6 gerezd fokhagyma"
+        },
+        {
+          "value": "friss rozmaring"
+        },
+        {
+          "value": "só"
+        },
+        {
+          "value": "bors"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "A zöldségeket megpucoljuk és megmossuk."
+        },
+        {
+          "value": "A burgonyát vastagabb szeletekre vágjuk, a répákat hosszában elfelezzük, a lilahagymát félbe vagy negyedbe vágjuk, a céklát szeleteljük, a fokhagymát egészben hagyjuk."
+        },
+        {
+          "value": "Az összes, előkészített zöldséget egy tepsibe tesszük, meglocsoljuk olívaolajjal, sózzuk és borsozzuk, kézzel összeforgatjuk az egészet, majd friss rozmaringot teszünk rá."
+        },
+        {
+          "value": "Lefedjük alufóliával, 180 fokon 20 percig sütjük, majd fólia nélkül, amíg minden zöldség meg nem puhul. Grill funkció esetén az utolsó 5 percben meg is piríthatjuk. Sült húsok mellé kiváló, laktató köret."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.mindmegette.hu/images/283/O/tepsis-ceklas.jpg"
+}
