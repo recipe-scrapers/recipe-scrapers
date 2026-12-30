@@ -1,0 +1,114 @@
+{
+  "author": "mein ZauberTopf",
+  "description": "Dieser Wikinger-Auflauf vereint feine Hackbällchen mit Gemüse in einer köstlichen Sahnesoße. Kein Wunder, dass er bei Familien so beliebt ist. Die Zubereitung mit dem Monsieur Cuisine ist ganz einfach. Er zaubert dir sogar das Hackfleisch für die leckeren Bällchen. Hier unser Rezept, probiere es doch gleich mal aus!",
+  "yields": "6 servings",
+  "siteName": "mein ZauberTopf",
+  "category": ["Monsieur Cuisine"],
+  "cookTime": null,
+  "prepTime": 1,
+  "totalTime": 46,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "calories": "678"
+  },
+  "dietaryRestrictions": [],
+  "keywords": ["Mittagessen"],
+  "canonicalUrl": "https://www.zaubertopf.de/wikinger-auflauf-monsieur-cuisine/",
+  "host": "zaubertopf.de",
+  "language": "de-DE",
+  "title": "Wikinger-Auflauf mit dem Monsieur Cuisine",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "250 g Schweinefleisch, in Stücken"
+        },
+        {
+          "value": "250 g Rindfleisch, in Stücken"
+        },
+        {
+          "value": "1 Ei"
+        },
+        {
+          "value": "1,5 TL mittelscharfer Senf"
+        },
+        {
+          "value": "1 TL edelsüßes Paprikapulver"
+        },
+        {
+          "value": "Salz"
+        },
+        {
+          "value": "frisch gemahlener schwarzer Pfeffer"
+        },
+        {
+          "value": "2 EL Sonnenblumenöl zum Braten"
+        },
+        {
+          "value": "40 g Butter, in Stücken, zzgl. etwas mehr zum Fetten"
+        },
+        {
+          "value": "40 g Weizenmehl Type 405"
+        },
+        {
+          "value": "350 g Sahne"
+        },
+        {
+          "value": "350 g Milch"
+        },
+        {
+          "value": "1 TL getrocknete Kräuter (Thymian, Oregano)"
+        },
+        {
+          "value": "1 Msp. frisch geriebene Muskatnuss"
+        },
+        {
+          "value": "600 g Kartoffeln, in kleinen Würfeln"
+        },
+        {
+          "value": "500 g Hokkaidokürbis, in kleinen Würfeln"
+        },
+        {
+          "value": "200 g Karotten, in kleinen Würfeln"
+        },
+        {
+          "value": "200 g Erbsen (TK)"
+        },
+        {
+          "value": "Petersilie zum Garnieren"
+        },
+        {
+          "value": "Auflaufform (Ø ca. 26 cm)"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Das Fleisch flach in einen Gefrierbeutel geben und für etwa 45 Min. in das Gefrierfach legen."
+        },
+        {
+          "value": "Den Backofen auf 200 °C Ober-/Unterhitze vorheizen. Das angefrorene Fleisch in den Mixbehälter geben und 12 Sek. | Stufe 7 zerkleinern. Je nach gewünschter Feinheit das Fleisch mit dem Spatel nach unten schieben und erneut 10 Sek. | Stufe 7 zerkleinern."
+        },
+        {
+          "value": "Ei, Senf, Paprikapulver, 1,5 TL Salz und 0,5 TL Pfeffer hinzufügen und 25 Sek. | Linkslauf | Stufe 3 vermengen. Aus der Masse 12 Bällchen formen und in einer Pfanne mit dem Öl scharf anbraten. Den Mixtopf spülen."
+        },
+        {
+          "value": "Butter in den Mixbehälter geben und 2 Min. | Stufe 2 | 100 °C erhitzen. Mehl zufügen und 1 Min. | Stufe 2 | 100 °C anschwitzen. Sahne, Milch, Kräuter, 1 TL Salz, 3 Prisen Pfeffer sowie Muskat in den Mixbehälter geben und alles 6 Min. | Stufe 3 | 90 °C aufkochen."
+        },
+        {
+          "value": "Die Soße mit Gemüse und Hackbällchen in die Auflaufform geben und im heißen Ofen ca. 45–50 Min. backen. Anschließend aus dem Ofen nehmen und mit Petersilie garniert servieren."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.zaubertopf.de/wp-content/uploads/2022/10/Wikinger-Auflauf-mit-dem-Monsieur-Cuisine_44778-640x640.jpg"
+}

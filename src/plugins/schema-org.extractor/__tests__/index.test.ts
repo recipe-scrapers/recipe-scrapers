@@ -364,6 +364,28 @@ describe('SchemaOrgPlugin', () => {
     expect(() => placeholderPlugin.extract('rating')).toThrow()
   })
 
+  it('reads step text from the directions inside a HowToStep', () => {
+    const directionsPlugin = new SchemaOrgPlugin(
+      load(
+        `<script type="application/ld+json">{"@type": "Recipe", "name": "Rice", "recipeInstructions": [
+          {"@type": "HowToStep", "itemListElement": {"@type": "HowToDirection", "text": "Rinse the rice."}},
+          {"@type": "HowToStep", "itemListElement": [
+            {"@type": "HowToDirection", "text": "Add water."},
+            {"@type": "HowToDirection", "text": "Boil."}
+          ]},
+          {"@type": "HowToStep", "text": "Serve.", "itemListElement": {"@type": "HowToDirection", "text": "Serve."}}
+        ]}</script>`,
+      ),
+    )
+
+    expect(directionsPlugin.extract('instructions')).toEqual([
+      {
+        name: null,
+        items: [{ value: 'Rinse the rice.' }, { value: 'Add water. Boil.' }, { value: 'Serve.' }],
+      },
+    ])
+  })
+
   it('extracts a rating published without a type', () => {
     const untypedPlugin = new SchemaOrgPlugin(
       load(

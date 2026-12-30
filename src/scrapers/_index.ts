@@ -6,6 +6,7 @@ import type { ScraperOptions } from '@/types/scraper.interface'
 import { AbuelasCounter } from './abuelascounter'
 import { ACoupleCooks } from './acouplecooks'
 import { AHealthySliceOfLife } from './ahealthysliceoflife'
+import { AldiAustralia } from './aldiaustralia'
 import { AldiNord } from './aldinord'
 import { AlltOmMat } from './alltommat'
 import { AmericasTestKitchen } from './americastestkitchen'
@@ -36,12 +37,16 @@ import { DamnDelicious } from './damndelicious'
 import { Delish } from './delish'
 import { DobruChut } from './dobruchut'
 import { DomesticateMe } from './domesticateme'
+import { DonalSkehan } from './donalskehan'
+import { DR } from './dr'
 import { EatSmarter } from './eatsmarter'
 import { Epicurious } from './epicurious'
 import { FattoInCasaDaBenedetta } from './fattoincasadabenedetta'
 import { FineDiningLovers } from './finedininglovers'
+import { FitMenCook } from './fitmencook'
 import { FoodAndWine } from './foodandwine'
 import { FoodFidelity } from './foodfidelity'
+import { FoodNetworkUK } from './foodnetworkuk'
 import { FoodRepublic } from './foodrepublic'
 import { ForksOverKnives } from './forksoverknives'
 import { FranzoesischKochen } from './franzoesischkochen'
@@ -61,12 +66,14 @@ import { JoshuaWeissman } from './joshuaweissman'
 import { JustOneCookbook } from './justonecookbook'
 import { KiddoKitchen } from './kiddokitchen'
 import { KingArthur } from './kingarthur'
+import { KitchenAidAustralia } from './kitchenaidaustralia'
 import { KrollsKorner } from './krollskorner'
 import { LeanAndGreenRecipes } from './leanandgreenrecipes'
 import { LoveAndLemons } from './loveandlemons'
 import { Maangchi } from './maangchi'
 import { MatPrat } from './matprat'
 import { McCormick } from './mccormick'
+import { Mob } from './mob'
 import { MundoDeReceitasBimby } from './mundodereceitasbimby'
 import { MyPlate } from './myplate'
 import { NetaCooks } from './netacooks'
@@ -75,6 +82,9 @@ import { NRK } from './nrk'
 import { NYTimes } from './nytimes'
 import { OkokoRecepten } from './okokorecepten'
 import { OnceUponAChef } from './onceuponachef'
+import { OttolenghiBooks } from './ottolenghibooks'
+import { Panelinha } from './panelinha'
+import { PickUpLimes } from './pickuplimes'
 import { Picnic } from './picnic'
 import { PlatingPixels } from './platingpixels'
 import { PopSugar } from './popsugar'
@@ -85,9 +95,12 @@ import { RealFoodTesco } from './realfoodtesco'
 import { ReceitasNestle } from './receitasnestle'
 import { ReceptyPreVas } from './receptyprevas'
 import { RecettePlus } from './recetteplus'
+import { Rezeptwelt } from './rezeptwelt'
 import { RicettePerBimby } from './ricetteperbimby'
+import { RosannaPansino } from './rosannapansino'
 import { SaboresAjinomoto } from './saboresajinomoto'
 import { SamsungFood } from './samsungfood'
+import { SchoolOfWok } from './schoolofwok'
 import { SimplyRecipes } from './simplyrecipes'
 import { Sizzlefish } from './sizzlefish'
 import { Smulweb } from './smulweb'
@@ -99,9 +112,11 @@ import { TasteAtlas } from './tasteatlas'
 import { TasteAU } from './tasteau'
 import { TasteOfHome } from './tasteofhome'
 import { TastingHistory } from './tastinghistory'
+import { TastyKitchen } from './tastykitchen'
 import { TenThousandRecipe } from './tenthousandrecipe'
 import { TheCleverCarrot } from './theclevercarrot'
 import { TheGlutenFreeAustrian } from './theglutenfreeaustrian'
+import { TheHappyFoodie } from './thehappyfoodie'
 import { TheKitchenMagpie } from './thekitchenmagpie'
 import { TheKitchn } from './thekitchn'
 import { TheModernProper } from './themodernproper'
@@ -112,11 +127,14 @@ import { Tine } from './tine'
 import { TudoGostoso } from './tudogostoso'
 import { TwentyFourKitchen } from './twentyfourkitchen'
 import { Valdemarsro } from './valdemarsro'
+import { Waitrose } from './waitrose'
 import { WeightWatchers } from './weightwatchers'
 import { WholeFoodsMarket } from './wholefoodsmarket'
 import { WilliamsSonoma } from './williamssonoma'
 import { WomensWeeklyFood } from './womensweeklyfood'
 import { Xiachufang } from './xiachufang'
+import { Zaubertopf } from './zaubertopf'
+import { Zeit } from './zeit'
 
 /**
  * Constructor type for scraper classes. Instances type `parse()` and
@@ -141,6 +159,7 @@ const customScraperClasses = [
   AbuelasCounter,
   ACoupleCooks,
   AHealthySliceOfLife,
+  AldiAustralia,
   AldiNord,
   AlltOmMat,
   AmericasTestKitchen,
@@ -171,12 +190,16 @@ const customScraperClasses = [
   Delish,
   DobruChut,
   DomesticateMe,
+  DonalSkehan,
+  DR,
   EatSmarter,
   Epicurious,
   FattoInCasaDaBenedetta,
   FineDiningLovers,
+  FitMenCook,
   FoodAndWine,
   FoodFidelity,
+  FoodNetworkUK,
   FoodRepublic,
   ForksOverKnives,
   FranzoesischKochen,
@@ -196,12 +219,14 @@ const customScraperClasses = [
   JustOneCookbook,
   KiddoKitchen,
   KingArthur,
+  KitchenAidAustralia,
   KrollsKorner,
   LeanAndGreenRecipes,
   LoveAndLemons,
   Maangchi,
   MatPrat,
   McCormick,
+  Mob,
   MundoDeReceitasBimby,
   MyPlate,
   NetaCooks,
@@ -210,6 +235,9 @@ const customScraperClasses = [
   NYTimes,
   OkokoRecepten,
   OnceUponAChef,
+  OttolenghiBooks,
+  Panelinha,
+  PickUpLimes,
   Picnic,
   PlatingPixels,
   PopSugar,
@@ -220,9 +248,12 @@ const customScraperClasses = [
   ReceitasNestle,
   ReceptyPreVas,
   RecettePlus,
+  Rezeptwelt,
   RicettePerBimby,
+  RosannaPansino,
   SaboresAjinomoto,
   SamsungFood,
+  SchoolOfWok,
   SimplyRecipes,
   Sizzlefish,
   Smulweb,
@@ -234,9 +265,11 @@ const customScraperClasses = [
   TasteAU,
   TasteOfHome,
   TastingHistory,
+  TastyKitchen,
   TenThousandRecipe,
   TheCleverCarrot,
   TheGlutenFreeAustrian,
+  TheHappyFoodie,
   TheKitchenMagpie,
   TheKitchn,
   TheModernProper,
@@ -247,11 +280,14 @@ const customScraperClasses = [
   TudoGostoso,
   TwentyFourKitchen,
   Valdemarsro,
+  Waitrose,
   WeightWatchers,
   WholeFoodsMarket,
   WilliamsSonoma,
   WomensWeeklyFood,
   Xiachufang,
+  Zaubertopf,
+  Zeit,
 ] as const satisfies readonly ScraperClass[]
 
 /**

@@ -1,0 +1,108 @@
+{
+  "author": "Kräuterwiese",
+  "description": "Italienischer Nudelsalat, ein Rezept der Kategorie Vorspeisen/Salate. Mehr Thermomix ® Rezepte auf www.rezeptwelt.de",
+  "yields": "6 servings",
+  "siteName": "Rezeptwelt",
+  "category": ["Vorspeisen/Salate"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 50,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": {
+    "value": 4.68,
+    "count": 358
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://rezeptwelt.de/",
+  "host": "rezeptwelt.de",
+  "language": null,
+  "title": "Italienischer Nudelsalat",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "250 g Nudeln z.B. Fusilli,Penne"
+        },
+        {
+          "value": "1000 g Wasser"
+        },
+        {
+          "value": "1 EL Gemüsebrühe"
+        },
+        {
+          "value": "100 g Tomaten getrocknet, ohne Öl"
+        },
+        {
+          "value": "500 g Kirschtomaten halbiert"
+        },
+        {
+          "value": "1 Kugel Mozarella, halbiert"
+        },
+        {
+          "value": "8 Stück schwarze Oliven, entsteint"
+        },
+        {
+          "value": "100 g Rucola/Rauke"
+        },
+        {
+          "value": "2 Zehen Knoblauch"
+        },
+        {
+          "value": "1 Bund Basilkum (ohne Stiele)"
+        },
+        {
+          "value": "45 g Weißweinessig"
+        },
+        {
+          "value": "40 g Olivenöl"
+        },
+        {
+          "value": "1 TL Salz"
+        },
+        {
+          "value": "2 Prisen Pfeffer"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": "Salat",
+      "items": [
+        {
+          "value": "Wasser und Gemüsebrühe in den Mixtopf geben und 8Min./100°/Stufe 1 aufkochen"
+        },
+        {
+          "value": "Nudeln zugeben, je nach Packungsanweisung ca. 8-10Min./100°/\"Linkslauf\" /Stufe \"Sanftrührstufe\" garen, Nudeln in den Gareinsatz abgießen und Garflüssigkeit dabei auffangen. Nudeln in eine große Schüssel umfüllen und etwas abkühlen lassen."
+        },
+        {
+          "value": "getrocknete Tomaten in den Mixtopf geben, 5Sek./\"Linkslauf deaktiviert\" /Stufe 4 zerkleinern und zu den Nudeln geben."
+        },
+        {
+          "value": "Mozarella in den Mixtopf geben, 2 Sek./Stufe 4 zerkleinern und zu den Nudeln geben."
+        },
+        {
+          "value": "Alle weiteren Salatzutaten (Rucola, schwarze Oliven und Kirschtomaten) in die große Schüssel zugeben und vermischen"
+        }
+      ]
+    },
+    {
+      "name": "Dressing",
+      "items": [
+        {
+          "value": "Knoblauch und Basilikum in den Mixtopf geben 4 Sek./Stufe 7 zerkleinern."
+        },
+        {
+          "value": "Übrige Zutaten und 120 g Garflüssigkeit zugeben und 15Sek./Stufe 3-4 verrühren, zum Salat geben und vermischen."
+        }
+      ]
+    }
+  ],
+  "image": "https://de.rc-cdn.community.thermomix.com/recipeimage/wbtt7xp3-9544c-831497-cfcd2-6bis4hp6/d60b5483-c12d-4c2a-871d-05748e5aa06c/main/italienischer-nudelsalat.jpg"
+}

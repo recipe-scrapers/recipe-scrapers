@@ -1,0 +1,116 @@
+{
+  "author": "Brdr. Price",
+  "description": "Sprød mørdejsbund, et lag smægtende, blød karamel og endelig et lag chokolade. Disse kagesnitter er svære at holde fingrene fra! Del dem med dine kære, eller spis dem allesammen selv og tag konsekvensen med badevægten senere…",
+  "yields": "cirka 16 styks",
+  "siteName": "DR",
+  "category": [],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": null,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.dr.dk/mad/opskrift/millionaires-shortbread",
+  "host": "dr.dk",
+  "language": "da-DK",
+  "title": "Millionaires’ Shortbread",
+  "ingredients": [
+    {
+      "name": "BUND",
+      "items": [
+        {
+          "value": "130 g mel"
+        },
+        {
+          "value": "50 g farin"
+        },
+        {
+          "value": "2 tsk. maizena"
+        },
+        {
+          "value": "Et nip salt"
+        },
+        {
+          "value": "120 g smør"
+        },
+        {
+          "value": "1 spsk. koldt vand"
+        },
+        {
+          "value": "1 æggeblomme"
+        }
+      ]
+    },
+    {
+      "name": "KARAMEL",
+      "items": [
+        {
+          "value": "1 dåse sød kondenseret mælk"
+        },
+        {
+          "value": "100 g farin"
+        },
+        {
+          "value": "100 g smør"
+        },
+        {
+          "value": "2 spsk. lys sirup"
+        },
+        {
+          "value": "1 tsk. vanilje ekstrakt"
+        },
+        {
+          "value": "Et nip salt"
+        }
+      ]
+    },
+    {
+      "name": "CHOKOLADEGLASUR",
+      "items": [
+        {
+          "value": "170 g mørk chokolade"
+        },
+        {
+          "value": "1 stor spsk. smør"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "I en foodprocessor kommes mel, farin, maizena og salt. Kør til alt er blandet."
+        },
+        {
+          "value": "Kom smørret ved og kør til det ligner brødkrummer. Tilsæt koldt vand og æggeblomme og kør til dejen lige samler sig."
+        },
+        {
+          "value": "Kom dejen ud på et melet bord og saml den hurtigt. Kom køkkenfilm omkring den og lad den hvile i køleskabet i en times tid."
+        },
+        {
+          "value": "Rul den derpå ud på et melet bord og placer den i bunden af en firkantet bageform (24 x 24 cm.) der er foret med bagepapir. Prik dejen med en gaffel og bag den i en 180 grader varm ovn i ca. 20 minutter."
+        },
+        {
+          "value": "Til karamellen kommes den kondenserede mælk i en gryde sammen med farin, smør, sirup, vanille og salt. Bring massen i kog og lad den koge roligt til den når 110 grader på et sukkertermometer - eller til massen er tyk og gyldenbrun. Hæld karamellem over den stadig lune kagebund."
+        },
+        {
+          "value": "Lad derpå kagen køle helt af."
+        },
+        {
+          "value": "Smelt chokoladen i et vandbad sammen med smørret, bland godt og hæld så chokoladen ovenpå karamellen. Jævn ud med en spatel. Sæt kagen på køl."
+        },
+        {
+          "value": "Tag kagen ud af formen og fjern bagepapiret. Skær kagen i små firkanter som opbevares på køl til de skal serveres."
+        }
+      ]
+    }
+  ],
+  "image": "https://asset.dr.dk/imagescaler01/https%3A%2F%2Fwww.dr.dk%2Fimages%2Fother%2F2023%2F07%2F06%2Fmillionaires-shortbread-jpg-1597218581.png&w=700"
+}
