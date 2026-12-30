@@ -794,7 +794,8 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     const cleanedNutrients = new Map<string, string>()
 
     for (const [key, value] of Object.entries(nutrients)) {
-      if (!key || key.startsWith('@') || !value) continue
+      // `name` names the nutrition entity, often after the recipe.
+      if (!key || key.startsWith('@') || key === 'name' || !value) continue
       cleanedNutrients.set(key, this.getSchemaTextValue(value))
     }
 

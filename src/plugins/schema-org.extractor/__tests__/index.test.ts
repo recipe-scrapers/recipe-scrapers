@@ -374,6 +374,16 @@ describe('SchemaOrgPlugin', () => {
     expect(untypedPlugin.extract('rating')).toEqual({ value: 4.65, count: 52 })
   })
 
+  it('leaves the name of the nutrition entity out of the nutrients', () => {
+    const namedPlugin = new SchemaOrgPlugin(
+      load(
+        '<script type="application/ld+json">{"@type": "Recipe", "name": "Rice", "nutrition": {"@type": "NutritionInformation", "name": "Rice", "calories": "200"}}</script>',
+      ),
+    )
+
+    expect(namedPlugin.extract('nutrients')).toEqual(new Map([['calories', '200']]))
+  })
+
   it('normalizes percentage-style ratings to a 5-point scale', () => {
     const percentageRatingJson = `
       <script type="application/ld+json">
