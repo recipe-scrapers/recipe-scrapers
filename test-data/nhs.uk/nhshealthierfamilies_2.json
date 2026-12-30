@@ -1,0 +1,75 @@
+{
+  "author": null,
+  "description": "Make your own healthier version of fish and chips at home!",
+  "yields": "4 servings",
+  "siteName": "nhs.uk",
+  "category": [],
+  "cookTime": 40,
+  "prepTime": 10,
+  "totalTime": 50,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://nhs.uk/",
+  "host": "nhs.uk",
+  "language": "en",
+  "title": "Good old fish and chips recipe",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "4 potatoes, scrubbed, each cut into 8 wedges"
+        },
+        {
+          "value": "1 tablespoon vegetable oil"
+        },
+        {
+          "value": "75g dried white or wholemeal breadcrumbs"
+        },
+        {
+          "value": "1 egg, beaten with 2 tbsp cold water"
+        },
+        {
+          "value": "4 fillets skinless white fish, like haddock, cod or pollock"
+        }
+      ]
+    },
+    {
+      "name": "Swappable or optional",
+      "items": [
+        {
+          "value": "300g mushy peas"
+        },
+        {
+          "value": "1 pinch ground black pepper (optional)"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Preheat the oven to 200C (fan 180C, gas mark 6). Lightly grease a baking sheet with a little vegetable oil."
+        },
+        {
+          "value": "Put the potato wedges into a roasting tin. Add the remaining vegetable oil and toss to coat. Season with black pepper. Transfer to the oven to bake for 35 to 40 minutes, turning them over after 20 minutes."
+        },
+        {
+          "value": "Meanwhile, sprinkle the breadcrumbs onto a large plate. Season with a little pepper. Dip each fish fillet in the beaten egg, then coat in the breadcrumbs. Place on the baking sheet, then transfer to the oven when you turn the potatoes, so that it cooks for 15 to 20 minutes. To check that the fish is cooked, it should flake easily when tested with a fork."
+        },
+        {
+          "value": "Heat the mushy peas in a saucepan, then serve with the fish and chips."
+        }
+      ]
+    }
+  ],
+  "image": "https://digitalcampaignsstorage.blob.core.windows.net/campaigns-cms-prod/images/Recipes-square-healthy-fish-and-chips.width-320.jpg"
+}

@@ -1,0 +1,125 @@
+{
+  "author": "George Barberis",
+  "description": "Time for a taco party! In this festive recipe, pears appear in two ways: braised with pork shoulder to create depth and sweetness for a juicy, shredded taco filling, and also mixed into a zesty pear and jicama pico de gallo for topping. There will be plenty of the flavorful slow-cooked meat to feed a crowd, and any leftovers can be frozen for quick taco making for future weeknight dinners. Serve with margaritas and chips and salsa to round out the menu.",
+  "yields": "20 servings",
+  "siteName": "USA Pears",
+  "category": ["Entrees"],
+  "cookTime": 600,
+  "prepTime": 20,
+  "totalTime": 620,
+  "cuisine": ["Mexican"],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "servingSize": "1 Taco (178g)",
+    "calories": "410",
+    "carbohydrateContent": "27g",
+    "proteinContent": "23g"
+  },
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://usapears.org/recipe/pulled-pork-and-pear-tacos-with-pear-pico-de-gallo/",
+  "host": "usapears.org",
+  "language": "en-US",
+  "title": "Pulled Pork and Pear Tacos with Pear Pico de Gallo",
+  "ingredients": [
+    {
+      "name": "Pulled Pork",
+      "items": [
+        {
+          "value": "3 1/2 pounds pork shoulder (pork butt)"
+        },
+        {
+          "value": "1 tablespoon kosher salt"
+        },
+        {
+          "value": "1 tablespoon chile powder"
+        },
+        {
+          "value": "2 teaspoons ground cumin"
+        },
+        {
+          "value": "1/2 teaspoon freshly ground pepper"
+        },
+        {
+          "value": "1 tablespoon extra-virgin olive oil"
+        },
+        {
+          "value": "2 large ripe USA Pears, peeled and chopped"
+        },
+        {
+          "value": "1 small white onion, finely chopped"
+        },
+        {
+          "value": "1/4 cup chopped fresh cilantro leaves and stems"
+        },
+        {
+          "value": "4 canned chipotle chiles with a little extra sauce"
+        },
+        {
+          "value": "2 cloves garlic, minced"
+        },
+        {
+          "value": "Juice of 1 lime"
+        }
+      ]
+    },
+    {
+      "name": "Pear Pico de Gallo",
+      "items": [
+        {
+          "value": "1 1/2 cups finely diced USA Green Bartlett Pear"
+        },
+        {
+          "value": "1 cup finely diced jicama"
+        },
+        {
+          "value": "4 finely minced green onions"
+        },
+        {
+          "value": "1/4 cup minced cilantro"
+        },
+        {
+          "value": "2 minced jalapeños, or to taste"
+        },
+        {
+          "value": "Juice of 1 lime"
+        },
+        {
+          "value": "Kosher salt, to taste"
+        },
+        {
+          "value": "Corn or flour tortillas, for serving"
+        },
+        {
+          "value": "1 avocado, sliced"
+        },
+        {
+          "value": "Sour cream, for serving"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "To make the pulled pork: Cut the pork into 4 large chunks and season them with salt, chile powder, cumin, and pepper, coating all sides. Put the pork in a slow cooker and add the pears, onion, cilantro, chipotle chiles, and garlic, and squeeze the lime juice over everything. Cover and cook on until the meat easily shreds, 8 to 10 hours on low, or 4 to 6 hours on high. (This can also be cooked in an Instant Pot at high pressure for 75 minutes, following manufacturer’s instructions.) Shred the meat using two forks right in the slow cooker, discarding any fatty pieces. Keep warm."
+        },
+        {
+          "value": "To make the pico de gallo: Mix all ingredients in a small bowl up to 2 hours before serving."
+        },
+        {
+          "value": "Serve the pulled pork in warmed tortillas, topped with avocado, sour cream, and the pico de gallo, as desired."
+        },
+        {
+          "value": "(Leftover meat will keep in the refrigerator for up to 4 days, or can be frozen for up to 6 months.)"
+        }
+      ]
+    }
+  ],
+  "image": "https://usapears.org/wp-content/uploads/2018/05/UsaPears_0019-Copy.jpg"
+}

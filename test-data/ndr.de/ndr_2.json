@@ -1,0 +1,149 @@
+{
+  "author": null,
+  "description": "Ein gesunder Burger mit Dinkelvollkorn-Brötchen. Darauf kommen rotes Pesto, Blattsalat, Gurke, Zwiebel und Sprossen.",
+  "yields": "4 servings",
+  "siteName": "NDR",
+  "category": [],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 60,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["vegetarisch", "gesund", "Gemüse"],
+  "canonicalUrl": "https://www.ndr.de/ratgeber/kochen/rezepte/Veggie-Burger-mit-Bohnen,rezept2498.html",
+  "host": "ndr.de",
+  "language": "de",
+  "title": "Veggie-Burger mit Bohnen",
+  "ingredients": [
+    {
+      "name": "Zutaten für die Brötchen",
+      "items": [
+        {
+          "value": "180 g Dinkelvollkornmehl"
+        },
+        {
+          "value": "0,5 Päckchen Trockenhefe"
+        },
+        {
+          "value": "100 ml leicht erwärmte Buttermilch"
+        },
+        {
+          "value": "60 g Magerquark"
+        },
+        {
+          "value": "1 EL Olivenöl"
+        },
+        {
+          "value": "2 Prisen Salz"
+        },
+        {
+          "value": "2 EL Leinsamen"
+        }
+      ]
+    },
+    {
+      "name": "Zutaten für die Bratlinge",
+      "items": [
+        {
+          "value": "240 g (aus dem Glas) Kidneybohnen"
+        },
+        {
+          "value": "1 geraspelte Möhre"
+        },
+        {
+          "value": "1 rote Zwiebel"
+        },
+        {
+          "value": "1 Zehe Knoblauch"
+        },
+        {
+          "value": "2 EL feine Haferflocken"
+        },
+        {
+          "value": "1 EL Senf"
+        },
+        {
+          "value": "1 TL getrockneter Majoran"
+        },
+        {
+          "value": "1 Messerspitze geräuchertes Paprikapulver"
+        },
+        {
+          "value": "Salz"
+        },
+        {
+          "value": "Pfeffer"
+        },
+        {
+          "value": "2 EL Olivenöl"
+        }
+      ]
+    },
+    {
+      "name": "Fertigstellung",
+      "items": [
+        {
+          "value": "2 EL rotes Pesto"
+        },
+        {
+          "value": "1 Handvoll Blattsalat"
+        },
+        {
+          "value": "1 Handvoll Babyspinat"
+        },
+        {
+          "value": "4 Tomaten"
+        },
+        {
+          "value": "0,5 Salatgurke"
+        },
+        {
+          "value": "1 rote Zwiebel"
+        },
+        {
+          "value": "2 EL Brokkoli-Sprossen"
+        },
+        {
+          "value": "oder Alfalfa-Sprossen"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Dinkelvollkornmehl, Trockenhefe, Buttermilch, Magerquark, Öl und Salz in eine Schüssel geben und zu einem glatten Teig verkneten. 20 Minuten an einem warmen Ort gehen lassen. Inzwischen Ofen auf 175 Grad Umluft vorheizen."
+        },
+        {
+          "value": "Den Teig portionieren und zu Kugeln formen. Mit Leinsamen bestreuen und auf ein mit Backpapier ausgelegtes Backblech geben. 20-25 Minuten backen."
+        },
+        {
+          "value": "Die Kidneybohnen in einem Sieb kalt abspülen, abtropfen lassen und in einer hohen Schüssel mit einem Pürierstab oder im Mixer zerkleinern."
+        },
+        {
+          "value": "Die Möhre waschen und fein raspeln. Knoblauchzehe und Zwiebel schälen und klein würfeln. Beides zusammen mit Haferflocken, Senf, Gewürzen und Möhrenraspeln zu den pürierten Bohnen geben und alles gut vermischen."
+        },
+        {
+          "value": "Aus der Bohnenmasse mit den Händen gleichgroße Bratlinge (Pattys) formen. Das Öl in einer Pfanne erhitzen und die Pattys darin bei mittlerer Stufe pro Seite etwa 3 Minuten braten."
+        },
+        {
+          "value": "Die Sprossen gründlich abspülen und abtropfen lassen. Salat und Gemüse waschen. Salat verlesen und trocken schleudern. Tomaten und Gurke in Scheiben schneiden. Zwiebel abziehen und in Ringe schneiden."
+        },
+        {
+          "value": "Die Burgerbrötchen halbieren, die untere Hälften jeweils mit Pesto bestreichen, mit dem Salat belegen und jeweils 1 Bratling daraufsetzen. Die übrigen Zutaten auf den Bratling schichten (Reste als Garnitur verwenden) und den Brötchendeckel aufsetzen."
+        },
+        {
+          "value": "Tipp: Wenn es schnell gehen soll, kann man auch fertige Dinkelvollkornbrötchen verwenden."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.ndr.de/ratgeber/kochen/veggieburger100_v-fullhd.jpg"
+}

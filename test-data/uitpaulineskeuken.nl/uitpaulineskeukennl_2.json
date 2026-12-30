@@ -1,0 +1,119 @@
+{
+  "author": "Marianne Snel",
+  "description": "Zin in wat lekkers? Maak dan deze blondies met citroen. Boter, witte chocolade, suiker en een heerlijke citroenglazuur. Yum. Wil je het recept?",
+  "yields": "10-12 blondies",
+  "siteName": "Uit Paulines Keuken",
+  "category": [
+    "Cake recepten",
+    "High tea",
+    "Koekjes recepten",
+    "Chocolade",
+    "Verjaardag",
+    "Bakrecepten"
+  ],
+  "cookTime": 40,
+  "prepTime": 15,
+  "totalTime": 55,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": {
+    "value": 3.7,
+    "count": 28
+  },
+  "equipment": ["Bakvorm 20x20cm"],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [
+    "Cake recepten",
+    "High tea",
+    "Koekjes recepten",
+    "Chocolade",
+    "Verjaardag",
+    "Bakrecepten"
+  ],
+  "canonicalUrl": "https://uitpaulineskeuken.nl/recept/blondies-met-citroen",
+  "host": "uitpaulineskeuken.nl",
+  "language": "nl-NL",
+  "title": "Blondies met citroen",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "150 gr witte chocolade"
+        },
+        {
+          "value": "200 gr bloem"
+        },
+        {
+          "value": "125 gr roomboter"
+        },
+        {
+          "value": "2 eieren"
+        },
+        {
+          "value": "150 gr suiker"
+        },
+        {
+          "value": "1,5 tl vanille-extract"
+        },
+        {
+          "value": "130 gr garneer amandelen"
+        },
+        {
+          "value": "4 tl citroenrasp"
+        },
+        {
+          "value": "4 el citroensap"
+        },
+        {
+          "value": "snufje zout"
+        }
+      ]
+    },
+    {
+      "name": "Ingrediënten topping",
+      "items": [
+        {
+          "value": "2 eiwitten"
+        },
+        {
+          "value": "250 gr poedersuiker"
+        },
+        {
+          "value": "2 tl citroenrasp"
+        },
+        {
+          "value": "3 el citroensap"
+        },
+        {
+          "value": "1 citroen (garnering )"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Verwarm de oven voor op 175 graden (boven- en onderwarmte), 160 graden (hetelucht). Bekleed de bakvorm met bakpapier."
+        },
+        {
+          "value": "Hak de amandelen met een scherp mes in kleine stukjes."
+        },
+        {
+          "value": "Breek de chocolade in stukjes en laat samen met de boter in een steelpannetje op laag vuur smelten tot een gladde massa. Neem de pan van het vuur en roer de suiker, snufje zout, vanille-extract en citroenrasp er door. Voeg 1 voor 1 de eieren toe en klop goed door, blijf kloppen zodat de eieren niet stollen. Schep de bloem en gehakte amandelen door het beslag."
+        },
+        {
+          "value": "Verdeel het beslag over de bakvorm en strijk de bovenkant glad. Bak de blondies 35-40 minuten in de voorverwarmde oven tot de bovenkant goudbruin is. Haal uit de oven, prik verspreid over de koek met een vork gaatjes en schenk de citroensap er over en laat helemaal afkoelen."
+        },
+        {
+          "value": "Maak ondertussen het glazuur. Klop de eiwitten, citroensap en rasp in een mengkom en roer de poedersuiker er door. Meng tot een mooi glad glazuur. Strijk het glazuur over de bovenkant van de blondies. Snijd in 9-12 blokjes. Snijd de citroen in dunne plakjes en leg op elk blokje een citroentje."
+        }
+      ]
+    }
+  ],
+  "image": "https://uitpaulineskeuken.nl/wp-content/uploads/2022/07/Citroen-blondies-UPK-22-11-JUL-BLOGPOST-258.jpg"
+}

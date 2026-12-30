@@ -18,6 +18,7 @@ import { BettyCrocker } from './bettycrocker'
 import { BeyondFrosting } from './beyondfrosting'
 import { BigOven } from './bigoven'
 import { BlueJeanChef } from './bluejeanchef'
+import { Bodybuilding } from './bodybuilding'
 import { Bofrost } from './bofrost'
 import { BongEats } from './bongeats'
 import { BrianLagerstrom } from './brianlagerstrom'
@@ -40,7 +41,10 @@ import { DomesticateMe } from './domesticateme'
 import { DonalSkehan } from './donalskehan'
 import { DR } from './dr'
 import { EatSmarter } from './eatsmarter'
+import { Eatwell101 } from './eatwell101'
+import { EggsCa } from './eggsca'
 import { Epicurious } from './epicurious'
+import { EthanChlebowski } from './ethanchlebowski'
 import { FattoInCasaDaBenedetta } from './fattoincasadabenedetta'
 import { FineDiningLovers } from './finedininglovers'
 import { FitMenCook } from './fitmencook'
@@ -65,6 +69,7 @@ import { JamieOliver } from './jamieoliver'
 import { JoshuaWeissman } from './joshuaweissman'
 import { JustOneCookbook } from './justonecookbook'
 import { KiddoKitchen } from './kiddokitchen'
+import { Kikkoman } from './kikkoman'
 import { KingArthur } from './kingarthur'
 import { KitchenAidAustralia } from './kitchenaidaustralia'
 import { KrollsKorner } from './krollskorner'
@@ -76,18 +81,23 @@ import { McCormick } from './mccormick'
 import { Mob } from './mob'
 import { MundoDeReceitasBimby } from './mundodereceitasbimby'
 import { MyPlate } from './myplate'
+import { NDR } from './ndr'
 import { NetaCooks } from './netacooks'
+import { NHS } from './nhs'
 import { NordicWare } from './nordicware'
 import { NRK } from './nrk'
 import { NYTimes } from './nytimes'
 import { OkokoRecepten } from './okokorecepten'
 import { OnceUponAChef } from './onceuponachef'
 import { OttolenghiBooks } from './ottolenghibooks'
+import { OwenHan } from './owenhan'
 import { Panelinha } from './panelinha'
 import { PickUpLimes } from './pickuplimes'
 import { Picnic } from './picnic'
 import { PlatingPixels } from './platingpixels'
+import { PoppyCooks } from './poppycooks'
 import { PopSugar } from './popsugar'
+import { PotatoRolls } from './potatorolls'
 import { PrimalEdgeHealth } from './primaledgehealth'
 import { PurpleCarrot } from './purplecarrot'
 import { QuakerOats } from './quakeroats'
@@ -98,7 +108,9 @@ import { RecettePlus } from './recetteplus'
 import { Rezeptwelt } from './rezeptwelt'
 import { RicettePerBimby } from './ricetteperbimby'
 import { RosannaPansino } from './rosannapansino'
+import { RutgerBakt } from './rutgerbakt'
 import { SaboresAjinomoto } from './saboresajinomoto'
+import { SallysBlog } from './sallysblog'
 import { SamsungFood } from './samsungfood'
 import { SchoolOfWok } from './schoolofwok'
 import { SimplyRecipes } from './simplyrecipes'
@@ -115,6 +127,7 @@ import { TastingHistory } from './tastinghistory'
 import { TastyKitchen } from './tastykitchen'
 import { TenThousandRecipe } from './tenthousandrecipe'
 import { TheCleverCarrot } from './theclevercarrot'
+import { TheCookingGuy } from './thecookingguy'
 import { TheGlutenFreeAustrian } from './theglutenfreeaustrian'
 import { TheHappyFoodie } from './thehappyfoodie'
 import { TheKitchenMagpie } from './thekitchenmagpie'
@@ -122,12 +135,17 @@ import { TheKitchn } from './thekitchn'
 import { TheModernProper } from './themodernproper'
 import { TheOldWomanAndTheSea } from './theoldwomanandthesea'
 import { ThePioneerWoman } from './thepioneerwoman'
+import { ThePlantBasedSchool } from './theplantbasedschool'
 import { TheSpruceEats } from './thespruceeats'
+import { TimesOfIndia } from './timesofindia'
 import { Tine } from './tine'
 import { TudoGostoso } from './tudogostoso'
 import { TwentyFourKitchen } from './twentyfourkitchen'
+import { UitPaulinesKeuken } from './uitpaulineskeuken'
+import { USAPears } from './usapears'
 import { Valdemarsro } from './valdemarsro'
 import { Waitrose } from './waitrose'
+import { WDR } from './wdr'
 import { WeightWatchers } from './weightwatchers'
 import { WholeFoodsMarket } from './wholefoodsmarket'
 import { WilliamsSonoma } from './williamssonoma'
@@ -171,6 +189,7 @@ const customScraperClasses = [
   BeyondFrosting,
   BigOven,
   BlueJeanChef,
+  Bodybuilding,
   Bofrost,
   BongEats,
   BrianLagerstrom,
@@ -193,7 +212,10 @@ const customScraperClasses = [
   DonalSkehan,
   DR,
   EatSmarter,
+  Eatwell101,
+  EggsCa,
   Epicurious,
+  EthanChlebowski,
   FattoInCasaDaBenedetta,
   FineDiningLovers,
   FitMenCook,
@@ -218,6 +240,7 @@ const customScraperClasses = [
   JoshuaWeissman,
   JustOneCookbook,
   KiddoKitchen,
+  Kikkoman,
   KingArthur,
   KitchenAidAustralia,
   KrollsKorner,
@@ -229,18 +252,23 @@ const customScraperClasses = [
   Mob,
   MundoDeReceitasBimby,
   MyPlate,
+  NDR,
   NetaCooks,
+  NHS,
   NordicWare,
   NRK,
   NYTimes,
   OkokoRecepten,
   OnceUponAChef,
   OttolenghiBooks,
+  OwenHan,
   Panelinha,
   PickUpLimes,
   Picnic,
   PlatingPixels,
+  PoppyCooks,
   PopSugar,
+  PotatoRolls,
   PrimalEdgeHealth,
   PurpleCarrot,
   QuakerOats,
@@ -251,7 +279,9 @@ const customScraperClasses = [
   Rezeptwelt,
   RicettePerBimby,
   RosannaPansino,
+  RutgerBakt,
   SaboresAjinomoto,
+  SallysBlog,
   SamsungFood,
   SchoolOfWok,
   SimplyRecipes,
@@ -268,6 +298,7 @@ const customScraperClasses = [
   TastyKitchen,
   TenThousandRecipe,
   TheCleverCarrot,
+  TheCookingGuy,
   TheGlutenFreeAustrian,
   TheHappyFoodie,
   TheKitchenMagpie,
@@ -276,11 +307,16 @@ const customScraperClasses = [
   TheOldWomanAndTheSea,
   ThePioneerWoman,
   TheSpruceEats,
+  ThePlantBasedSchool,
+  TimesOfIndia,
   Tine,
   TudoGostoso,
   TwentyFourKitchen,
+  UitPaulinesKeuken,
+  USAPears,
   Valdemarsro,
   Waitrose,
+  WDR,
   WeightWatchers,
   WholeFoodsMarket,
   WilliamsSonoma,

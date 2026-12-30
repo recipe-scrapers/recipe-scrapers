@@ -1,0 +1,75 @@
+{
+  "author": "Jamie Lauren & Mollie Katzen",
+  "description": "This simple, tasty pear recipe was created by Chef Jamie Lauren of Absinthe Brasserie and Bar in San Francisco and cookbook author Mollie Katzen. If you can’t find Bosc pears at your local grocery store, red or green Anjou pears also work well.",
+  "yields": "6 servings",
+  "siteName": "USA Pears",
+  "category": ["Dessert"],
+  "cookTime": 15,
+  "prepTime": 10,
+  "totalTime": 25,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": {
+    "value": 5,
+    "count": 2
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "servingSize": "1 Pear",
+    "calories": "230",
+    "carbohydrateContent": "34g",
+    "proteinContent": "5g"
+  },
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://usapears.org/recipe/sauteed-bosc-pears/",
+  "host": "usapears.org",
+  "language": "en-US",
+  "title": "Sauteed Bosc Pears",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "2 tablespoons butter"
+        },
+        {
+          "value": "¼ teaspoon cinnamon"
+        },
+        {
+          "value": "¼ teaspoon ground nutmeg"
+        },
+        {
+          "value": "¼ teaspoon ground allspice"
+        },
+        {
+          "value": "6 Bosc USA Pears, peeled, cored, and quartered"
+        },
+        {
+          "value": "Juice of ½ lemon (about 3 tablespoons)"
+        },
+        {
+          "value": "1 ½ cup nonfat vanilla yogurt or frozen yogurt"
+        },
+        {
+          "value": "½ cup chopped, toasted California walnuts"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "To prepare pears, melt butter in a large skillet over medium heat. Stir in spices and cook for 30 seconds or until aromatic. Add pears and cook for 15 minutes or until tender, stirring frequently. Stir in lemon juice."
+        },
+        {
+          "value": "Serve with nonfat vanilla yogurt or frozen yogurt and top with walnuts."
+        }
+      ]
+    }
+  ],
+  "image": "https://usapears.org/wp-content/uploads/2014/10/Sauteed-Bosc-Pears1.jpg"
+}

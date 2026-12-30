@@ -1,0 +1,79 @@
+{
+  "author": "Nico Pallotta",
+  "description": "Chipotle sauce is a creamy, smokey, and spicy condiment with a touch of sweetness and a bold, umami-packed flavor profile.It's excellent to enhance the taste of salads, bowls, sandwiches, tacos, burritos, and much more.",
+  "yields": "20 tablespoons",
+  "siteName": "The Plant Based School",
+  "category": ["Dressing & Sauces"],
+  "cookTime": null,
+  "prepTime": 5,
+  "totalTime": 5,
+  "cuisine": ["Mexican-Inspired"],
+  "cookingMethod": null,
+  "rating": {
+    "value": 5,
+    "count": 10
+  },
+  "equipment": ["Blender"],
+  "reviews": {},
+  "nutrients": {
+    "calories": "25 kcal",
+    "carbohydrateContent": "1 g",
+    "proteinContent": "0.2 g",
+    "fatContent": "2 g",
+    "saturatedFatContent": "0.2 g",
+    "fiberContent": "0.05 g",
+    "sugarContent": "1 g",
+    "servingSize": "1 tbsp"
+  },
+  "dietaryRestrictions": ["GlutenFreeDiet", "VeganDiet", "VegetarianDiet"],
+  "keywords": ["chipotle", "jalapeno"],
+  "canonicalUrl": "https://theplantbasedschool.com/chipotle-sauce/",
+  "host": "theplantbasedschool.com",
+  "language": "en-US",
+  "title": "Chipotle Sauce",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "2 chipotle peppers in adobo sauce (more or less to taste)"
+        },
+        {
+          "value": "¾ cup Greek yogurt (sub sourcream or non-dairy yogurt)"
+        },
+        {
+          "value": "¼ cup mayonnaise (sub vegan mayo)"
+        },
+        {
+          "value": "½ clove garlic"
+        },
+        {
+          "value": "1 tablespoon lime juice"
+        },
+        {
+          "value": "¼ teaspoon salt"
+        },
+        {
+          "value": "1 teaspoon maple syrup (optional)"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Blend 2 chipotle peppers in adobo sauce, ¼ cup mayonnaise, ¾ cup Greek yogurt, ½ clove garlic, 1 tablespoon lime juice, and ¼ teaspoon salt until smooth and creamy."
+        },
+        {
+          "value": "Scrape down the sides of the blender if necessary. Taste and adjust for salt, sweet, spicy, and acidic."
+        },
+        {
+          "value": "Use chipotle sauce as a dip, spread, or drizzle with veggies, bowls, salads, and Mexican food."
+        }
+      ]
+    }
+  ],
+  "image": "https://theplantbasedschool.com/wp-content/uploads/2022/06/chipotle-sauce-recipe-3.jpg"
+}
