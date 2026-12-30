@@ -15,8 +15,6 @@
 
     /* Interop Constraints */
     "isolatedModules": true,
-    "allowSyntheticDefaultImports": true,
-    "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
 
@@ -29,5 +27,5 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src", "bench", "vitest.config.ts"]
+  "include": ["src", "bench", "scripts", "tsdown.config.ts", "vitest.config.ts"]
 }

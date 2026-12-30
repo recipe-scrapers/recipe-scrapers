@@ -60,6 +60,7 @@
     "test:browser-exports": "bun scripts/check-browser-entries.ts",
     "test:dist-types": "tsc -p tsconfig.dist.json",
     "test:coverage": "bun run test --coverage",
+    "check-python-project": "bun scripts/check-python-project.ts",
     "fetch-test-data": "bun scripts/fetch-test-data.ts",
     "process-test-data": "bun scripts/process-test-data.ts",
     "lint": "oxlint --type-aware --deny-warnings --report-unused-disable-directives && bun run fmt:check && bun run ts:check",

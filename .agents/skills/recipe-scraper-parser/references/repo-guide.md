@@ -40,7 +40,7 @@ The shared harness infers optional parsing modes from expected output:
 - Parsed ingredient entries enable `parseIngredients`.
 - A `notes` field enables `parseNotes`.
 
-If upstream fixture data is needed and is not already in `.temp`, `bun run fetch-test-data` downloads the Python project's fixture corpus. This is a networked, broad download, so use it only when it is relevant to the requested host.
+If upstream fixture data is needed and is not already in `.temp`, `bun run fetch-test-data <host>` copies that host's fixtures there. Its first run downloads the Python project's whole fixture corpus (about 80 MB) into `.cache/`.
 
 ## Resolve Ambiguous Expectations
 
