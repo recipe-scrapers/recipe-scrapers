@@ -1,0 +1,77 @@
+{
+  "author": "MountainMamas",
+  "description": "A delicious comforting and hearty meal of Chicken and Dumplings (Biscuits) is just a perfect dinner that can be made in a crockpot while your at work or busy with the kids. This tender and juicy chicken is slow-cooked along side carrots and potatoes and a blend of savory spices. Biscuit dough finishes this dish off for a filling meal all in one scoop.",
+  "yields": "5 servings",
+  "siteName": "Group Recipes",
+  "category": [],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 180,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [
+    "slower cooker/crockpot",
+    "chicken",
+    "biscuits",
+    "gravy",
+    "slow-cook",
+    "nothing specific"
+  ],
+  "canonicalUrl": "https://grouprecipes.com/",
+  "host": "grouprecipes.com",
+  "language": "en",
+  "title": "Slow Cooker Chicken & Biscuits Recipe",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "3 chicken breasts, diced"
+        },
+        {
+          "value": "salt, to taste"
+        },
+        {
+          "value": "pepper, to taste"
+        },
+        {
+          "value": "2 cups broccoli florets"
+        },
+        {
+          "value": "2 cups baby carrots, diced"
+        },
+        {
+          "value": "21 oz condensed cream of chicken soup"
+        },
+        {
+          "value": "1 can refrigerated biscuit"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Place the chicken in a 7-quart (6 ½ liters) slow cooker. Sprinkle on salt & pepper."
+        },
+        {
+          "value": "Add the veggies and condensed soup, and mix thoroughly."
+        },
+        {
+          "value": "Cook on high for 3 hours."
+        },
+        {
+          "value": "Rip biscuit dough into small pieces, and drop evenly over chicken. Cook an additional hour."
+        }
+      ]
+    }
+  ],
+  "image": "http://s2.grouprecipes.com/images/recipes/200/d1505068b3b6795944eeae48987109ba.jpg"
+}

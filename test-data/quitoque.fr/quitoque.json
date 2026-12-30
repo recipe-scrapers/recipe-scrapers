@@ -1,0 +1,136 @@
+{
+  "author": null,
+  "description": "Les pommes de terre sarladaises sont des patates sautées avec le gras du canard et parfumées à l'ail et au persil.",
+  "yields": "2 servings",
+  "siteName": "Quitoque",
+  "category": ["Tradition"],
+  "cookTime": null,
+  "prepTime": 50,
+  "totalTime": 110,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": ["four", "sauteuse", "cocotte"],
+  "reviews": {},
+  "nutrients": {
+    "calories": "589kCal",
+    "fatContent": "23,89g",
+    "saturatedFatContent": "7,02g",
+    "carbohydrateContent": "50,58g",
+    "sugarContent": "0,40g",
+    "fiberContent": "6,99g",
+    "proteinContent": "38,65g"
+  },
+  "dietaryRestrictions": [],
+  "keywords": ["Kids friendly", "Valeur sûre", "Tradition"],
+  "canonicalUrl": "https://quitoque.fr/",
+  "host": "quitoque.fr",
+  "language": "fr",
+  "title": "Cuisse de canard au romarin et pommes de terre sarladaises",
+  "ingredients": [
+    {
+      "name": "Dans votre box",
+      "items": [
+        {
+          "value": "4x gousse d'ail (16g)"
+        },
+        {
+          "value": "8x pomme de terre (1,76kg)"
+        },
+        {
+          "value": "1x romarin séché (sachet) (5g)"
+        },
+        {
+          "value": "6x cuisse de canard (1,08kg)"
+        },
+        {
+          "value": "150 g multifeuille"
+        },
+        {
+          "value": "qq brins persil plat"
+        }
+      ]
+    },
+    {
+      "name": "Dans votre cuisine",
+      "items": [
+        {
+          "value": "sel"
+        },
+        {
+          "value": "poivre"
+        },
+        {
+          "value": "huile d'olive"
+        },
+        {
+          "value": "vinaigre de votre choix"
+        },
+        {
+          "value": "1 bouillon de poule (cube)"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": "Les cuisses de canard",
+      "items": [
+        {
+          "value": "Préchauffez votre four à 220°C en chaleur tournante !"
+        },
+        {
+          "value": "Pendant ce temps, faites chauffer une sauteuse sans matière grasse à feu moyen à vif."
+        },
+        {
+          "value": "Saisissez les cuisses de canard 5 à 10 min côté peau puis réservez la sauteuse avec la graisse de canard."
+        },
+        {
+          "value": "Une fois grillées, déposez les cuisses de canard dans une cocotte avec un fond d'eau, le romarin et le bouillon de poule. Salez, poivrez."
+        },
+        {
+          "value": "Couvrez et enfournez 1h jusqu'à ce qu'elles soient cuites à coeur (la chair n'est plus rose)."
+        },
+        {
+          "value": "Astuce : ajoutez de l'eau en cours de cuisson si nécessaire et arrosez régulièrement avec le jus de cuisson."
+        },
+        {
+          "value": "En parallèle, faites cuire les pommes de terre."
+        }
+      ]
+    },
+    {
+      "name": "Les pommes de terre sarladaises",
+      "items": [
+        {
+          "value": "Épluchez et coupez les pommes de terre en rondelles."
+        },
+        {
+          "value": "Suggestion : Vous pouvez conserver la peau si vous le souhaitez, pensez à bien les laver et les essuyer."
+        },
+        {
+          "value": "Dans la sauteuse du canard, faites revenir les pommes de terre 5 min à feu vif sans trop les superposer."
+        },
+        {
+          "value": "Baissez sur feu moyen et poursuivez la cuisson 15 min à couvert. Remuez régulièrement pendant la cuisson. Salez, poivrez."
+        },
+        {
+          "value": "Pendant ce temps, pressez ou hachez l'ail."
+        },
+        {
+          "value": "Effeuillez et ciselez le persil."
+        },
+        {
+          "value": "Au bout des 15 min, ajoutez l'ail et le persil et poursuivez la cuisson 5 min à couvert."
+        },
+        {
+          "value": "Avant de passer à table, assaisonnez la salade d'un filet d'huile d'olive et de vinaigre."
+        },
+        {
+          "value": "Servez sans attendre votre cuisse de canard au romarin accompagnée des pommes de terre sarladaises et de la salade !"
+        }
+      ]
+    }
+  ],
+  "image": "https://image-repository-07c0d87b07ca0475fe83bb98.quitoque.fr/sylius_shop_product_cover/e3/72/16c5182dc42132ed776f094e98b0.webp"
+}

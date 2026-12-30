@@ -1,0 +1,79 @@
+{
+  "author": "Lekker en Simpel",
+  "description": "Een heerlijke poké bowl met kip, avocado, peen julienne en edamame bonen. Een makkelijk gerecht dat in 30 minuten op tafel staat én waarmee je heel goed kunt variëren.",
+  "yields": "2 servings",
+  "siteName": "Lekker en Simpel",
+  "category": ["Hoofdgerecht"],
+  "cookTime": 35,
+  "prepTime": null,
+  "totalTime": 35,
+  "cuisine": ["Aziatische keuken"],
+  "cookingMethod": null,
+  "rating": {
+    "value": 4.56,
+    "count": 75
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["bowl", "kip"],
+  "canonicalUrl": "https://www.lekkerensimpel.com/poke-bowl-met-kip/",
+  "host": "lekkerensimpel.com",
+  "language": "nl-NL",
+  "title": "Poké bowl met kip",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "200 gr sushi rijst"
+        },
+        {
+          "value": "2 el sushi azijn (of 1,5 el rijstazijn, 1 tl suiker en een snuf zout)"
+        },
+        {
+          "value": "2 krokante kipschnitzels"
+        },
+        {
+          "value": "1 avocado"
+        },
+        {
+          "value": "100 gr peen julienne"
+        },
+        {
+          "value": "0.5 komkommer"
+        },
+        {
+          "value": "2 el gebakken uitjes"
+        },
+        {
+          "value": "Japanse mayonaise"
+        },
+        {
+          "value": "sojasaus"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Begin met het maken van de sushirijst. Wij houden hiervoor dit sushirijst recept aan. Tip: heb je weinig tijd? Gebruik dan pandan rijst in plaats van sushi rijst. Dit is een stuk sneller klaar."
+        },
+        {
+          "value": "Snijd de avocado en komkommer in plakjes/reepjes."
+        },
+        {
+          "value": "Giet een scheutje olie in een koekenpan en bak de kipschnitzels volgens de instructies op het pak. Tip: maak ook eens de kipschnitzels zelf. Snijd de kipschnitzels daarna in plakjes."
+        },
+        {
+          "value": "Verdeel de rijst over twee kommen. Verdeel de komkommer, kip, peen julienne, avocado en gebakken uitjes hier overheen. Als laatste verdeel je wat Japanse mayonaise en sojasaus over het geheel."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.lekkerensimpel.com/wp-content/uploads/2022/03/588A2370-1.jpg"
+}

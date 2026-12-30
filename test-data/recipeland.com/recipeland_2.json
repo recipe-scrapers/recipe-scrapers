@@ -1,0 +1,152 @@
+{
+  "author": "RecipeLand",
+  "description": null,
+  "yields": "6 servings",
+  "siteName": "RecipeLand.com",
+  "category": ["Main Dish"],
+  "cookTime": 130,
+  "prepTime": 20,
+  "totalTime": 150,
+  "cuisine": ["Fusion"],
+  "cookingMethod": null,
+  "rating": {
+    "value": 5,
+    "count": 2
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "calories": "650 calories"
+  },
+  "dietaryRestrictions": [],
+  "keywords": ["Rice", "Meats"],
+  "canonicalUrl": "https://recipeland.com/recipe/v/ropa-vieja-43426",
+  "host": "recipeland.com",
+  "language": "en",
+  "title": "Ropa Vieja",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "2 pounds beef, flank steak (london broil)"
+        },
+        {
+          "value": "1 each bay leaves"
+        },
+        {
+          "value": "1 small onions"
+        },
+        {
+          "value": "1 whole tomatoes ripe"
+        },
+        {
+          "value": "1 each celery stalks"
+        },
+        {
+          "value": "1 tablespoon salt"
+        }
+      ]
+    },
+    {
+      "name": "Tomato sauce for ropa vieja",
+      "items": [
+        {
+          "value": "1 ¼ cups olive oil"
+        },
+        {
+          "value": "½ each green bell peppers finely chopped"
+        },
+        {
+          "value": "2 each garlic cloves minced"
+        },
+        {
+          "value": "1 each bay leaves"
+        },
+        {
+          "value": "½ teaspoon oregano"
+        },
+        {
+          "value": "¼ teaspoon cumin"
+        },
+        {
+          "value": "10 ½ ounces tomato sauce"
+        },
+        {
+          "value": "¼ teaspoon sugar"
+        },
+        {
+          "value": "1 tablespoon white wine vinegar"
+        },
+        {
+          "value": "½ cup stock from cooked meat"
+        },
+        {
+          "value": "1 teaspoon salt"
+        },
+        {
+          "value": "¼ cup wine burgandy"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "In a suitable soup kettle, place the meat, bay leaf, whole onion, tomato, celery rib cut in half, and the salt."
+        },
+        {
+          "value": "Cover with cold water and bring to a rapid boil."
+        },
+        {
+          "value": "Skim several times."
+        },
+        {
+          "value": "Lower heat and cook until meat is tender (approximately 1 hour)."
+        },
+        {
+          "value": "Allow meat to cool in stock, then remove to platter and shred."
+        },
+        {
+          "value": "Strain stock and reserve to be used in sauce and the rest for a hearty soup."
+        },
+        {
+          "value": "TOMATO SAUCE FOR ROPA VIEJA: Heat oil in large skillet."
+        },
+        {
+          "value": "Add onion and green pepper and sauté until transparent."
+        },
+        {
+          "value": "Add the garlic, bay leaf, oregano, cumin, and cook 5 minutes longer."
+        },
+        {
+          "value": "Combine tomato sauce, sugar, vinegar, stock, salt, and wine."
+        },
+        {
+          "value": "Add to sauté."
+        },
+        {
+          "value": "Stir to mix well and bring to a boil."
+        },
+        {
+          "value": "Lower heat and cook for approximately 30 minutes, stirring at intervals."
+        },
+        {
+          "value": "In a 2½ quart casserole with cover, place the shredded meat."
+        },
+        {
+          "value": "Pour sauce over the meat and mix well."
+        },
+        {
+          "value": "Cover and simmer for another 20 to 30 minutes, stirring occasionally."
+        },
+        {
+          "value": "Serve over white rice accompanied by very ripe fried plantains, when available."
+        }
+      ]
+    }
+  ],
+  "image": "https://recipeland.com/images/r/9821/d89290e8de19f5bf9da3_1024.jpg"
+}

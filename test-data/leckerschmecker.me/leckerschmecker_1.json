@@ -1,0 +1,67 @@
+{
+  "author": "Franziska",
+  "description": null,
+  "yields": "2 servings",
+  "siteName": "Leckerschmecker",
+  "category": [],
+  "cookTime": 15,
+  "prepTime": 5,
+  "totalTime": 20,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": {
+    "value": 4.03,
+    "count": 2231
+  },
+  "equipment": ["1 Heißluftfritteuse"],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.leckerschmecker.me/gebrannte-mandeln-airfryer-a-j-gehoeren/63743511448142",
+  "host": "leckerschmecker.me",
+  "language": "de-DE",
+  "title": "Gebrannte Mandeln aus dem Airfryer",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "200 g Mandeln"
+        },
+        {
+          "value": "70 g Zucker"
+        },
+        {
+          "value": "1 Pck. Vanillezucker"
+        },
+        {
+          "value": "1 TL Zimt (gemahlen)"
+        },
+        {
+          "value": "2-3 EL Wasser"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Fülle die Mandeln in eine Schüssel und gib den Zucker, Vanillezucker und Zimt dazu."
+        },
+        {
+          "value": "Gib das Wasser dazu und verrühre alles gut miteinander."
+        },
+        {
+          "value": "Lege den Korb der Heißluftfritteuse mit Backpapier aus und verteile die Mandeln darin."
+        },
+        {
+          "value": "Backe die Mandeln bei 200 °C 12-15 Minuten. Rühre sie dabei alle 2-3 Minuten durch, damit sie nicht anbrennen."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.leckerschmecker.me/wp-content/uploads/sites/6/2024/11/gebrannte-mandeln-airfryer.png"
+}

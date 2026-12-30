@@ -1,0 +1,97 @@
+{
+  "author": "Julie Goodwin",
+  "description": null,
+  "yields": "6 servings",
+  "siteName": "Julie Goodwin",
+  "category": [],
+  "cookTime": 20,
+  "prepTime": 15,
+  "totalTime": 35,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://juliegoodwin.com.au/butter-chicken-recipe/",
+  "host": "juliegoodwin.com.au",
+  "language": "en",
+  "title": "Butter Chicken",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "2 tablespoons olive oil"
+        },
+        {
+          "value": "50g butter"
+        },
+        {
+          "value": "1.6kg chicken thighs, trimmed and cut into thirds"
+        },
+        {
+          "value": "2 tablespoons fresh ginger, grated"
+        },
+        {
+          "value": "2 cloves garlic, finely chopped"
+        },
+        {
+          "value": "3 teaspoons ground coriander seed"
+        },
+        {
+          "value": "3 teaspoons ground cumin"
+        },
+        {
+          "value": "1 teaspoon ground cardamom"
+        },
+        {
+          "value": "½ teaspoon ground allspice"
+        },
+        {
+          "value": "½ teaspoon chilli powder"
+        },
+        {
+          "value": "4 tablespoons tomato paste"
+        },
+        {
+          "value": "1 ½ cups tomato puree"
+        },
+        {
+          "value": "2/3 cup natural yoghurt"
+        },
+        {
+          "value": "1 cup thickened cream"
+        },
+        {
+          "value": "salt"
+        },
+        {
+          "value": "coriander leaves and extra yoghurt"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "In a large non-stick chef’s pan, heat ¼ the oil and a ¼ of the butter over medium-high heat. Brown ¼ of chicken pieces for about 3 minutes, then remove from the pan and set aside. Repeat with the rest of the oil, butter and chicken."
+        },
+        {
+          "value": "Reduce the heat to medium-low. In the oil left in the pan, saute the ginger and garlic for a minute or two, then add the ground spices and cook for a further minute. Add tomato paste to the mixture and cook for another minute."
+        },
+        {
+          "value": "Return chicken to the pan, along with tomato puree, yoghurt and cream. Simmer for 10 minutes or until chicken has cooked through. Taste and add a pinch of salt if necessary."
+        },
+        {
+          "value": "Serve with basmati rice topped with extra yoghurt and scattered with coriander leaves."
+        }
+      ]
+    }
+  ],
+  "image": "https://juliegoodwin.com.au/wordpress/wp-content/uploads/2015/09/800-butter-chicken-2.jpg"
+}

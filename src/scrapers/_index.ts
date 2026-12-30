@@ -11,6 +11,7 @@ import { AldiNord } from './aldinord'
 import { AlltOmMat } from './alltommat'
 import { AmericasTestKitchen } from './americastestkitchen'
 import { Arla } from './arla'
+import { AtelierDesChefs } from './atelierdeschefs'
 import { BarefootContessa } from './barefootcontessa'
 import { BBCFood } from './bbcfood'
 import { BBCGoodFood } from './bbcgoodfood'
@@ -23,6 +24,7 @@ import { Bofrost } from './bofrost'
 import { BongEats } from './bongeats'
 import { BrianLagerstrom } from './brianlagerstrom'
 import { CDKitchen } from './cdkitchen'
+import { CookEatShare } from './cookeatshare'
 import { CookiesAndCups } from './cookiesandcups'
 import { CookingCircle } from './cookingcircle'
 import { CookingLight } from './cookinglight'
@@ -36,12 +38,14 @@ import { Culy } from './culy'
 import { DagelijkseKost } from './dagelijksekost'
 import { DamnDelicious } from './damndelicious'
 import { Delish } from './delish'
+import { DishNZ } from './dishnz'
 import { DobruChut } from './dobruchut'
 import { DomesticateMe } from './domesticateme'
 import { DonalSkehan } from './donalskehan'
 import { DR } from './dr'
 import { EatSmarter } from './eatsmarter'
 import { Eatwell101 } from './eatwell101'
+import { EditionsLarousse } from './editionslarousse'
 import { EggsCa } from './eggsca'
 import { Epicurious } from './epicurious'
 import { EthanChlebowski } from './ethanchlebowski'
@@ -57,7 +61,9 @@ import { FranzoesischKochen } from './franzoesischkochen'
 import { G750g } from './g750g'
 import { GoodHousekeeping } from './goodhousekeeping'
 import { GourmetTraveller } from './gourmettraveller'
+import { GrandFrais } from './grandfrais'
 import { GreatBritishChefs } from './greatbritishchefs'
+import { GroupRecipes } from './grouprecipes'
 import { HeadbangersKitchen } from './headbangerskitchen'
 import { HELLOFRESH_COUNTRY_HOSTS, HelloFresh } from './hellofresh'
 import { HersheyLand } from './hersheyland'
@@ -65,8 +71,11 @@ import { HilahCooking } from './hilahcooking'
 import { HomeChef } from './homechef'
 import { InGoodFlavor } from './ingoodflavor'
 import { InspiredTaste } from './inspiredtaste'
+import { IrishCentral } from './irishcentral'
 import { JamieOliver } from './jamieoliver'
 import { JoshuaWeissman } from './joshuaweissman'
+import { JulieGoodwin } from './juliegoodwin'
+import { JustBento } from './justbento'
 import { JustOneCookbook } from './justonecookbook'
 import { KiddoKitchen } from './kiddokitchen'
 import { Kikkoman } from './kikkoman'
@@ -74,10 +83,12 @@ import { KingArthur } from './kingarthur'
 import { KitchenAidAustralia } from './kitchenaidaustralia'
 import { KrollsKorner } from './krollskorner'
 import { LeanAndGreenRecipes } from './leanandgreenrecipes'
+import { LekkerEnSimpel } from './lekkerensimpel'
 import { LoveAndLemons } from './loveandlemons'
 import { Maangchi } from './maangchi'
 import { MatPrat } from './matprat'
 import { McCormick } from './mccormick'
+import { MelJoulwan } from './meljoulwan'
 import { Mob } from './mob'
 import { MundoDeReceitasBimby } from './mundodereceitasbimby'
 import { MyPlate } from './myplate'
@@ -101,10 +112,13 @@ import { PotatoRolls } from './potatorolls'
 import { PrimalEdgeHealth } from './primaledgehealth'
 import { PurpleCarrot } from './purplecarrot'
 import { QuakerOats } from './quakeroats'
+import { Quitoque } from './quitoque'
 import { RealFoodTesco } from './realfoodtesco'
 import { ReceitasNestle } from './receitasnestle'
 import { ReceptyPreVas } from './receptyprevas'
 import { RecettePlus } from './recetteplus'
+import { RecipeLand } from './recipeland'
+import { Reishunger } from './reishunger'
 import { Rezeptwelt } from './rezeptwelt'
 import { RicettePerBimby } from './ricetteperbimby'
 import { RosannaPansino } from './rosannapansino'
@@ -148,6 +162,7 @@ import { Waitrose } from './waitrose'
 import { WDR } from './wdr'
 import { WeightWatchers } from './weightwatchers'
 import { WholeFoodsMarket } from './wholefoodsmarket'
+import { Wikibooks } from './wikibooks'
 import { WilliamsSonoma } from './williamssonoma'
 import { WomensWeeklyFood } from './womensweeklyfood'
 import { Xiachufang } from './xiachufang'
@@ -182,6 +197,7 @@ const customScraperClasses = [
   AlltOmMat,
   AmericasTestKitchen,
   Arla,
+  AtelierDesChefs,
   BarefootContessa,
   BBCFood,
   BBCGoodFood,
@@ -194,6 +210,7 @@ const customScraperClasses = [
   BongEats,
   BrianLagerstrom,
   CDKitchen,
+  CookEatShare,
   CookiesAndCups,
   CookingCircle,
   CookingLight,
@@ -207,12 +224,14 @@ const customScraperClasses = [
   DagelijkseKost,
   DamnDelicious,
   Delish,
+  DishNZ,
   DobruChut,
   DomesticateMe,
   DonalSkehan,
   DR,
   EatSmarter,
   Eatwell101,
+  EditionsLarousse,
   EggsCa,
   Epicurious,
   EthanChlebowski,
@@ -228,7 +247,9 @@ const customScraperClasses = [
   G750g,
   GoodHousekeeping,
   GourmetTraveller,
+  GrandFrais,
   GreatBritishChefs,
+  GroupRecipes,
   HeadbangersKitchen,
   HelloFresh,
   HersheyLand,
@@ -236,8 +257,11 @@ const customScraperClasses = [
   HomeChef,
   InGoodFlavor,
   InspiredTaste,
+  IrishCentral,
   JamieOliver,
   JoshuaWeissman,
+  JulieGoodwin,
+  JustBento,
   JustOneCookbook,
   KiddoKitchen,
   Kikkoman,
@@ -245,10 +269,12 @@ const customScraperClasses = [
   KitchenAidAustralia,
   KrollsKorner,
   LeanAndGreenRecipes,
+  LekkerEnSimpel,
   LoveAndLemons,
   Maangchi,
   MatPrat,
   McCormick,
+  MelJoulwan,
   Mob,
   MundoDeReceitasBimby,
   MyPlate,
@@ -272,10 +298,13 @@ const customScraperClasses = [
   PrimalEdgeHealth,
   PurpleCarrot,
   QuakerOats,
+  Quitoque,
   RealFoodTesco,
   ReceitasNestle,
   ReceptyPreVas,
   RecettePlus,
+  RecipeLand,
+  Reishunger,
   Rezeptwelt,
   RicettePerBimby,
   RosannaPansino,
@@ -319,6 +348,7 @@ const customScraperClasses = [
   WDR,
   WeightWatchers,
   WholeFoodsMarket,
+  Wikibooks,
   WilliamsSonoma,
   WomensWeeklyFood,
   Xiachufang,
@@ -690,6 +720,9 @@ const SCHEMA_ORG_ONLY_HOSTS = [
   'kalejunkie.com',
   'kennymcgovern.com',
   'lacucinaitaliana.com',
+  'leckerschmecker.me',
+  'madamecuisine.de',
+  'motherthyme.com',
   'pingodoce.pt',
   'saltpepperskillet.com',
   'strongrfastr.com',
@@ -706,6 +739,7 @@ const SCHEMA_ORG_ONLY_SITE_NAMES: Readonly<Record<string, string>> = {
   'eatliverun.com': 'Eat, Live, Run',
   'eatthismuch.com': 'Eat This Much',
   'innit.com': 'Innit',
+  'motherthyme.com': 'Mother Thyme',
   'moulinex.fr': 'Moulinex',
   'strongrfastr.com': 'Strongr Fastr',
   'sunbasket.com': 'Sunbasket',

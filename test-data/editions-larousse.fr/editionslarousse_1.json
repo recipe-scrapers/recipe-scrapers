@@ -1,0 +1,94 @@
+{
+  "author": null,
+  "description": "Une délicieuse recette à tester !",
+  "yields": "4 servings",
+  "siteName": null,
+  "category": [],
+  "cookTime": 50,
+  "prepTime": 25,
+  "totalTime": 75,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["Plat", "Pour toute l'année"],
+  "canonicalUrl": "https://www.editions-larousse.fr/recette/tourte-fine-lagneau-et-aux-pruneaux/",
+  "host": "editions-larousse.fr",
+  "language": "fr",
+  "title": "Tourte fine à l'agneau et aux pruneaux",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "4 feuilles de pâte filo"
+        },
+        {
+          "value": "200 g de pruneaux dénoyautés"
+        },
+        {
+          "value": "4 abricots secs"
+        },
+        {
+          "value": "450 à 500 g d'épaule d'agneau désossée"
+        },
+        {
+          "value": "2 cuill. à soupe d'huile d'olive"
+        },
+        {
+          "value": "2 oignons moyens"
+        },
+        {
+          "value": "1 gousse d'ail"
+        },
+        {
+          "value": "2 cuill. à café de cannelle en poudre"
+        },
+        {
+          "value": "1 pincée de cumin en poudre"
+        },
+        {
+          "value": "1 cuill. à café de graines de coriandre"
+        },
+        {
+          "value": "1 cuill. à café de miel liquide toutes fleurs"
+        },
+        {
+          "value": "10 g de beurre fondu"
+        },
+        {
+          "value": "sel et poivre"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Faites tremper les pruneaux et les abricots secs dans un bol d'eau tiède pendant environ 1 h."
+        },
+        {
+          "value": "Préchauffez le four à 240 °C (therm. 8)."
+        },
+        {
+          "value": "Placez l'épaule d'agneau dans un plat, arrosez-la d'un filet d'huile, salez, poivrez et enfournez. Baissez immédiatement la température du four à 180 °C (therm. 6) et laissez cuire 15 min environ. Laissez tiédir puis découpez la viande en dés."
+        },
+        {
+          "value": "Égouttez les pruneaux et les abricots, puis coupez-les en dés."
+        },
+        {
+          "value": "Pelez et émincez les oignons et la gousse d'ail. Faites chauffer 1 cuill. à soupe d'huile dans une sauteuse et faites-y revenir les oignons à feu moyen. Ajoutez les dés d'agneau, la cannelle, l'ail, le cumin, les graines de coriandre écrasées, puis les fruits secs. Mélangez puis ajoutez le miel, salez, poivrez et laissez mijoter 15 min à feu doux."
+        },
+        {
+          "value": "À l'aide d'un pinceau, beurrez les feuilles de pâte filo et disposez-en deux au fond d'un moule à tarte de 24 cm de diamètre. Étalez la préparation à l'agneau, puis recouvrez-la avec les deux dernières feuilles de filo. Enfournez (toujours à 180 °C) pour 15 à 20 min, jusqu'à ce que le dessus de la tourte soit bien doré. Servez aussitôt."
+        }
+      ]
+    }
+  ],
+  "image": "https://media.hachette.fr/fit-in/800x800/28/2025-03/LQ_135.jpg"
+}

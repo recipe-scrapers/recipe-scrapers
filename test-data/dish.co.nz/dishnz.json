@@ -1,0 +1,105 @@
+{
+  "author": "Claire Aldous",
+  "description": "With a ready-made curry paste, dinner is on the table quick smart. I don’t brown the meatballs before adding them to the sauce; one less step to do!",
+  "yields": "4 servings",
+  "siteName": "Dish",
+  "category": [],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": null,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://dish.co.nz/recipes/tikka-masala-lamb-meatball-curry/",
+  "host": "dish.co.nz",
+  "language": "en",
+  "title": "Tikka Masala Lamb Meatball Curry",
+  "ingredients": [
+    {
+      "name": "Meatballs",
+      "items": [
+        {
+          "value": "400 grams lamb mince"
+        },
+        {
+          "value": "2 teaspoons ground cumin"
+        },
+        {
+          "value": "2 cloves garlic, crushed"
+        },
+        {
+          "value": "1 tablespoon grated fresh ginger"
+        },
+        {
+          "value": "¼ cup each desiccated"
+        },
+        {
+          "value": "coconut and panko breadcrumbs"
+        },
+        {
+          "value": "1 large egg"
+        },
+        {
+          "value": "1 teaspoon sea salt"
+        }
+      ]
+    },
+    {
+      "name": "Sauce",
+      "items": [
+        {
+          "value": "2 tablespoons olive oil"
+        },
+        {
+          "value": "1 large onion, thinly sliced"
+        },
+        {
+          "value": "2 cloves garlic, crushed"
+        },
+        {
+          "value": "1 teaspoon each ground ginger and ground turmeric"
+        },
+        {
+          "value": "3 tablespoons purchased"
+        },
+        {
+          "value": "tikka masala paste"
+        },
+        {
+          "value": "½ cup water"
+        },
+        {
+          "value": "400-gram tin crushed tomatoes"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Meatballs: Place all the ingredients in a large bowl and combine well. Roll into 16 meatballs."
+        },
+        {
+          "value": "Sauce: Heat the olive oil in a large sauté pan. Add the onion, garlic, spices and the tikka paste then stir in the water. Cover and cook gently for 10 minutes then add the tomatoes and bring to the boil."
+        },
+        {
+          "value": "Add the meatballs and spoon over a little sauce. Cover and simmer gently for 15 minutes, or until they are fully cooked through."
+        },
+        {
+          "value": "Serve the meatballs with any of the suggestions listed below."
+        },
+        {
+          "value": "Serving suggestions: warm flatbreads hot cooked rice toasted coconut crispy shallots coconut cream or yoghurt mint or coriander leaves lime or lemon wedges"
+        }
+      ]
+    }
+  ],
+  "image": "https://dish.co.nz/assets/media/images/meatball_curry__FillWzg1MCwxMTc0XQ.jpg"
+}

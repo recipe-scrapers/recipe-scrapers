@@ -1,0 +1,88 @@
+{
+  "author": null,
+  "description": null,
+  "yields": "6 servings",
+  "siteName": "Grand Frais",
+  "category": ["Entrée"],
+  "cookTime": 70,
+  "prepTime": 15,
+  "totalTime": 85,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.grandfrais.com/recettes/gratinee-a-lemmental-et-aux-poireaux",
+  "host": "grandfrais.com",
+  "language": "fr",
+  "title": "Gratinée à l'emmental et aux poireaux",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "300 g d'emmental"
+        },
+        {
+          "value": "½ L de bouillon de boeuf"
+        },
+        {
+          "value": "80 g de beurre"
+        },
+        {
+          "value": "20 cl de vin blanc sec"
+        },
+        {
+          "value": "1 kg d'oignons"
+        },
+        {
+          "value": "20 cl de vin blanc sec"
+        },
+        {
+          "value": "500 g de poireaux"
+        },
+        {
+          "value": "50 g de farine"
+        },
+        {
+          "value": "1 baguette"
+        },
+        {
+          "value": "Sel et poivre"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Épluchez les oignons et les poireaux et émincez-les."
+        },
+        {
+          "value": "Faites revenir à feu doux les oignons dans le beurre et laissez- les colorer, ajoutez la farine et déglacez avec le vin blanc."
+        },
+        {
+          "value": "Ajoutez les poireaux, arrosez de bouillon et laissez cuire 1h à feu doux."
+        },
+        {
+          "value": "Coupez le pain et préparez des croûtons que vous ferez griller au four."
+        },
+        {
+          "value": "Versez la soupe dans des bols allant au four sur laquelle vous rajouterez les croûtons."
+        },
+        {
+          "value": "Râpez l'emmental et disposez-le dans les bols."
+        },
+        {
+          "value": "Faites gratiner 6 min sous le grill jusqu'à ce que le râpé soit bien fondu."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.grandfrais.com/images/institBackoffice/recette/desktop/63d92727777fd_300x300-gratin.webp"
+}

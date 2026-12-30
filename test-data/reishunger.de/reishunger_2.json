@@ -1,0 +1,129 @@
+{
+  "author": "snackicat",
+  "description": "Lust auf einen Hauch indische Küche? Dann gönnt euch diese leckere Süßkartoffel-Kichererbsen-Curry. Schnell gemacht, unheimlich lecker und voller gesunder Zutaten. Die Kichererbsen versorgen euren Körper mit viel Eiweiß und machen euch in Kombination mit den Süßkartoffeln und dem Reis lange satt.",
+  "yields": "3 servings",
+  "siteName": "Reishunger",
+  "category": [
+    "Hauptgericht",
+    "Studentenküche",
+    "Schnelle Küche",
+    "Fitness",
+    "Digitaler Reiskocher"
+  ],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 15,
+  "cuisine": ["Indisch", "Asiatisch"],
+  "cookingMethod": null,
+  "rating": {
+    "value": 5,
+    "count": 1
+  },
+  "equipment": ["Reishunger Premium Wok, 32 cm", "Reisschale"],
+  "reviews": {},
+  "nutrients": {
+    "calories": "696 kcal"
+  },
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.reishunger.de/rezepte/rezept/2835/susskartoffel-kichererbsen-curry",
+  "host": "reishunger.de",
+  "language": "de",
+  "title": "Süßkartoffel-Kichererbsen-Curry",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "240 g Basmati Reis Pusa"
+        },
+        {
+          "value": "1 TL Wok Öl Knoblauch-Ingwer"
+        },
+        {
+          "value": "400 g gekochte Kichererbsen (Dose)"
+        },
+        {
+          "value": "200 ml Bio Kokosmilch"
+        },
+        {
+          "value": "1 Zwiebel"
+        },
+        {
+          "value": "1 Knoblauchzehe"
+        },
+        {
+          "value": "300 g Süßkartoffel"
+        },
+        {
+          "value": "1 Paprika"
+        },
+        {
+          "value": "150 ml Wasser"
+        },
+        {
+          "value": "20 g Ingwer"
+        },
+        {
+          "value": "3 TL Curry"
+        },
+        {
+          "value": "Salz, Cayenne Pfeffer, Paprika edelsüß"
+        },
+        {
+          "value": "Petersilie"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Reis waschen. Den Reis mit kaltem Wasser bedecken. Mit den Händen den Reis in kreisenden Bewegungen waschen. Durch die überschüssige Stärke wird das Wasser trüb. Nun das Wasser abgießen und den Vorgang wiederholen bis das Wasser klar bleibt."
+        },
+        {
+          "value": "Reis in einen Kochtopf geben."
+        },
+        {
+          "value": "Wasser dazugeben. Nach Belieben salzen."
+        },
+        {
+          "value": "Reis 10 Minuten einweichen lassen."
+        },
+        {
+          "value": "Herd auf die höchste Hitzestufe stellen und Reis aufkochen lassen."
+        },
+        {
+          "value": "Sobald das Wasser kocht, den Herd auf die mittlere Hitzestufe stellen und den Reis ca. 15 Minuten bei geschlossenem Deckel köcheln lassen bis das Wasser komplett aufgesogen wurde."
+        },
+        {
+          "value": "Nach Belieben ein Stück Butter hinzufügen."
+        },
+        {
+          "value": "Zwiebeln und Knoblauch klein schneiden und in Wok Öl in einem Wok kurz anbraten."
+        },
+        {
+          "value": "Kokosmilch und Wasser vorsichtig in den Wok geben."
+        },
+        {
+          "value": "Süßkartoffel und Paprika klein schneiden und in die Pfanne geben."
+        },
+        {
+          "value": "Kichererbsen abtropfen, Ingwer schälen und kleinschneiden, ebenfalls in den Wok geben."
+        },
+        {
+          "value": "Curry und Salz hinzugeben und bei geschlossenem Deckel kurz zum Kochen bringen, dann auf leichter Stufe circa 10 Minuten köcheln lassen."
+        },
+        {
+          "value": "Paprika edelsüß und Cayennepfeffer hinzugeben, verrühren und ca. weitere 5 Minuten köcheln lassen, bis die Soße schön eingekocht ist."
+        },
+        {
+          "value": "Mit Reis und Kräutern servieren, fertig. Guten Reishunger!"
+        }
+      ]
+    }
+  ],
+  "image": "https://cdn.reishunger.com/img7830bearbeitetklein.jpg?quality=85"
+}

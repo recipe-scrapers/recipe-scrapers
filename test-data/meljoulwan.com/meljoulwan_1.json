@@ -1,0 +1,114 @@
+{
+  "author": "Melissa Joulwan",
+  "description": null,
+  "yields": "2-4 servings",
+  "siteName": "Mel Joulwan : Well Fed",
+  "category": ["Poultry", "Whole30"],
+  "cookTime": 25,
+  "prepTime": 10,
+  "totalTime": 35,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["basil", "chicken", "Italian", "march meatball madness"],
+  "canonicalUrl": "http://meljoulwan.com/2014/03/17/chicken-pesto-meatballs-marinara/",
+  "host": "meljoulwan.com",
+  "language": null,
+  "title": "Chicken Pesto Meatballs in Marinara Sauce",
+  "ingredients": [
+    {
+      "name": "Meatballs",
+      "items": [
+        {
+          "value": "1/2 cup (packed) fresh basil leaves"
+        },
+        {
+          "value": "1/4 cup fresh parsley leaves"
+        },
+        {
+          "value": "1/4 cup walnuts"
+        },
+        {
+          "value": "1 clove garlic, smashed and peeled"
+        },
+        {
+          "value": "1 tablespoon extra-virgin olive oil"
+        },
+        {
+          "value": "3/4 teaspoon salt"
+        },
+        {
+          "value": "1/4 teaspoon ground black pepper"
+        },
+        {
+          "value": "dash crushed red pepper flakes"
+        },
+        {
+          "value": "1 pound ground chicken"
+        },
+        {
+          "value": "2 tablespoons warm water"
+        },
+        {
+          "value": "1/2 teaspoon cream of tartar"
+        },
+        {
+          "value": "1/4 teaspoon baking soda"
+        }
+      ]
+    },
+    {
+      "name": "Sauce",
+      "items": [
+        {
+          "value": "1 teaspoon extra-virgin olive oil"
+        },
+        {
+          "value": "1-2 cloves garlic, minced"
+        },
+        {
+          "value": "1 (14.5 ounce) can crushed tomatoes"
+        },
+        {
+          "value": "1 (8 ounce) can tomato sauce"
+        },
+        {
+          "value": "1/2 teaspoon salt"
+        },
+        {
+          "value": "1/4 teaspoon ground black pepper"
+        },
+        {
+          "value": "10 large fresh basil leaves, slivered"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Place the basil, parsley, walnuts, garlic, olive oil, salt, pepper, and red pepper flakes in the bowl of a food processor and purée until it forms a uniform paste. You may need to scrape down the sides a few times to get it to the right texture."
+        },
+        {
+          "value": "Place the ground chicken in a large bowl, then add the pesto. In a small bowl or measuring cup, mix the water with the cream of tartar and baking soda — it will fizz a little. Add to the bowl with the chicken and mix until all ingredients are evenly distributed. Cover and refrigerate at least 20 minutes and up to overnight."
+        },
+        {
+          "value": "While the meat is chilling, start the sauce. Heat a large non-stick skillet over low heat and add the olive oil. When the oil is warm, about 2 minutes, add the crushed garlic and when it’s fragrant, about 30 seconds, add the tomatoes. Stir to combine and bring to a very low simmer."
+        },
+        {
+          "value": "Remove the chicken dough from the fridge. Moisten your hands with cold water and shake to remove excess. Measure a rounded tablespoon of chicken and roll into a ball between your palms. Place gently in the tomato sauce. Repeat until all the balls are nestled into the sauce. It’s OK if they touch each other and aren’t completely submerged."
+        },
+        {
+          "value": "Cook the meatballs in the tomato sauce, covered, about 25 minutes. Remove the lid from the pan and allow to cook another 5-10 minutes to allow the sauce to thicken a little. Add the fresh basil leaves, stir, and serve on spaghetti squash or zucchini noodles. Bonus if you drizzle with a little extra-virgin olive oil."
+        }
+      ]
+    }
+  ],
+  "image": "https://meljoulwan.com/wp-content/uploads/2014/03/pestochicken.jpg"
+}
