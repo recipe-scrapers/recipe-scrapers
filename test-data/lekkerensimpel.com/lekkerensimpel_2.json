@@ -1,0 +1,73 @@
+{
+  "author": "Lekker en Simpel",
+  "description": "Wil je iemand (of jezelf) verwennen met een heel lekker ontbijtje? Bekijk dan dit recept voor American Pancakes met Nutella en fruit!",
+  "yields": "circa 12 American pancakes",
+  "siteName": "Lekker en Simpel",
+  "category": ["Ontbijt"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 25,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.lekkerensimpel.com/american-pancakes/",
+  "host": "lekkerensimpel.com",
+  "language": "nl-NL",
+  "title": "American pancakes",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "2 eieren"
+        },
+        {
+          "value": "250 ml melk"
+        },
+        {
+          "value": "snufje kaneel"
+        },
+        {
+          "value": "125 gr zelfrijzend bakmeel"
+        },
+        {
+          "value": "boter"
+        },
+        {
+          "value": "1 tl suiker"
+        },
+        {
+          "value": "scheut melk"
+        },
+        {
+          "value": "4 el Nutella"
+        },
+        {
+          "value": "Fruit zoals banaan en aardbei"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Splits de eieren. Klop in een kom de eidooiers met de melk, kaneel, suiker en zelfrijzend bakmeel goed door elkaar. In een andere kom klop je de eiwitten stijf. Vind je het lastig om eieren te scheiden? Zelf doen wij het heel gemakkelijk door een ei in tweeën te breken en vervolgens het eiwit door onze handen de laten glijden in een kom. Uiteindelijk houd je de eidooier in je hand over en die kun je in een andere kom doen. Schep de stijfgeklopte eiwitten door de rest van het beslag. Let op: mix dit niet door elkaar maar schep het geheel voorzichtig door elkaar."
+        },
+        {
+          "value": "Smelt een blokje boter in een pan en schep met een soeplepel 2-3 kleine pannenkoekjes in de pan."
+        },
+        {
+          "value": "Bak de pannenkoekjes circa 2 minuten per kant. Ondertussen verwarm de Nutella en melk in een pannetje. Meng even goed door elkaar en zodra je een mooi glad sausje hebt, is het klaar. Serveer de American pancakes met wat gesmolten nutella en wat vers fruit."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.lekkerensimpel.com/wp-content/uploads/2016/08/IMG_7654.jpg"
+}

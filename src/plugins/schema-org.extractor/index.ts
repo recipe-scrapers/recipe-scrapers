@@ -60,6 +60,22 @@ type DurationField = 'totalTime' | 'cookTime' | 'prepTime'
 const isWprmStep = (step: object): boolean =>
   'url' in step && isString(step.url) && /#wprm-recipe-\d+-step-/.test(step.url)
 
+/**
+ * Reads a `@graph` that is an object as the list it stands for. PHP writes a
+ * list with a gap in it as an object with the positions as keys, and JSON-LD
+ * allows an only entity without a list around it.
+ */
+function withGraphList(data: unknown): unknown {
+  const graph = isPlainObject(data) ? data['@graph'] : undefined
+
+  if (!isPlainObject(data) || !isPlainObject(graph)) return data
+
+  return {
+    ...data,
+    '@graph': isBaseType(graph) ? [graph] : Object.values(graph).filter(isPlainObject),
+  }
+}
+
 export class SchemaOrgException extends ExtractionFailedException {
   constructor(field: string, value?: unknown) {
     super(field, value)
@@ -212,7 +228,7 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
         const json = this.$(el).html()?.trim()
 
         if (json) {
-          const { data } = parseJsonWithRepair(json)
+          const data = withGraphList(parseJsonWithRepair(json).data)
 
           if (Array.isArray(data)) {
             for (const item of data) {

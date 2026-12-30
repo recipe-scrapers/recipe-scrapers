@@ -713,6 +713,26 @@ describe('SchemaOrgPlugin Recipe detection', () => {
     expect(scraped.extract('title')).toBe('Soup')
   })
 
+  it('reads a @graph whose positions are object keys', () => {
+    const scraped = plugin({
+      ...context,
+      '@graph': {
+        '0': { '@type': 'WebSite', name: 'Soups' },
+        '1': false,
+        '3': { '@type': 'Recipe', name: 'Soup' },
+      },
+    })
+
+    expect(scraped.extract('title')).toBe('Soup')
+    expect(scraped.extract('siteName')).toBe('Soups')
+  })
+
+  it('reads a @graph that is one Recipe', () => {
+    const scraped = plugin({ ...context, '@graph': { '@type': 'Recipe', name: 'Soup' } })
+
+    expect(scraped.extract('title')).toBe('Soup')
+  })
+
   it('keeps its own fields when its @graph holds another Recipe', () => {
     const scraped = plugin({
       ...context,

@@ -1,0 +1,152 @@
+{
+  "author": "Sonja",
+  "description": "Dieser leckere Eintopf wird mit viel Gemüse, Bohnen, Gewürzen und Kräutern zubereitet. Die Gemüse-Sorten lassen sich - je nach Geschmack und Saison - beliebig variieren. Ein einfaches Essen, das sich wunderbar vorbereiten lässt und durchaus auch Gäste tauglich ist.",
+  "yields": "4 servings",
+  "siteName": "Madame Cuisine Foodblog",
+  "category": ["Eintopf", "Gemüse", "Hauptgericht"],
+  "cookTime": 40,
+  "prepTime": 20,
+  "totalTime": 60,
+  "cuisine": ["Amerikanisch", "Deutsch"],
+  "cookingMethod": null,
+  "rating": {
+    "value": 5,
+    "count": 4
+  },
+  "equipment": ["1 Schneidebrett + Messer", "1 großer Topf mit Deckel", "1 Sieb"],
+  "reviews": {},
+  "nutrients": {
+    "calories": "540 kcal",
+    "servingSize": "1 Portion"
+  },
+  "dietaryRestrictions": [],
+  "keywords": ["Eintopf", "Gemüseeintopf"],
+  "canonicalUrl": "https://www.madamecuisine.de/gemueseeintopf-mit-wintergemuese/",
+  "host": "madamecuisine.de",
+  "language": "de",
+  "title": "Gemüseeintopf mit Wintergemüse",
+  "ingredients": [
+    {
+      "name": "Für den Eintopf",
+      "items": [
+        {
+          "value": "1 Stange Lauch"
+        },
+        {
+          "value": "2 Karotten"
+        },
+        {
+          "value": "3 Stangen Sellerie (+ das Grün für die Gremolata)"
+        },
+        {
+          "value": "1 Süßkartoffel (ca. 200 g)"
+        },
+        {
+          "value": "2 Zehen Knoblauch"
+        },
+        {
+          "value": "1 Stück Ingwer (ca. 2 cm)"
+        },
+        {
+          "value": "2 EL Olivenöl"
+        },
+        {
+          "value": "1 TL getrocknete italienische Kräuter"
+        },
+        {
+          "value": "1/2 TL Kreuzkümmel"
+        },
+        {
+          "value": "200 g passierte Tomaten"
+        },
+        {
+          "value": "500-600 ml Gemüsebrühe"
+        },
+        {
+          "value": "400 g gemischte Bohnen aus der Dose"
+        },
+        {
+          "value": "125 g Baby-Spinat oder Schwarzkohl (oder ein anderes grünes Blattgemüse)"
+        },
+        {
+          "value": "Salz, Pfeffer, Piment d'Espelette"
+        },
+        {
+          "value": "saure Sahne oder Crème fraîche (zum Servieren)"
+        }
+      ]
+    },
+    {
+      "name": "Für die Gremolata",
+      "items": [
+        {
+          "value": "1 Bio-Zitrone"
+        },
+        {
+          "value": "Selleriegrün (alternativ glatte Petersilie)"
+        },
+        {
+          "value": "1 handvoll Walnusskerne"
+        },
+        {
+          "value": "1 Zehe Knoblauch"
+        },
+        {
+          "value": "4 EL Olivenöl"
+        },
+        {
+          "value": "grobes Meersalz"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Die äußeren Blätter vom Lauch ggf. entfernen, das untere Ende abschneiden. Anschließend den Lauch der Länge nach halbieren, dann quer in ca. 0,5 cm dicke Stück schneiden. In ein Sieb geben und unter fließendem Wasser gründlich waschen. Gut abtropfen lassen."
+        },
+        {
+          "value": "Die Karotten und die Süßkartoffel schälen, waschen und in nicht zu große Würfel schneiden. Den Sellerie waschen und putzen. Dickere Stangen der Länge nach halbieren, dann quer in kleine Stücke schneiden."
+        },
+        {
+          "value": "Knoblauch und Ingwer schälen und fein hacken."
+        },
+        {
+          "value": "Das Olivenöl in einem großen Topf erhitzen.Lauch, Karotten, Süßkartoffel und Sellerie bei mittlerer Hitze 4-5 Min. anschwitzen. Gelegentlich umrühren. Knoblauch und Ingwer hinzufügen und für 1-2 Min. mit anschwitzen."
+        },
+        {
+          "value": "Getrocknete italienische Kräuter und Kreuzkümmel für 1 Min. einrühren, dann die passierten Tomaten, sowie 500 ml der Gemüsebrühe dazugeben. Den Deckel auf den Topf legen und alles ca. 20 Min. köcheln lassen. Ab und zu umrühren."
+        },
+        {
+          "value": "In der Zwischenzeit das Blattgemüse waschen und etwas trocken tupfen. Falls ihr Schwarzkohl oder Grünkohl verwendet, den harten Stielansatz entfernen. Grob hacken."
+        },
+        {
+          "value": "Die gemischten Bohnen in ein Sieb füllen und unter fließend kaltem Wasser waschen. Gut abtropfen lassen."
+        },
+        {
+          "value": "Blattgemüse und Bohnen für die letzten 5 Min. zum Eintopf geben und gut untermischen. Falls ihr das Gefühl habt, das noch Flüssigkeit fehlt, noch etwas von der Gemüsebrühe hinzufügen. Kräftig mit Salz, Pfeffer und Piment d'Espelette würzen und abschmecken. Bei ausgeschaltetem Herd noch ein paar Min. ziehen lassen."
+        }
+      ]
+    },
+    {
+      "name": "Für die Gremolata",
+      "items": [
+        {
+          "value": "Die Zitrone heiß waschen, dann trocken reiben. Schale fein abreiben und in ein hohes Gefäß geben."
+        },
+        {
+          "value": "Das Selleriegrün (alternativ glatte Petersilie) waschen und trocken tupfen. Grob hacken und zur Zitronenschale geben."
+        },
+        {
+          "value": "Walnusskerne ebenfalls grob hacken. Knoblauch schälen und hacken. Beides zusammen mit 4 EL Olivenöl und etwas grobem Meersalz zum Sellerie und der Zitronenschale geben. Mit dem Stabmixer zu einer Art Paste mixen. Es soll nicht zu fein und cremig sein."
+        },
+        {
+          "value": "Den Eintopf auf Teller verteilen und mit etwas Gremolata und einem Klecks saurer Sahne oder Crème fraîche servieren."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.madamecuisine.de/wp-content/uploads/2024/10/gemueseeintopf-mit-wintergemuese-featured.jpg"
+}

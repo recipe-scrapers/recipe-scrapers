@@ -1,0 +1,97 @@
+{
+  "author": "pommesherz",
+  "description": "Einfach, lecker und schnell gemacht. Und super wenn man Reste verwerten will.",
+  "yields": "2 servings",
+  "siteName": "Reishunger",
+  "category": ["Hauptgericht"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 60,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": {
+    "value": 3.67,
+    "count": 3
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.reishunger.de/rezepte/rezept/2743/crispy-tofu-bowl",
+  "host": "reishunger.de",
+  "language": "de",
+  "title": "Crispy Tofu Bowl",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "200 gr Bio Basmati Reis"
+        },
+        {
+          "value": "50 ml Bio Erdnuss Sauce"
+        },
+        {
+          "value": "200 gr Tofu"
+        },
+        {
+          "value": "etwas Paniermehl"
+        },
+        {
+          "value": "etwas Mehl"
+        },
+        {
+          "value": "1 Ei"
+        },
+        {
+          "value": "100 gr Edamame"
+        },
+        {
+          "value": "1 Möhre"
+        },
+        {
+          "value": "1/4 Rotkohl"
+        },
+        {
+          "value": "50 gr Zuckerschoten"
+        },
+        {
+          "value": "5 Maiskölbchen"
+        },
+        {
+          "value": "30 gr Sprossen"
+        },
+        {
+          "value": "eine Handvoll Cashew Kerne"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Reis nach Anleitung im Digitalen Reiskocher oder Kochtopf kochen."
+        },
+        {
+          "value": "Gemüse schneiden und ca. 5 min blanchieren."
+        },
+        {
+          "value": "Den Tofu in Stücke schneiden und in Mehl Ei und Paniermehl wälzen und kurz von allen Seiten anbraten."
+        },
+        {
+          "value": "Cashew Kerne in einer Pfanne kurz anrösten."
+        },
+        {
+          "value": "Die Sauce erwärmen und den Tofu auf einen Spieß ziehen (optimal)."
+        },
+        {
+          "value": "Alles schön anrichten und mit den Sprossen toppen. Guten Reishunger! :-)"
+        }
+      ]
+    }
+  ],
+  "image": "https://cdn.reishunger.com/crispy-tofu-bowl.jpg?quality=85"
+}

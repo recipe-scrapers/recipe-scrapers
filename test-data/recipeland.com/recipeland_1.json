@@ -1,0 +1,90 @@
+{
+  "author": "L-monti @ Recipeland",
+  "description": "Perfect mix of sweet and salty! Pretzels add crunch and bring out the peanutty flavor of the peanut butter.",
+  "yields": "30 servings",
+  "siteName": "RecipeLand.com",
+  "category": [],
+  "cookTime": 30,
+  "prepTime": 30,
+  "totalTime": 60,
+  "cuisine": ["Fusion"],
+  "cookingMethod": null,
+  "rating": {
+    "value": 3.8,
+    "count": 153
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {
+    "calories": "150 calories"
+  },
+  "dietaryRestrictions": [],
+  "keywords": ["Cookies", "Peanut Butter", "Sweets"],
+  "canonicalUrl": "https://recipeland.com/recipe/v/peanut-butter-pretzel-cookies-52124",
+  "host": "recipeland.com",
+  "language": "en",
+  "title": "Peanut Butter Pretzel Cookies",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1 ½ cups all-purpose flour"
+        },
+        {
+          "value": "1 teaspoon baking soda"
+        },
+        {
+          "value": "1 stick butter room temp."
+        },
+        {
+          "value": "½ stick butter flavored crisco"
+        },
+        {
+          "value": "1 1/4 cup sugar"
+        },
+        {
+          "value": "1 cup peanut butter"
+        },
+        {
+          "value": "2 large eggs room temp."
+        },
+        {
+          "value": "6 cups pretzels crushed"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Preheat oven to 350℉ (180℃)."
+        },
+        {
+          "value": "In a bowl, whisk together flour and baking soda."
+        },
+        {
+          "value": "In a large bowl, beat the butter, sugar, and peanut butter on medium speed, about five minutes."
+        },
+        {
+          "value": "Add the eggs, one at a time, beating between each addition."
+        },
+        {
+          "value": "Gradually add the flour mixture, beating just until combined."
+        },
+        {
+          "value": "Place crushed pretzels in a bowl."
+        },
+        {
+          "value": "Using a medium-sized cookie scoop, make balls of dough and drop them into the crushed pretzels, and coat."
+        },
+        {
+          "value": "Bake cookie for 10 to 15 minutes or until golden brown but soft to the touch."
+        }
+      ]
+    }
+  ],
+  "image": "https://recipeland.com/images/r/3328/b0ba99dd45cba4e36ffe_1024.jpg"
+}

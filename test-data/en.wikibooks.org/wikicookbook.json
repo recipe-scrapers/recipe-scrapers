@@ -1,0 +1,85 @@
+{
+  "author": null,
+  "description": "Pumpkin pie is a traditional American and Canadian holiday dessert. It consists of a pumpkin-based custard baked in a single pie shell. The pie is traditionally served with whipped cream.",
+  "yields": "8 servings",
+  "siteName": "Wikibooks",
+  "category": ["Dessert recipes"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 60,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://en.wikibooks.org/wiki/Cookbook:Pumpkin_Pie_I",
+  "host": "en.wikibooks.org",
+  "language": "en",
+  "title": "Pumpkin Pie I",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "2 cups (480 ml) milk, scalded"
+        },
+        {
+          "value": "2 cups (450 g) cooked and puréed pumpkin (or plain canned pumpkin)"
+        },
+        {
+          "value": "1 cup (240 ml) maple syrup"
+        },
+        {
+          "value": "⅛ cup (30 g) sugar"
+        },
+        {
+          "value": "1 tbsp flour"
+        },
+        {
+          "value": "½ tsp salt"
+        },
+        {
+          "value": "1 tsp ginger"
+        },
+        {
+          "value": "1 tsp cinnamon"
+        },
+        {
+          "value": "¼ tsp nutmeg (optional)"
+        },
+        {
+          "value": "2 large eggs, beaten"
+        },
+        {
+          "value": "1 unbaked 9-inch pie shell"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Preheat oven to 350°F (180°C)."
+        },
+        {
+          "value": "Blend all ingredients except the pie shell together to make the filling."
+        },
+        {
+          "value": "Pour the filling into the unbaked pie shell."
+        },
+        {
+          "value": "Bake in the preheated oven for 45 minutes."
+        },
+        {
+          "value": "Let cool and serve."
+        }
+      ]
+    }
+  ],
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Pumpkin_Pie.jpg/300px-Pumpkin_Pie.jpg"
+}

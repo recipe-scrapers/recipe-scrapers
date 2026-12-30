@@ -1,0 +1,78 @@
+{
+  "author": "Bord Bia",
+  "description": "Irish celebrity chef John Howard's apple tart really takes a beloved Irish classic to the next level.",
+  "yields": "4 servings",
+  "siteName": "IrishCentral.com",
+  "category": [],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": null,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.irishcentral.com/culture/food-drink/apple-jameson-tart-recipe",
+  "host": "irishcentral.com",
+  "language": "en",
+  "title": "Two Irish favorites combine in this delicious apple and Jameson tart recipe",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "250g shortcrust pastry"
+        },
+        {
+          "value": "50g ground almonds"
+        },
+        {
+          "value": "4 large Bramley apples, peeled and diced"
+        },
+        {
+          "value": "2 tablespoons sugar"
+        },
+        {
+          "value": "250ml cream"
+        },
+        {
+          "value": "3 egg yolks"
+        },
+        {
+          "value": "50g caster sugar"
+        },
+        {
+          "value": "Dash of whiskey"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Set oven Gas Mark 6, 200°C (400°F)."
+        },
+        {
+          "value": "Line four individual tart tins with the pastry. Sprinkle some ground almonds on the base of each one. Then add the apple and enough sugar to sweeten. Heat the cream. Beat the egg yolks and sugar together. Stir in the cream and a dash of whiskey. Spoon a little of the cream mixture into each tart. Keep remaining cream. Bake tarts for 25-35 minutes."
+        },
+        {
+          "value": "Pour the remaining cream into a bowl. Place over simmering water. Stirring constantly, and continue to cook until the custard thickens. Set aside - keep warm"
+        }
+      ]
+    },
+    {
+      "name": "Serving suggestions",
+      "items": [
+        {
+          "value": "Serve the tart, dusted with icing sugar, with the warm custard. Vanilla ice cream, thin almond biscuits, raspberries, etc. are optional."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.irishcentral.com/uploads/article/5031/Apple_and_jameson_tart_via_Bord_bia.png?t=1727079191"
+}

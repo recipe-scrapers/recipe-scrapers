@@ -1,0 +1,82 @@
+{
+  "author": "Lekker en Simpel",
+  "description": "Hartige taarten zijn lekker en leuk om te maken omdat je er zo goed mee kunt variëren. Wat dacht je van een hartige taart met gehakt?",
+  "yields": "2-3 servings",
+  "siteName": "Lekker en Simpel",
+  "category": ["Hoofdgerecht"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 55,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.lekkerensimpel.com/hartige-taart-met-gehakt-en-sperziebonen/",
+  "host": "lekkerensimpel.com",
+  "language": "nl-NL",
+  "title": "Hartige taart met gehakt en sperziebonen",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "200 gr sperziebonen"
+        },
+        {
+          "value": "250 gr gehakt"
+        },
+        {
+          "value": "1 ui"
+        },
+        {
+          "value": "150 ml creme fraiche"
+        },
+        {
+          "value": "3 eieren"
+        },
+        {
+          "value": "2 tl paprikapoeder"
+        },
+        {
+          "value": "1 tl kerriepoeder"
+        },
+        {
+          "value": "halve tl komijnpoeder"
+        },
+        {
+          "value": "handje geraspte kaas"
+        },
+        {
+          "value": "snufje zout en peper"
+        },
+        {
+          "value": "5 plakjes bladerdeeg (ontdooid)"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Verwarm de oven voor op 200 graden. Snipper de ui. Kook de sperziebonen ongeveer 5 minuten. Giet een scheutje olie in een pan en fruit de ui. Voeg daarna het gehakt en de kruiden toe en bak het gehakt rul. Meng het gehakt en de sperziebonen door elkaar."
+        },
+        {
+          "value": "Verdeel de plakjes bladerdeeg over een ingevette (spring)vorm. Prik met een vork wat gaatjes in de bodem. Eventueel kun je nog een laagje paneermeel over het bladerdeeg verdelen, zodat het bladerdeeg niet zompig wordt. Schep het gehakt-sperziebonen mengsel hier overheen."
+        },
+        {
+          "value": "Eieren, creme fraiche en snufje zout en peper mengen in een bakje. Giet dit over het gehakt mengsel. Strooi een beetje geraspte kaas er overheen."
+        },
+        {
+          "value": "Zet de hartige taart ongeveer 30 minuten in de oven."
+        }
+      ]
+    }
+  ],
+  "image": "https://www.lekkerensimpel.com/wp-content/uploads/2016/10/IMG_1300.jpg"
+}

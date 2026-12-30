@@ -1,0 +1,67 @@
+{
+  "author": null,
+  "description": "What, yet another carrot recipe? Well I do like carrots, and they are so handy - available year-round, cheap, and long-lasting in the refrigerator. This one may not look like much, but it tastes very interesting - a little sweet, a little sour, just a little bitter, with an underlying heat. This was originally presented as a dessert in one of my Japanese cookbooks (but I can't for the life of me remember which one); the original had I believe maple syrup and/or honey in it, which I have mostly omitted. Instead I've added salt and a little soy sauce. It makes a nice contrasting accent in a bento, like a salad. Cutting the carrot slices into odd shapes is strictly optional.",
+  "yields": null,
+  "siteName": "Just Bento",
+  "category": [],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 20,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": ["vegan", "vegetarian", "gluten-free", "decoration", "sides", "vegetables"],
+  "canonicalUrl": "https://justbento.com/handbook/recipes-sides-and-fillers/bento-filler-orange-juice-carrots",
+  "host": "justbento.com",
+  "language": "en",
+  "title": "Bento Filler: Orange Juice Carrots",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "The thick end of 3 large carrots"
+        },
+        {
+          "value": "Orange juice (freshly squeezed is best but from a carton or concentrate is fine)"
+        },
+        {
+          "value": "1/4 tsp. salt"
+        },
+        {
+          "value": "1 whole red chili pepper"
+        },
+        {
+          "value": "1 Tbs. soy sauce"
+        },
+        {
+          "value": "1/2 Tbs. maple syrup"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Cut the top half of the carrots. Reserve the thin ends for another dish. Peel the parts you will use, and cut into fairly thick rounds. Cut out shapes at this point if you like."
+        },
+        {
+          "value": "Put the carrots and chili pepper in a pan, and add enough orange juice to cover. Add the salt. Bring up to a boil, and cook until the carrot slices crisp-tender, about 10 minutes. Add a little water if it looks like the pan will dry out before the carrots are cooked."
+        },
+        {
+          "value": "When the carrots are cooked, take out the whole chili pepper. Add the soy sauce and maple syrup, and rapidly boil until the juice is almost gone. Cool off before putting into your bento."
+        },
+        {
+          "value": "This will keep for about 3-4 days, well covered in the refrigerator."
+        }
+      ]
+    }
+  ],
+  "image": "http://justbento.com/files/bento/images/orangecarrots1.jpg"
+}
