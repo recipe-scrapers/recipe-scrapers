@@ -195,6 +195,18 @@ describe('SchemaOrgPlugin', () => {
     expect(yieldOf('["20", "2 pies"]')).toBe('20 servings')
   })
 
+  it('reads a yield whose amount and unit are apart', () => {
+    const yieldOf = (value: string) =>
+      new SchemaOrgPlugin(
+        load(minimalJsonLd.replace('"recipeYield": "4"', `"recipeYield": ${value}`)),
+      ).extract('yields')
+
+    expect(yieldOf('{ "@type": "QuantitativeValue", "value": "6", "unitText": "cookies" }')).toBe(
+      '6 cookies',
+    )
+    expect(yieldOf('{ "@type": "QuantitativeValue", "value": 6 }')).toBe('6 servings')
+  })
+
   it('reads thousands split by a no-break space, but not by an ordinary one', () => {
     const extract = (key: 'yields' | 'prepTime', from: string, to: string) =>
       new SchemaOrgPlugin(load(minimalJsonLd.replace(from, to))).extract(key)
@@ -486,6 +498,12 @@ describe('SchemaOrgPlugin', () => {
     const badJson = `<script type="application/ld+json">{"@type":"Recipe"}</script>`
     const badPlugin = new SchemaOrgPlugin(load(badJson))
     expect(() => badPlugin.extract('title')).toThrow('No value found for "title"')
+  })
+
+  it('reads an image address without a scheme', () => {
+    const page = `<script type="application/ld+json">{"@type":"Recipe","image":"//images.example/soup.jpg"}</script>`
+
+    expect(new SchemaOrgPlugin(load(page)).extract('image')).toBe('https://images.example/soup.jpg')
   })
 
   it('throws SchemaOrgException for invalid image', () => {
