@@ -1,0 +1,52 @@
+name: 'Python project'
+
+# Each month, checks our Scrapers against the newest test data of the Python
+# recipe-scrapers project, and puts what we can't read in an issue. The issue is
+# updated while it is open. Closing it makes the next run open a new one.
+
+on:
+  schedule:
+    - cron: '23 5 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: python-project
+
+jobs:
+  check:
+    if: github.repository == 'recipe-scrapers/recipe-scrapers'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout 🛰️
+        uses: actions/checkout@v7
+
+      - name: Install bun 🍔
+        uses: oven-sh/setup-bun@v2
+
+      - name: Install dependencies 📦
+        run: bun install --frozen-lockfile
+
+      - name: Check the newest test data 🐍
+        shell: bash
+        run: bun scripts/check-python-project.ts --latest | tee report.md "$GITHUB_STEP_SUMMARY"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Update the issue 📝
+        shell: bash
+        run: |
+          number=$(gh issue list --state open --author 'app/github-actions' --limit 100 \
+            --json number,title --jq 'map(select(.title == env.TITLE))[0].number // empty')
+
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file report.md
+          else
+            gh issue create --title "$TITLE" --body-file report.md
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: Catch up with the Python project

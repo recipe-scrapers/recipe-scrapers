@@ -48,7 +48,8 @@ bun run build
 - `bun run build` - Build the library for distribution
 - `bun test` - Run the test suite
 - `bun test:coverage` - Run tests with a coverage report
-- `bun fetch-test-data` - Fetch test data from the original Python repository
+- `bun check-python-project` - List the sites and pages of the original Python repository that we can't read yet
+- `bun fetch-test-data <host>` - Fetch test data for a site from the original Python repository
 - `bun lint` - Run linting and type checking
 - `bun lint:fix` - Fix linting issues automatically
 
@@ -57,7 +58,7 @@ bun run build
 1. Fetch test data from the original Python repository
 
    ```bash
-   bun fetch-test-data
+   bun fetch-test-data <host>
    ```
 
 2. Convert the data into the expected JSON format (i.e. the `RecipeObject` interface)
