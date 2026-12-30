@@ -1,7 +1,9 @@
 import type { Cheerio, CheerioAPI } from 'cheerio'
 import type { AnyNode } from 'domhandler'
 
+import { ExtractionFailedException } from '@/exceptions'
 import { TRAILING_COLON } from '@/languages/writing-systems'
+import type { RecipeFields } from '@/types/recipe.interface'
 
 import { isString } from '.'
 import { normalizeString } from './parsing'
@@ -58,6 +60,25 @@ export function texts(
     .toArray()
     .map((element) => elementText($(element), exclude))
     .filter((text) => text.length > 0)
+}
+
+/**
+ * Returns the text of the first element `selector` matches that has any, for
+ * Hosts that publish a field only in the page's markup.
+ *
+ * @throws {ExtractionFailedException} When there is no such element
+ */
+export function requiredText(
+  $: CheerioAPI,
+  selector: string,
+  field: keyof RecipeFields,
+  exclude?: string,
+): string {
+  const [text] = texts($, selector, exclude)
+
+  if (!text) throw new ExtractionFailedException(field)
+
+  return text
 }
 
 /**

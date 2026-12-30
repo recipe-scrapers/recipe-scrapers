@@ -1,0 +1,96 @@
+{
+  "author": "Donal Skehan",
+  "description": "have a new recipe this year for Gingerbread Pancakes which are rich with festive spice and sweetened with dark brown sugar and treacle. A welcome addition to your Christmas morning spread served creme fraiche and copious amounts of maple syrup.",
+  "yields": "4 servings",
+  "siteName": "Donal Skehan | EAT LIVE GO",
+  "category": ["breakfast"],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 30,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": ["Small pot", "Large mixing bowl", "Large nonstick frying pan"],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [
+    "Recipes",
+    "Winter",
+    "Breakfast",
+    "Desserts & Baking",
+    "Christmas",
+    "pancakes",
+    "gingerbread"
+  ],
+  "canonicalUrl": "https://donalskehan.com/recipes/gingerbread-pancakes/",
+  "host": "donalskehan.com",
+  "language": "en-US",
+  "title": "Gingerbread Pancakes",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "2 tbsp butter, plus extra, melted, for brushing"
+        },
+        {
+          "value": "3 tbsp dark brown sugar"
+        },
+        {
+          "value": "1 tbsp treacle"
+        },
+        {
+          "value": "250g plain flour"
+        },
+        {
+          "value": "2 tsp baking powder"
+        },
+        {
+          "value": "2 tsp ground ginger"
+        },
+        {
+          "value": "2 tsp ground cinnamon"
+        },
+        {
+          "value": "½ tsp allspice"
+        },
+        {
+          "value": "200ml buttermilk"
+        },
+        {
+          "value": "2 large free range eggs"
+        },
+        {
+          "value": "1 tsp vanilla bean paste"
+        },
+        {
+          "value": "Maple syrup, to serve"
+        },
+        {
+          "value": "Creme fraiche, to serve"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Add the butter, sugar and treacle to a small pot and place over a medium high heat until the butter has melted and sugar has dissolved."
+        },
+        {
+          "value": "In a large mixing bowl combine the flour with the baking powder and spices. Create a well in the centre and pour in the buttermilk, butter/sugar mixture, eggs and vanilla bean paste. Whisk together until a smooth batter forms."
+        },
+        {
+          "value": "Brush a large nonstick frying pan with melted butter and place over a medium heat. Add roughly a tablespoon of the batter per pancake across the pan, leaving space for the batter to expand as it cooks. Cook for 2-3 minutes on either side."
+        },
+        {
+          "value": "Keep warm in a low oven before serving with maple syrup and dollops of creme fraiche."
+        }
+      ]
+    }
+  ],
+  "image": "https://donalskehan.com/wp-content/uploads/Gingerbread-Pancakes-5-copy-1.jpg"
+}

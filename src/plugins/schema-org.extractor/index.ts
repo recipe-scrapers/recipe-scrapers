@@ -280,6 +280,17 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
     return this.pickFromObject(value, props)
   }
 
+  /** The text of a HowToStep that holds it in HowToDirections instead of its own `text`. */
+  private directionText(step: unknown): string {
+    if (!isHowToStep(step) || isHowToSection(step)) return ''
+
+    return [step.itemListElement]
+      .flat()
+      .map((direction: unknown) => this.getSchemaTextValue(direction, ['text']))
+      .filter(Boolean)
+      .join(' ')
+  }
+
   private schemaValueToList(value: unknown) {
     let list: string[] = []
 
@@ -464,7 +475,7 @@ export class SchemaOrgPlugin extends ExtractorPlugin {
 
     for (const item of instructions) {
       const name = this.getSchemaTextValue(item, ['name'])
-      const text = this.getSchemaTextValue(item, ['text'])
+      const text = this.getSchemaTextValue(item, ['text']) || this.directionText(item)
       // An item typed as both a step and a section is a section if it has steps.
       const hasSectionSteps = isHowToSection(item) && Boolean(item.itemListElement)
 

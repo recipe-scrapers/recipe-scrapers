@@ -1,0 +1,79 @@
+{
+  "author": "Ree | The Pioneer Woman",
+  "description": "Perfect, wonderful, simple salsa like the kind in restaurants. Serve with warm tortilla chips and watch everyone smile.",
+  "yields": "12 servings",
+  "siteName": "Tasty Kitchen",
+  "category": [],
+  "cookTime": null,
+  "prepTime": 10,
+  "totalTime": 10,
+  "cuisine": [],
+  "cookingMethod": null,
+  "rating": {
+    "value": 4.94,
+    "count": 87
+  },
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://www.thepioneerwoman.com/food-cooking/recipes/a11059/restaurant-style-salsa/",
+  "host": "tastykitchen.com",
+  "language": "en-US",
+  "title": "Restaurant Style Salsa",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "1 can (28 Ounce) Whole Tomatoes With Juice"
+        },
+        {
+          "value": "2 cans (10 Ounce) Rotel (diced Tomatoes And Green Chilies)"
+        },
+        {
+          "value": "¼ cups Chopped Onion"
+        },
+        {
+          "value": "1 clove Garlic, Minced"
+        },
+        {
+          "value": "1 whole Jalapeno, Quartered And Sliced Thin"
+        },
+        {
+          "value": "¼ teaspoons Sugar"
+        },
+        {
+          "value": "¼ teaspoons Salt"
+        },
+        {
+          "value": "¼ teaspoons Ground Cumin"
+        },
+        {
+          "value": "½ cups Cilantro (more To Taste!)"
+        },
+        {
+          "value": "½ whole Lime Juice"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "Note: this is a very large batch. Recommend using a 12-cup food processor, or you can process the ingredients in batches and then mix everything together in a large mixing bowl."
+        },
+        {
+          "value": "Combine whole tomatoes, Rotel, onion, jalapeno, garlic, sugar, salt, cumin, lime juice, and cilantro in a blender or food processor. Pulse until you get the salsa to the consistency you’d like—I do about 10 to 15 pulses. Test seasonings with a tortilla chip and adjust as needed."
+        },
+        {
+          "value": "Refrigerate salsa for at least an hour. Serve with tortilla chips or cheese nachos."
+        }
+      ]
+    }
+  ],
+  "image": "https://tastykitchen.com/recipes/wp-content/uploads/sites/2/2010/01/TPW_5376.jpg"
+}

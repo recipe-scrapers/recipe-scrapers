@@ -2,7 +2,9 @@ import { describe, expect, it } from 'bun:test'
 
 import * as cheerio from 'cheerio'
 
-import { textGroups, texts } from '../dom'
+import { ExtractionFailedException } from '@/exceptions'
+
+import { requiredText, textGroups, texts } from '../dom'
 
 describe('texts', () => {
   const $ = cheerio.load(`
@@ -24,6 +26,19 @@ describe('texts', () => {
   it('leaves excluded descendants out of the text without changing the page', () => {
     expect(texts($, 'li', 'figure')).toEqual(['2 cups flour', '1 cup sugar'])
     expect($('figure').text()).toBe('Photo credit')
+  })
+})
+
+describe('requiredText', () => {
+  const $ = cheerio.load('<h1> </h1><h1>Rice <small>Recipe</small></h1><h1>Beans</h1>')
+
+  it('returns the first text, without excluded descendants', () => {
+    expect(requiredText($, 'h1', 'title')).toBe('Rice Recipe')
+    expect(requiredText($, 'h1', 'title', 'small')).toBe('Rice')
+  })
+
+  it('throws for the field when no element has text', () => {
+    expect(() => requiredText($, 'h2', 'title')).toThrow(new ExtractionFailedException('title'))
   })
 })
 

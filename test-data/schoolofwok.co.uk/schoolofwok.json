@@ -1,0 +1,127 @@
+{
+  "author": null,
+  "description": "We all love Hainanese chicken rice, but we don't always have the time to make the full thing. Here's a quicker and easier way to get similar results that will leave your cravings satisfied!",
+  "yields": "2 servings",
+  "siteName": "School of Wok",
+  "category": [],
+  "cookTime": null,
+  "prepTime": null,
+  "totalTime": 45,
+  "cuisine": ["Singaporean"],
+  "cookingMethod": null,
+  "rating": null,
+  "equipment": [],
+  "reviews": {},
+  "nutrients": {},
+  "dietaryRestrictions": [],
+  "keywords": [],
+  "canonicalUrl": "https://schoolofwok.co.uk/tips-and-recipes/simple-chicken-and-rice",
+  "host": "schoolofwok.co.uk",
+  "language": "en",
+  "title": "Simple Chicken and Rice",
+  "ingredients": [
+    {
+      "name": null,
+      "items": [
+        {
+          "value": "400g boned, skinless chicken thighs"
+        },
+        {
+          "value": "280g jasmine rice"
+        },
+        {
+          "value": "340ml chicken stock"
+        },
+        {
+          "value": "½ onion"
+        },
+        {
+          "value": "1 thumb-sized piece of ginger (roughly chopped)"
+        },
+        {
+          "value": "2 spring onions (sliced in half"
+        }
+      ]
+    },
+    {
+      "name": "The Marinade",
+      "items": [
+        {
+          "value": "2 teaspoons sesame oil"
+        },
+        {
+          "value": "2 tablespoons light soy sauce"
+        },
+        {
+          "value": "2 tablespoons Shaoxing rice wine"
+        },
+        {
+          "value": "1 teaspoon granulated sugar"
+        },
+        {
+          "value": "1 thumb size piece of ginger grated"
+        },
+        {
+          "value": "3 garlic cloves grated"
+        }
+      ]
+    },
+    {
+      "name": "Chilli Paste",
+      "items": [
+        {
+          "value": "1 thumb-sized piece of ginger"
+        },
+        {
+          "value": "2 cloves garlic"
+        },
+        {
+          "value": "1 tsp sugar"
+        },
+        {
+          "value": "5 birds eye chillies"
+        },
+        {
+          "value": "Juice of a lime"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "name": "Preparation",
+      "items": [
+        {
+          "value": "Trim all the fat and bone from the chicken and place in a pot with the chicken stock. Add the spring onions and ginger and allow that broth to simmer on the side."
+        },
+        {
+          "value": "Cut the chicken thighs into 5mm slices and put in a bowl. Add the marinade ingredients to the bowl and, using your hands, rub them together until all the marinade has been absorbed."
+        },
+        {
+          "value": "Rinse the rice 2–3 times to get rid of any excess starch, then drain the rice through a sieve."
+        }
+      ]
+    },
+    {
+      "name": "Cooking",
+      "items": [
+        {
+          "value": "Heat the vegetable oil to a medium heat in a heavy-bottomed saucepan."
+        },
+        {
+          "value": "Finely dice the onion and place in the pan to fry until golden."
+        },
+        {
+          "value": "Add the washed rice to the pan and fry it for 1 minute, stirring to coat the grains evenly, then pour over the broth. Bring to the boil, then reduce to a simmer, add the chicken, cover with a lid and cook over a low heat for 15-20 minutes."
+        },
+        {
+          "value": "Remove the lid and check that the chicken is cooked (it should be light brown or white in colour, with no pink), and that the rice has formed a crisp, golden-brown layer on the bottom of the pan. If it needs it, leave it to cook for a few minutes longer. Make a quick chilli sauce from the juice of a lime, red chillies, ginger, sugar and garlic. Pop that into a pestle and mortar and break down into a chiili paste."
+        },
+        {
+          "value": "Once cooked, spoon the chicken rice into bowls and garnish with the chilli."
+        }
+      ]
+    }
+  ],
+  "image": "https://school-of-wok.s3.eu-west-2.amazonaws.com/recipes/show_images/7287b461711c044521422a0a246757fe.jpg"
+}
